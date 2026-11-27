@@ -347,8 +347,18 @@ def test_silent_playing_client_is_reaped():
     assert human not in game.players
 
 
-def test_silent_lobby_client_is_not_reaped():
-    """A client idling in the lobby sends nothing, so it must be left alone."""
+def test_a_silent_lobby_client_is_reaped():
+    """A client idling in the lobby without a heartbeat is dead.
+
+    This used to assert the opposite: the lobby was deliberately spared,
+    because a client waiting in the lobby sends nothing by design.  But
+    that is exactly what made the ghost possible: the client sat in the
+    lobby for half an hour, its connection was silently torn down by the
+    NAT, and the server kept listing it as online forever.
+
+    Now the lobby client sends a heartbeat ("ping"), so a lobby client
+    that *stops* talking has a broken connection and is disconnected.
+    """
     server = _server()
     human = _fake_client("p1", server, state=InTheLobby())
     server.clients.append(human)
@@ -358,7 +368,7 @@ def test_silent_lobby_client_is_not_reaped():
 
     server._reap_silent_clients()
 
-    assert human in server.clients
+    assert human not in server.clients
 
 
 def test_recent_playing_client_is_not_reaped():

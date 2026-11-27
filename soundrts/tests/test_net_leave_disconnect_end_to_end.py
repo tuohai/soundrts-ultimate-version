@@ -293,24 +293,62 @@ def test_a_talking_client_is_never_reaped(headless_server):
         guest.close()
 
 
-def test_a_lobby_idler_is_not_reaped(headless_server):
-    """A client waiting in the lobby sends nothing, so it must be safe."""
+def test_a_lobby_idler_that_answers_the_heartbeat_is_not_reaped(headless_server):
+    """A client waiting in the lobby answers the heartbeat, so it is safe.
+
+    The lobby used to be deliberately spared by the watchdog, because a
+    lobby client sends nothing.  That was what made the ghost possible:
+    the client waited in the lobby for half an hour, its connection was
+    silently torn down by the NAT, and the server kept listing it as
+    online.  Now the lobby client sends a heartbeat, so a lobby client
+    that stops answering has a broken connection.
+    """
     server, pump = headless_server
     host, guest = _start_a_match(server, pump)
     try:
         # The host is the room admin (OrganizingAGame), the guest plays.
-        # Make the host idle in the lobby for a long time.
+        # Make the host idle in the lobby, but talking: it answers the
+        # heartbeat, so the timestamp stays fresh.
         host_client = _client_of(server, "host")
         assert host_client is not None
         host_client.state = _lobby_state()
-        host_client.last_activity = time.time() - 100000
+        host_client.last_activity = time.time()
 
         server.silent_client_timeout = 240.0
         server._reap_silent_clients()
         pump()
 
         assert _client_of(server, "host") is not None, (
-            "an idle lobby client was reaped"
+            "a lobby client that answers the heartbeat was reaped"
+        )
+    finally:
+        host.close()
+        guest.close()
+
+
+def test_a_lobby_idler_that_stops_talking_is_reaped(headless_server):
+    """A lobby client whose connection died must be disconnected.
+
+    This is the "别人服务器上依旧显示我在线" half of the report: the
+    client's TCP connection died without a FIN (the classic half-open
+    connection), so the server never saw a close and kept the player in
+    its lists.
+    """
+    server, pump = headless_server
+    host, guest = _start_a_match(server, pump)
+    try:
+        host_client = _client_of(server, "host")
+        assert host_client is not None
+        host_client.state = _lobby_state()
+        # The connection died silently: the client stopped talking.
+        host_client.last_activity = time.time() - 100000
+
+        server.silent_client_timeout = 240.0
+        server._reap_silent_clients()
+        pump()
+
+        assert _client_of(server, "host") is None, (
+            "the ghost is still listed as online"
         )
     finally:
         host.close()
