@@ -101,6 +101,42 @@ class _ServerMenu(Menu):
         # 初始化返回主菜单的标志
         self.return_to_main_menu = False
 
+    def _try_to_get_choice(self, e):
+        # The heartbeat goes here, and not in ``loop()``, because the menu
+        # blocks inside ``Menu.run()`` -> ``_get_choice_from_static_menu()``
+        # -- which is where the player spends most of the time (waiting in
+        # the lobby).  ``Menu.step()`` goes through this method too, so a
+        # single override covers both the blocking and the non-blocking
+        # menu loops.
+        self._maybe_ping()
+        return Menu._try_to_get_choice(self, e)
+
+    def _maybe_ping(self):
+        """Send the heartbeat to the server if it is due.
+
+        A client that waits in the lobby has nothing else to say, so
+        without this the connection sits idle and a NAT gateway eventually
+        drops it.  The connection then becomes half-open: writes still
+        succeed locally, but the server receives nothing and never sees the
+        client leave -- so the server keeps listing the player as online,
+        and the reconnecting player is renamed to "player2".
+        """
+        maybe_ping = getattr(self.server, "maybe_ping", None)
+        if not callable(maybe_ping):
+            return
+        # Imported here, not at module level: clientserver imports this
+        # module, so a module-level import would be circular.
+        from .clientserver import ConnectionAbortedError
+
+        try:
+            maybe_ping()
+        except ConnectionAbortedError:
+            # The connection is broken.  Let the caller notice it the same
+            # way it notices any other dead connection.
+            raise
+        except Exception:
+            pass
+
     def _process_server_event(self, s):
         e = s.strip().split(" ")
         try:

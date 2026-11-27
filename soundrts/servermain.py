@@ -161,19 +161,29 @@ class Server(asyncore.dispatcher):
         if self.games and not self.clients:
             self.games = []
 
-    #: A client that has not sent anything for this many seconds while it is
-    #: supposed to be playing is considered dead and gets disconnected.
+    #: A client that has not sent anything for this many seconds is
+    #: considered dead and gets disconnected.
     #:
-    #: The game heartbeat is a "timeout" command the client sends every 5 s
-    #: (see ``soundrts/worldclient.py::Coordinator.update``), so a client that
-    #: is playing sends *something* several times per second.  A client that
-    #: crashed, was killed, or whose network died without a FIN leaves an open
-    #: socket that the server never notices: it stays in ``server.clients`` and
-    #: in ``game.players``, so the room and the server list keep showing it as
-    #: online forever.
+    #: Two different clients have to be covered by this:
     #:
-    #: The limit is generous (4x the in-game timeout) so that a client that is
-    #: merely busy (a huge map, a slow disk) is never dropped.
+    #: * a client that is **playing** sends a "timeout" command every 5 s
+    #:   (see ``soundrts/worldclient.py::Coordinator.update``), so it talks
+    #:   several times per second;
+    #: * a client that **idles in the lobby** sends nothing at all by
+    #:   design -- which is exactly why it needs a heartbeat (see
+    #:   ``ConnectionToClient.cmd_ping`` and the lobby client in
+    #:   ``soundrts/clientservermenu.py``).  A lobby client that stops
+    #:   answering the heartbeat has a broken connection, usually a
+    #:   half-open one left behind by a NAT idle timeout.
+    #:
+    #: A client that crashed, was killed, or whose network died without a
+    #: FIN leaves an open socket that the server never notices: it stays in
+    #: ``server.clients`` and in ``game.players``, so the room and the
+    #: server list keep showing it as online forever.
+    #:
+    #: The limit is generous (many times the heartbeat interval) so that a
+    #: client that is merely busy (a huge map, a slow disk) is never
+    #: dropped.
     silent_client_timeout = 240.0
 
     def _reap_silent_clients(self):
@@ -183,6 +193,11 @@ class Server(asyncore.dispatcher):
         shows me online" symptom: a frozen or crashed client never sends the
         "quit"/"quit_game" command, and a half-open TCP connection gives the
         server nothing to detect.
+
+        Every state is covered, the lobby included.  A lobby client that is
+        alive answers the heartbeat, so a silent lobby client is a dead one
+        -- keeping it would leave a ghost that shows up as online forever
+        (and that would also rename the reconnecting player to "player2").
         """
         timeout = self.silent_client_timeout
         if not timeout or timeout <= 0:
@@ -196,13 +211,6 @@ class Server(asyncore.dispatcher):
                 client.last_activity = now
                 continue
             if now - last <= timeout:
-                continue
-            # Only reaped clients that are supposed to keep talking: a client
-            # idling in the lobby sends nothing at all, so it is left alone.
-            if not isinstance(client.state, Playing):
-                # Refresh the timestamp so the lobby idler is not reaped
-                # later on right after it joins a game.
-                client.last_activity = now
                 continue
             warning("silent client %s: disconnecting", client.login)
             try:

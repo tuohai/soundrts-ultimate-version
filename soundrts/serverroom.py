@@ -41,7 +41,10 @@ class Anonymous(_State):
 
 class InTheLobby(_State):
 
-    allowed_commands = ("create", "create_random", "create_campaign", "register", "quit", "say", "list_games", "list_rooms", "spectate", "quit_game")
+    # "ping" is the heartbeat: a client that waits in the lobby has nothing
+    # else to say, so it pings every few seconds to keep the connection
+    # alive and to let the server tell a live client from a ghost.
+    allowed_commands = ("create", "create_random", "create_campaign", "register", "quit", "say", "list_games", "list_rooms", "spectate", "quit_game", "ping")
 
     def send_menu(self, client):
         client.send_maps()
@@ -69,6 +72,7 @@ class OrganizingAGame(_State):
         "say",
         "faction",
         "create_campaign",
+        "ping",
     )
 
     def send_menu(self, client):
@@ -86,7 +90,7 @@ class OrganizingAGame(_State):
 
 class WaitingForTheGameToStart(_State):
 
-    allowed_commands = ("unregister", "say", "faction")
+    allowed_commands = ("unregister", "say", "faction", "ping")
 
     def send_menu(self, client):
         client.notify("registered_players", *[pack(p) for p in client.game.players])
@@ -100,6 +104,8 @@ class Playing(_State):
     # Without it the server silently dropped the command, so the client never
     # got an answer, never closed the socket, and the room kept listing the
     # player as still online long after they had left.
+    #
+    # "ping" is the heartbeat; it is allowed in every state.
     allowed_commands = (
         "orders",
         "quit_game",
@@ -107,12 +113,13 @@ class Playing(_State):
         "timeout",
         "debug_info",
         "say",
+        "ping",
     )
 
 
 class Spectating(_State):
 
-    allowed_commands = ("quit_spectating", "say")
+    allowed_commands = ("quit_spectating", "say", "ping")
 
 
 class _Computer:

@@ -665,6 +665,27 @@ class ConnectionToClient(asynchat.async_chat):
 
     # "playing" commands
 
+    def cmd_ping(self, unused_args):
+        """Answer the client's heartbeat.
+
+        The client sends "ping" every few seconds while it waits in the
+        lobby, where it has nothing else to say.  The answer ("pong") proves
+        two things at once:
+
+        * the connection is still alive -- which keeps NAT gateways and
+          stateful firewalls from dropping an idle TCP connection (they
+          usually tear it down after a few minutes without traffic, and
+          the client would then sit on a dead socket with no error at
+          all);
+        * the server sees traffic, so its watchdog can tell a live client
+          from a ghost.
+
+        The command is allowed in *every* state, so the heartbeat keeps
+        working while the player is in the lobby, organizing a game,
+        waiting for it to start, playing or spectating.
+        """
+        self.push("pong\n")
+
     def cmd_orders(self, args):
         self.push("pong\n")
         self.game.orders(self, *args)
