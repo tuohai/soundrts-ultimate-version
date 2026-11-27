@@ -313,6 +313,79 @@ def _clear_pending_keys():
         pass
 
 
+def _quit_and_disconnect(interface):
+    """Tell the server we quit, then close the socket.
+
+    The in-game "cancel the game" action used to only write a "quit" line
+    and leave the socket open.  The server only forgets a client once the
+    connection is closed, so the room went on listing the player as online
+    and the server list kept showing them as connected.
+
+    Two things must happen, and they are not the same thing:
+
+    * the **server** must be told, over the raw socket, that this client is
+      leaving -- that is what removes the player from the room and from the
+      server list.  It has to go through the socket, not through
+      ``Coordinator.write_line``: that one only appends to
+      ``Coordinator.orders`` and the line would be shipped with the next
+      turn, i.e. never if the match is being torn down right now;
+    * the **other players** must learn that the player quit.  In the
+      original protocol "quit" was a world order (see the old
+      ``ReplayClient.write_line``, which turned it into ``neutral_quit``),
+      relayed to every client inside the turn.  The server does that in
+      ``cmd_quit_game`` via ``Game.relay_quit``.
+
+    So the world order is queued locally first (the local simulation then
+    drops the player the same way it always did), and the raw socket line
+    tells the server.
+
+    ``interface.server`` is the network Coordinator; the actual socket
+    lives in ``main_server`` (a ConnectionToServer).  Both are handled, and
+    a missing/failing close must never prevent the local game from ending.
+    """
+    server = getattr(interface, "server", None)
+    main_server = getattr(server, "main_server", None)
+
+    # 1. Queue the world order.  This is what the original protocol did:
+    #    "quit" was a *world order* (the old ReplayClient turned it into
+    #    "neutral_quit"), relayed by the server to every client inside the
+    #    turn, so the other players' simulations dropped the player too.
+    #    It must go through the coordinator's order buffer.
+    write_line = getattr(server, "write_line", None)
+    if callable(write_line):
+        try:
+            write_line("quit")
+        except Exception:
+            exception("failed to queue the quit order")
+
+    # 2. Tell the server over the raw socket and close it.  This is what
+    #    removes the player from the room and from the server list: the
+    #    server only forgets a client once the connection is closed.  It
+    #    cannot go through the coordinator, whose write_line only appends to
+    #    the order buffer -- the line would be shipped with the next turn,
+    #    i.e. never if the match is being torn down right now.
+    #    Prefer the real connection object: it knows how to send "quit" *and*
+    #    close the socket in one go.
+    if main_server is not None:
+        quit_method = getattr(main_server, "quit", None)
+        if callable(quit_method):
+            try:
+                quit_method()
+            except Exception:
+                exception("failed to quit the connection cleanly")
+    # Whatever happened above, make sure the socket is closed.
+    for obj in (main_server, server):
+        if obj is None:
+            continue
+        close_method = getattr(obj, "close", None)
+        if callable(close_method):
+            try:
+                close_method()
+            except Exception:
+                pass
+            break
+
+
 def gm_quit(interface):
     """退出游戏"""
     # 检查是否为旁观者，如果是则直接退出
@@ -333,9 +406,18 @@ def gm_quit(interface):
         # 在真正退出之前，把当前进度自动保留为"继续未完成的游戏"存档
         _try_save_resume(interface)
         interface.next_update = time.time()  # useful if the game is paused
-        interface.server.write_line("quit")
-        import pygame
-        pygame.event.clear()
+        # 告诉服务器并**关闭连接**。只发一行 "quit" 而不关 socket 是不够的：
+        # 服务器要等连接关闭才会忘记这个客户端，于是房间里会一直显示
+        # "该玩家在线"，别人看到的服务器列表也一直挂着这个玩家。
+        _quit_and_disconnect(interface)
+        try:
+            import pygame
+
+            pygame.event.clear()
+        except Exception:
+            # The video system may not be up (or the display already gone):
+            # clearing the events is a nicety, it must not stop the exit.
+            pass
         interface.already_asked_to_quit = True
     else:
         interface.srv_quit()  # forced quit

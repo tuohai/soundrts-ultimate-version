@@ -3,6 +3,31 @@ Note di rilascio
 
 .. contents::
 
+1.5.2.7
+-------
+
+**Corretto: restare a lungo su un server di un altro bloccava il client, rendeva impossibile uscire, e lasciava il giocatore indicato come online sul server**
+
+- **Problema**: dopo aver restato a lungo su un server multiplayer di un'altra persona, il client si **bloccava**; scegliere di uscire non **funzionava**; un po' dopo compariva un avviso di connessione interrotta (``CONNECTION_INTERRUPTED``); e **il server mostrava ancora me come online** -- per esempio il server ``jitian`` nell'elenco dei server multiplayer continuava a elencare il giocatore molto dopo che se n'era andato.
+- **Causa 1 (l'uscita veniva bufferizzata e non veniva mai inviata)**: l'azione "annulla partita" usava ``interface.server.write_line("quit")``, e ``Coordinator.write_line`` si limita ad **accodare la riga nel buffer ``Coordinator.orders``**, da spedire con il prossimo turno di comunicazione lockstep. Mentre la partita veniva smontata (o la connessione era già bloccata), quel turno non arrivava mai, quindi l'uscita **non finiva mai nel socket**.
+- **Causa 2 (veniva inviata una riga, ma la connessione non veniva mai chiusa)**: il server dimentica un cliente **solo una volta chiusa la connessione** (``asynchat`` chiama ``handle_close`` -> ``Server.remove_client``). Il client usava per scrivere una sola riga ``quit`` e lasciare lì il socket, così il giocatore era andato via mentre l'elenco delle stanze e dei server del server lo teneva ancora.
+- **Causa 3 (il server non accettava affatto ``quit`` durante una partita)**: ``quit`` non era in ``allowed_commands`` di ``Playing``, quindi il server **scartava silenziosamente** il comando. Il client non riceveva risposta e quindi non chiudeva mai il socket -- è la causa diretta di "non riesco a uscire".
+- **Causa 4 (l'uscita non veniva mai comunicata agli altri giocatori)**: ``quit`` è un **ordine del mondo** (nel protocollo originale ``ReplayClient.write_line`` lo trasformava in ``neutral_quit``); il server deve inoltrarlo a ogni client dentro il turno, e solo allora le simulazioni degli altri giocatori eliminano quel giocatore. Inviarlo solo come riga di protocollo grezza al server saltava questo passaggio.
+- **Causa 5 (un client crashato o bloccato non veniva mai eliminato)**: quando un client va in crash, viene ucciso, o la sua rete muore a metà (senza FIN), il server non se ne accorge -- lo tiene per sempre in ``server.clients`` e in ``game.players``, così la stanza e l'elenco dei server continuano a mostrarlo come online.
+- **Correzione**: l'azione "annulla partita" ora fa **due** cose insieme -- accoda ``quit`` come **ordine del mondo** in locale (così le simulazioni degli altri giocatori eliminano comunque quel giocatore) **e** invia ``quit`` al server sul **socket grezzo** e poi **chiude la connessione**. Il server elimina cosí subito il giocatore dalla stanza e dall'elenco dei server.
+- **Correzione**: ``Playing`` ora accetta ``quit``; il server esegue subito ``cmd_quit_game``, togliendo il giocatore da ``game.players``.
+- **Correzione**: il nuovo ``Game.relay_quit`` inoltra l'uscita ai giocatori che restano come **turno indipendente**, immediatamente. Deve essere un turno a sé perché un turno regolare viene distribuito solo quando **tutti** i giocatori rimanenti hanno inviato i loro ordini -- e chi resta non ha motivo di inviare qualcosa di speciale solo perché qualcuno se n'è andato, quindi l'uscita resterebbe in attesa fino al timeout. Chi riceve esegue ``cmd_quit`` -> ``defeat(force_quit=True)`` -> ``quit_game()``, togliendo quel giocatore dalla propria simulazione.
+- **Correzione**: il server ha ora un sorvegliante. ``Server`` registra l'istante dell'ultimo dato ricevuto da ogni client (``ConnectionToClient.last_activity``, aggiornato a ogni ``found_terminator``), e un client in partita che resta muto per più di ``silent_client_timeout`` (**240 secondi**) viene disconnesso. Questa è la rete di sicurezza dietro "sono offline ma il server mi mostra ancora online".
+- **Correzione**: la pulizia del sorvegliante gira **nel thread del ciclo degli eventi** (``Server._run_event_loop`` chiama ``_watchdog_tick`` tra due ``asyncore.poll()``), e non in un thread ``Ticker`` separato -- chiudere un socket e modificare ``asyncore.socket_map`` deve avvenire nello stesso thread del ``select`` di ``poll()``, altrimenti su Windows collide con ``OSError: [WinError 10038]``.
+- **Correzione**: ``ConnectionToServer.quit()`` scrive la riga ``quit`` prima di chiudere la connessione telnet, così non resta alcuno stato TCP semiaperto.
+- **Ambito**: ``soundrts/clientgame/game_resources.py``, ``soundrts/clientserver.py``, ``soundrts/serverclient.py``, ``soundrts/serverroom.py``, ``soundrts/servermain.py``.
+
+**Verifica**
+
+- ``soundrts/tests/test_multiplayer_quit_disconnect.py`` -- 19 nuovi test: il server accetta ``quit`` durante una partita, il giocatore lascia la stanza quando esce, il server risponde al client, l'uscita **viene** inoltrata a chi resta, l'inoltro **non** aspetta un turno regolare che non arriverebbe mai, il client che esce non riceve il proprio ordine di uscita, il socket viene chiuso, un socket rotto non fa crashare l'uscita, l'ordine del mondo viene accodato, un client muto in partita viene eliminato, un client che attende in lobby **non** viene eliminato per errore, e il sorvegliante gira nel thread del ciclo degli eventi (nessun thread ``Ticker``).
+- ``soundrts/tests/test_net_leave_disconnect_end_to_end.py`` -- 7 nuovi test end-to-end che guidano il **server reale** su **socket loopback reali**: il giocatore sparisce dall'elenco delle stanze dopo l'uscita, il socket viene davvero chiuso, l'uscita viene inoltrata all'altro giocatore, un client muto viene recuperato, un client attivo non viene toccato, chi attende in lobby non è interessato, e l'elenco delle stanze viene aggiornato di conseguenza.
+- L'intera suite di test passa.
+
 1.5.2.6
 -------
 

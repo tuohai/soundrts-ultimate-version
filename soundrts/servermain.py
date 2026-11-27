@@ -2,6 +2,7 @@ import re
 import socket
 import sys
 import threading
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -24,6 +25,8 @@ from .serverroom import (
 from .version import SERVER_COMPATIBILITY
 
 REGISTER_INTERVAL = 10 * 60  # register server every 10 minutes
+#: How often the server reaps dead clients and stale rooms (seconds).
+WATCHDOG_INTERVAL = 30
 REGISTER_URL = MAIN_METASERVER_URL + "servers_register.php"
 UNREGISTER_URL = MAIN_METASERVER_URL + "servers_unregister.php"
 with open("cfg/whatismyip.txt") as _f:
@@ -153,9 +156,59 @@ class Server(asyncore.dispatcher):
         for c in self.clients[:]:
             if c not in list(asyncore.socket_map.values()):
                 self.clients.remove(c)
+        self._reap_silent_clients()
         self._cleanup_stale_games()
         if self.games and not self.clients:
             self.games = []
+
+    #: A client that has not sent anything for this many seconds while it is
+    #: supposed to be playing is considered dead and gets disconnected.
+    #:
+    #: The game heartbeat is a "timeout" command the client sends every 5 s
+    #: (see ``soundrts/worldclient.py::Coordinator.update``), so a client that
+    #: is playing sends *something* several times per second.  A client that
+    #: crashed, was killed, or whose network died without a FIN leaves an open
+    #: socket that the server never notices: it stays in ``server.clients`` and
+    #: in ``game.players``, so the room and the server list keep showing it as
+    #: online forever.
+    #:
+    #: The limit is generous (4x the in-game timeout) so that a client that is
+    #: merely busy (a huge map, a slow disk) is never dropped.
+    silent_client_timeout = 240.0
+
+    def _reap_silent_clients(self):
+        """Disconnect clients that stopped talking without closing the socket.
+
+        This is the safety net behind the "I am offline but the server still
+        shows me online" symptom: a frozen or crashed client never sends the
+        "quit"/"quit_game" command, and a half-open TCP connection gives the
+        server nothing to detect.
+        """
+        timeout = self.silent_client_timeout
+        if not timeout or timeout <= 0:
+            return
+        now = time.time()
+        for client in self.clients[:]:
+            last = getattr(client, "last_activity", None)
+            if last is None:
+                # A connection that has not been registered yet (still in the
+                # Anonymous state) is given a grace period.
+                client.last_activity = now
+                continue
+            if now - last <= timeout:
+                continue
+            # Only reaped clients that are supposed to keep talking: a client
+            # idling in the lobby sends nothing at all, so it is left alone.
+            if not isinstance(client.state, Playing):
+                # Refresh the timestamp so the lobby idler is not reaped
+                # later on right after it joins a game.
+                client.last_activity = now
+                continue
+            warning("silent client %s: disconnecting", client.login)
+            try:
+                client.handle_close()
+            except Exception:
+                exception("error while reaping a silent client")
 
     def _cleanup_stale_games(self):
         """Close started rooms that no connected client is still playing.
@@ -281,6 +334,39 @@ class Server(asyncore.dispatcher):
         self.ticker = Ticker(REGISTER_INTERVAL, self.register)
         self.ticker.start()
 
+    def _watchdog_tick(self):
+        """Reap dead clients and stale rooms, at most every WATCHDOG_INTERVAL."""
+        now = time.time()
+        last = getattr(self, "_last_watchdog_run", 0.0)
+        if now - last < WATCHDOG_INTERVAL:
+            return
+        self._last_watchdog_run = now
+        try:
+            self._cleanup()
+        except Exception:
+            exception("watchdog tick failed")
+
+    def _run_event_loop(self):
+        """Run the asyncore event loop, sweeping the watchdog between polls.
+
+        ``_cleanup`` used to run only when something happened (a client
+        connected, a command was executed, a menu was refreshed).  During a
+        long match with no lobby activity nothing triggered it, so a client
+        that had died without closing its socket stayed in the lists for
+        good.  The watchdog runs it on a timer instead.
+
+        The sweep happens here, between two ``poll()`` calls, and not in a
+        separate thread: reaping a client closes its socket and removes it
+        from asyncore's global socket map, which the event loop iterates
+        over -- doing that from another thread would race with the loop.
+        """
+        self._last_watchdog_run = time.time()
+        while asyncore.socket_map:
+            # poll() returns as soon as a socket is ready, or after the
+            # timeout when nothing happens.
+            asyncore.poll(WATCHDOG_INTERVAL, asyncore.socket_map)
+            self._watchdog_tick()
+
     def startup(self):
         if "no_metaserver" not in self.parameters:
             self._start_registering()
@@ -293,7 +379,7 @@ class Server(asyncore.dispatcher):
         info('user folder is "%s"', paths.CONFIG_DIR_PATH)
         info('configuration file is "%s"', paths.CONFIG_FILE_PATH)
         info('from SoundRTS.ini: login is "%s" (server name)', config.login)
-        asyncore.loop()
+        self._run_event_loop()
 
     def update_menus(self):
         self._cleanup()

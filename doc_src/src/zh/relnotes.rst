@@ -3,6 +3,31 @@
 
 .. contents::
 
+1.5.2.7
+-------
+
+**修复：长时间挂在别人的服务器上会卡住、退不出去，而且服务器上仍显示你在线**
+
+- **问题**：在别人的多人服务器上挂机一段时间后，客户端会**卡住**；选择退出时**退不出去**；过一会儿才提示「连接中断」（``CONNECTION_INTERRUPTED``）；而**别人服务器上依旧显示我在线** —— 例如多人游戏服务器列表里的 ``jitian`` 服务器，明明已经不在线了，房间里还是挂着这个玩家。
+- **原因一（退出的指令被缓冲，根本没发出去）**：对局中的「取消游戏」走的是 ``interface.server.write_line("quit")``，而 ``Coordinator.write_line`` 只是把这一行**追加到 ``Coordinator.orders`` 缓冲区**，要等下一个 lockstep 通信回合才随 ``orders`` 包发出去。对局正在收尾（或者连接已经卡住）时，这一回合永远不会来，于是退出指令**从未真正写进 socket**。
+- **原因二（只发了指令，没有关闭连接）**：服务器只有在**连接被关闭**之后才会忘记这个客户端（``asynchat`` 调用 ``handle_close`` → ``Server.remove_client``）。客户端以前只写了一行 ``quit`` 就把 socket 留在那儿，于是玩家人已经走了，服务器的房间名单和服务器列表却还挂着他。
+- **原因三（对局中服务器根本不接受 ``quit``）**：``Playing`` 状态的 ``allowed_commands`` 里没有 ``quit``，服务器会**静默丢弃**这条命令。客户端等不到回应，也就永远不会去关闭 socket —— 这正是「退不出去」的直接原因。
+- **原因四（退出没有告诉其他玩家）**：``quit`` 本来是一个**世界指令**（原版协议里 ``ReplayClient.write_line`` 会把它变成 ``neutral_quit``），服务器要把它随回合转发给所有客户端，其他玩家的模拟才会把这个人移除。只把它当作一条裸协议行发给服务器，就漏掉了这一步。
+- **原因五（崩溃或卡死的客户端永远不会被清理）**：客户端崩溃、被杀、或者网络半开（没有 FIN）时，服务器什么都察觉不到 —— 它会一直把这个客户端留在 ``server.clients`` 和 ``game.players`` 里，房间和服务器列表就永远显示它在线。
+- **修复**：对局中的「取消游戏」现在会**同时**做两件事 —— 把 ``quit`` 作为**世界指令**排入本地指令队列（其他玩家的模拟照样会把该玩家移除），并**通过裸 socket** 把 ``quit`` 发给服务器、随即**关闭连接**。服务器由此立刻把玩家从房间和服务器列表里摘掉。
+- **修复**：``Playing`` 状态现在接受 ``quit``；服务器收到它时立刻执行 ``cmd_quit_game``，把玩家从 ``game.players`` 里移除。
+- **修复**：新增 ``Game.relay_quit``，把退出作为**独立的一回合**立即广播给留下的玩家。之所以要单独发，是因为常规回合要等**所有**剩余玩家都交了指令才分发 —— 留下的人没有理由因为有人走了就特意交一份指令，所以退出指令会一直卡到超时。留下的玩家收到后会执行 ``cmd_quit`` → ``defeat(force_quit=True)`` → ``quit_game()``，把该玩家从自己的模拟里移除。
+- **修复**：新增服务器看门狗。``Server`` 会记录每个客户端最后一次收到数据的时间（``ConnectionToClient.last_activity``，每次 ``found_terminator`` 都会刷新），超过 ``silent_client_timeout`` （**240 秒**）仍然没有动静的对局中客户端会被断开。这是「我已经离线、服务器却还显示我在线」的兜底。
+- **修复**：看门狗的清扫**在事件循环线程里执行**（``Server._run_event_loop`` 在两次 ``asyncore.poll()`` 之间调用 ``_watchdog_tick``），而不是放在独立的 ``Ticker`` 线程里 —— 关闭 socket 和改动 ``asyncore.socket_map`` 必须和 ``poll()`` 的 ``select`` 同线程，否则在 Windows 上会撞出 ``OSError: [WinError 10038]``。
+- **修复**：``ConnectionToServer.quit()`` 会先把 ``quit`` 写出去再关闭 telnet 连接，不会留下半开的 TCP 状态。
+- **改动范围**：``soundrts/clientgame/game_resources.py``、``soundrts/clientserver.py``、``soundrts/serverclient.py``、``soundrts/serverroom.py``、``soundrts/servermain.py``。
+
+**验证**
+
+- ``soundrts/tests/test_multiplayer_quit_disconnect.py`` —— 新增 19 项测试：对局中服务器接受 ``quit``、退出后玩家离开房间、服务器会回应客户端、退出**会**转发给留下的玩家、退出**不会**等一个永远不会到来的常规回合、退出的客户端不会收到自己的退出指令、socket 被关闭、损坏的 socket 不会让退出崩溃、退出同时排入世界指令、静默的对局客户端会被清理、大厅里静默挂机的客户端**不会**被误清理、看门狗在事件循环线程里跑（没有 ``Ticker`` 线程）。
+- ``soundrts/tests/test_net_leave_disconnect_end_to_end.py`` —— 新增 7 项端到端测试，驱动**真实服务器**和**真实回环 socket**：退出后玩家从房间名单里消失、socket 真正关闭、退出被转发给其他玩家、静默客户端被回收、仍在活动的客户端不会被误伤、大厅挂机者不受影响、房间名单会随之更新。
+- 全量测试套件通过。
+
 1.5.2.6
 -------
 

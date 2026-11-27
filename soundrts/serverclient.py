@@ -53,6 +53,11 @@ class ConnectionToClient(asynchat.async_chat):
         self.state: _State = Anonymous()
         self.push(":")
         self.t1 = time.time()
+        # Timestamp of the last line received from this client.  The server
+        # watchdog uses it to reap clients that went silent without closing
+        # their socket (a crashed or frozen client), so that the room and the
+        # server list stop showing them as online.
+        self.last_activity = time.time()
 
     def push(self, s):
         return asynchat.async_chat.push(self, s.encode("utf-8"))
@@ -108,6 +113,10 @@ class ConnectionToClient(asynchat.async_chat):
             warning("action unknown: %s" % args[0])
 
     def found_terminator(self):
+        # Any line received from the client proves it is still alive.  The
+        # watchdog compares this timestamp to now to reap clients that died
+        # without closing their socket.
+        self.last_activity = time.time()
         data = self.inbuffer.replace(b"\r", b"")
         self.inbuffer = b""
         try:
@@ -496,6 +505,18 @@ class ConnectionToClient(asynchat.async_chat):
         # Then the server knows he mustn't send commands anymore. He warns the
         # client: "ok, you can quit". Then the client closes the connection
         # and then, and only then, the server forgets the client.
+        #
+        # When the client quits *from a running match* the game must also be
+        # left right away: the client used to send "quit" (not "quit_game"),
+        # so the room kept the player in game.players and the room list kept
+        # showing them as online even though their socket was gone.
+        if isinstance(self.state, Playing):
+            try:
+                self.cmd_quit_game([])
+            except Exception as e:
+                warning("quit during a game: %s", e)
+                self.game = None
+                self.state = InTheLobby()
         self.push("quit\n")
         # self.is_quitting = True
 
@@ -654,14 +675,20 @@ class ConnectionToClient(asynchat.async_chat):
             return
         game = self.game
         if game is not None:
+            # Tell the other players that this one quit.
+            #
+            # "quit" is a *world order*: the server relays it to every client
+            # inside the turn, and each client then drops the player from its
+            # own simulation.  Without this the remaining players keep
+            # simulating a player who is gone.
             try:
-                game.orders(self, "quit")
+                game.relay_quit(self)
             except Exception as e:
-                warning("quit_game orders: %s", e)
-            try:
-                game.remove(self)
-            except Exception as e:
-                warning("quit_game remove: %s", e)
+                warning("quit_game relay: %s", e)
+                try:
+                    game.remove(self)
+                except Exception as e2:
+                    warning("quit_game remove: %s", e2)
         self.game = None
         self.state = InTheLobby()
         self.server.update_menus()

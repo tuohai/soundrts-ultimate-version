@@ -4,6 +4,31 @@ Release notes
 
 .. contents::
 
+1.5.2.7
+-------
+
+**Fixed: idling on someone else's server for a long time froze the client, made it impossible to quit, and left you showing as online on the server**
+
+- **Problem**: after idling on another person's multiplayer server for a while, the client **froze**; choosing to quit did **not** work; a little later it reported an interrupted connection (``CONNECTION_INTERRUPTED``); and **the server still showed me as online** -- for instance the ``jitian`` server in the multiplayer server list kept listing the player long after they had gone.
+- **Cause 1 (the quit was buffered and never actually sent)**: the in-game "cancel the game" action used ``interface.server.write_line("quit")``, and ``Coordinator.write_line`` merely **appends the line to the ``Coordinator.orders`` buffer**, to be shipped with the next lockstep communication turn. While the match was being torn down (or the connection was already stuck), that turn never came, so the quit was **never written to the socket**.
+- **Cause 2 (a line was sent but the connection was never closed)**: the server only forgets a client **once the connection is closed** (``asynchat`` calls ``handle_close`` -> ``Server.remove_client``). The client used to write a single ``quit`` line and leave the socket there, so the player was gone while the server's room list and server list still kept them.
+- **Cause 3 (the server did not accept ``quit`` during a match at all)**: ``quit`` was not in ``Playing``'s ``allowed_commands``, so the server **silently dropped** the command. The client never got an answer and therefore never closed the socket -- that is the direct cause of "I cannot quit".
+- **Cause 4 (the quit was never told to the other players)**: ``quit`` is a **world order** (in the original protocol ``ReplayClient.write_line`` turned it into ``neutral_quit``); the server has to relay it to every client inside the turn, and only then do the other players' simulations drop that player. Sending it merely as a raw protocol line to the server skipped that step.
+- **Cause 5 (a crashed or frozen client was never reaped)**: when a client crashes, is killed, or its network dies half-open (without a FIN), the server notices nothing -- it keeps the client in ``server.clients`` and in ``game.players`` forever, so the room and the server list go on showing it as online.
+- **Fix**: the in-game "cancel the game" action now does **two** things at once -- it queues ``quit`` as a **world order** locally (so the other players' simulations still drop that player) **and** it sends ``quit`` to the server over the **raw socket** and then **closes the connection**. The server thereby drops the player from the room and from the server list immediately.
+- **Fix**: ``Playing`` now accepts ``quit``; the server runs ``cmd_quit_game`` on it right away, removing the player from ``game.players``.
+- **Fix**: the new ``Game.relay_quit`` broadcasts the quit to the players who stay as an **independent turn**, immediately. It has to be its own turn because a regular turn is only dispatched once **every** remaining player has sent its orders -- and the players who stay have no reason to send anything special just because somebody left, so the quit would sit there until the in-game timeout. The players who stay then run ``cmd_quit`` -> ``defeat(force_quit=True)`` -> ``quit_game()``, dropping that player from their own simulation.
+- **Fix**: the server now has a watchdog. ``Server`` records the time of the last data received from each client (``ConnectionToClient.last_activity``, refreshed on every ``found_terminator``), and a client in a match that has been silent for longer than ``silent_client_timeout`` (**240 seconds**) is disconnected. This is the safety net behind "I am offline but the server still shows me as online".
+- **Fix**: the watchdog sweep runs **in the event loop thread** (``Server._run_event_loop`` calls ``_watchdog_tick`` between two ``asyncore.poll()`` calls), and not in a separate ``Ticker`` thread -- closing a socket and mutating ``asyncore.socket_map`` has to happen in the same thread as the ``poll()``'s ``select``, or it collides on Windows with ``OSError: [WinError 10038]``.
+- **Fix**: ``ConnectionToServer.quit()`` writes the ``quit`` line before closing the telnet connection, so no half-open TCP state is left behind.
+- **Scope**: ``soundrts/clientgame/game_resources.py``, ``soundrts/clientserver.py``, ``soundrts/serverclient.py``, ``soundrts/serverroom.py``, ``soundrts/servermain.py``.
+
+**Verification**
+
+- ``soundrts/tests/test_multiplayer_quit_disconnect.py`` -- 19 new tests: the server accepts ``quit`` during a match, the player leaves the room when quitting, the server answers the client, the quit **is** relayed to the players who stay, the relay does **not** wait for a regular turn that was never coming, the quitting client does not receive its own quit order, the socket is closed, a broken socket does not crash the exit, the world order is queued as well, a silent client in a match is reaped, a client idling in the lobby is **not** reaped by mistake, and the watchdog runs in the event loop thread (no ``Ticker`` thread).
+- ``soundrts/tests/test_net_leave_disconnect_end_to_end.py`` -- 7 new end-to-end tests driving the **real server** over **real loopback sockets**: the player disappears from the room list after quitting, the socket is really closed, the quit is relayed to the other player, a silent client is reaped, an active client is left alone, a lobby idler is not affected, and the room list is updated accordingly.
+- The full test suite passes.
+
 1.5.2.6
 -------
 

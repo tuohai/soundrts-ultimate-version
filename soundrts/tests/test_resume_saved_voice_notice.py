@@ -246,4 +246,9 @@ def test_gm_quit_speaks_the_notice_before_asking_the_server_to_quit():
     root = Path(__file__).resolve().parents[1]
     src = (root / "clientgame" / "game_resources.py").read_text(encoding="utf-8")
     block = src.split("def gm_quit", 1)[1].split("\ndef ", 1)[0]
-    assert block.index("_try_save_resume(interface)") < block.index('write_line("quit")')
+    # The quit request is now done by _quit_and_disconnect(), which sends the
+    # "quit" line *and* closes the socket (the server only forgets a client
+    # once the connection is closed).
+    assert block.index("_try_save_resume(interface)") < block.index(
+        "_quit_and_disconnect(interface)"
+    )

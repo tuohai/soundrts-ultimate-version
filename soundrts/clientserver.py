@@ -132,6 +132,28 @@ class ConnectionToServer:
     def close(self):
         self.tn.close()
 
+    def quit(self):
+        """Tell the server we are leaving, then close the socket.
+
+        The server only forgets a client once the connection is closed
+        (asynchat calls handle_close -> Server.remove_client).  Quitting a
+        match used to leave the socket open, so the server kept the player in
+        its lists and the room kept showing them as online.
+
+        The "quit" line is sent first so the server can drop us from the
+        room immediately; the socket is closed right after, without waiting
+        for the answer, because the server may be busy or unreachable and we
+        must not hang the game on the way out.
+        """
+        try:
+            self.write_line("quit")
+        except (ConnectionAbortedError, OSError):
+            pass
+        try:
+            self.tn.close()
+        except Exception:
+            pass
+
     def read_line(self):
         try:
             self.data += self.tn.read_very_eager()
