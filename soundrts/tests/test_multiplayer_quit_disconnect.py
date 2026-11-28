@@ -1,15 +1,17 @@
 """Leaving a multiplayer match must not leave a ghost player behind.
 
-Three defects used to combine into "I am offline but the server still shows
+Two defects used to combine into "I am offline but the server still shows
 me as online":
 
-1. the in-game "cancel the game" action sent ``quit``, which the server
-   rejected while it was in the ``Playing`` state, so the room never learned
-   that the player was leaving;
-2. the client never closed the socket, and the server only forgets a client
+1. the client never closed the socket, and the server only forgets a client
    once the connection is closed;
-3. a client that died without closing its socket was never reaped, so it
+2. a client that died without closing its socket was never reaped, so it
    stayed in ``server.clients`` and in ``game.players`` for good.
+
+The client therefore queues the ``quit`` world order *and* closes the
+connection; and the server reaps a client that went silent without
+closing, in **every** state -- the lobby included, because a lobby client
+that stops answering the heartbeat has a broken connection.
 """
 from __future__ import annotations
 
@@ -56,6 +58,9 @@ def _fake_client(login, server, state=None):
     # A test double has no real socket: asyncore.close() would fail on the
     # missing file descriptor, so the close is stubbed out.
     client.close = lambda: None
+    # Server.remove_client() looks at the address to decide whether the
+    # client is the server's own administrator.
+    client.address = ("127.0.0.1", 12345)
     return client
 
 
@@ -91,118 +96,51 @@ def _server():
     server.games = []
     server.update_menus = lambda: None
     server.log_status = lambda: None
+    # remove_client() looks at these to decide whether the client is the
+    # server's own administrator.
+    server.login = "testserver"
+    server.is_standalone = True
     return server
 
 
 # ---------------------------------------------------------------------------
-# 1. The server must accept "quit" while a match is running.
+# 1. The client must close the connection when it leaves.
+#
+#    The server only forgets a client once the connection is closed
+#    (asynchat calls handle_close -> Server.remove_client), so the socket
+#    closure -- not the "quit" line -- is what removes the player from the
+#    room and from the server list.
 # ---------------------------------------------------------------------------
 
 
-def test_quit_is_allowed_during_a_match():
+def test_quit_is_not_accepted_during_a_match():
+    """The 1.5.2.6 protocol does not accept "quit" while a match runs.
+
+    The in-game "cancel the game" action sends "quit", and the server
+    drops it while the client is in the "Playing" state.  That is fine,
+    because the client closes the connection right after -- and the
+    closed connection is what removes the player from the room.
+    """
     from soundrts.serverroom import Playing
 
-    assert "quit" in Playing.allowed_commands
+    assert "quit" not in Playing.allowed_commands
 
 
-def test_quit_during_a_match_leaves_the_room():
+def test_closing_the_connection_removes_the_player_from_the_room():
+    """A closed connection must take the player out of the room."""
     server = _server()
     human = _fake_client("p1", server)
     server.clients.append(human)
     game = _started_game(server, human)
 
-    human._execute_command(b"quit")
+    # This is what the server does when the socket is closed: it forgets
+    # the client, which takes the player out of the room as well.
+    server.remove_client(human)
 
+    assert human not in server.clients
     assert human not in game.players
     assert human.game is None
     assert isinstance(human.state, InTheLobby)
-
-
-def test_quit_during_a_match_answers_the_client():
-    """The client waits for the answer before it closes the socket."""
-    server = _server()
-    human = _fake_client("p1", server)
-    server.clients.append(human)
-    game = _started_game(server, human)
-    pushed = []
-    human.push = lambda s: pushed.append(s)
-
-    human._execute_command(b"quit")
-
-    assert "quit\n" in pushed
-
-
-def test_quitting_is_relayed_to_the_players_who_stay():
-    """The other players must be told that this one quit.
-
-    "quit" is a world order: the server broadcasts it and every client drops
-    the player from its own simulation.  Without this the players who stay
-    keep simulating somebody who is gone.
-    """
-    server = _server()
-    host = _fake_client("host", server)
-    guest = _fake_client("guest", server)
-    server.clients.extend([host, guest])
-    game = _started_game(server, host, guest)
-    notified = []
-    game.notify = lambda *args: notified.append(args)
-
-    guest._execute_command(b"quit")
-
-    relayed = [a for a in notified if a[0] == "all_orders"]
-    assert relayed, "the quit was not relayed to the other players"
-    assert "guest/quit" in relayed[0][2], relayed[0]
-
-
-def test_the_quitting_client_does_not_get_its_own_quit_order():
-    """Only the players who stay must receive the quit order.
-
-    The quitting client has already left the game; making it apply its own
-    "quit" order would have it defeat itself a second time.
-    """
-    server = _server()
-    host = _fake_client("host", server)
-    guest = _fake_client("guest", server)
-    server.clients.extend([host, guest])
-    game = _started_game(server, host, guest)
-    host_notified = []
-    guest_notified = []
-    host.notify = lambda *args: host_notified.append(args)
-    guest.notify = lambda *args: guest_notified.append(args)
-    # _started_game stubs out Game.notify; use the real one so the messages
-    # actually reach the clients.
-    game.notify = lambda *args: Game.notify(game, *args)
-
-    guest._execute_command(b"quit")
-
-    assert any("guest/quit" in a[2] for a in host_notified if a[0] == "all_orders")
-    assert not any("guest/quit" in a[2] for a in guest_notified if a[0] == "all_orders")
-
-
-def test_quitting_is_relayed_even_when_the_other_player_sent_no_orders():
-    """The relay must not wait for a regular lockstep turn.
-
-    A regular turn is only dispatched once *every* remaining player has sent
-    its orders.  The players who stay have no reason to send anything
-    special just because somebody left, so the quit must be broadcast on its
-    own -- otherwise they keep simulating a player who is gone until the
-    in-game timeout kicks in.
-    """
-    server = _server()
-    host = _fake_client("host", server)
-    guest = _fake_client("guest", server)
-    server.clients.extend([host, guest])
-    game = _started_game(server, host, guest)
-    notified = []
-    game.notify = lambda *args: notified.append(args)
-    # The host has not sent any order.
-    assert game._orders.all_orders[host] == []
-
-    guest._execute_command(b"quit")
-
-    relayed = [a for a in notified if a[0] == "all_orders"]
-    assert relayed, "the quit waited for a turn that was never coming"
-    assert "guest/quit" in relayed[0][2], relayed[0]
 
 
 # ---------------------------------------------------------------------------

@@ -14,9 +14,8 @@ clicked had any effect -- neither starting a game nor quitting.  A little
 later the client reported "connection interrupted", and re-entering the
 server showed the player's name still listed there.
 
-This is a **different** bug from the one fixed in 1.5.2.7.  That release
-covered leaving a *running match*.  This one is about the **lobby**, and it
-has two independent causes:
+This is the **lobby** case of the "I am offline but the server still shows
+me online" defect.  It has two independent causes:
 
   * **The client's connection dies silently.**  A TCP connection that sits
     idle for half an hour is dropped by the NAT gateway or the stateful
@@ -31,8 +30,9 @@ has two independent causes:
   * **The server keeps the ghost.**  The server's ``asynchat`` loop sees
     nothing and never calls ``handle_close``, so the client stays in
     ``server.clients`` forever and keeps being listed in the server list.
-    The 1.5.2.7 watchdog deliberately **skipped** lobby clients (a lobby
-    idler legitimately sends nothing), so it did not help here.
+    A watchdog that reaps only the clients in the ``Playing`` state does
+    not help here -- and a lobby idler legitimately sends nothing, so it
+    needs a heartbeat before it can be told apart from a ghost.
 
 And the two combine into the worst symptom of all: the player reconnects
 with the same name, the server finds the name taken by the ghost and
@@ -411,9 +411,8 @@ def test_a_silent_lobby_client_is_reaped(headless_server):
     """A lobby client that stops talking must be disconnected.
 
     This is the "别人服务器上依旧显示我在线" half of the report.  The
-    watchdog of 1.5.2.7 skipped the lobby, so the ghost survived; now the
-    lobby is covered too, because a live lobby client answers the
-    heartbeat.
+    watchdog used to skip the lobby, so the ghost survived; now the lobby
+    is covered too, because a live lobby client answers the heartbeat.
     """
     server, pump = headless_server
     conn = _login_to(server, "ghost", pump)

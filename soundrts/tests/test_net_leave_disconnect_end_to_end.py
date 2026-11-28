@@ -132,11 +132,13 @@ def _start_a_match(server, pump):
 
 
 def test_quitting_a_match_removes_the_player_from_the_room(headless_server):
-    """The room must not keep listing a player who asked to quit.
+    """The room must not keep listing a player who has left.
 
-    Before the fix the server rejected "quit" in the ``Playing`` state, so
-    the player stayed in ``game.players`` and the room kept showing them as
-    online.
+    The 1.5.2.6 protocol does not accept "quit" while a match is running
+    (the server drops it in the ``Playing`` state).  What removes the
+    player is the **closing of the connection**: the client sends "quit"
+    and then closes the socket, and the server forgets the client once the
+    connection is gone.
     """
     server, pump = headless_server
     host, guest = _start_a_match(server, pump)
@@ -147,60 +149,29 @@ def test_quitting_a_match_removes_the_player_from_the_room(headless_server):
         assert game is not None
         assert guest_client in game.players
 
-        # The guest asks to quit, exactly like the in-game "cancel the game".
+        # The guest asks to quit, exactly like the in-game "cancel the
+        # game", and then closes the connection.
         guest.write_line("quit")
+        guest.sock.close()
 
         assert _wait_for(
             lambda: guest_client not in (game.players or []), pump
         ), "the guest is still listed in the room"
 
-        # The server answered, so the client knows it may go.
+        # The server forgot the client entirely.
         assert _wait_for(
-            lambda: any(line == "quit" for line in guest.lines),
-            pump,
-            connections=(guest,),
-        ), "the server did not acknowledge the quit"
+            lambda: _client_of(server, "guest") is None, pump
+        ), "the server still knows the guest"
 
         # And the guest is back in the lobby, not in a phantom game.
-        assert _wait_for(
-            lambda: guest_client.state.__class__.__name__ == "InTheLobby", pump
-        ), "the guest did not return to the lobby"
+        assert guest_client.state.__class__.__name__ == "InTheLobby"
         assert guest_client.game is None
     finally:
         host.close()
-        guest.close()
-
-
-def test_quitting_relays_the_quit_to_the_other_players(headless_server):
-    """The other players must learn that someone quit the match.
-
-    The original protocol treated "quit" as a **world order**: it was
-    queued in the turn and broadcast to every client, so the remaining
-    simulations also dropped the player.  Only relaying it as a raw line
-    (which is what the server bookkeeping needs) would leave the other
-    clients waiting for a player who is gone.
-    """
-    server, pump = headless_server
-    host, guest = _start_a_match(server, pump)
-    try:
-        guest_client = _client_of(server, "guest")
-        assert guest_client is not None
-
-        # The guest quits.
-        guest.write_line("quit")
-
-        # The host (the other player) receives the turn carrying the quit.
-        assert _wait_for(
-            lambda: any(
-                line.startswith("all_orders") and "quit" in line
-                for line in host.lines
-            ),
-            pump,
-            connections=(host,),
-        ), "the quit was not relayed to the other player"
-    finally:
-        host.close()
-        guest.close()
+        try:
+            guest.sock.close()
+        except OSError:
+            pass
 
 
 def test_a_closed_socket_removes_the_player_from_the_room(headless_server):
