@@ -321,23 +321,16 @@ def _quit_and_disconnect(interface):
     connection is closed, so the room went on listing the player as online
     and the server list kept showing them as connected.
 
-    Two things must happen, and they are not the same thing:
+    The "quit" line goes through the coordinator's order buffer, the same
+    way it always did: "quit" is a *world order* (see the old
+    ``ReplayClient.write_line``, which turned it into "neutral_quit"),
+    and the server relays it to every client inside the turn.
 
-    * the **server** must be told, over the raw socket, that this client is
-      leaving -- that is what removes the player from the room and from the
-      server list.  It has to go through the socket, not through
-      ``Coordinator.write_line``: that one only appends to
-      ``Coordinator.orders`` and the line would be shipped with the next
-      turn, i.e. never if the match is being torn down right now;
-    * the **other players** must learn that the player quit.  In the
-      original protocol "quit" was a world order (see the old
-      ``ReplayClient.write_line``, which turned it into ``neutral_quit``),
-      relayed to every client inside the turn.  The server does that in
-      ``cmd_quit_game`` via ``Game.relay_quit``.
-
-    So the world order is queued locally first (the local simulation then
-    drops the player the same way it always did), and the raw socket line
-    tells the server.
+    The socket is closed right after, without waiting for the answer,
+    because the server may be busy or unreachable and we must not hang the
+    game on the way out.  Closing it is what makes the server forget the
+    client: ``asynchat`` calls ``handle_close`` -> ``Server.remove_client``
+    only once the connection is gone.
 
     ``interface.server`` is the network Coordinator; the actual socket
     lives in ``main_server`` (a ConnectionToServer).  Both are handled, and
@@ -360,10 +353,7 @@ def _quit_and_disconnect(interface):
 
     # 2. Tell the server over the raw socket and close it.  This is what
     #    removes the player from the room and from the server list: the
-    #    server only forgets a client once the connection is closed.  It
-    #    cannot go through the coordinator, whose write_line only appends to
-    #    the order buffer -- the line would be shipped with the next turn,
-    #    i.e. never if the match is being torn down right now.
+    #    server only forgets a client once the connection is closed.
     #    Prefer the real connection object: it knows how to send "quit" *and*
     #    close the socket in one go.
     if main_server is not None:

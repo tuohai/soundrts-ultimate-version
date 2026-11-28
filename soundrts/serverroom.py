@@ -99,17 +99,10 @@ class WaitingForTheGameToStart(_State):
 
 class Playing(_State):
 
-    # "quit" is allowed during a match: the in-game "cancel the game" action
-    # (clientgame/game_resources.py::gm_quit) sends "quit", not "quit_game".
-    # Without it the server silently dropped the command, so the client never
-    # got an answer, never closed the socket, and the room kept listing the
-    # player as still online long after they had left.
-    #
     # "ping" is the heartbeat; it is allowed in every state.
     allowed_commands = (
         "orders",
         "quit_game",
-        "quit",
         "timeout",
         "debug_info",
         "say",
@@ -399,50 +392,6 @@ class Game:
             self._dispatch_orders_if_needed()
         else:
             self.close()
-
-    def relay_quit(self, client):
-        """Relay "the player quit" to the clients that are still in the game.
-
-        "quit" is a *world order*: the server broadcasts it inside a turn
-        and every client drops the player from its own simulation.  When a
-        player leaves, the order must reach the players who stay -- otherwise
-        they keep simulating a player who is gone, and the match stalls.
-
-        It is sent as its **own turn**, broadcast right away, and not as part
-        of the regular lockstep turn: a regular turn is only dispatched once
-        *every* remaining player has sent its orders, and the players who
-        stay have no reason to send anything special just because somebody
-        left.  Waiting for that turn would leave them simulating a player who
-        is gone, until the in-game timeout eventually kicks in.
-
-        The leaving player's own pending orders are dropped: they are not
-        part of the game any more.
-        """
-        # Drop the leaving player's pending orders: they are not part of the
-        # game any more.
-        try:
-            self._orders.remove(client)
-        except KeyError:
-            pass
-        if not self.human_players:
-            # Nobody is left: the game is over.
-            self.remove(client)
-            return
-        # Remove the leaving player from the game *first*, so the quit is
-        # only broadcast to the players who stay (the quitting client must
-        # not receive its own quit order).
-        try:
-            self.remove(client)
-        except Exception:
-            exception("failed to remove a quitting player from the game")
-            return
-        # Broadcast the quit as its own turn, so every client that is still
-        # in the game drops the player from its simulation.
-        all_orders = "%s/quit" % client.login
-        try:
-            self.notify("all_orders", self.fpct(), all_orders)
-        except Exception:
-            exception("failed to relay a quit order")
 
     @property
     def nb_minutes(self):
