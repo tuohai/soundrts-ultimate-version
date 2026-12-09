@@ -4,6 +4,31 @@ Release notes
 
 .. contents::
 
+1.5.2.7
+-------
+
+**Fixed: a "ghost" player was left on the server after a network interruption**
+
+- **Problem**: while waiting for people in somebody else's server lobby, if the network drops (the cable is unplugged, the Wi-Fi goes away), the client eventually says "connection interrupted". When the network comes back and you log in again, the **original player is still listed on the server** -- so your name is taken and you are renamed to "player2".
+- **Cause 1 (the client never closed its socket)**: ``connect_and_play()`` closed the connection only on the happy path, so a connection that ended with "connection interrupted" stayed open until the garbage collector happened to run. An open socket keeps the server listing the player as online.
+- **Cause 2 (the server had no way to notice)**: a client that waits in the lobby sends no game data at all. If its network dies, the TCP connection does not necessarily close -- no FIN and no RST arrive, and the connection becomes *half-open*. The server sees nothing and keeps the player in its lists for good.
+- **Cause 3 (the sweep never ran)**: the server only cleaned up its lists when something happened. A server whose lobby is full of idling players sees very little activity, so the cleanup never ran at all.
+- **Fix**: a **heartbeat** was added. The client sends a ``ping`` every 20 seconds and the server answers with a ``pong``.
+    - **Server side**: the server records when it last heard from each client. A client that has been silent for more than 60 seconds is disconnected -- its packets no longer reach the server. The server now also sweeps **on a timer**, instead of waiting for something to happen.
+    - **Client side**: writing to a dead socket *succeeds* (the data goes into the OS send buffer and is lost on the way), so the client cannot tell that the server is gone by writing; it can only tell by **waiting for an answer**. When the server stops answering the heartbeat, the client reports "connection interrupted" instead of leaving the player in a frozen menu.
+    - **The heartbeat also keeps NAT gateways at bay**: their probes are traffic too, so the idle connection is not dropped as easily -- and that dropped idle connection is the commonest cause of the half-open connection described above.
+- **Waiting players are never kicked**: this is **not** an "idle for 15 minutes, get kicked" timeout.
+    - The client **keeps** sending heartbeats, so waiting in the lobby for an hour is fine.
+    - Only a client that has **actually sent a heartbeat** is judged. An older build (1.5.2.6) or a third-party client never sends a ``ping``, and for such a client "silent" is the normal state -- so it is **never judged and never kicked**. It stays fully compatible with the other players in the lobby.
+    - The limit is generous (several heartbeat intervals), so a client that is merely busy for a moment (a huge map, a slow disk, a momentary lag) is never dropped.
+- **New**: ``ping`` is accepted in **every** state -- the lobby, the room setup, the waiting-for-the-game screen, playing, spectating, and before logging in. A client stuck on the login screen can now prove it is alive too.
+- **Scope**: ``soundrts/liveness.py`` (new), ``soundrts/serverclient.py``, ``soundrts/serverroom.py``, ``soundrts/servermain.py``, ``soundrts/clientserver.py``, ``soundrts/clientservermenu.py``, ``soundrts/worldclient.py``, ``soundrts/tests/test_lobby_ghost_disconnect.py`` (new), ``soundrts/tests/test_client_ghost_disconnect.py`` (new).
+
+**Verification**
+
+- ``soundrts/tests/test_lobby_ghost_disconnect.py`` -- new tests: the heartbeat keeps a client alive; an old client that never pings is never kicked; the server disconnects an unresponsive client over real sockets; the name is free again once the ghost is swept (the reconnect is not renamed to ``tester2``); and, with a **freezable proxy that really cuts the network** (the connection stays ESTABLISHED, with no FIN and no RST -- exactly what a ghost is made of), the server forgets the client and the name is released.
+- ``soundrts/tests/test_client_ghost_disconnect.py`` -- new tests: the socket is closed on the normal exit, the aborted exit and the unexpected-error exit; when the heartbeat is due; that the client reports the broken connection when the server stops answering; and that a server that **never** answers the heartbeat is never declared dead (older servers keep working).
+
 1.5.2.6
 -------
 

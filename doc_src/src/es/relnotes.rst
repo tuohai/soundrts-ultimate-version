@@ -4,6 +4,31 @@ Notas de la versión
 
 .. contents::
 
+1.5.2.7
+-------
+
+**Corregido: quedaba un jugador «fantasma» en el servidor tras un corte de red**
+
+- **Problema**: al esperar jugadores en el vestíbulo de un servidor ajeno, si la red se cae (se desenchufa el cable, se pierde el Wi-Fi), el cliente tarda un rato en avisar de «conexión interrumpida». Al recuperar la red y volver a entrar al mismo servidor, se descubre que **el jugador original sigue ahí, sin haber sido expulsado** -- así que tu nombre queda ocupado y al reconectar te renombran a «jugador2».
+- **Causa 1 (el cliente nunca cerraba el socket)**: ``connect_and_play()`` cerraba la conexión sólo en el camino feliz, así que una conexión terminada con «conexión interrumpida» se quedaba abierta hasta que el recolector de basura pasaba. Un socket abierto mantiene al servidor listando a ese jugador como conectado.
+- **Causa 2 (el servidor no tenía forma de enterarse)**: un cliente que espera en el vestíbulo no envía ningún dato de juego. Si su red muere, la conexión TCP no necesariamente se cierra -- no llega FIN ni RST, y la conexión queda *semiabierta*. El servidor no ve nada y conserva al jugador en sus listas para siempre.
+- **Causa 3 (la limpieza nunca se ejecutaba)**: el servidor sólo limpiaba sus listas cuando pasaba algo. Un servidor cuyo vestíbulo está lleno de jugadores inactivos ve muy poca actividad, así que la limpieza no llegaba a correr.
+- **Solución**: se añadió un **latido** (heartbeat). El cliente envía un ``ping`` cada 20 segundos y el servidor responde con un ``pong``.
+    - **Lado del servidor**: el servidor anota cuándo oyó por última vez a cada cliente. Un cliente que lleva más de 60 segundos en silencio se desconecta -- sus paquetes ya no llegan al servidor. El servidor ahora también barre **con un temporizador**, en vez de esperar a que pase algo.
+    - **Lado del cliente**: escribir en un socket muerto *tiene éxito* (los datos van al búfer de envío del sistema y se pierden por el camino), así que el cliente no puede saber que el servidor se fue escribiendo; sólo puede saberlo **esperando una respuesta**. Cuando el servidor deja de responder el latido, el cliente avisa de «conexión interrumpida» en vez de dejar al jugador en un menú congelado.
+    - **El latido también mantiene a raya a las pasarelas NAT**: sus paquetes de sondeo también son tráfico, así que la conexión ociosa no se descarta tan fácilmente -- y esa conexión ociosa descartada es la causa más común de la conexión semiabierta descrita arriba.
+- **Los jugadores que esperan nunca son expulsados**: esto **no** es un «15 minutos inactivo y te echan».
+    - El cliente **sigue** enviando latidos, así que esperar una hora en el vestíbulo no tiene ningún problema.
+    - Sólo se juzga a un cliente que **realmente ha enviado un latido**. Una versión antigua (1.5.2.6) o un cliente de terceros nunca envía ``ping``, y para ellos «silencio» es el estado normal -- así que **nunca son juzgados ni expulsados**. Sigue siendo totalmente compatible con los demás jugadores del vestíbulo.
+    - El límite es generoso (varios intervalos de latido), así que un cliente que sólo está ocupado un momento (un mapa enorme, un disco lento, un tirón) nunca se cae.
+- **Nuevo**: ``ping`` se acepta en **todos** los estados -- el vestíbulo, la preparación, la espera del comienzo de la partida, jugando, observando, e incluso antes de iniciar sesión. Así un cliente atascado en la pantalla de inicio de sesión también puede demostrar que está vivo.
+- **Ámbito**: ``soundrts/liveness.py`` (nuevo), ``soundrts/serverclient.py``, ``soundrts/serverroom.py``, ``soundrts/servermain.py``, ``soundrts/clientserver.py``, ``soundrts/clientservermenu.py``, ``soundrts/worldclient.py``, ``soundrts/tests/test_lobby_ghost_disconnect.py`` (nuevo), ``soundrts/tests/test_client_ghost_disconnect.py`` (nuevo).
+
+**Verificación**
+
+- ``soundrts/tests/test_lobby_ghost_disconnect.py`` -- pruebas nuevas: el latido mantiene vivo a un cliente; un cliente antiguo que nunca hace ping nunca es expulsado; el servidor desconecta a un cliente que no responde sobre sockets reales; el nombre vuelve a quedar libre tras retirar al fantasma (la reconexión no se renombra a ``tester2``); y, con un **proxy que se puede congelar y que corta la red de verdad** (la conexión sigue ESTABLISHED, sin FIN ni RST -- exactamente lo que es un fantasma), el servidor olvida al cliente y el nombre queda libre.
+- ``soundrts/tests/test_client_ghost_disconnect.py`` -- pruebas nuevas: el socket se cierra en la salida normal, en la salida abortada y en la salida por error inesperado; cuándo se envía el latido; que el cliente informa de la conexión rota cuando el servidor deja de responder; y que un servidor que **nunca** responde el latido nunca se da por muerto (los servidores antiguos siguen funcionando).
+
 1.5.2.6
 -------
 

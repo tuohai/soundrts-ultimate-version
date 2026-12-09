@@ -3,6 +3,31 @@ Note di rilascio
 
 .. contents::
 
+1.5.2.7
+-------
+
+**Corretto: dopo un'interruzione di rete restava un giocatore "fantasma" sul server**
+
+- **Problema**: mentre si aspettano giocatori nella lobby di un server altrui, se la rete cade (si stacca il cavo, il Wi-Fi salta), il client impiega un po' ad avvisare che la "connessione è stata interrotta". Quando la rete torna e si rientra nello stesso server, si scopre che **il giocatore originale è ancora lì, senza essere stato cacciato** -- così il nome resta occupato e chi rientra viene rinominato in "giocatore2".
+- **Causa 1 (il client non chiudeva mai il socket)**: ``connect_and_play()`` chiudeva la connessione solo sul percorso felice, quindi una connessione finita con "connessione interrotta" restava aperta fino al passaggio del garbage collector. Un socket aperto mantiene il server che elenca quel giocatore come collegato.
+- **Causa 2 (il server non aveva modo di accorgersene)**: un client che aspetta in lobby non invia nessun dato di gioco. Se la sua rete muore, la connessione TCP non necessariamente si chiude -- non arriva FIN né RST, e la connessione resta *semiaperta*. Il server non vede nulla e tiene il giocatore nelle sue liste per sempre.
+- **Causa 3 (la pulizia non partiva mai)**: il server ripuliva le liste solo quando accadeva qualcosa. Un server con la lobby piena di giocatori inattivi vede pochissima attività, quindi la pulizia non arrivava proprio a girare.
+- **Soluzione**: è stato aggiunto un **heartbeat**. Il client invia un ``ping`` ogni 20 secondi e il server risponde con un ``pong``.
+    - **Lato server**: il server registra quando ha sentito l'ultima volta ogni client. Un client che tace da più di 60 secondi viene disconnesso -- i suoi pacchetti non arrivano più al server. Il server ora esegue la pulizia **a timer**, invece di aspettare che accada qualcosa.
+    - **Lato client**: scrivere su un socket morto *ha successo* (i dati finiscono nel buffer di invio del sistema e si perdono per strada), quindi il client non può sapere che il server se n'è andato scrivendo; può saperlo solo **aspettando una risposta**. Quando il server smette di rispondere all'heartbeat, il client segnala "connessione interrotta" invece di lasciare il giocatore in un menu congelato.
+    - **L'heartbeat tiene lontani anche i gateway NAT**: anche i loro pacchetti di sonda sono traffico, quindi la connessione ociosa viene buttata via meno facilmente -- ed è proprio la connessione ociosa buttata via la causa più comune della connessione semiaperta descritta sopra.
+- **Chi aspetta non viene mai cacciato**: questo **non** è un timeout del tipo "15 minuti inattivo e ti cacciano".
+    - Il client **continua** a mandare heartbeat, quindi aspettare un'ora in lobby non è un problema.
+    - Viene giudicato solo un client che ha **davvero mandato un heartbeat**. Una versione vecchia (1.5.2.6) o un client di terze parti non manda mai ``ping``, e per quelli il silenzio è lo stato normale -- quindi **non vengono mai giudicati né cacciati**. Resta pienamente compatibile con gli altri giocatori in lobby.
+    - Il limite è generoso (diversi intervalli di heartbeat), quindi un client che è solo occupato per un momento (una mappa enorme, un disco lento, un calo di frame) non viene buttato fuori.
+- **Novità**: ``ping`` è accettato in **tutti** gli stati -- la lobby, la preparazione, l'attesa dell'inizio partita, in partita, come spettatore, e anche prima del login. Così un client bloccato sulla schermata di login può a sua volta dimostrare di essere vivo.
+- **Ambito**: ``soundrts/liveness.py`` (nuovo), ``soundrts/serverclient.py``, ``soundrts/serverroom.py``, ``soundrts/servermain.py``, ``soundrts/clientserver.py``, ``soundrts/clientservermenu.py``, ``soundrts/worldclient.py``, ``soundrts/tests/test_lobby_ghost_disconnect.py`` (nuovo), ``soundrts/tests/test_client_ghost_disconnect.py`` (nuovo).
+
+**Verifica**
+
+- ``soundrts/tests/test_lobby_ghost_disconnect.py`` -- test nuovi: l'heartbeat tiene vivo un client; un client vecchio che non fa mai ping non viene mai cacciato; il server disconnette un client che non risponde su socket reali; il nome torna libero una volta rimosso il fantasma (la riconnessione non viene rinominata in ``tester2``); e, con un **proxy congelabile che stacca davvero la rete** (la connessione resta ESTABLISHED, senza FIN e senza RST -- esattamente ciò di cui un fantasma è fatto), il server dimentica il client e il nome viene liberato.
+- ``soundrts/tests/test_client_ghost_disconnect.py`` -- test nuovi: il socket viene chiuso all'uscita normale, all'uscita abortita e all'uscita per errore imprevisto; quando l'heartbeat è dovuto; che il client segnala la connessione rotta quando il server smette di rispondere; e che un server che **non** risponde mai all'heartbeat non viene mai dato per morto (i server vecchi continuano a funzionare).
+
 1.5.2.6
 -------
 
