@@ -10,6 +10,7 @@ from .clientmedia import voice
 from .clientservermenu import ServerMenu
 from .clientversion import revision_checker
 from .lib.log import exception, info
+from .liveness import HEARTBEAT_INTERVAL
 from .version import compatibility_version
 from soundrts.lib import sound
 
@@ -72,17 +73,17 @@ def start_server_and_connect(parameters):
 
 
 def connect_and_play(host="127.0.0.1", port=options.port, auto=False):
+    server = None
     try:
         # 播放服务器大厅音乐
         sound.play_server_lobby_music()
-        
+
         server = ConnectionToServer(host, port)
         ServerMenu(server, auto=auto).loop()
-        server.close()  # without this, the server isn't closed after a game
-        
+
         # 恢复主菜单音乐
         sound.play_menu_music()
-        
+
         # 不需要特殊处理，正常返回到调用它的函数即可
     except UnreachableServerError:
         voice.alert(mp.SERVER_UNREACHABLE)
@@ -97,6 +98,18 @@ def connect_and_play(host="127.0.0.1", port=options.port, auto=False):
     except:
         voice.alert(mp.ERROR_DURING_CONNECTION)
         exception("error during connection to server")
+    finally:
+        # The socket must be closed in *every* case.  It used to be closed
+        # only on the happy path, so a connection that ended with
+        # "connection interrupted" (the network died) stayed open until the
+        # garbage collector happened to run -- and a socket that is still
+        # open keeps the server listing the player as online, and keeps
+        # their name taken, so that reconnecting gives them "player2".
+        if server is not None:
+            try:
+                server.close()
+            except Exception:
+                pass
 
 
 class ConnectionToServer:
@@ -104,9 +117,47 @@ class ConnectionToServer:
     data = b""
     tn = None
 
+    #: How often the client sends a heartbeat to the server (seconds).
+    #:
+    #: The client has to send something regularly even when it is only
+    #: waiting in a lobby, because:
+    #:
+    #: * NAT gateways and stateful firewalls drop an idle TCP connection
+    #:   after a few minutes without traffic.  The connection then becomes
+    #:   *half-open*: the local ``sendall`` still succeeds (the data goes
+    #:   into the OS send buffer and is lost on the way), but the server
+    #:   never receives anything and never sees a FIN or a RST.  The client
+    #:   sits on a dead socket: every menu entry does nothing, and the
+    #:   "connection interrupted" alert only arrives minutes later, when
+    #:   the OS finally gives up on the retransmissions;
+    #: * the server can only tell a live client from a ghost by watching
+    #:   the traffic, so a client that stops answering is eventually
+    #:   disconnected and stops being listed as online.
+    #:
+    #: 20 seconds is well below the usual NAT idle timeout (a few minutes)
+    #: and well above the latency of any real link.
+    heartbeat_interval = HEARTBEAT_INTERVAL
+
+    #: How long the client waits for the answer to a heartbeat before it
+    #: concludes that the connection is broken (seconds).
+    #:
+    #: It is generous: a "pong" has to make the round trip, and the
+    #: machine may be busy.  A server that never answers is not judged at
+    #: all (see ``check_pong``), so this only concerns a server that
+    #: answered once and then went silent.
+    pong_timeout = 2 * HEARTBEAT_INTERVAL
+
     def __init__(self, host, port):
         self.host = host
         self.port = port
+        self._last_ping = time.time()
+        #: When the last heartbeat was sent.
+        self._ping_sent_at = None
+        #: Whether the answer to the last heartbeat has arrived.
+        self._pong_received = False
+        #: Whether the server ever answered a heartbeat.  A server that
+        #: never answers does not speak the heartbeat protocol.
+        self._server_answers_pings = False
         if host is not None:
             self.open()
 
@@ -128,9 +179,59 @@ class ConnectionToServer:
                 raise EOFError
         except EOFError:
             raise CompatibilityOrLoginError
+        self._last_ping = time.time()
 
     def close(self):
         self.tn.close()
+
+    def maybe_ping(self, force=False):
+        """Send the heartbeat if it is due.
+
+        Returns True when a "ping" was written.  A broken connection raises
+        ``ConnectionAbortedError``, exactly like any other write, so the
+        caller notices that the server is gone instead of waiting for the
+        OS to give up on the retransmissions.
+        """
+        now = time.time()
+        if not force and now - self._last_ping < self.heartbeat_interval:
+            return False
+        self._last_ping = now
+        self._ping_sent_at = now
+        self.write_line("ping")
+        return True
+
+    def check_pong(self):
+        """Has the server answered the last heartbeat?
+
+        This is the client's half of the half-open detection.  Writing to
+        a dead socket *succeeds* -- the data goes into the OS send buffer
+        and is lost on the way -- so the client cannot tell that the server
+        is gone by writing.  It can only tell by waiting for an answer.
+
+        The server answers every heartbeat with a "pong".  If several
+        heartbeats go by with no answer at all, the connection is broken
+        and the client raises ``ConnectionAbortedError``, so that the
+        player is not left sitting in a frozen menu with a dead socket.
+
+        A server that does not know the heartbeat (an older build, or a
+        third-party one) never answers, so the client must not give up on
+        it: the check only fires after the server has answered at least
+        once.
+        """
+        if not self._server_answers_pings:
+            # The server never answered a heartbeat, so it does not speak
+            # the heartbeat protocol.  Judging it would break the
+            # connection to a server we do not understand.
+            return
+        if self._pong_received:
+            self._pong_received = False
+            return
+        sent_at = self._ping_sent_at
+        if sent_at is None:
+            return
+        if time.time() - sent_at <= self.pong_timeout:
+            return
+        raise ConnectionAbortedError
 
     def read_line(self):
         try:
@@ -139,7 +240,11 @@ class ConnectionToServer:
             raise ConnectionAbortedError
         if b"\n" in self.data:
             line, self.data = self.data.split(b"\n", 1)
-            return line.decode("utf-8")
+            line = line.decode("utf-8")
+            if line.strip() == "pong":
+                self._pong_received = True
+                self._server_answers_pings = True
+            return line
 
     def write_line(self, s):
         try:

@@ -577,3 +577,23 @@ class Coordinator(_Client):  # client coordinator for multiplayer games
             if not self._is_spectator:
                 self.main_server.write_line("timeout")
             self._previous_update += 5.0
+        # The heartbeat, so that the server can tell a live client from a
+        # ghost.  It matters most for a spectator, who sends no orders and
+        # no "timeout" at all: without the heartbeat the server would take
+        # a spectator for a dead client and disconnect it in the middle of
+        # the match.
+        maybe_ping = getattr(self.main_server, "maybe_ping", None)
+        if callable(maybe_ping):
+            try:
+                maybe_ping()
+            except Exception:
+                # A broken connection is reported by ``read_line`` above,
+                # which raises ``ConnectionAbortedError``; the heartbeat
+                # must not swallow it.
+                raise
+        # Notice that the server stopped answering the heartbeat: writing
+        # to a dead socket succeeds, so the only way to know that the
+        # server is gone is to wait for an answer that never comes.
+        check_pong = getattr(self.main_server, "check_pong", None)
+        if callable(check_pong):
+            check_pong()

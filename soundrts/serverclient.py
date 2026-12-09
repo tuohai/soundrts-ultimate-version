@@ -8,6 +8,7 @@ from .batteries import asynchat
 from .lib.log import exception, info, warning
 from .lib.msgs import encode_msg, normalize_map_title_for_voice
 from .lib.resource import res
+from .liveness import Liveness
 from .pack import pack_buffer
 
 if TYPE_CHECKING:
@@ -53,6 +54,16 @@ class ConnectionToClient(asynchat.async_chat):
         self.state: _State = Anonymous()
         self.push(":")
         self.t1 = time.time()
+        # When the server last heard something from this client.  The
+        # heartbeat (see ``soundrts/liveness.py``) keeps this fresh for a
+        # client that is merely waiting in the lobby; a client whose
+        # network died stops refreshing it and is disconnected.
+        self.liveness = Liveness()
+
+    @property
+    def last_activity(self):
+        """When the server last received anything from this client."""
+        return self.liveness.last_seen
 
     def push(self, s):
         return asynchat.async_chat.push(self, s.encode("utf-8"))
@@ -108,6 +119,17 @@ class ConnectionToClient(asynchat.async_chat):
             warning("action unknown: %s" % args[0])
 
     def found_terminator(self):
+        # Any line received from the client proves it is still alive: its
+        # packets are reaching the server, so the connection is not the
+        # half-open one that leaves a ghost behind.  The heartbeat ("ping")
+        # refreshes this for a client that is merely waiting in the lobby.
+        #
+        # A "ping" additionally proves that this client takes part in the
+        # heartbeat protocol, which is what makes the watchdog judge it.
+        # A client that never pings -- an older build -- is never judged,
+        # because for it silence is the normal state.
+        heartbeat = self.inbuffer.lstrip().startswith(b"ping")
+        self.liveness.heard(heartbeat=heartbeat)
         data = self.inbuffer.replace(b"\r", b"")
         self.inbuffer = b""
         try:
@@ -643,6 +665,28 @@ class ConnectionToClient(asynchat.async_chat):
         self.server.update_menus()
 
     # "playing" commands
+
+    def cmd_ping(self, unused_args):
+        """Answer the client's heartbeat.
+
+        The client sends "ping" every 20 seconds while it waits in the
+        lobby, where it has nothing else to say.  The answer ("pong") proves
+        two things at once:
+
+        * the connection is still alive -- which keeps NAT gateways and
+          stateful firewalls from dropping an idle TCP connection (they
+          usually tear it down after a few minutes without traffic, and the
+          client would then sit on a dead socket with no error at all);
+        * the server sees traffic, so it can tell a live client from a
+          ghost.  ``found_terminator`` refreshes the liveness timestamp on
+          every line, and the watchdog disconnects a client that stops
+          answering.
+
+        The command is allowed in *every* state, so the heartbeat keeps
+        working while the player is in the lobby, organizing a game,
+        waiting for it to start, playing or spectating.
+        """
+        self.push("pong\n")
 
     def cmd_orders(self, args):
         self.push("pong\n")

@@ -2,6 +2,7 @@ import re
 import socket
 import sys
 import threading
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -11,6 +12,7 @@ from . import config, discovery, options, paths
 from .batteries import asyncore
 from .lib.log import exception, info, warning
 from .lib.ticker import Ticker
+from .liveness import HEARTBEAT_TIMEOUT
 from .metaserver import MAIN_METASERVER_URL
 from .serverclient import ConnectionToClient
 from .serverroom import (
@@ -24,6 +26,8 @@ from .serverroom import (
 from .version import SERVER_COMPATIBILITY
 
 REGISTER_INTERVAL = 10 * 60  # register server every 10 minutes
+#: How often the server sweeps for dead clients and stale rooms (seconds).
+WATCHDOG_INTERVAL = 15
 REGISTER_URL = MAIN_METASERVER_URL + "servers_register.php"
 UNREGISTER_URL = MAIN_METASERVER_URL + "servers_unregister.php"
 with open("cfg/whatismyip.txt") as _f:
@@ -153,9 +157,70 @@ class Server(asyncore.dispatcher):
         for c in self.clients[:]:
             if c not in list(asyncore.socket_map.values()):
                 self.clients.remove(c)
+        self._reap_dead_clients()
         self._cleanup_stale_games()
         if self.games and not self.clients:
             self.games = []
+    #: A client that has not been heard from for this many seconds is
+    #: considered dead and gets disconnected.
+    #:
+    #: The client sends a heartbeat ("ping") every ``HEARTBEAT_INTERVAL``
+    #: seconds in every state, the lobby included, so a client that is
+    #: alive -- even one that is merely waiting in the lobby for an hour --
+    #: refreshes its timestamp all the time and is never touched.
+    #:
+    #: A client that does *not* answer is one whose packets no longer reach
+    #: the server: its network died without a FIN or a RST, so the
+    #: connection became half-open.  Keeping such a client leaves a ghost
+    #: that the server list shows as online forever, and that also takes
+    #: the name away from the player when he reconnects.
+    #:
+    #: The limit is generous (several heartbeat intervals) so that a client
+    #: that is merely busy -- a huge map, a slow disk, a moment of lag --
+    #: is never dropped.
+    heartbeat_timeout = HEARTBEAT_TIMEOUT
+
+    def _reap_dead_clients(self):
+        """Disconnect the clients whose connection is gone.
+
+        This is the safety net behind the "I am offline but the server
+        still shows me online" symptom.  A client whose network died
+        without closing its socket never sends the "quit"/"quit_game"
+        command, and a half-open TCP connection gives the server nothing
+        to detect -- until the heartbeat stops coming.
+
+        Only clients that stopped answering are reaped.  A client that is
+        alive but idle keeps its heartbeat running, so waiting in a lobby
+        for as long as you like is fine.
+        """
+        timeout = self.heartbeat_timeout
+        if not timeout or timeout <= 0:
+            return
+        # ``client.handle_close()`` ends up in ``remove_client()``, which
+        # calls ``update_menus()``, which calls ``_cleanup()``, which comes
+        # back here.  The guard keeps that from recursing.
+        if getattr(self, "_reaping_dead_clients", False):
+            return
+        self._reaping_dead_clients = True
+        try:
+            for client in self.clients[:]:
+                liveness = getattr(client, "liveness", None)
+                if liveness is None:
+                    continue
+                if not liveness.is_dead(timeout):
+                    continue
+                warning("dead client %s: disconnecting", client.login)
+                try:
+                    client.handle_close()
+                except Exception as e:
+                    # One broken client must not stop the sweep.  The
+                    # exception is logged with ``warning`` and not with
+                    # ``exception``, because the latter re-raises under
+                    # pytest (which is what the test suite wants) and
+                    # would abort the whole loop.
+                    warning("error while reaping a dead client: %s", e)
+        finally:
+            self._reaping_dead_clients = False
 
     def _cleanup_stale_games(self):
         """Close started rooms that no connected client is still playing.
@@ -281,6 +346,39 @@ class Server(asyncore.dispatcher):
         self.ticker = Ticker(REGISTER_INTERVAL, self.register)
         self.ticker.start()
 
+    def _watchdog_tick(self):
+        """Sweep for dead clients and stale rooms, at most every WATCHDOG_INTERVAL."""
+        now = time.time()
+        last = getattr(self, "_last_watchdog_run", 0.0)
+        if now - last < WATCHDOG_INTERVAL:
+            return
+        self._last_watchdog_run = now
+        try:
+            self._cleanup()
+        except Exception:
+            exception("watchdog tick failed")
+
+    def _run_event_loop(self):
+        """Run the asyncore event loop, sweeping the watchdog between polls.
+
+        ``_cleanup`` used to run only when something happened (a client
+        connected, a command was executed, a menu was refreshed).  A server
+        whose lobby is full of idling players sees very little activity, so
+        nothing triggered it and a client whose network had died stayed in
+        the lists for good.  The watchdog runs it on a timer instead.
+
+        The sweep happens here, between two ``poll()`` calls, and not in a
+        separate thread: reaping a client closes its socket and removes it
+        from asyncore's global socket map, which the event loop iterates
+        over -- doing that from another thread would race with the loop.
+        """
+        self._last_watchdog_run = time.time()
+        while asyncore.socket_map:
+            # poll() returns as soon as a socket is ready, or after the
+            # timeout when nothing happens.
+            asyncore.poll(WATCHDOG_INTERVAL, asyncore.socket_map)
+            self._watchdog_tick()
+
     def startup(self):
         if "no_metaserver" not in self.parameters:
             self._start_registering()
@@ -293,7 +391,7 @@ class Server(asyncore.dispatcher):
         info('user folder is "%s"', paths.CONFIG_DIR_PATH)
         info('configuration file is "%s"', paths.CONFIG_FILE_PATH)
         info('from SoundRTS.ini: login is "%s" (server name)', config.login)
-        asyncore.loop()
+        self._run_event_loop()
 
     def update_menus(self):
         self._cleanup()
