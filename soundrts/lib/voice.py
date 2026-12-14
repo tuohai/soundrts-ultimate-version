@@ -53,13 +53,24 @@ class _Voice:
     def _start_current(self):
         # Full stop (incl. secondary) — used by Alt history skip / F5.
         self.channel.stop()
+        # Drop whatever was left of the interrupted line: its parts must
+        # not be mistaken for the end of the replayed one, or update()
+        # would advance past it and F5 could never walk back.
+        try:
+            self.channel.clear_queue()
+        except AttributeError:
+            pass
         self.active = False
         self.update()
 
     def previous(self):
-        self.history = True
-        if self.current > 0:
+        # Start from the end when nothing was said yet (fresh game: current
+        # is 0, so F5 used to replay the first line instead of the last).
+        if self.current >= len(self.msgs):
+            self.current = len(self.msgs) - 1
+        elif self.current > 0:
             self.current -= 1
+        self.history = self._exists(self.current)
         self._start_current()
 
     def _current_message_is_unsaid(self):
@@ -778,6 +789,17 @@ class _Voice:
         ensure_window_for_ui()
         text = msgparts_to_text(list_of_sound_numbers)
         show_narrative(text, hint="scrolling…  any key: skip")
+
+        # Drop the Enter/Esc that confirmed the menu item opening this
+        # objective: it would otherwise skip the line instantly.
+        try:
+            from pygame.locals import K_ESCAPE, K_KP_ENTER, K_RETURN
+
+            for e in pygame.event.get([KEYDOWN]):
+                if e.key not in (K_RETURN, K_KP_ENTER, K_ESCAPE):
+                    pygame.event.post(e)
+        except Exception:
+            pass
 
         if self._speech_blocked(force=force):
             # Sighted / speech-off: keep text until any key.

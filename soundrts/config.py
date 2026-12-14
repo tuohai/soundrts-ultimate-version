@@ -155,6 +155,9 @@ _options = [
     ("tts", "secondary_voice_enabled", 1, int),
     # 1 = 无障碍语音开（默认，盲玩）; 0 = 关闭全部 TTS（明眼人 / Ctrl+F2）
     ("tts", "speech_enabled", 1, int),
+    # 演讲者：auto = 有读屏时由读屏接管；tts = 始终用游戏内置语音；
+    # screen_reader = 始终由屏幕阅读器接管
+    ("tts", "speaker", "auto", str),
     ("audio", "main_volume", 0.5, volume_type),
     ("audio", "sfx_volume", 0.5, volume_type),
     ("audio", "music_volume", 0.5, volume_type),

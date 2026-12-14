@@ -162,6 +162,17 @@ class VoiceChannel:
             self.c.stop()
             self._queue = []
 
+    def clear_queue(self):
+        """Forget the parts of the line being said (it was interrupted).
+
+        The engine may still report itself busy for a moment after
+        ``stop()`` (estimated speech hold).  If the leftover parts stayed in
+        the queue, ``update()`` would take them for the end of whatever
+        plays next and advance the message index -- F5 could then never
+        walk back through the history.
+        """
+        self._queue = []
+
     def update(self):
         self._refresh_live_pan()
         # Finish a background SAPI render before advancing the part queue.

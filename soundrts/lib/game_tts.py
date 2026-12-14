@@ -38,6 +38,11 @@ _lock = threading.Lock()
 _end_time: Optional[float] = None
 _pending = 0
 _is_speaking = False
+# Bumped by every speak()/stop(): a queued purge task must not clear the busy
+# hold of an utterance that started after it was queued (VoiceChannel.play()
+# stops first, then speaks immediately -- the worker ran _stop afterwards and
+# cut the new line's hold, so objectives were skipped after ~0.1 s).
+_generation = 0
 _wait_delay = 0.05
 _queue: Queue = Queue()
 _available = False
@@ -368,8 +373,11 @@ def speak(
     """
     global _pending, _is_speaking, _end_time, _active_channel, _configured_voice
     global _configured_rate, _configured_volume, _configured_audio_output
+    global _generation
     if not text:
         return
+    # Any purge queued before this line must not clear its busy hold.
+    _generation += 1
     assert isinstance(text, str)
     if channel is None:
         channel = passive_channel()
@@ -635,13 +643,17 @@ def synthesize_sound(text: str, *, channel: str | None = None):
     return _run_on_worker(_render, timeout=60.0)
 
 
-def _stop() -> None:
+def _stop(gen: Optional[int] = None) -> None:
     global _is_speaking, _end_time
     if _voice is not None:
         try:
             _voice.Speak("", _PURGE_ASYNC)
         except Exception:
             pass
+    if gen is not None and gen != _generation:
+        # A newer utterance started while this purge was queued: keep its
+        # busy hold (clearing it made objectives end after ~0.1 s).
+        return
     with _lock:
         _is_speaking = False
         _end_time = None
@@ -653,7 +665,7 @@ def stop(channel: str | None = None) -> None:
     Per-channel stop must not silence the other library (in-match: ops on
     primary must leave secondary running until Alt / explicit secondary stop).
     """
-    global _is_speaking, _end_time, _pending
+    global _is_speaking, _end_time, _pending, _generation
     from . import nuance_tts
 
     if channel is None:
@@ -673,7 +685,8 @@ def stop(channel: str | None = None) -> None:
             sapi32_tts.stop()
         except Exception:
             pass
-        _queue.put((_stop, []))
+        _generation += 1
+        _queue.put((_stop, [_generation]))
         return
 
     channel = PRIMARY if channel == PRIMARY else SECONDARY

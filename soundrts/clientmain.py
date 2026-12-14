@@ -8,6 +8,8 @@ if not config.debug_mode:
 
     os.environ["PYGAME_HIDE_SUPPORT_PROMPT"] = "1"
 
+import logging
+
 from .lib import log
 from .lib.log import exception, warning
 from .paths import CLIENT_LOG_PATH
@@ -18,7 +20,10 @@ log.clear_handlers()
 log.add_secure_file_handler(CLIENT_LOG_PATH, "w")
 if VERSION_FOR_BUG_REPORTS.startswith("v"):  # executable
     log.add_http_handler("http://jlpo.free.fr/soundrts/metaserver")
-log.add_console_handler()
+# The root logger is set to DEBUG (lib/log.py), which floods the console with
+# messages such as "didn't load 6002.ogg (text exists)". Only show console
+# output in debug mode; warnings and errors still go to the log file.
+log.add_console_handler(level=logging.DEBUG if config.debug_mode else logging.WARNING)
 
 import os
 from pathlib import Path
@@ -1156,9 +1161,50 @@ def voice_libs_menu():
             return mp.VOICE_LIB_SECONDARY_ON
         return mp.VOICE_LIB_SECONDARY_OFF
 
+    speaker_order = ["auto", "tts", "screen_reader"]
+    speaker_labels = {
+        "auto": mp.VOICE_SPEAKER_AUTO,
+        "tts": mp.VOICE_SPEAKER_TTS,
+        "screen_reader": mp.VOICE_SPEAKER_SCREEN_READER,
+    }
+
+    def _current_speaker():
+        current = (getattr(config, "speaker", "auto") or "auto").strip().lower()
+        return current if current in speaker_order else "auto"
+
+    def _speaker_status():
+        return speaker_labels[_current_speaker()]
+
+    def _set_speaker(value):
+        from .lib import tts as _tts
+
+        config.speaker = value
+        config.save()
+        # The detection result is cached for a moment: drop it so the
+        # choice takes effect immediately.
+        try:
+            _tts._sr_cache = None
+        except Exception:
+            pass
+        voice.confirmation(speaker_labels[value])
+        _refresh_choices()
+        return CLOSE_MENU
+
+    def _speaker_menu():
+        current = _current_speaker()
+        sub = Menu(
+            mp.VOICE_SPEAKER,
+            [(speaker_labels[v], (lambda v=v: _set_speaker(v))) for v in speaker_order]
+            + [(mp.BACK, CLOSE_MENU)],
+            default_choice_index=speaker_order.index(current),
+            menu_type="submenu",
+        )
+        sub.loop()
+
     def _refresh_choices():
         menu.choices = [
             (mp.VOICE_LIB_HELP, None),
+            (mp.VOICE_SPEAKER, _speaker_menu, _speaker_status()),
             (
                 mp.VOICE_LIB_SECONDARY_TOGGLE,
                 _toggle_secondary_voice,

@@ -221,6 +221,12 @@ VOICE_LIB_RATE = [5712]  # 语速
 VOICE_LIB_VOICE_PARAM = [5713]  # 语音（角色/音色）
 VOICE_LIB_DEVICE = [5777]
 VOICE_LIB_EDITOR_HINT = [5778]
+# 演讲者：屏幕阅读器或游戏内置 TTS
+VOICE_SPEAKER = [7811]
+VOICE_SPEAKER_TTS = [7812]
+VOICE_SPEAKER_SCREEN_READER = [7813]
+VOICE_SPEAKER_HELP = [7814]
+VOICE_SPEAKER_AUTO = [7815]
 # 分段帮助：菜单朗读时按序号依次播报
 VOICE_LIB_HELP = [5765, 5766, 5767, 5768, 5769, 5770, 5771, 5772, 5773, 5774, 5775]
 HOTKEY_HISTORY_STOP_PRIMARY = [5779]
@@ -751,6 +757,109 @@ NYDUS = [7808]               # 虫道
 BUILDING_BURN = [7809]       # 建筑燃烧
 SLAUGHTERED = [7810]          # 宰杀（动物被杀死时的播报，不是「阵亡/被消灭」）
 
+# Online player list, player details, private chat and social lists (tts 5900-5958)
+ONLINE_PLAYERS = [5900]                 # 在线玩家
+ONLINE_PLAYERS_EXPLANATION = [5901]     # 上下箭头选择，回车查看详情，G 查看附加信息
+NO_PLAYER_ONLINE = [5902]               # 当前没有其他玩家在线
+PLAYER_STATUS_WAITING = [5903]          # 在大厅等待
+PLAYER_STATUS_IN_ROOM = [5904]          # 在房间中
+PLAYER_STATUS_PLAYING = [5905]          # 对局中
+PLAYER_STATUS_SPECTATING = [5906]       # 旁观中
+PLAYER_DETAILS = [5907]                 # 玩家详情
+PLAYER_ACTIONS = [5971]                 # 操作（玩家操作菜单的标题）
+PLAYER_CONNECTED_FOR = [5908]           # 已连接
+PLAYER_CURRENT_ROOM = [5909]            # 所在房间
+PLAYER_MATCH_TIME = [5910]              # 对局已进行
+PLAYER_MATCHES = [5911]                 # 对局数
+PLAYER_WINS = [5912]                   # 胜
+PLAYER_LOSSES = [5913]                 # 负
+PLAYER_DRAWS = [5914]                  # 平
+PLAYER_WIN_RATE = [5915]               # 胜率
+PLAYER_RANK = [5916]                   # 军衔
+PLAYER_MEDALS = [5917]                 # 奖章
+PLAYER_HONORS = [5918]                 # 荣誉
+PLAYER_BEST_SCORE = [5919]             # 最高评分
+PLAYER_AVERAGE_SCORE = [5920]          # 平均评分
+PLAYER_PROFILE_SOURCE = [5921]         # 档案来源：本服务器记录，头衔由玩家客户端自报
+PLAYER_NAME_ONLY = [5922]             # 仅凭名字，未经核验
+PLAYER_VERIFIED_FRIEND_CODE = [5923]   # 好友码核验
+PLAYER_VERIFIED_FRIEND = [5924]        # 好友列表核验
+PLAYER_NOT_COMPATIBLE = [5925]         # 该玩家使用的版本与你不兼容
+PLAYER_IS_YOU = [5926]                 # 这是你自己
+PLAYER_NO_HISTORY = [5927]             # 本服务器暂无战绩记录
+PLAYER_BUSY = [5928]                   # 忙碌，勿扰
+PLAYER_IDLE = [5929]                   # 可能已挂机
+PRIVATE_MESSAGE = [5930]              # 私聊
+WHISPER_TO = [5931]                   # 私聊发送给
+WHISPER_FROM = [5932]                 # 私聊来自
+WHISPER_SENT = [5933]                 # 已发送
+WHISPER_TARGET_OFFLINE = [5934]        # 该玩家不在线
+WHISPER_BLOCKED_BY_TARGET = [5935]     # 对方拒收了你的消息
+WHISPER_BLOCKED_YOU = [5936]           # 你已屏蔽该玩家
+WHISPER_TOO_FAST = [5937]              # 发送太快，请稍候
+WHISPER_NOT_SUPPORTED = [5938]         # 此服务器不支持该功能
+WHISPER_REPLY = [5939]                # 回复
+WHISPER_NOBODY_TO_REPLY = [5940]       # 没有可回复的私聊对象
+SOCIAL_ADD_FRIEND = [5941]             # 加为好友
+SOCIAL_REMOVE_FRIEND = [5942]          # 移除好友
+SOCIAL_BLOCK = [5943]                 # 屏蔽
+SOCIAL_UNBLOCK = [5944]               # 取消屏蔽
+FRIEND_CODE = [5945]                 # 好友码
+FRIEND_CODE_EXPLANATION = [5946]       # 好友码用于认出同一安装的玩家，不是密码
+SOCIAL_FRIENDS = [5947]               # 好友
+SOCIAL_BLOCKED = [5948]               # 已屏蔽
+SOCIAL_EMPTY = [5949]                 # 列表为空
+SOCIAL_ADDED = [5950]                 # 已添加
+SOCIAL_REMOVED = [5951]               # 已移除
+SOCIAL_UNBLOCKED = [5970]             # 已解除屏蔽
+PLAYER_ACTION_INVITE = [5952]          # 邀请
+INVITE_NEEDS_A_ROOM = [5996]           # 请先创建或加入一个房间
+INVITE_PLAYER_BUSY = [5997]            # 该玩家正在对局或已在房间中
+INVITE_SENT = [5998]                  # 邀请已发送给
+PLAYER_ACTION_SPECTATE = [5953]        # 旁观
+PLAYER_ACTION_WHISPER = [5954]         # 私聊
+PLAYER_ACTION_DETAILS = [5955]         # 查看详情
+PLAYER_ACTION_REFRESH = [5956]         # 刷新列表
+PLAYER_INVISIBLE = [5957]              # 隐身中，对其他玩家不可见
+TOGGLE_INVISIBLE = [5958]              # 切换隐身
+FRIEND_REQUEST_RECEIVED = [5959]       # 好友申请来自
+FRIEND_REQUEST_SENT = [5960]           # 好友申请已发送给
+FRIEND_REQUEST_ACCEPTED = [5961]       # 已接受好友申请
+FRIEND_REQUEST_REJECTED = [5962]       # 已拒绝好友申请
+FRIEND_REQUEST_CANCELLED = [5963]      # 好友申请已取消
+FRIEND_REQUEST_REFUSED = [5964]        # 对方拒绝了你的好友申请
+FRIEND_REQUEST_PENDING = [5965]        # 好友申请已存在，等待对方回应
+FRIEND_ACCEPT = [5966]                 # 接受
+FRIEND_REJECT = [5967]                 # 拒绝
+FRIEND_REQUESTS = [5968]               # 待处理的好友申请
+FRIEND_LIST_CHANGED = [5969]           # 好友列表已更新
+FRIEND_LIST = [5972]                  # 好友列表（好友菜单标题）
+RANKED_WIN_COUNTED = [5999]            # 排位对局：胜利已计入
+WIN_NOT_COUNTED = [6000]               # 胜利未计入：对局结果存在争议或有人中途退出
+RANKED_LOSS_RECORDED = [6001]          # 排位对局：失败已记录
+RANKED_DRAW_RECORDED = [6002]          # 排位对局：平局已记录
+
+# Chat panel (F7): the input box and the message list it shares a screen with.
+# (IDs 6000-6010 already have sounds in res/ui/actor/, so start after them.)
+CHAT_INPUT = [6011]                   # 输入
+CHAT_MESSAGES = [6012]                # 聊天消息
+CHAT_PANEL_HINT = [6013]              # Tab 切换输入框与消息列表，Esc 关闭
+CHAT_NO_MESSAGES = [6014]             # 还没有聊天消息
+CHAT_MESSAGE_SENT = [6015]            # 已发送
+CHAT_OLDER = [6016]                   # 更早的消息
+CHAT_PUBLIC = [6017]                  # 公聊
+CHAT_PRIVATE = [6018]                 # 私聊
+CHAT_TEAM = [6019]                    # 联盟频道
+CHAT_TEAM_SENT = [6020]               # 联盟频道：已发送
+CHAT_NO_TEAM = [6021]                 # 没有盟友，联盟频道并入公聊
+CHAT_CHANNEL = [6022]                 # 频道
+CHAT_CHANNEL_HINT = [6023]            # Ctrl+Tab 切换公聊与联盟频道
+
+# A team message is heard as "<login> (alliance) says <text>": the
+# parenthesis marker is what the client recognises to file the line under
+# the team channel instead of the public one.
+TEAM_SAYS_MARKER = [6024]             # （联盟）
+
 # 合作战役相关消息常量
 COOP_CAMPAIGN = [4950]                 # 合作战役
 LOCAL_COOP_CAMPAIGN = [4951]           # 合作战役(本地)
@@ -1086,6 +1195,7 @@ HOTKEY_SEARCH_HINT = [5682]               # 输入首字母可快速跳转
 
 HOTKEY_ALIAS_KEYS = [5683]                # 别名键
 HOTKEY_ALIAS_DEFAULT = [5684]             # 默认按键
+HOTKEY_SAY_TEAM = [5706]                  # 打开联盟聊天
 
 HOTKEY_KEY_CTRL = [5610]                  # Control
 HOTKEY_KEY_SHIFT = [5611]                 # Shift
