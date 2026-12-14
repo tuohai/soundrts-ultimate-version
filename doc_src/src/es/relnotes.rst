@@ -36,6 +36,15 @@ Notas de la versión
 - **Solución**: una partida terminada sale de ``games`` / ``list_games`` del servidor.
 - **Alcance**: ``soundrts/serverroom.py``, ``soundrts/tests/test_server_game_cleanup.py``.
 
+**Corregido: el panel de chat (F7)**
+
+- **Problema**: en una partida, abrir el panel de chat pausaba el juego: el panel de pygame ejecutaba su propio bucle y bloqueaba el bucle del juego, así que nada avanzaba hasta cerrarlo.
+- **Solución**: en una partida el panel de pygame ahora avanza paso a paso: el bucle del juego le pasa las teclas mientras el juego sigue funcionando (temporizadores, unidades, actualizaciones del servidor). En los menús y el vestíbulo el panel conserva su comportamiento bloqueante.
+- **Problema**: en el vestíbulo, un mensaje enviado desde el panel de pygame solo se hablaba al cerrarlo (el eco del servidor lo leía el bucle del menú, que el panel bloqueaba).
+- **Solución**: el panel lee las líneas de chat mientras está abierto, así que el eco y los mensajes de los demás jugadores se hablan de inmediato.
+- **Cambio**: enviar un mensaje ya no anuncia "enviado": el eco del mensaje es suficiente.
+- **Alcance**: ``soundrts/clientmenu.py``, ``soundrts/clientgame/game_input_handler.py``, ``soundrts/clientgame/game_audio.py``, ``soundrts/clientgame/game_interface_base.py``, ``soundrts/tests/test_chat_panel.py``.
+
 1.5.2.8
 -------
 

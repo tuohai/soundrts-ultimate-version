@@ -35,6 +35,15 @@ Note di rilascio
 - **Soluzione**: una partita conclusa esce da ``games`` / ``list_games`` del server.
 - **Ambito**: ``soundrts/serverroom.py``, ``soundrts/tests/test_server_game_cleanup.py``.
 
+**Corretto: il pannello della chat (F7)**
+
+- **Problema**: in partita, aprire il pannello della chat metteva in pausa il gioco: il pannello pygame eseguiva il proprio ciclo e bloccava il ciclo del gioco, quindi nulla avanzava finché non lo si chiudeva.
+- **Soluzione**: in partita il pannello pygame ora avanza a passi: il ciclo del gioco gli passa i tasti mentre il gioco continua (timer, unità, aggiornamenti del server). Nei menu e nella lobby il pannello mantiene il vecchio comportamento bloccante.
+- **Problema**: nella lobby, un messaggio inviato dal pannello pygame veniva letto solo dopo la chiusura del pannello (l'eco del server era letta dal ciclo del menu, che il pannello bloccava).
+- **Soluzione**: il pannello legge le righe della chat mentre è aperto, così l'eco e i messaggi degli altri giocatori vengono letti subito.
+- **Modifica**: inviare un messaggio non annuncia più "inviato": l'eco del messaggio è sufficiente.
+- **Ambito**: ``soundrts/clientmenu.py``, ``soundrts/clientgame/game_input_handler.py``, ``soundrts/clientgame/game_audio.py``, ``soundrts/clientgame/game_interface_base.py``, ``soundrts/tests/test_chat_panel.py``.
+
 1.5.2.8
 -------
 

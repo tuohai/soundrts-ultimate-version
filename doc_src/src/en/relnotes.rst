@@ -36,6 +36,15 @@ Release notes
 - **Fix**: a game that has ended leaves the server's ``games`` / ``list_games``.
 - **Scope**: ``soundrts/serverroom.py``, ``soundrts/tests/test_server_game_cleanup.py``.
 
+**Fixed: the F7 chat panel**
+
+- **Problem**: in a match, opening the chat panel paused the game: the pygame panel ran its own loop and blocked the game loop, so nothing advanced until it was closed.
+- **Fix**: in a match the pygame panel is now stepwise: the game loop feeds it the typed keys while the game keeps running (timers, units, server updates). In the menus and the lobby the panel keeps its old blocking behaviour.
+- **Problem**: in the lobby, a message sent from the pygame panel was only spoken after the panel was closed (the server echo was read by the menu loop, which the panel blocked).
+- **Fix**: the panel reads the chat lines itself while it is open, so the echo and the other players' messages are spoken immediately.
+- **Change**: sending a message no longer announces "sent": the echo of the message is enough.
+- **Scope**: ``soundrts/clientmenu.py``, ``soundrts/clientgame/game_input_handler.py``, ``soundrts/clientgame/game_audio.py``, ``soundrts/clientgame/game_interface_base.py``, ``soundrts/tests/test_chat_panel.py``.
+
 1.5.2.8
 -------
 

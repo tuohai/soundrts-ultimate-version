@@ -35,6 +35,15 @@
 - **修复**：已经结束的对局会从服务器的 ``games`` / ``list_games`` 里移除。
 - **改动范围**：``soundrts/serverroom.py``、``soundrts/tests/test_server_game_cleanup.py``。
 
+**修复：F7 聊天面板**
+
+- **问题**：对局中打开聊天面板会让游戏暂停：pygame 面板跑自己的循环，阻塞了游戏循环，直到关闭面板游戏才继续。
+- **修复**：对局中 pygame 面板改为逐步驱动：游戏循环把键入的按键交给面板，同时游戏照常运行（计时、单位、服务器更新）。菜单和大厅里面板保持原来的阻塞行为。
+- **问题**：大厅里从 pygame 面板发出的消息，要等关闭面板后才播报（服务器回显由菜单循环读取，而面板阻塞了菜单循环）。
+- **修复**：面板打开期间自己读取聊天行，回显和其他玩家的消息会立即播报。
+- **改动**：发送消息后不再播报「已发送」，消息本身的回显已经足够。
+- **改动范围**：``soundrts/clientmenu.py``、``soundrts/clientgame/game_input_handler.py``、``soundrts/clientgame/game_audio.py``、``soundrts/clientgame/game_interface_base.py``、``soundrts/tests/test_chat_panel.py``。
+
 1.5.2.8
 -------
 

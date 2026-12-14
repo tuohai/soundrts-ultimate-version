@@ -36,6 +36,15 @@ Notas de lançamento
 - **Solução**: uma partida encerrada sai de ``games`` / ``list_games`` do servidor.
 - **Escopo**: ``soundrts/serverroom.py``, ``soundrts/tests/test_server_game_cleanup.py``.
 
+**Corrigido: o painel de chat (F7)**
+
+- **Problema**: em uma partida, abrir o painel de chat pausava o jogo: o painel pygame executava seu próprio laço e bloqueava o laço do jogo, então nada avançava até fechá-lo.
+- **Solução**: em uma partida o painel pygame agora avança em passos: o laço do jogo entrega as teclas digitadas enquanto o jogo continua rodando (cronômetros, unidades, atualizações do servidor). Nos menus e no saguão o painel mantém o comportamento bloqueante anterior.
+- **Problema**: no saguão, uma mensagem enviada pelo painel pygame só era falada depois de fechá-lo (o eco do servidor era lido pelo laço do menu, que o painel bloqueava).
+- **Solução**: o painel lê as linhas de chat enquanto está aberto, então o eco e as mensagens dos outros jogadores são falados imediatamente.
+- **Mudança**: enviar uma mensagem não anuncia mais "enviado": o eco da mensagem já basta.
+- **Escopo**: ``soundrts/clientmenu.py``, ``soundrts/clientgame/game_input_handler.py``, ``soundrts/clientgame/game_audio.py``, ``soundrts/clientgame/game_interface_base.py``, ``soundrts/tests/test_chat_panel.py``.
+
 1.5.2.8
 -------
 
