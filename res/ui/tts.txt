@@ -1618,6 +1618,11 @@
 5776	secondary voice is disabled, primary voice handles all speech
 5777	sound card
 5778	Use up and down arrows to select a parameter, left and right to adjust. Enter or Esc to go back.
+7811	speaker
+7812	game voice (TTS)
+7813	screen reader
+7814	who speaks: the game voice always uses the built-in voice libraries, even while a screen reader runs; screen reader hands speech to the reader; auto lets the reader take over when one is detected.
+7815	auto
 5779	skip primary voice library
 5780	skip secondary voice library
 5781	open voice install folder
@@ -1678,6 +1683,83 @@
 5836	custom
 5837	enter game speed
 5838	display
+5900	online players
+5901	use the up and down arrows to choose a player, enter for details, g for more information
+5902	no other player is online right now
+5903	waiting in the lobby
+5904	in a room
+5905	in a match
+5906	spectating
+5907	player details
+5971	actions
+5972	friend list
+5908	connected for
+5909	room
+5910	match running for
+5911	matches
+5912	wins
+5913	losses
+5914	draws
+5915	win rate
+5916	rank
+5917	medals
+5918	honors
+5919	best score
+5920	average score
+5921	profile source: this server's records; rank and honors are reported by the player's client
+5922	name only, not verified
+5923	verified by friend code
+5924	verified through the friends list
+5925	this player uses an incompatible version
+5926	this is you
+5927	no match history on this server yet
+5928	busy, do not disturb
+5929	might be idle
+5930	private message
+5931	private message to
+5932	private message from
+5933	sent
+5934	this player is not online
+5935	the other player does not accept your messages
+5936	you blocked this player
+5937	too fast, please wait
+5938	this server does not support this feature
+5939	reply
+5940	nobody to reply to
+5941	add friend
+5942	remove friend
+5943	block
+5944	unblock
+5945	friend code
+5946	the friend code recognises the same installation, it is not a password
+5947	friends
+5948	blocked
+5949	the list is empty
+5950	added
+5951	removed
+5970	unblocked
+5952	invite
+5996	create or join a room first
+5997	this player is already playing or in a room
+5998	invitation sent to
+5953	spectate
+5954	private chat
+5955	details
+5956	refresh the list
+5957	invisible, other players cannot see you
+5958	toggle invisible
+5959	friend request from
+5960	friend request sent to
+5961	friend request accepted
+5962	friend request rejected
+5963	friend request cancelled
+5964	the other player refused your friend request
+5965	a friend request is already pending
+5966	accept
+5967	reject
+5968	pending friend requests
+5969	friend list updated
+5995	the current metaserver has no account service
 
 
 5840	town bell
@@ -1724,3 +1806,22 @@
 7808	nydus canal
 7809	building burning
 7810	slaughtered
+5999	ranked match: win counted
+6000	the win is not counted: the result was contested or a player left early
+6001	ranked match: loss recorded
+6002	ranked match: draw recorded
+6011	input
+6012	chat messages
+6013	Tab switches between the input box and the message list, Escape closes
+6014	no chat messages yet
+6015	message sent
+6016	older messages
+6017	public chat
+6018	private chat
+6019	alliance channel
+6020	alliance channel: sent
+6021	no ally: the alliance channel is the public chat
+6022	channel
+6023	Ctrl+Tab switches between the public and the alliance channel
+6024	(alliance)
+5706	open alliance chat

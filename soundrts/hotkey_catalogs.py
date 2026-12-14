@@ -657,6 +657,7 @@ def _build_classic_catalog() -> Catalog:
             ("classic.help.1", list(mp.HOTKEY_HELP_NEXT)),
             ("classic.say_time", list(mp.HOTKEY_SAY_TIME)),
             ("classic.say", list(mp.HOTKEY_SAY)),
+            ("classic.team_say", list(mp.HOTKEY_SAY_TEAM)),
             ("classic.objectives.1", list(mp.HOTKEY_OBJECTIVES_NEXT)),
             ("classic.gamemenu", list(mp.HOTKEY_GAME_MENU)),
             ("classic.say_players", list(mp.HOTKEY_SAY_PLAYERS)),

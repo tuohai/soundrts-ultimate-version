@@ -273,6 +273,9 @@ class RandomMapMenu:
                 treaty_minutes=treaty_minutes,
                 password=password,
             )
+            guest = self._server_mode.get("invite")
+            if guest:
+                cmd += f" invite={guest}"
             self._server_mode["write_line"](cmd)
             return
         m, seed = make_map(self._config)

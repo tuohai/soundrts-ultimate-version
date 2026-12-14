@@ -59,6 +59,14 @@ def _started_game(server, *humans):
     game.delay = 0
     game.speed = 1
     game._order_history = []
+    # Officially decided result (normally initialized by Game.__init__).
+    game._results = {}
+    game._unreported_leavers = set()
+    game._settled = False
+    game._results_notified = False
+    game._initial_players_pack = ""
+    game.is_campaign = False
+    game.is_coop_campaign = False
     game.notify = lambda *args: None
     for h in humans:
         h.game = game
@@ -169,3 +177,15 @@ def test_srv_start_game_always_sends_quit_game():
     src = _source("soundrts", "clientservermenu.py")
     block = src.split("def srv_start_game", 1)[1].split("class GameAdminMenu", 1)[0]
     assert 'write_line("quit_game")' in block.split("finally:", 1)[1]
+
+
+def test_starting_a_match_closes_the_lobby_chat():
+    """A lobby chat left open would keep sending lobby commands in the match.
+
+    Its "say" goes to the lobby connection, and the in-match client drops
+    the echo, so the player only sees their lines after returning to the
+    lobby.
+    """
+    src = _source("soundrts", "clientservermenu.py")
+    block = src.split("def srv_start_game", 1)[1].split("class GameAdminMenu", 1)[0]
+    assert block.find("native_input.close_chat()") < block.find("game.run()")

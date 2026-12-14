@@ -48,7 +48,32 @@ class InTheLobby(_State):
     # "ping" is the heartbeat: a client that waits in the lobby has nothing
     # else to say, so it pings every 20 seconds to keep the connection
     # alive and to let the server tell a live client from a ghost.
-    allowed_commands = ("create", "create_random", "create_campaign", "register", "quit", "say", "list_games", "list_rooms", "spectate", "quit_game", "ping")
+    allowed_commands = (
+        "create",
+        "create_random",
+        "create_campaign",
+        "register",
+        "quit",
+        "say",
+        "team_say",
+        "list_games",
+        "list_rooms",
+        "spectate",
+        "quit_game",
+        "ping",
+        # online player list, details, private chat, social lists
+        "players",
+        "player_info",
+        "ladder",
+        "whisper",
+        "invite",
+        "friend",
+        "accept_friend",
+        "reject_friend",
+        "block",
+        "social",
+        "invisible",
+    )
 
     def send_menu(self, client):
         client.send_maps()
@@ -94,7 +119,14 @@ class OrganizingAGame(_State):
 
 class WaitingForTheGameToStart(_State):
 
-    allowed_commands = ("unregister", "say", "faction", "ping")
+    allowed_commands = (
+        "unregister",
+        "say",
+        "team_say",
+        "faction",
+        "ping",
+        "whisper",
+    )
 
     def send_menu(self, client):
         client.notify("registered_players", *[pack(p) for p in client.game.players])
@@ -104,12 +136,23 @@ class WaitingForTheGameToStart(_State):
 class Playing(_State):
 
     # "ping" is the heartbeat; it is allowed in every state.
-    allowed_commands = ("orders", "quit_game", "timeout", "debug_info", "say", "ping")
+    allowed_commands = (
+        "orders",
+        "quit_game",
+        "timeout",
+        "debug_info",
+        "say",
+        "team_say",
+        "ping",
+        "whisper",
+        "match_result",
+        "social",
+    )
 
 
 class Spectating(_State):
 
-    allowed_commands = ("quit_spectating", "say", "ping")
+    allowed_commands = ("quit_spectating", "say", "team_say", "ping", "whisper")
 
 
 class _Computer:
@@ -184,6 +227,11 @@ class Game:
         self.seed = 0
         self._order_history: List[tuple] = []  # [(fpct, all_orders_string), ...]
         self._initial_players_pack = ""  # 开局原始玩家名册，旁观重建用
+        # End-of-match reports and the official result (see settle_match).
+        self._results = {}
+        self._unreported_leavers = set()
+        self._settled = False
+        self._results_notified = False
         self.register(admin)
         # All rooms appear in the lobby room list. A password, not public/private,
         # controls who may join or spectate. Invited guests skip the password.
@@ -377,6 +425,8 @@ class Game:
 
     def remove(self, client):
         info("%s has quit game %s after %s turns", client.login, self.id, self.time)
+        if self.started:
+            self.note_leave(client)
         if client in self.players:
             self.players.remove(client)
         if getattr(client, "game", None) is self:
@@ -388,11 +438,138 @@ class Game:
                 pass
             self._dispatch_orders_if_needed()
         else:
+            self._maybe_finish_match()
             self.close()
 
     @property
     def nb_minutes(self):
         return int((time.time() - self._start_time) / 60)
+
+    # -- official match result -------------------------------------------
+    #
+    # The server does not simulate the match, so it decides the result from
+    # what it *can* observe: the end-of-match reports.  Each client sends
+    # ``match_result win|loss|draw <score>`` (from its own scoring player)
+    # right before ``quit_game``.  The result is official when the reports
+    # agree: exactly one winner, the others admitting a defeat or a draw,
+    # and nobody leaving without a report.  A disagreement (two winners, a
+    # player who vanished) is recorded as a draw and credits no win.
+
+    def _participants_at_start(self):
+        """The humans who were in the room when the match started."""
+        pack = getattr(self, "_initial_players_pack", "")
+        logins = []
+        for entry in str(pack).split(";"):
+            login = entry.split(",")[0] if entry else ""
+            if login and not login.startswith("ai_"):
+                logins.append(login)
+        return logins
+
+    def _is_ranked(self):
+        """A match between humans that can count (see player_records)."""
+        if not self.started:
+            return False
+        if getattr(self, "is_campaign", False) or getattr(self, "is_coop_campaign", False):
+            return False
+        return len(self._participants_at_start()) >= 2
+
+    def note_leave(self, client):
+        """A human left the started match without reporting (disconnect...).
+
+        A match that loses a player like this has no trustworthy result: the
+        remaining reports would decide it, which is exactly what a player
+        who quits to avoid a loss would want.  Remember it; the match is
+        settled as a draw once the last player leaves.
+        """
+        if not self._is_ranked():
+            return
+        login = getattr(client, "login", "")
+        if login not in self._participants_at_start():
+            return
+        if getattr(client, "_result_reported", False):
+            return
+        self._unreported_leavers.add(login)
+
+    def record_result(self, client, outcome, score=0):
+        """One client's end-of-match report (validated by the caller)."""
+        login = getattr(client, "login", "")
+        if login in self._results:
+            return
+        self._results[login] = (outcome, int(score or 0))
+
+    def _maybe_finish_match(self):
+        """The last human left: settle the official result and tell them."""
+        if not self.started or self.human_players:
+            return
+        self.settle_match()
+        self.notify_result()
+
+    def record_result(self, client, outcome, score=0):
+        """One client's end-of-match report (validated by the caller)."""
+        login = getattr(client, "login", "")
+        if login in self._results:
+            return
+        self._results[login] = (outcome, int(score or 0))
+
+    def _official_outcome(self):
+        """The result the server credits, per login.
+
+        Only a match whose end reports agree has a winner: exactly one
+        client claims the win, all the others admit a defeat or a draw, and
+        nobody left without a report.  Everything else -- two winners, a
+        player who vanished, everybody claiming a loss -- is a draw, so
+        quitting to avoid a loss never turns into a win for the others.
+        """
+        participants = self._participants_at_start()
+        reported = {
+            login: self._results.get(login, (None, 0))[0] for login in participants
+        }
+        abandoned = bool(self._unreported_leavers) or any(
+            outcome is None for outcome in reported.values()
+        )
+        winners = [login for login, outcome in reported.items() if outcome == "win"]
+        if abandoned or len(winners) != 1:
+            return {login: "draw" for login in participants}
+        return {
+            login: (outcome if outcome in ("win", "loss") else "draw")
+            for login, outcome in reported.items()
+        }
+
+    def settle_match(self):
+        """Write the official result to the player records (once per game)."""
+        if getattr(self, "_settled", False):
+            return
+        self._settled = True
+        try:
+            if not self._is_ranked():
+                return
+            records = getattr(self.server, "player_records", None)
+            if records is None:
+                return
+            outcomes = self._official_outcome()
+            for login, outcome in outcomes.items():
+                score = self._results.get(login, (outcome, 0))[1]
+                records.record_match(login, outcome, score)
+            info("match %s settled: %s", self.id, outcomes)
+        except Exception:
+            exception("couldn't settle match %s", getattr(self, "id", "?"))
+
+    def notify_result(self):
+        """Tell every player the official result (and whether a win counts)."""
+        if not self.started or self._results_notified:
+            return
+        self._results_notified = True
+        if not self._is_ranked():
+            return
+        outcomes = self._official_outcome()
+        ranked_win = any(x == "win" for x in outcomes.values())
+        for login, outcome in outcomes.items():
+            client = self.server.get_client_by_login(login)
+            if client is not None:
+                try:
+                    client.notify("official_result", outcome, "1" if ranked_win else "0")
+                except Exception:
+                    pass
 
     def close(self):
         info(

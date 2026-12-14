@@ -6,7 +6,14 @@
 from soundrts.lib.voice import voice
 from ..lib.msgs import nb2msg, nb2msg_float
 from ..lib.nofloat import PRECISION
+from .. import config
 from .. import msgparts as mp
+
+
+def _debug(*args):
+    """Developer trace output, only shown when debug mode is enabled."""
+    if getattr(config, "debug_mode", 0):
+        print(*args)
 from ..definitions import style
 from .effect_formatter import EffectFormatter
 from .utils import (
@@ -194,9 +201,9 @@ class UnitDetail:
     
     def _add_weapon_armor_attributes(self, attrs, u):
         """添加武器和护甲属性 - 按照原始代码实现，并显示武器/护甲的攻击防御属性"""
-        print(f"DEBUG: Adding weapon/armor attributes")
-        print(f"DEBUG: Unit has weapons: {hasattr(u, 'weapons')}, weapons: {getattr(u, 'weapons', [])}")
-        print(f"DEBUG: Unit has armor: {hasattr(u, 'armor')}, armor: {getattr(u, 'armor', [])}")
+        _debug(f"DEBUG: Adding weapon/armor attributes")
+        _debug(f"DEBUG: Unit has weapons: {hasattr(u, 'weapons')}, weapons: {getattr(u, 'weapons', [])}")
+        _debug(f"DEBUG: Unit has armor: {hasattr(u, 'armor')}, armor: {getattr(u, 'armor', [])}")
         
         # 武器信息显示 - 完全按照原始代码，并添加武器属性
         if hasattr(u, 'weapons') and u.weapons:
@@ -230,14 +237,14 @@ class UnitDetail:
             
             if weapon_info:
                 attrs.append(("w", mp.CURRENT_WEAPON, weapon_info))
-                print(f"DEBUG: Added current weapon: {weapon_info}")
+                _debug(f"DEBUG: Added current weapon: {weapon_info}")
             
             # 添加武器的攻击属性 - 这是关键！
             if current_weapon:
                 try:
                     from ..definitions import rules
                     weapon_class = rules.unit_class(current_weapon)
-                    print(f"DEBUG: Weapon class for {current_weapon}: {weapon_class}")
+                    _debug(f"DEBUG: Weapon class for {current_weapon}: {weapon_class}")
                     
                     if weapon_class:
                         # 显示武器的攻击力（安全获取属性值）
@@ -245,52 +252,52 @@ class UnitDetail:
                         if isinstance(mdg_value, (int, float)) and mdg_value > 0:
                             mdg_text = nb2msg_float(mdg_value / PRECISION)
                             attrs.append(("m", mp.MELEE_DAMAGE, mdg_text))
-                            print(f"DEBUG: Added weapon MDG: {mdg_text} (raw: {mdg_value})")
+                            _debug(f"DEBUG: Added weapon MDG: {mdg_text} (raw: {mdg_value})")
                         
                         rdg_value = getattr(weapon_class, "rdg", 0) if hasattr(weapon_class, "rdg") else 0
                         if isinstance(rdg_value, (int, float)) and rdg_value > 0:
                             rdg_text = nb2msg_float(rdg_value / PRECISION)
                             attrs.append(("r", mp.RANGE_DAMAGE, rdg_text))
-                            print(f"DEBUG: Added weapon RDG: {rdg_text} (raw: {rdg_value})")
+                            _debug(f"DEBUG: Added weapon RDG: {rdg_text} (raw: {rdg_value})")
                         
                         # 显示武器的bonus属性 - 这是新增的！
                         mdg_bonus_value = getattr(weapon_class, "mdg_bonus", 0) if hasattr(weapon_class, "mdg_bonus") else 0
                         if isinstance(mdg_bonus_value, (int, float)) and mdg_bonus_value > 0:
                             mdg_bonus_text = nb2msg_float(mdg_bonus_value / PRECISION)
                             attrs.append(("", mp.MELEE_DAMAGE + [" "] + mp.BONUS, mdg_bonus_text))
-                            print(f"DEBUG: Added weapon MDG_BONUS: {mdg_bonus_text} (raw: {mdg_bonus_value})")
+                            _debug(f"DEBUG: Added weapon MDG_BONUS: {mdg_bonus_text} (raw: {mdg_bonus_value})")
                         
                         rdg_bonus_value = getattr(weapon_class, "rdg_bonus", 0) if hasattr(weapon_class, "rdg_bonus") else 0
                         if isinstance(rdg_bonus_value, (int, float)) and rdg_bonus_value > 0:
                             rdg_bonus_text = nb2msg_float(rdg_bonus_value / PRECISION)
                             attrs.append(("", mp.RANGE_DAMAGE + [" "] + mp.BONUS, rdg_bonus_text))
-                            print(f"DEBUG: Added weapon RDG_BONUS: {rdg_bonus_text} (raw: {rdg_bonus_value})")
+                            _debug(f"DEBUG: Added weapon RDG_BONUS: {rdg_bonus_text} (raw: {rdg_bonus_value})")
                         
                         # 显示武器的防御力bonus
                         mdf_bonus_value = getattr(weapon_class, "mdf_bonus", 0) if hasattr(weapon_class, "mdf_bonus") else 0
                         if isinstance(mdf_bonus_value, (int, float)) and mdf_bonus_value > 0:
                             mdf_bonus_text = nb2msg_float(mdf_bonus_value / PRECISION)
                             attrs.append(("", mp.MELEE_DEFENSE + [" "] + mp.BONUS, mdf_bonus_text))
-                            print(f"DEBUG: Added weapon MDF_BONUS: {mdf_bonus_text} (raw: {mdf_bonus_value})")
+                            _debug(f"DEBUG: Added weapon MDF_BONUS: {mdf_bonus_text} (raw: {mdf_bonus_value})")
                         
                         rdf_bonus_value = getattr(weapon_class, "rdf_bonus", 0) if hasattr(weapon_class, "rdf_bonus") else 0
                         if isinstance(rdf_bonus_value, (int, float)) and rdf_bonus_value > 0:
                             rdf_bonus_text = nb2msg_float(rdf_bonus_value / PRECISION)
                             attrs.append(("", mp.RANGE_DEFENSE + [" "] + mp.BONUS, rdf_bonus_text))
-                            print(f"DEBUG: Added weapon RDF_BONUS: {rdf_bonus_text} (raw: {rdf_bonus_value})")
+                            _debug(f"DEBUG: Added weapon RDF_BONUS: {rdf_bonus_text} (raw: {rdf_bonus_value})")
                         
                         # 显示武器的攻击间隔
                         mdg_cd_value = getattr(weapon_class, "mdg_cd", 0) if hasattr(weapon_class, "mdg_cd") else 0
                         if isinstance(mdg_cd_value, (int, float)) and mdg_cd_value > 0:
                             mdg_cd_text = nb2msg_float(mdg_cd_value / PRECISION) + mp.SECONDS
                             attrs.append(("a", mp.MDG_CD, mdg_cd_text))
-                            print(f"DEBUG: Added weapon MDG_CD: {mdg_cd_text}")
+                            _debug(f"DEBUG: Added weapon MDG_CD: {mdg_cd_text}")
                         
                         rdg_cd_value = getattr(weapon_class, "rdg_cd", 0) if hasattr(weapon_class, "rdg_cd") else 0
                         if isinstance(rdg_cd_value, (int, float)) and rdg_cd_value > 0:
                             rdg_cd_text = nb2msg_float(rdg_cd_value / PRECISION) + mp.SECONDS
                             attrs.append(("c", mp.RDG_CD, rdg_cd_text))
-                            print(f"DEBUG: Added weapon RDG_CD: {rdg_cd_text}")
+                            _debug(f"DEBUG: Added weapon RDG_CD: {rdg_cd_text}")
 
                         from .combat_attributes import CombatAttributes
                         CombatAttributes.append_damage_seq_attrs(attrs, weapon_class)
@@ -300,16 +307,16 @@ class UnitDetail:
                         if isinstance(mdg_range_value, (int, float)) and mdg_range_value > 0:
                             mdg_range_text = nb2msg_float(mdg_range_value / PRECISION)
                             attrs.append(("g", mp.MDG_RANGE, mdg_range_text))
-                            print(f"DEBUG: Added weapon MDG_RANGE: {mdg_range_text}")
+                            _debug(f"DEBUG: Added weapon MDG_RANGE: {mdg_range_text}")
                         
                         rdg_range_value = getattr(weapon_class, "rdg_range", 0) if hasattr(weapon_class, "rdg_range") else 0
                         if isinstance(rdg_range_value, (int, float)) and rdg_range_value > 0:
                             rdg_range_text = nb2msg_float(rdg_range_value / PRECISION)
                             attrs.append(("e", mp.RANGED_RANGE, rdg_range_text))
-                            print(f"DEBUG: Added weapon RDG_RANGE: {rdg_range_text}")
+                            _debug(f"DEBUG: Added weapon RDG_RANGE: {rdg_range_text}")
                 
                 except Exception as e:
-                    print(f"DEBUG: Error getting weapon attributes: {e}")
+                    _debug(f"DEBUG: Error getting weapon attributes: {e}")
             
             # 如果有多个武器，显示所有可用武器，并支持导航
             if len(u.weapons) > 1:
@@ -327,7 +334,7 @@ class UnitDetail:
                 if weapon_items:
                     # 保存为特殊格式，用 "AVAILABLE_WEAPONS_ITEMS" 标记这是可导航的项目列表
                     attrs.append(("", mp.AVAILABLE_WEAPONS, ("AVAILABLE_WEAPONS_ITEMS", weapon_items)))
-                    print(f"DEBUG: Added available weapons: {weapon_items}")
+                    _debug(f"DEBUG: Added available weapons: {weapon_items}")
         
         # 护甲信息显示 - 按照原始代码，并添加护甲属性
         if hasattr(u, 'armor') and u.armor:
@@ -356,14 +363,14 @@ class UnitDetail:
             
             if armor_info:
                 attrs.append(("", mp.CURRENT_ARMOR, armor_info))
-                print(f"DEBUG: Added current armor: {armor_info}")
+                _debug(f"DEBUG: Added current armor: {armor_info}")
             
             # 添加护甲的防御属性 - 这也是关键！
             if current_armor:
                 try:
                     from ..definitions import rules
                     armor_class = rules.unit_class(current_armor)
-                    print(f"DEBUG: Armor class for {current_armor}: {armor_class}")
+                    _debug(f"DEBUG: Armor class for {current_armor}: {armor_class}")
                     
                     if armor_class:
                         # 显示护甲的防御力（安全获取属性值）
@@ -371,94 +378,94 @@ class UnitDetail:
                         if isinstance(mdf_value, (int, float)) and mdf_value > 0:
                             mdf_text = nb2msg_float(mdf_value / PRECISION)
                             attrs.append(("d", mp.MELEE_DEFENSE, mdf_text))
-                            print(f"DEBUG: Added armor MDF: {mdf_text} (raw: {mdf_value})")
+                            _debug(f"DEBUG: Added armor MDF: {mdf_text} (raw: {mdf_value})")
                         
                         rdf_value = getattr(armor_class, "rdf", 0) if hasattr(armor_class, "rdf") else 0
                         if isinstance(rdf_value, (int, float)) and rdf_value > 0:
                             rdf_text = nb2msg_float(rdf_value / PRECISION)
                             attrs.append(("f", mp.RANGE_DEFENSE, rdf_text))
-                            print(f"DEBUG: Added armor RDF: {rdf_text} (raw: {rdf_value})")
+                            _debug(f"DEBUG: Added armor RDF: {rdf_text} (raw: {rdf_value})")
                         
                         # 显示护甲的bonus属性 - 这是新增的！
                         mdf_bonus_value = getattr(armor_class, "mdf_bonus", 0) if hasattr(armor_class, "mdf_bonus") else 0
                         if isinstance(mdf_bonus_value, (int, float)) and mdf_bonus_value > 0:
                             mdf_bonus_text = nb2msg_float(mdf_bonus_value / PRECISION)
                             attrs.append(("", mp.MELEE_DEFENSE + [" "] + mp.BONUS, mdf_bonus_text))
-                            print(f"DEBUG: Added armor MDF_BONUS: {mdf_bonus_text} (raw: {mdf_bonus_value})")
+                            _debug(f"DEBUG: Added armor MDF_BONUS: {mdf_bonus_text} (raw: {mdf_bonus_value})")
                         
                         rdf_bonus_value = getattr(armor_class, "rdf_bonus", 0) if hasattr(armor_class, "rdf_bonus") else 0
                         if isinstance(rdf_bonus_value, (int, float)) and rdf_bonus_value > 0:
                             rdf_bonus_text = nb2msg_float(rdf_bonus_value / PRECISION)
                             attrs.append(("", mp.RANGE_DEFENSE + [" "] + mp.BONUS, rdf_bonus_text))
-                            print(f"DEBUG: Added armor RDF_BONUS: {rdf_bonus_text} (raw: {rdf_bonus_value})")
+                            _debug(f"DEBUG: Added armor RDF_BONUS: {rdf_bonus_text} (raw: {rdf_bonus_value})")
                         
                         # 显示护甲可能的攻击属性（某些护甲可能有攻击力）
                         mdg_bonus_value = getattr(armor_class, "mdg_bonus", 0) if hasattr(armor_class, "mdg_bonus") else 0
                         if isinstance(mdg_bonus_value, (int, float)) and mdg_bonus_value > 0:
                             mdg_bonus_text = nb2msg_float(mdg_bonus_value / PRECISION)
                             attrs.append(("", mp.MELEE_DAMAGE + [" "] + mp.BONUS, mdg_bonus_text))
-                            print(f"DEBUG: Added armor MDG_BONUS: {mdg_bonus_text} (raw: {mdg_bonus_value})")
+                            _debug(f"DEBUG: Added armor MDG_BONUS: {mdg_bonus_text} (raw: {mdg_bonus_value})")
                         
                         rdg_bonus_value = getattr(armor_class, "rdg_bonus", 0) if hasattr(armor_class, "rdg_bonus") else 0
                         if isinstance(rdg_bonus_value, (int, float)) and rdg_bonus_value > 0:
                             rdg_bonus_text = nb2msg_float(rdg_bonus_value / PRECISION)
                             attrs.append(("", mp.RANGE_DAMAGE + [" "] + mp.BONUS, rdg_bonus_text))
-                            print(f"DEBUG: Added armor RDG_BONUS: {rdg_bonus_text} (raw: {rdg_bonus_value})")
+                            _debug(f"DEBUG: Added armor RDG_BONUS: {rdg_bonus_text} (raw: {rdg_bonus_value})")
                 
                 except Exception as e:
-                    print(f"DEBUG: Error getting armor attributes: {e}")
+                    _debug(f"DEBUG: Error getting armor attributes: {e}")
     
     def _add_all_original_attributes(self, attrs, u):
         """完全按照原始代码添加所有属性"""
-        print(f"DEBUG: Starting to add attributes. Current attrs count: {len(attrs)}")
-        print(f"DEBUG: Unit model type: {type(u.model)}")
-        print(f"DEBUG: Unit model attributes sample: {[attr for attr in dir(u.model) if not attr.startswith('_')][:10]}")
+        _debug(f"DEBUG: Starting to add attributes. Current attrs count: {len(attrs)}")
+        _debug(f"DEBUG: Unit model type: {type(u.model)}")
+        _debug(f"DEBUG: Unit model attributes sample: {[attr for attr in dir(u.model) if not attr.startswith('_')][:10]}")
         
         # 治疗能力
         if hasattr(u.model, "heal_level") and u.model.heal_level > 0:
             heal_level_text = nb2msg_float(u.model.heal_level / PRECISION)
             attrs.append(("", mp.HEAL_LEVEL, heal_level_text))
-            print(f"DEBUG: Added heal_level")
+            _debug(f"DEBUG: Added heal_level")
         
         # 近战伤害
-        print(f"DEBUG: Checking mdg - hasattr: {hasattr(u.model, 'mdg')}")
+        _debug(f"DEBUG: Checking mdg - hasattr: {hasattr(u.model, 'mdg')}")
         if hasattr(u.model, "mdg"):
             mdg = getattr(u.model, "mdg", 0)
-            print(f"DEBUG: MDG value: {mdg}")
+            _debug(f"DEBUG: MDG value: {mdg}")
             if mdg > 0:
                 mdg_text = nb2msg_float(mdg/PRECISION)
                 attrs.append(("m", mp.MELEE_DAMAGE, mdg_text))
-                print(f"DEBUG: Added MDG: {mdg_text}")
+                _debug(f"DEBUG: Added MDG: {mdg_text}")
         
         # 远程伤害
-        print(f"DEBUG: Checking rdg - hasattr: {hasattr(u.model, 'rdg')}")
+        _debug(f"DEBUG: Checking rdg - hasattr: {hasattr(u.model, 'rdg')}")
         if hasattr(u.model, "rdg"):
             rdg = getattr(u.model, "rdg", 0)
-            print(f"DEBUG: RDG value: {rdg}")
+            _debug(f"DEBUG: RDG value: {rdg}")
             if rdg > 0:
                 rdg_text = nb2msg_float(rdg/PRECISION)
                 attrs.append(("r", mp.RANGE_DAMAGE, rdg_text))
-                print(f"DEBUG: Added RDG: {rdg_text}")
+                _debug(f"DEBUG: Added RDG: {rdg_text}")
         
         # 近战防御
-        print(f"DEBUG: Checking mdf - hasattr: {hasattr(u.model, 'mdf')}")
+        _debug(f"DEBUG: Checking mdf - hasattr: {hasattr(u.model, 'mdf')}")
         if hasattr(u.model, "mdf"):
             mdf = getattr(u.model, "mdf", 0)
-            print(f"DEBUG: MDF value: {mdf}")
+            _debug(f"DEBUG: MDF value: {mdf}")
             if mdf > 0:
                 mdf_text = nb2msg_float(mdf/PRECISION)
                 attrs.append(("d", mp.MELEE_DEFENSE, mdf_text))
-                print(f"DEBUG: Added MDF: {mdf_text}")
+                _debug(f"DEBUG: Added MDF: {mdf_text}")
 
         # 远程防御
-        print(f"DEBUG: Checking rdf - hasattr: {hasattr(u.model, 'rdf')}")
+        _debug(f"DEBUG: Checking rdf - hasattr: {hasattr(u.model, 'rdf')}")
         if hasattr(u.model, "rdf"):
             rdf = getattr(u.model, "rdf", 0)
-            print(f"DEBUG: RDF value: {rdf}")
+            _debug(f"DEBUG: RDF value: {rdf}")
             if rdf > 0:
                 rdf_text = nb2msg_float(rdf/PRECISION)
                 attrs.append(("f", mp.RANGE_DEFENSE, rdf_text))
-                print(f"DEBUG: Added RDF: {rdf_text}")
+                _debug(f"DEBUG: Added RDF: {rdf_text}")
 
         # 近战射程
         if hasattr(u.model, "mdg_range") and u.model.mdg_range > 0:
@@ -493,26 +500,26 @@ class UnitDetail:
             attrs.append(("c", mp.RDG_CD, cd_text))
 
         # 速度
-        print(f"DEBUG: Checking speed - hasattr: {hasattr(u.model, 'speed')}")
+        _debug(f"DEBUG: Checking speed - hasattr: {hasattr(u.model, 'speed')}")
         if hasattr(u.model, "speed"):
             speed_value = getattr(u.model, "speed", 0)
-            print(f"DEBUG: Speed value: {speed_value}")
+            _debug(f"DEBUG: Speed value: {speed_value}")
             if speed_value > 0:
                 speed = round(speed_value / 1000.0, 1)
                 speed_text = nb2msg_float(speed)
                 attrs.append(("s", mp.SPEED, speed_text))
-                print(f"DEBUG: Added Speed: {speed_text}")
+                _debug(f"DEBUG: Added Speed: {speed_text}")
 
         # 视线范围
-        print(f"DEBUG: Checking sight_range - hasattr: {hasattr(u.model, 'sight_range')}")
+        _debug(f"DEBUG: Checking sight_range - hasattr: {hasattr(u.model, 'sight_range')}")
         if hasattr(u.model, "sight_range"):
             sight_range_value = getattr(u.model, "sight_range", 0)
-            print(f"DEBUG: Sight range value: {sight_range_value}")
+            _debug(f"DEBUG: Sight range value: {sight_range_value}")
             if sight_range_value > 0:
                 sight_range = round(sight_range_value / 1000.0, 1)
                 sight_range_text = nb2msg_float(sight_range)
                 attrs.append(("v", mp.SIGHT_RANGE, sight_range_text))
-                print(f"DEBUG: Added Sight Range: {sight_range_text}")
+                _debug(f"DEBUG: Added Sight Range: {sight_range_text}")
 
         # 暴击相关属性
         if hasattr(u.model, "mdg_crit") and u.model.mdg_crit > 0:
@@ -590,8 +597,8 @@ class UnitDetail:
         except Exception:
             pass
 
-        print(f"DEBUG: Original attributes logic completed. Total attrs: {len(attrs)}")
-        print(f"DEBUG: Final attributes list:")
+        _debug(f"DEBUG: Original attributes logic completed. Total attrs: {len(attrs)}")
+        _debug(f"DEBUG: Final attributes list:")
         for i, (key, msg, text) in enumerate(attrs):
-            print(f"  {i}: key={key}, msg={msg}, text={text}")
-        print(f"DEBUG: Attributes added in this function: {len(attrs) - 3}")  # 减去hp/mana/intro
+            _debug(f"  {i}: key={key}, msg={msg}, text={text}")
+        _debug(f"DEBUG: Attributes added in this function: {len(attrs) - 3}")  # 减去hp/mana/intro

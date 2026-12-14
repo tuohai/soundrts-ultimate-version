@@ -69,8 +69,24 @@ _queue: Queue[Tuple[Callable, List]] = Queue()
 
 
 def using_screen_reader() -> bool:
-    """True when AO2 will talk through a dedicated screen reader (not bare SAPI)."""
+    """True when the screen reader owns the primary voice.
+
+    The player's choice in Options → voice libraries → speaker wins:
+    ``tts`` always keeps the game voice (even with a reader running),
+    ``screen_reader`` always hands over, and ``auto`` (default) detects
+    whether AO2 talks through a dedicated screen reader (not bare SAPI).
+    """
     global _sr_cache, _sr_cache_at
+    try:
+        from .. import config
+
+        speaker = (getattr(config, "speaker", "auto") or "auto").strip().lower()
+        if speaker == "tts":
+            return False
+        if speaker == "screen_reader":
+            return True
+    except Exception:
+        pass
     now = time.time()
     if _sr_cache is not None and (now - _sr_cache_at) < _SR_CACHE_TTL:
         return _sr_cache

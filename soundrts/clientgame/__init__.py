@@ -150,6 +150,10 @@ GameInterface.cmd_fullscreen = game_display.cmd_fullscreen
 
 # 音频和语音方法
 GameInterface.cmd_say = game_audio.cmd_say
+GameInterface.cmd_whisper = game_audio.cmd_whisper
+GameInterface.cmd_reply = game_audio.cmd_reply
+GameInterface.cmd_team_say = game_audio.cmd_team_say
+GameInterface.cmd_social = game_audio.cmd_social
 GameInterface.cmd_flare = game_audio.cmd_flare
 GameInterface.cmd_say_players = game_audio.cmd_say_players
 GameInterface.cmd_say_time = game_audio.cmd_say_time

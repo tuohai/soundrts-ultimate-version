@@ -91,6 +91,33 @@ class _Game:
     local_client: Union[DirectClient, Coordinator]
     interface: clientgame.GameInterface
     auto = None
+    #: Set by multiplayer sessions: the server records this match's result.
+    main_server = None
+
+    def _report_match_result(self):
+        """Tell the server how this match ended (win, loss or draw).
+
+        Only multiplayer matches have a server to tell.  The score is the
+        end-of-game total of the scoring player, when it exists.
+        """
+        server = getattr(self, "main_server", None)
+        write_line = getattr(server, "write_line", None)
+        if not callable(write_line):
+            return
+        try:
+            scoring = self.scoring_player()
+            victory = bool(self.scoring_victory())
+            score = 0
+            if scoring is not None and hasattr(scoring, "stats"):
+                score = int(scoring.stats.score())
+            outcome = "win" if victory else "loss"
+            write_line(f"match_result {outcome} {score}")
+        except Exception:
+            warning("couldn't report the match result to the server")
+            try:
+                write_line("match_result draw 0")
+            except Exception:
+                pass
 
     @staticmethod
     def _next_replay_number():
@@ -356,6 +383,7 @@ class _Game:
                     voice.alert(msg)
             self.nb_human_players = self.world.current_nb_human_players()
             self.interface = clientgame.GameInterface(self.local_client, speed=speed)
+            self.interface.game = self
             self.interface.auto = self.auto
             # 推导本局是否锁定联盟：如果开局前已设置非空且存在共享的联盟编号，则锁定
             try:
@@ -440,6 +468,7 @@ class _Game:
         # 显示统计信息
         self.say_score()
         self._say_achievements()
+        self._report_match_result()
         Upgrade.reset()
 
     def _say_achievements(self):
@@ -735,6 +764,7 @@ class _Savable:
         self._pin_scoring_player()
         speed = getattr(config, "speed", None)
         self.interface = clientgame.GameInterface(self.local_client, speed=speed)
+        self.interface.game = self
         self.interface.auto = getattr(self, "auto", None)
 
     def _restore_saved_focus(self):
@@ -1113,6 +1143,7 @@ class SpectatorGame(_MultiplayerGame):
             self._create_spectator_player()
 
             self.interface = clientgame.GameInterface(self.local_client, speed=speed)
+            self.interface.game = self
             self.interface.auto = self.auto
             self.interface.run_game(self)
 

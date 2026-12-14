@@ -88,6 +88,25 @@ class CommandsMixin:
         msg = self.name + mp.SAYS + [" ".join(args)]
         self.broadcast_to_others_only(msg)
 
+    def cmd_team_say(self, args):
+        """Alliance chat: only the players of my alliance hear it.
+
+        In a single player game there is no other human in the alliance,
+        so it falls back to the public chat instead of reaching nobody.
+        """
+        msg = self.name + mp.TEAM_SAYS_MARKER + mp.SAYS + [" ".join(args)]
+        allies = [p for p in getattr(self, "allied", None) or () if p is not self]
+        if not allies:
+            self.cmd_say(args)
+            return
+        from ..lib.msgs import encode_msg
+
+        for p in allies:
+            # "msg" (not voice_important) so the client files the line in
+            # chat_log too, marked as an alliance message: the team chat
+            # window can then show it again.
+            p.push("msg", encode_msg(msg))
+
     def cmd_flare(self, args):
         """Ally square ping when rules ``signal_flare 1``."""
         from ..flare_announce import signal_flare_enabled

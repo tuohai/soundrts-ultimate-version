@@ -6,6 +6,7 @@ SHIFT 1: help -1
 3: say_time
 
 F7: say
+SHIFT F7: team_say
 
 CTRL SHIFT F3: toggle_tick
 

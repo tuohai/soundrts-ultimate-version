@@ -1594,3 +1594,140 @@
 7808	nidusový kanál
 7809	horiaca budova
 7810	zabití
+7811	hovoriaci
+7812	hlas hry (TTS)
+7813	čítačka obrazovky
+7814	kto hovorí: hlas hry vždy používa vstavané hlasové knižnice, aj keď beží čítačka obrazovky; čítačka obrazovky odovzdá reč čítačke; automaticky nechá čítačku prevziať, keď je zistená.
+7815	automaticky
+
+; online players, social lists and newer ids (added to match ui/tts.txt)
+4460	sekvencia útoku na blízko
+4461	sekvencia útoku na diaľku
+4462	výstrely
+4463	interval
+4464	primárny zásah
+4465	sekundárny zásah
+4466	priebežné poškodenie
+4467	zásah
+4940	rýchlosť strely
+4941	rýchlosť strely na blízko
+4942	rýchlosť strely na diaľku
+5744	zdroj za zabitie
+5745	bonus zdroja za zabitie proti
+5746	vedľajší produkt zberu
+5800	prienik radu na blízko
+5801	prienik radu na diaľku
+5802	šírka prieniku na blízko
+5803	šírka prieniku na diaľku
+5804	limit prídavných zásahov na blízko
+5805	limit prídavných zásahov na diaľku
+5806	prídavné poškodenie na blízko
+5807	prídavné poškodenie na diaľku
+5808	odraz na blízko
+5809	odraz na diaľku
+5810	dosah odrazu na blízko
+5811	dosah odrazu na diaľku
+5812	útlm odrazu na blízko
+5813	útlm odrazu na diaľku
+5814	vytvára jednotku
+5815	interval vytvárania
+5816	miestny limit vytvárania
+5817	limit vytvárania hráča
+5818	vytvorenie po dokončení
+5819	dá sa zabrať
+5820	dá sa pásť
+5821	ukladá zdroje
+5900	hráči online
+5901	Vyber hráča šípkami, Enter pre podrobnosti, G pre viac informácií
+5902	Práve teraz nie je online žiadny iný hráč
+5903	čaká v lobby
+5904	v miestnosti
+5905	v hre
+5906	divák
+5907	podrobnosti hráča
+5908	akcie
+5909	priatelia, žiadosti a blokovaní
+5910	pripojený už
+5911	miestnosť
+5912	zápas beží už
+5913	zápasy
+5914	výhry
+5915	prehry
+5916	remízy
+5917	percento výhier
+5918	hodnosť
+5919	medaily
+5920	pocty
+5921	najlepšie skóre
+5922	priemerné skóre
+5923	zdroj profilu: záznamy tohto servera; hodnosť a pocty hlási klient hráča
+5924	len meno, neoverené
+5925	overené kódom priateľa
+5926	overené cez zoznam priateľov
+5927	Tento hráč používa nekompatibilnú verziu
+5928	Toto si ty
+5929	Na tomto serveri zatiaľ žiadna história zápasov
+5930	zaneprázdnený, nerušiť
+5931	možno nečinný
+5932	súkromná správa
+5933	súkromná správa komu
+5934	súkromná správa od
+5935	odoslané
+5936	Tento hráč nie je online
+5937	Druhý hráč neprijíma vaše správy
+5938	Zablokovali ste tohto hráča
+5939	Príliš rýchlo, počkajte
+5940	Tento server túto funkciu nepodporuje
+5941	odpovedať
+5942	Nikomu neodpovieš
+5943	pridať priateľa
+5944	odobrať priateľa
+5945	blokovať
+5946	odblokovať
+5947	kód priateľa
+5948	kód priateľa pozná tú istú inštaláciu, nie je to heslo
+5949	priatelia
+5950	blokovaný
+5951	zoznam je prázdny
+5952	pridané
+5953	odstránené
+5954	pozvať
+5955	sledovať
+5956	súkromný chat
+5957	podrobnosti
+5958	obnoviť zoznam
+5959	neviditeľný, ostatní hráči ťa nevidia
+5960	prepnuť neviditeľnosť
+5961	žiadosť o priateľstvo od
+5962	žiadosť o priateľstvo odoslaná komu
+5963	žiadosť o priateľstvo prijatá
+5964	žiadosť o priateľstvo odmietnutá
+5965	žiadosť o priateľstvo zrušená
+5966	Druhý hráč odmietol vašu žiadosť o priateľstvo
+5967	Žiadosť o priateľstvo už čaká
+5968	prijať
+5969	odmietnuť
+5970	čakajúce žiadosti o priateľstvo
+5971	zoznam priateľov aktualizovaný
+5972	odblokované
+5995	aktuálny metaserver nemá službu účtov
+5996	Najprv vytvor alebo sa pripoj k miestnosti
+5997	Tento hráč už hrá alebo je v miestnosti
+5998	pozvánka odoslaná komu
+5999	hodnotený zápas: výhra započítaná
+6000	výhra nezapočítaná: výsledok bol sporný alebo hráč odišiel skoro
+6001	hodnotený zápas: prehra zaznamenaná
+6002	hodnotený zápas: remíza zaznamenaná
+6011	vstup chatu
+6012	správy chatu
+6013	Tab prepína medzi vstupným poľom a zoznamom správ, Escape zatvára
+6014	zatiaľ žiadne správy chatu
+6015	správa odoslaná
+6016	staršie správy
+6019	kanál spojenectva
+6020	kanál spojenectva: odoslané
+6021	žiadny spojenec: kanál spojenectva je verejný chat
+6022	kanál
+6023	Ctrl+Tab prepína medzi verejným chatom a kanálom spojenectva
+6024	(spojenectvo)
+5706	otvoriť chat spojenectva

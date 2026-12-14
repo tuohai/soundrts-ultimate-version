@@ -42,6 +42,10 @@ class GameInterface(AttributesInterface):
     zoom_mode = False
     zoom = None
 
+    # The game object, set by Game when the interface is built for a match:
+    # the alliance chat needs it to know who is an ally.
+    game = None
+
     def __init__(self, server, speed=None):
         self.server = server
         if speed is None:
@@ -250,15 +254,77 @@ class GameInterface(AttributesInterface):
         voice.discard_pending()
         from ..lib import sound
         sound.stop()
+        # The chat window (F7) is modeless: close it, or it outlives the
+        # match and messages sent after the end still go out (and are
+        # spoken) on the closed connection.
+        try:
+            from .. import native_input
+            from ..clientmenu import close_pygame_chat
+
+            native_input.close_chat()
+            close_pygame_chat()
+        except Exception:
+            pass
         self.end_loop = True
+
+    def _record_chat(self, parts):
+        """File a chat line in chat_log so F7 can show it again.
+
+        A chat line is "<login> says <text>": keep one entry per message
+        in the list, shown as "<login>: <text>".  Other notices (alliance,
+        resources...) are not chat and are left alone.
+        """
+        try:
+            from .. import chat_log
+            from .. import msgparts as mp
+
+            # The wire format flattens the message to strings: a msgparts
+            # constant arrives as its sound id ("4287"), so the markers are
+            # looked for as ids, and nested lists are flattened too.
+            flat = []
+
+            def _flatten(part):
+                if isinstance(part, (list, tuple)):
+                    for sub in part:
+                        _flatten(sub)
+                else:
+                    flat.append(str(part))
+
+            for part in parts or []:
+                _flatten(part)
+            says = str(mp.SAYS[0])
+            if says in flat:
+                i = flat.index(says)
+                login = chat_log.msg_text(flat[:i])
+                # The alliance channel is marked in the login part
+                # ("<login> (alliance)"): file it under its own kind, so
+                # the team chat window shows the team lines only.
+                if str(mp.TEAM_SAYS_MARKER[0]) in flat[:i]:
+                    login = login.replace(
+                        chat_log.msg_text(mp.TEAM_SAYS_MARKER), ""
+                    ).strip()
+                    kind = "team_say"
+                else:
+                    kind = "say"
+                chat_log.add(chat_log.msg_text(flat[i + 1 :]), kind, login)
+        except Exception:
+            pass
 
     def srv_msg(self, s):
         from ..lib.msgs import eval_msg_and_volume
-        voice.info(*eval_msg_and_volume(s))
+        parts = eval_msg_and_volume(s)
+        voice.info(*parts)
+        self._record_chat(parts[0])
 
     def srv_voice_important(self, s):
         from ..lib.msgs import eval_msg_and_volume
-        voice.confirmation(*eval_msg_and_volume(s))
+        parts = eval_msg_and_volume(s)
+        voice.confirmation(*parts)
+        # In a match, the chat of the other players is sent as an
+        # important message (the alliance notices use the same path), so
+        # the chat lines must be kept here too, or the F7 list stays
+        # empty.
+        self._record_chat(parts[0])
 
     def srv_speed(self, s):
         self.speed = float(s)
@@ -480,6 +546,17 @@ class GameInterface(AttributesInterface):
             self._run_game_body(game, new=new)
         finally:
             _game_tts.set_in_match(False)
+            # Whatever ended the match (quit, disconnect, replay end), the
+            # modeless chat window must not outlive it: its send callback
+            # writes on the connection that is gone.
+            try:
+                from .. import native_input
+                from ..clientmenu import close_pygame_chat
+
+                native_input.close_chat()
+                close_pygame_chat()
+            except Exception:
+                pass
 
     def _run_game_body(self, game, new=True):
         from ..clientgameorder import update_orders_list

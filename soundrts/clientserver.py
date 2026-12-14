@@ -112,6 +112,42 @@ def connect_and_play(host="127.0.0.1", port=options.port, auto=False):
                 pass
 
 
+def login_line(version, login):
+    """The "login" command, with the optional profile fields.
+
+    The server reads ``<version> <login>|<friend code>|<rank>|<medals>|<honors>``
+    (see ``serverclient.parse_login_fields``).  The extra fields are only
+    for the player list and the details screen: an older server treats the
+    whole thing as one login and refuses it, so they are only sent when
+    they can help.  The rank is the local one (tts ids), the medals and
+    honors are counts.
+    """
+    from .lib.resource import res
+    from .player_social import friend_code_for
+
+    code = friend_code_for(res, login)
+    rank_ids = []
+    medals = 0
+    honors = 0
+    try:
+        from .achievements import achievements_enabled, load_unlock_state
+        from .titles import get_current_rank
+
+        if achievements_enabled():
+            state = load_unlock_state()
+            medals = int(state.get("medals", 0) or 0)
+            honors = len(state.get("honors") or [])
+            rank = get_current_rank(medals)
+            if rank is not None and rank.title:
+                rank_ids = list(rank.title)
+    except Exception:
+        pass
+    profile = "|".join(
+        [code, ",".join(str(x) for x in rank_ids), str(medals), str(honors)]
+    )
+    return f"login {version} {login}|{profile}\n"
+
+
 class ConnectionToServer:
 
     data = b""
@@ -151,6 +187,9 @@ class ConnectionToServer:
         self.host = host
         self.port = port
         self._last_ping = time.time()
+        #: Lines read early (while waiting for a specific answer) and kept
+        #: for the menu that reads this connection later, in order.
+        self._pending_lines = []
         #: When the last heartbeat was sent.
         self._ping_sent_at = None
         #: Whether the answer to the last heartbeat has arrived.
@@ -169,9 +208,7 @@ class ConnectionToServer:
         try:
             if self.tn.read_until(b":", 1) != b":":
                 raise WrongServerError
-            self.tn.write(
-                ("login " + compatibility_version() + " %s\n" % config.login).encode("utf-8")
-            )
+            self.tn.write(login_line(compatibility_version(), config.login).encode("utf-8"))
         except (EOFError, OSError):
             raise WrongServerError
         try:
@@ -180,6 +217,31 @@ class ConnectionToServer:
         except EOFError:
             raise CompatibilityOrLoginError
         self._last_ping = time.time()
+        # The connection is new: nothing read early belongs to it any more.
+        self._pending_lines = []
+        self._ladder_cache = None
+
+    def ladder_rank_title(self, medals):
+        """The server's rank ladder for *medals*, as tts ids (see server)."""
+        if self._ladder_cache is None:
+            self.write_line("ladder")
+            line = self.read_line_until("ladder ")
+            self._ladder_cache = []
+            for entry in (line or "").split(" ")[1:]:
+                try:
+                    threshold, ids = entry.split(":", 1)
+                    self._ladder_cache.append(
+                        (int(threshold), [int(x) for x in ids.split(",") if x.isdigit()])
+                    )
+                except ValueError:
+                    continue
+        current = []
+        for threshold, ids in sorted(self._ladder_cache):
+            if medals >= threshold:
+                current = ids
+            else:
+                break
+        return current
 
     def close(self):
         self.tn.close()
@@ -234,6 +296,8 @@ class ConnectionToServer:
         raise ConnectionAbortedError
 
     def read_line(self):
+        if self._pending_lines:
+            return self._pending_lines.pop(0)
         try:
             self.data += self.tn.read_very_eager()
         except:  # EOFError or (10054, 'Connection reset by peer')
@@ -245,6 +309,29 @@ class ConnectionToServer:
                 self._pong_received = True
                 self._server_answers_pings = True
             return line
+
+    def read_line_until(self, prefix, timeout=3.0):
+        """Wait for a line starting with *prefix*; keep the other lines.
+
+        The lines read on the way are put back in the queue (in order), so
+        the menu that reads this connection afterwards still gets all of
+        them.  Returns the matching line, or None after *timeout* seconds.
+        """
+        deadline = time.time() + timeout
+        kept = []
+        try:
+            while True:
+                line = self.read_line()
+                if line is None:
+                    if time.time() >= deadline:
+                        return None
+                    time.sleep(0.01)
+                    continue
+                if line.startswith(prefix):
+                    return line
+                kept.append(line)
+        finally:
+            self._pending_lines[0:0] = kept
 
     def write_line(self, s):
         try:

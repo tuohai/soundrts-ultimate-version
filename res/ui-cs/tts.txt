@@ -1594,3 +1594,140 @@
 7808	nidusový kanál
 7809	hořící budova
 7810	poraženy
+7811	mluvčí
+7812	hlas hry (TTS)
+7813	čtečka obrazovky
+7814	kdo mluví: hlas hry vždy používá vestavěné hlasové knihovny, i když běží čtečka obrazovky; čtečka obrazovky předá řeč čtečce; automaticky nechá čtečku převzít, když je zjištěna.
+7815	automaticky
+
+; online players, social lists and newer ids (added to match ui/tts.txt)
+4460	sekvence útoku na blízko
+4461	sekvence útoku na dálku
+4462	výstřely
+4463	interval
+4464	primární zásah
+4465	sekundární zásah
+4466	průběžné poškození
+4467	zásah
+4940	rychlost střely
+4941	rychlost střely na blízko
+4942	rychlost střely na dálku
+5744	zdroj za zabití
+5745	bonus zdroje za zabití proti
+5746	vedlejší produkt sběru
+5800	průnik řady na blízko
+5801	průnik řady na dálku
+5802	šířka průniku na blízko
+5803	šířka průniku na dálku
+5804	limit přídavných zásahů na blízko
+5805	limit přídavných zásahů na dálku
+5806	přídavné poškození na blízko
+5807	přídavné poškození na dálku
+5808	odraz na blízko
+5809	odraz na dálku
+5810	dosah odrazu na blízko
+5811	dosah odrazu na dálku
+5812	útlum odrazu na blízko
+5813	útlum odrazu na dálku
+5814	vytváří jednotku
+5815	interval vytváření
+5816	místní limit vytváření
+5817	limit vytváření hráče
+5818	vytvoření po dokončení
+5819	lze zabrat
+5820	lze pást
+5821	ukládá zdroje
+5900	hráči online
+5901	Vyberte hráče šipkami, Enter pro podrobnosti, G pro více informací
+5902	Právě teď není online žádný jiný hráč
+5903	čeká v lobby
+5904	v místnosti
+5905	ve hře
+5906	divák
+5907	podrobnosti hráče
+5908	akce
+5909	přátelé, žádosti a blokovaní
+5910	připojen po dobu
+5911	místnost
+5912	zápas běží
+5913	zápasy
+5914	výhry
+5915	prohry
+5916	remízy
+5917	procento výher
+5918	hodnost
+5919	medaile
+5920	vyznamenání
+5921	nejlepší skóre
+5922	průměrné skóre
+5923	zdroj profilu: záznamy tohoto serveru; hodnost a vyznamenání hlásí klient hráče
+5924	pouze jméno, neověřeno
+5925	ověřeno kódem přítele
+5926	ověřeno přes seznam přátel
+5927	Tento hráč používá nekompatibilní verzi
+5928	Toto jsi ty
+5929	Na tomto serveru zatím žádná historie zápasů
+5930	zaneprázdněn, nerušit
+5931	možná nečinný
+5932	soukromá zpráva
+5933	soukromá zpráva komu
+5934	soukromá zpráva od
+5935	odesláno
+5936	Tento hráč není online
+5937	Druhý hráč nepřijímá vaše zprávy
+5938	Zablokovali jste tohoto hráče
+5939	Příliš rychle, počkejte
+5940	Tento server tuto funkci nepodporuje
+5941	odpovědět
+5942	Nikomu neodpovíte
+5943	přidat přítele
+5944	odebrat přítele
+5945	blokovat
+5946	odblokovat
+5947	kód přítele
+5948	kód přítele pozná stejnou instalaci, není to heslo
+5949	přátelé
+5950	blokováno
+5951	seznam je prázdný
+5952	přidáno
+5953	odebráno
+5954	pozvat
+5955	sledovat
+5956	soukromý chat
+5957	podrobnosti
+5958	obnovit seznam
+5959	neviditelný, ostatní hráči tě nevidí
+5960	přepnout neviditelnost
+5961	žádost o přátelství od
+5962	žádost o přátelství odeslána komu
+5963	žádost o přátelství přijata
+5964	žádost o přátelství odmítnuta
+5965	žádost o přátelství zrušena
+5966	Druhý hráč odmítl vaši žádost o přátelství
+5967	Žádost o přátelství již čeká
+5968	přijmout
+5969	odmítnout
+5970	čekající žádosti o přátelství
+5971	seznam přátel aktualizován
+5972	odblokováno
+5995	aktuální metaserver nemá službu účtů
+5996	Nejprve vytvořte nebo se připojte k místnosti
+5997	Tento hráč už hraje nebo je v místnosti
+5998	pozvánka odeslána komu
+5999	hodnocený zápas: výhra započítána
+6000	výhra nezapočítána: výsledek byl sporný nebo hráč odešel brzy
+6001	hodnocený zápas: prohra zaznamenána
+6002	hodnocený zápas: remíza zaznamenána
+6011	vstup chatu
+6012	zprávy chatu
+6013	Tab přepíná mezi vstupním polem a seznamem zpráv, Escape zavírá
+6014	zatím žádné zprávy chatu
+6015	zpráva odeslána
+6016	starší zprávy
+6019	kanál spojenectví
+6020	kanál spojenectví: odesláno
+6021	žádný spojenec: kanál spojenectví je veřejný chat
+6022	kanál
+6023	Ctrl+Tab přepíná mezi veřejným chatem a kanálem spojenectví
+6024	(spojenectví)
+5706	otevřít chat spojenectví

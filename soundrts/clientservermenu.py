@@ -3,7 +3,7 @@ from typing import List
 
 from . import msgparts as mp
 from .clientmedia import play_sequence, voice
-from .clientmenu import Menu, input_string
+from .clientmenu import CLOSE_MENU, Menu, _is_valid_chat_char, input_string, input_text
 from .definitions import ai_invite_label, ai_player_label, get_menu_ai_difficulties, rules, style
 from .game import MultiplayerGame
 from .treaty import TREATY_MINUTE_CHOICES, prompt_custom_treaty_minutes
@@ -11,9 +11,11 @@ from .lib.log import info, warning
 from .lib.msgs import (
     coerce_voice_msg_parts,
     eval_msg_and_volume,
+    literal_text_msg,
     nb2msg,
     normalize_map_title_for_voice,
 )
+from .player_text import escape_text, unescape_text
 from .lib.resource import res
 
 
@@ -94,12 +96,21 @@ def ask_room_password(on_password, on_cancel=None):
 
 
 class _ServerMenu(Menu):
+    #: Friends / blocked / requests, as last sent by the server
+    #: (``srv_social``).  Empty until the first "social" answer arrives.
+    social = {}
+
     def __init__(self, server, auto=False, menu_type="main"):
         self.server = server
         self.auto = auto
         Menu.__init__(self, menu_type=menu_type)
         # 初始化返回主菜单的标志
         self.return_to_main_menu = False
+        # F7 works from nested menus too: they have no server of their own,
+        # but it is the same lobby connection all along.
+        from .clientmenu import set_active_server
+
+        set_active_server(server, self.poll_chat_lines)
 
     def _try_to_get_choice(self, e):
         # The heartbeat goes here, and not in ``loop()``, because the menu
@@ -110,6 +121,62 @@ class _ServerMenu(Menu):
         # menu loops.
         self._maybe_ping()
         return Menu._try_to_get_choice(self, e)
+
+    # Lines that are safe to handle while a deeper menu (or the chat
+    # window it opened) is on top: they only speak / record something and
+    # never open or close a menu.
+    _chat_line_commands = (
+        "say",
+        "whisper_from",
+        "whisper_sent",
+        "whisper_error",
+        "msg",
+        "logged_in",
+        "logged_out",
+        "friend_list_changed",
+        "friend_request",
+        "friend_request_accepted",
+        "friend_request_rejected",
+        "friend_request_cancelled",
+        "friend_request_refused",
+        "friend_request_pending",
+        "pong",
+    )
+
+    def poll_chat_lines(self):
+        """Handle chat lines that arrive while a nested menu is on top.
+
+        The chat window (F7) can be opened from any menu, and a message
+        sent from it is echoed by the server.  Only the menu that owns
+        the connection reads it, and that menu is blocked inside a
+        nested menu -- so the echo would only show up after going back
+        to it.  Everything that is not a chat line is put back, in
+        order, for the owning loop to handle.
+        """
+        read_line = getattr(self.server, "read_line", None)
+        if not callable(read_line):
+            return
+        kept = []
+        while True:
+            try:
+                line = read_line()
+            except Exception:
+                break
+            if line is None:
+                break
+            if line.split(" ", 1)[0] in self._chat_line_commands:
+                try:
+                    self._process_server_event(line)
+                except Exception:
+                    from .lib.log import exception
+
+                    exception("error handling chat line: %s", line)
+            else:
+                kept.append(line)
+        if kept:
+            pending = getattr(self.server, "_pending_lines", None)
+            if pending is not None:
+                pending[:0] = kept
 
     def _maybe_ping(self):
         """Send the heartbeat to the server if it is due.
@@ -154,8 +221,54 @@ class _ServerMenu(Menu):
             return
         check_pong()
 
+    def _poll_official_result(self):
+        """Handle the lines that arrive after the match menu closed.
+
+        The server decides the result of a match after the last player
+        left (see ``Game.settle_match``), and sends "official_result"
+        then.  The line can arrive a moment after the match menu closed,
+        so lines are read here, in the lobby menus, too.
+
+        Every line goes through ``_process_server_event``: a line read
+        here must never be dropped.  An earlier version kept only the
+        "official_result" line and discarded the others, which lost the
+        refreshed "invitations" (a stale accept-invitation entry stayed in
+        the lobby menu) and the "players" answer (the online players menu
+        stayed empty, with no way back).
+        """
+        read_line = getattr(self.server, "read_line", None)
+        if not callable(read_line):
+            return
+        while True:
+            try:
+                line = read_line()
+            except Exception:
+                return
+            if line is None:
+                return
+            self._process_server_event(line)
+            if self.end_loop:
+                return
+
+    def srv_official_result(self, args):
+        """The official result of the last match: outcome, whether counted."""
+        outcome = args[0] if args else "draw"
+        counted = len(args) > 1 and args[1] == "1"
+        if outcome == "win":
+            msg = mp.RANKED_WIN_COUNTED if counted else mp.WIN_NOT_COUNTED
+        elif outcome == "loss":
+            msg = mp.RANKED_LOSS_RECORDED
+        else:
+            msg = mp.RANKED_DRAW_RECORDED
+        voice.info(msg)
+
     def _process_server_event(self, s):
         e = s.strip().split(" ")
+        if e[0] == "official_result":
+            # The result of the last match, decided by the server.
+            self._official_result_spoken = True
+            self.srv_official_result(e[1:])
+            return
         try:
             cmd = getattr(self, "srv_" + e[0])
         except AttributeError:
@@ -185,6 +298,7 @@ class _ServerMenu(Menu):
             # ``_try_to_get_choice``: the menu blocks inside
             # ``Menu.run()``, and that is where the player waits.
             self._check_pong()
+            self._poll_official_result()
             self.step()
             if self.auto:
                 if self.auto[0].run(self):
@@ -226,8 +340,160 @@ class _ServerMenu(Menu):
             # 如果是纯数字或可能与声音文件名匹配的字符串，确保它被处理为文本
             # 通过添加前缀"文本: "来确保它不会被解释为声音ID
             text_msg.append("文本: " + word)
-        
+
         voice.info([login] + mp.SAYS + text_msg)
+        from . import chat_log
+
+        chat_log.add(login + ": " + " ".join(msg), "say")
+
+    def _player_status_msg(self, token):
+        """The status sent in a player list line, back to a message."""
+        try:
+            parts = coerce_voice_msg_parts(eval_msg_and_volume(token)[0])
+        except Exception:
+            return []
+        return parts
+
+    def _read_players_line(self, args):
+        """Parse a ``players`` answer into ``self.online_players``."""
+        self.online_players = []
+        for packed in args:
+            fields = packed.split(",")
+            login = fields[0]
+            status = self._player_status_msg(fields[1]) if len(fields) > 1 else []
+            room = self._player_status_msg(fields[2]) if len(fields) > 2 else []
+            idle = len(fields) > 3 and fields[3] == "1"
+            relation = fields[4] if len(fields) > 4 else ""
+            is_self = len(fields) > 5 and fields[5] == "1"
+            self.online_players.append(
+                {
+                    "login": login,
+                    "status": status,
+                    "room": room,
+                    "idle": idle,
+                    "relation": relation,
+                    "self": is_self,
+                }
+            )
+
+    def srv_players(self, args):
+        """The online player list (one entry per player): open the list."""
+        self._read_players_line(args)
+        menu = OnlinePlayersMenu(
+            self.server, auto=self.auto, menu_type="submenu"
+        )
+        menu.online_players = self.online_players
+        menu.loop()
+
+    def srv_no_players(self, unused_args):
+        # Still open the list: it holds refresh / invisible / cancel, so
+        # the player never gets stuck without a menu to go back from.
+        voice.info(mp.NO_PLAYER_ONLINE)
+        menu = OnlinePlayersMenu(self.server, auto=self.auto, menu_type="submenu")
+        menu.online_players = []
+        menu.loop()
+
+    def srv_player_detail(self, args):
+        """Details about one player: key=value fields, all text escaped.
+
+        The details open as a menu instead of being queued as speech, so
+        each line can be browsed with the up/down arrows and re-heard.
+        """
+        fields = {}
+        for raw in args:
+            if "=" in raw:
+                key, value = raw.split("=", 1)
+                fields[key] = unescape_text(value)
+        self.last_player_detail = fields
+        detail_menu(fields, self.server)
+
+    def srv_player_info_error(self, args):
+        reason = args[0] if args else ""
+        if reason == "offline":
+            voice.info(mp.WHISPER_TARGET_OFFLINE)
+        else:
+            voice.info(mp.BEEP)
+
+    def srv_whisper_from(self, args):
+        login = unescape_text(args[0]) if args else ""
+        text = unescape_text(" ".join(args[1:]))
+        self.last_whisper_from = login
+        voice.info(mp.WHISPER_FROM + [login] + mp.PERIOD + literal_text_msg(text))
+        from . import chat_log
+
+        chat_log.add(text, "whisper", login)
+
+    def srv_whisper_sent(self, args):
+        login = unescape_text(args[0]) if args else ""
+        text = unescape_text(" ".join(args[1:]))
+        voice.info(
+            mp.WHISPER_TO + [login] + mp.PERIOD + literal_text_msg(text) + mp.PERIOD + mp.WHISPER_SENT
+        )
+        from . import chat_log
+
+        chat_log.add(login + ": " + text, "whisper")
+
+    def srv_whisper_error(self, args):
+        reason = args[0] if args else ""
+        msg = {
+            "offline": mp.WHISPER_TARGET_OFFLINE,
+            "blocked_target": mp.WHISPER_BLOCKED_YOU,
+            "blocked_by_target": mp.WHISPER_BLOCKED_BY_TARGET,
+            "too_fast": mp.WHISPER_TOO_FAST,
+        }.get(reason, mp.BEEP)
+        voice.info(msg)
+
+    def srv_social(self, args):
+        self.social = {}
+        for raw in args:
+            key, _, value = raw.partition("=")
+            self.social[key] = [v for v in value.split(",") if v]
+        # A menu that is showing the friends list redraws itself, so a
+        # change made in another window (or on another machine) appears.
+        refresh = getattr(self, "_refresh_social_menu", None)
+        if callable(refresh):
+            refresh()
+
+    def srv_social_updated(self, args):
+        kind, entry, present = (args + ["", "", ""])[:3]
+        if kind == "block":
+            # "added"/"removed" is the wrong word for a block: say
+            # "blocked"/"unblocked" instead.
+            label = mp.SOCIAL_BLOCKED if present == "1" else mp.SOCIAL_UNBLOCKED
+        else:
+            label = mp.SOCIAL_ADDED if present == "1" else mp.SOCIAL_REMOVED
+        voice.info(label + [entry])
+
+    def srv_friend_request(self, args):
+        """Somebody added you as a friend: say who.
+
+        Kept for an older server, which still sends this line for a friend
+        request.  There is nothing to answer: a request is no longer
+        accepted or refused, and the friend list shows the entry anyway.
+        """
+        login = unescape_text(args[0]) if args else ""
+        voice.info(mp.FRIEND_REQUEST_RECEIVED + [login])
+
+    def srv_friend_request_sent(self, args):
+        voice.info(mp.FRIEND_REQUEST_SENT + [unescape_text(args[0])])
+
+    def srv_friend_request_accepted(self, args):
+        voice.info(mp.FRIEND_REQUEST_ACCEPTED + [unescape_text(args[0])])
+
+    def srv_friend_request_rejected(self, args):
+        voice.info(mp.FRIEND_REQUEST_REJECTED + [unescape_text(args[0])])
+
+    def srv_friend_request_cancelled(self, args):
+        voice.info(mp.FRIEND_REQUEST_CANCELLED + [unescape_text(args[0])])
+
+    def srv_friend_request_refused(self, args):
+        voice.info(mp.FRIEND_REQUEST_REFUSED + [unescape_text(args[0])])
+
+    def srv_friend_request_pending(self, args):
+        voice.info(mp.FRIEND_REQUEST_PENDING + [unescape_text(args[0])])
+
+    def srv_friend_list_changed(self, args):
+        voice.info(mp.FRIEND_LIST_CHANGED + [unescape_text(args[0])])
 
     def srv_sequence(self, args):
         play_sequence(args)
@@ -244,8 +510,22 @@ class _ServerMenu(Menu):
     def srv_msg(self, args):
         voice.info(*eval_msg_and_volume(" ".join(args)))
 
-    def srv_invite_error(self, unused_args):
-        voice.info(mp.BEEP)
+    def srv_invite_error(self, args):
+        """邀请失败（按原因提示）"""
+        reason = args[0] if args else ""
+        msg = {
+            "room": mp.INVITE_NEEDS_A_ROOM,
+            "offline": mp.WHISPER_TARGET_OFFLINE,
+            "busy": mp.INVITE_PLAYER_BUSY,
+            "incompatible": mp.PLAYER_NOT_COMPATIBLE,
+            # Same wording as a refused private message: a block is
+            # never explained further, whichever side set it.
+            "blocked": mp.WHISPER_BLOCKED_BY_TARGET,
+        }.get(reason, mp.BEEP)
+        voice.info(msg)
+
+    def srv_invitation_sent(self, args):
+        voice.info(mp.INVITE_SENT + [unescape_text(args[0]) if args else ""])
 
     def srv_invite_computer_error(self, unused_args):
         voice.info(mp.BEEP)
@@ -329,10 +609,10 @@ class ServerMenu(_ServerMenu):
         # 递归调用main_menu会导致栈溢出问题
 
     def _get_speed_submenu(self, args):
-        n, title = args
-
+        n, title = args[:2]
+        guest = args[2] if len(args) > 2 else None
         def go_treaty_menu(speed):
-            return (self._get_treaty_submenu, (n, title, speed))
+            return (self._get_treaty_submenu, (n, title, speed, guest))
 
         def go_random_map_menu(speed):
             return (self._open_random_map_server_menu, speed)
@@ -374,24 +654,28 @@ class ServerMenu(_ServerMenu):
         ).run()
 
     def _get_treaty_submenu(self, args):
-        n, title, speed = args
+        n, title, speed, guest = args
 
         def create_with_treaty(treaty_min):
             def send(password):
                 s = f"create {n} {speed} {treaty_min}"
                 if password:
                     s += f" password={password}"
+                if guest:
+                    # The server invites the guest as soon as the room exists,
+                    # so one menu does "choose a map, create the room, invite".
+                    s += f" invite={guest}"
                 self.server.write_line(s)
 
-            return (lambda: ask_room_password(send, lambda: self._get_treaty_submenu((n, title, speed))))
+            return (lambda: ask_room_password(send, lambda: self._get_treaty_submenu((n, title, speed, guest))))
 
         def back_to_speed_menu():
-            return self._get_speed_submenu((n, title))
+            return self._get_speed_submenu((n, title, guest))
 
         def on_custom():
             minutes = prompt_custom_treaty_minutes()
             if minutes is None:
-                self._get_treaty_submenu((n, title, speed))
+                self._get_treaty_submenu((n, title, speed, guest))
                 return
             create_with_treaty(str(minutes))()
 
@@ -407,20 +691,23 @@ class ServerMenu(_ServerMenu):
 
         Menu(title, entries, default_choice_index=0, menu_type="submenu").run()
 
-    def _open_random_map_server_menu(self, speed):
+    def _open_random_map_server_menu(self, speed, guest=None):
         from .randommap_menu import RandomMapMenu
 
+        server_mode = {
+            "write_line": self.server.write_line,
+            "speed": speed,
+        }
+        if guest:
+            server_mode["invite"] = guest
         RandomMapMenu(
             on_ready=None,
-            server_mode={
-                "write_line": self.server.write_line,
-                "speed": speed,
-            },
+            server_mode=server_mode,
         ).run()
 
-    def _get_creation_submenu(self):
+    def _get_creation_submenu(self, guest=None):
         title = mp.START_A_GAME_ON
-            
+
         # 定义取消时的操作
         def cancel_and_play_lobby_music():
             # 重置战斗状态，并播放服务器大厅音乐
@@ -428,24 +715,31 @@ class ServerMenu(_ServerMenu):
             sound.in_battle = False
             sound.play_server_lobby_music()
             return None
-            
+
         menu = Menu(title, remember="mapmenu", menu_type="submenu")
-        menu.append(mp.RMG_RANDOM_MAP, (self._get_speed_submenu, ("random", title + mp.RMG_RANDOM_MAP)))
+        menu.append(mp.RMG_RANDOM_MAP, (self._get_speed_submenu, ("random", title + mp.RMG_RANDOM_MAP, guest)))
         for n, m in enumerate(self.maps):
-            menu.append(m, (self._get_speed_submenu, (n, title + m)))
+            menu.append(m, (self._get_speed_submenu, (n, title + m, guest)))
         menu.append(mp.CANCEL, cancel_and_play_lobby_music)
         return menu
-        
+
     # 添加新方法，在用户选择菜单项后才播放音乐
-    def _on_creation_menu_selected(self):
+    def _on_creation_menu_selected(self, guest=None):
         # 重置战斗状态，并播放创建游戏菜单音乐
         from soundrts.lib import sound
         sound.in_battle = False
         sound.play_game_creation_music()
-        
+
         # 获取并运行菜单
-        menu = self._get_creation_submenu()
+        menu = self._get_creation_submenu(guest)
         return menu.run()
+
+    def _invite_player(self, login):
+        """Choose a map, create the room, and invite the player in one flow."""
+        from soundrts.lib import sound
+        sound.in_battle = False
+        sound.play_game_creation_music()
+        self._get_creation_submenu(login).run()
 
     def make_menu(self):
         menu = Menu(menu_type="main")
@@ -458,10 +752,30 @@ class ServerMenu(_ServerMenu):
             )
         menu.append(mp.ROOM_LIST, self._room_list_menu)
         menu.append(mp.START_A_GAME_ON, self._on_creation_menu_selected)
+        menu.append(mp.ONLINE_PLAYERS, self._online_players_menu)
+        menu.append(mp.FRIEND_LIST, self._friends_menu)
         # 新增：合作战役菜单（使用消息常量以支持多语言）
         menu.append(mp.COOP_CAMPAIGN, self._coop_campaign_menu)
         menu.append(mp.QUIT2, (self.server.write_line, "quit"))
         return menu
+
+    def _online_players_menu(self):
+        """Ask the server for the online players, then open the list."""
+        self.server.write_line("players")
+        OnlinePlayersMenu(
+            self.server,
+            auto=self.auto,
+            menu_type="submenu",
+            invite_player=self._invite_player,
+        ).loop()
+
+    def _friends_menu(self):
+        """Open the friends / requests / blocked list (asks the server)."""
+        FriendsMenu(self.server, auto=self.auto).loop()
+        # Do NOT ask for "players" here: the lobby's srv_players opens the
+        # online players menu, so the answer would trap the player in a
+        # second menu right after leaving this one.  The lobby asks for the
+        # player list itself whenever it needs a refresh.
 
     def srv_welcome(self, args):
         self.server.login, server_login = args
@@ -817,6 +1131,16 @@ class _BeforeGameMenu(_ServerMenu):
             coop_campaign_obj = res.apply_campaign_from_map_name(
                 getattr(self.map, "name", "")
             )
+        # A chat window opened in the lobby is wired to the lobby's "say":
+        # left open, it keeps sending lobby commands during the match, and
+        # the player only sees them once back in the lobby.  Close it; F7
+        # in the match opens a panel wired to the game instead.
+        try:
+            from . import native_input
+
+            native_input.close_chat()
+        except Exception:
+            pass
         try:
             game.run()
         finally:
@@ -1139,6 +1463,14 @@ class RoomListMenu(_ServerMenu):
         game.scenario_difficulty = difficulty
         game.coop_difficulty = difficulty
         game.auto = self.auto
+        # Same as srv_start_game: a lobby chat window must not outlive the
+        # lobby (its "say" is a lobby command, not the match's chat).
+        try:
+            from . import native_input
+
+            native_input.close_chat()
+        except Exception:
+            pass
         game.run()
         self.end_loop = True
 
@@ -1174,4 +1506,387 @@ class WaitingToSpectateMenu(_ServerMenu):
 
 class SpectateMenu(RoomListMenu):
     """Kept so older tests/callers still find the spectate submenu class."""
+
+
+PLAYER_STATUS_LABELS = {
+    "lobby": "PLAYER_STATUS_WAITING",
+    "room": "PLAYER_STATUS_IN_ROOM",
+    "playing": "PLAYER_STATUS_PLAYING",
+    "spectating": "PLAYER_STATUS_SPECTATING",
+}
+
+
+def detail_menu(fields, server=None):
+    """The details of one player, browsable line by line.
+
+    A menu, not queued speech: the up/down arrows move from one line to
+    the next, so a line can be re-heard without waiting for the rest.
+    When a server is given, a "refresh" entry asks for the details again.
+    """
+    from . import msgparts as mp
+
+    login = fields.get("name", "")
+    entries = [(msg, None) for msg in player_detail_msgs(fields)]
+    if server is not None and login:
+        entries.append((mp.PLAYER_ACTION_REFRESH, (server.write_line, f"player_info {login}")))
+    entries.append((mp.CANCEL, None))
+    Menu(mp.PLAYER_DETAILS + [login], entries, menu_type="submenu").run()
+
+
+def player_detail_msgs(fields):
+    """Voice messages for the details of one player (see srv_player_detail)."""
+    from . import msgparts as mp
+    from .lib.msgs import nb2msg
+
+    msgs = []
+    login = fields.get("name", "")
+    if login:
+        msgs.append([login])
+    status = fields.get("status", "lobby")
+    status_const = PLAYER_STATUS_LABELS.get(status)
+    if status_const:
+        msgs.append(getattr(mp, status_const))
+    elif status == "offline":
+        msgs.append(mp.WHISPER_TARGET_OFFLINE)
+    if fields.get("room"):
+        msgs.append(mp.PLAYER_CURRENT_ROOM + [fields["room"]])
+    if fields.get("match_minutes"):
+        msgs.append(
+            mp.PLAYER_MATCH_TIME
+            + nb2msg(int(fields["match_minutes"]))
+            + mp.MINUTES
+        )
+    if fields.get("connected_minutes"):
+        msgs.append(
+            mp.PLAYER_CONNECTED_FOR
+            + nb2msg(int(fields["connected_minutes"]))
+            + mp.MINUTES
+        )
+    identity = fields.get("identity", "name")
+    if status != "offline":
+        msgs.append(
+            {
+                "code": mp.PLAYER_VERIFIED_FRIEND_CODE,
+                "friend": mp.PLAYER_VERIFIED_FRIEND,
+            }.get(identity, mp.PLAYER_NAME_ONLY)
+        )
+    if fields.get("rank"):
+        try:
+            rank = coerce_voice_msg_parts(fields["rank"].split(","))
+        except Exception:
+            rank = []
+        if rank:
+            msgs.append(mp.PLAYER_RANK + rank)
+    msgs.append(mp.PLAYER_MEDALS + nb2msg(int(fields.get("medals", 0) or 0)))
+    honors = int(fields.get("honors", 0) or 0)
+    if honors:
+        msgs.append(mp.PLAYER_HONORS + nb2msg(honors))
+    games = int(fields.get("games", 0) or 0)
+    if games:
+        msgs.append(
+            mp.PLAYER_MATCHES
+            + nb2msg(games)
+            + mp.COMMA
+            + mp.PLAYER_WINS
+            + nb2msg(int(fields.get("wins", 0) or 0))
+            + mp.COMMA
+            + mp.PLAYER_LOSSES
+            + nb2msg(int(fields.get("losses", 0) or 0))
+            + mp.COMMA
+            + mp.PLAYER_DRAWS
+            + nb2msg(int(fields.get("draws", 0) or 0))
+        )
+        if fields.get("win_rate"):
+            msgs.append(
+                mp.PLAYER_WIN_RATE
+                + nb2msg(int(fields["win_rate"]))
+                + mp.PERCENT
+            )
+        if fields.get("best_score"):
+            msgs.append(mp.PLAYER_BEST_SCORE + nb2msg(int(fields["best_score"])))
+        if fields.get("average_score"):
+            msgs.append(
+                mp.PLAYER_AVERAGE_SCORE + nb2msg(int(fields["average_score"]))
+            )
+        msgs.append(mp.PLAYER_PROFILE_SOURCE)
+    else:
+        msgs.append(mp.PLAYER_NO_HISTORY)
+    if fields.get("compatible") == "0":
+        msgs.append(mp.PLAYER_NOT_COMPATIBLE)
+    if fields.get("idle") == "1":
+        msgs.append(mp.PLAYER_IDLE)
+    if fields.get("invisible") == "1":
+        msgs.append(mp.PLAYER_INVISIBLE)
+    return msgs
+
+
+# Section headings inside FriendsMenu.  They must be looked up lazily
+# because mp is imported at module level but may be reloaded per locale.
+def _friend_section_titles():
+    return {
+        "requests": mp.FRIEND_REQUESTS,
+        "friends": mp.SOCIAL_FRIENDS,
+        "blocked": mp.SOCIAL_BLOCKED,
+    }
+
+
+class FriendsMenu(_ServerMenu):
+    """Friends, blocked players, and requests left by an older server.
+
+    Adding a friend is immediate (see ``player_social``), so the list is
+    the only place a friend is managed: details, remove, block.  A
+    "requests" section can still appear when the JSON file was written by
+    an older server; it is shown read only, since such a request can no
+    longer be accepted or refused.
+
+    Everything is re-read from the server when a "social" line arrives,
+    so a change made in another menu shows up without reopening the menu.
+    """
+
+    def __init__(self, server, auto=False, menu_type="submenu"):
+        super().__init__(server, auto, menu_type)
+
+    def ask_for_lists(self):
+        """Ask the server for a fresh copy of the three lists."""
+        self.server.write_line("social")
+
+    def _refresh_social_menu(self):
+        """A "social" line arrived: redraw, keeping the player's place."""
+        self.update_menu(self.make_menu())
+
+    def _open(self, login, entries, title):
+        entries = list(entries) + [(mp.CANCEL, None)]
+        Menu(title, entries, menu_type="submenu").run()
+
+    def _request_actions(self, login):
+        """A request saved by an older server: shown, not answerable."""
+        self._open(
+            login,
+            [],
+            mp.FRIEND_REQUEST_RECEIVED + [login],
+        )
+
+    def _friend_actions(self, login):
+        self._open(
+            login,
+            [
+                (mp.PLAYER_ACTION_DETAILS, (self.server.write_line, f"player_info {login}")),
+                (mp.SOCIAL_REMOVE_FRIEND, (self.server.write_line, f"friend {login}")),
+                (mp.SOCIAL_BLOCK, (self.server.write_line, f"block {login}")),
+            ],
+            [login] + mp.PERIOD + mp.SOCIAL_FRIENDS,
+        )
+
+    def _blocked_actions(self, login):
+        self._open(
+            login,
+            [(mp.SOCIAL_UNBLOCK, (self.server.write_line, f"block {login}"))],
+            [login] + mp.PERIOD + mp.SOCIAL_BLOCKED,
+        )
+
+    def make_menu(self):
+        """Pending requests first, then friends, then blocked.
+
+        Section headings are only shown when more than one section has
+        entries: with a single section they were just a dead entry before
+        the names ("friends" right under a menu already called "friend
+        list"), and the player had to arrow past them.
+        """
+        social = getattr(self, "social", None)
+        if not isinstance(social, dict):
+            social = {}
+        titles = _friend_section_titles()
+        sections = []
+        for section, action in (
+            ("requests", self._request_actions),
+            ("friends", self._friend_actions),
+            ("blocked", self._blocked_actions),
+        ):
+            names = [n for n in (social.get(section) or []) if n]
+            if names:
+                sections.append((titles[section], names, action))
+        entries = []
+        for title, names, action in sections:
+            if len(sections) > 1:
+                entries.append((title, None))
+            entries.extend(([name], (action, name)) for name in names)
+        if not entries:
+            entries.append((mp.SOCIAL_EMPTY, None))
+        entries.append((mp.PLAYER_ACTION_REFRESH, (self.server.write_line, "social")))
+        entries.append((mp.CANCEL, self._leave))
+        return Menu(mp.FRIEND_LIST, entries, menu_type="submenu")
+
+    def _leave(self):
+        """Cancel/Esc really leaves this menu.
+
+        A bare ``None`` action does nothing, and this menu runs in a loop
+        (it redraws itself whenever the server answers), so Esc -- which
+        confirms the last entry -- would have re-opened the menu forever.
+        """
+        self.end_loop = True
+        return CLOSE_MENU
+
+    def loop(self):
+        self.ask_for_lists()
+        # _ServerMenu.loop draws the (still empty) menu immediately; the
+        # "social" answer arrives on the next poll and
+        # _refresh_social_menu redraws it.  Poll once here so the menu
+        # opens with the real lists instead of a flicker of "empty".
+        self._process_available_server_lines()
+        super().loop()
+
+
+class OnlinePlayersMenu(_ServerMenu):
+    """The online players of this server, with details and private chat.
+
+    A plain ``Menu``: the up/down arrows move, Enter opens the actions of
+    the selected player, Esc goes back.  The list is refreshed by the
+    server ("players" line) or with the refresh entry.
+    """
+
+    online_players = ()
+
+    def __init__(self, server, auto=False, menu_type="main", invite_player=None):
+        super().__init__(server, auto, menu_type)
+        self.whisper_target = None
+        self.last_player_detail = {}
+        # Asked by the lobby menu to start the "choose a map and invite"
+        # flow; None when this list is opened from anywhere else.
+        self._invite_player = invite_player
+
+    def _player_voice(self, player):
+        msg = [player["login"]] + mp.PERIOD + player["status"]
+        if player.get("self"):
+            msg += mp.PERIOD + mp.PLAYER_IS_YOU
+        if player["room"]:
+            msg += mp.PERIOD + player["room"]
+        if player.get("idle"):
+            msg += mp.PERIOD + mp.PLAYER_IDLE
+        return msg
+
+    def _open_player_actions(self, player):
+        login = player["login"]
+        entries = []
+        if player.get("self"):
+            # Yourself: details only -- no private chat, friend, block or
+            # invite entry, since they all act on somebody else.
+            entries.append(
+                (mp.PLAYER_ACTION_DETAILS, lambda: self.server.write_line(f"player_info {login}"))
+            )
+            entries.append((mp.CANCEL, None))
+            Menu(mp.PLAYER_ACTIONS + [login], entries, menu_type="submenu").run()
+            return
+
+        def whisper():
+            msg = input_text(
+                mp.PRIVATE_MESSAGE + mp.ENTER_MESSAGE,
+                max_length=200,
+                char_filter=_is_valid_chat_char,
+            )
+            if not msg:
+                return
+            self.server.write_line(f"whisper {login} {escape_text(msg)}")
+
+        def details():
+            self.server.write_line(f"player_info {login}")
+
+        def invite():
+            # One flow: choose the map, create the room, and the server
+            # invites the player as soon as the room exists.  This list is
+            # then closed, so the map menu is not buried under it.
+            if self._invite_player:
+                self.end_loop = True
+                self._invite_player(login)
+            else:
+                self.server.write_line(f"invite {login}")
+
+        def spectate():
+            self.server.write_line(f"list_rooms")
+
+        entries.append((mp.PLAYER_ACTION_DETAILS, details))
+        entries.append((mp.PLAYER_ACTION_WHISPER, whisper))
+        if player["status"] == mp.PLAYER_STATUS_WAITING:
+            entries.append((mp.PLAYER_ACTION_INVITE, invite))
+        if player["status"] in (mp.PLAYER_STATUS_PLAYING, mp.PLAYER_STATUS_SPECTATING):
+            entries.append((mp.PLAYER_ACTION_SPECTATE, spectate))
+        # The friend entry follows the relation, so it never says "add" for
+        # somebody who is already a friend.  relation is "+"-joined tokens
+        # (a friend can also be blocked), so test membership, not equality.
+        relation = set(filter(None, player.get("relation", "").split("+")))
+        if "friend" in relation:
+            entries.append(
+                (mp.SOCIAL_REMOVE_FRIEND, lambda: self.server.write_line(f"friend {login}"))
+            )
+        else:
+            entries.append(
+                (mp.SOCIAL_ADD_FRIEND, lambda: self.server.write_line(f"friend {login}"))
+            )
+        if "blocked" in relation:
+            entries.append(
+                (mp.SOCIAL_UNBLOCK, lambda: self.server.write_line(f"block {login}"))
+            )
+        else:
+            entries.append(
+                (mp.SOCIAL_BLOCK, lambda: self.server.write_line(f"block {login}"))
+            )
+        entries.append((mp.CANCEL, None))
+        Menu(mp.PLAYER_ACTIONS + [login], entries, menu_type="submenu").run()
+
+    def make_menu(self):
+        menu = Menu(mp.ONLINE_PLAYERS, menu_type="submenu")
+        for player in self.online_players:
+            menu.append(
+                self._player_voice(player),
+                (lambda p=player: self._open_player_actions(p)),
+            )
+        if not self.online_players:
+            menu.append(mp.NO_PLAYER_ONLINE, None)
+        menu.append(mp.PLAYER_ACTION_REFRESH, (self.server.write_line, "players"))
+        menu.append(mp.TOGGLE_INVISIBLE, (self.server.write_line, "invisible"))
+        menu.append(mp.WHISPER_REPLY, self._reply_to_last_whisper)
+        menu.append(mp.CANCEL, self._close)
+        return menu
+
+    def _reply_to_last_whisper(self):
+        login = getattr(self, "last_whisper_from", None)
+        if not login:
+            voice.info(mp.WHISPER_NOBODY_TO_REPLY)
+            return
+        from . import chat_log
+        from .clientmenu import chat_panel
+
+        def send(text):
+            self.server.write_line(f"whisper {login} {escape_text(text)}")
+            # The server confirms a whisper to its sender with a separate
+            # "whisper_sent" line, so record our own line under its own
+            # kind instead of showing the same text twice.
+            chat_log.add(text, "whisper_me", login)
+
+        chat_panel(
+            send=send,
+            title=mp.CHAT_PRIVATE + [login],
+            window_title=chat_log.msg_text(mp.CHAT_PRIVATE) + ": " + login,
+            kinds=("whisper", "whisper_me"),
+        )
+
+    def _close(self):
+        self.end_loop = True
+        return None
+
+    def srv_players(self, args):
+        # Refresh this list in place.  Never open another list from here:
+        # this menu keeps its own loop running, so a nested list meant Esc
+        # closed one menu and landed in the next, which felt like a menu
+        # that could not be left.
+        self._read_players_line(args)
+        self.update_menu(self.make_menu())
+
+    def srv_no_players(self, unused_args):
+        self.online_players = []
+        voice.info(mp.NO_PLAYER_ONLINE)
+        self.update_menu(self.make_menu())
+
+    def srv_update_menu(self, unused_args):
+        # The server's lobby refresh must not replace the player list.
+        pass
 

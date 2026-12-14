@@ -1595,3 +1595,140 @@
 7808	Nyduskanal
 7809	Brennendes Gebäude
 7810	geschlachtet
+7811	Sprecher
+7812	Spielstimme (TTS)
+7813	Bildschirmvorleser
+7814	wer spricht: die Spielstimme nutzt immer die eingebauten Stimmbibliotheken, auch wenn ein Bildschirmvorleser läuft; Bildschirmvorleser übergibt die Sprache an den Vorleser; automatisch lässt den Vorleser übernehmen, wenn einer erkannt wird.
+7815	automatisch
+
+; online players, social lists and newer ids (added to match ui/tts.txt)
+4460	Sequenz Nahkampfangriff
+4461	Sequenz Fernkampfangriff
+4462	Schüsse
+4463	Intervall
+4464	Primärtreffer
+4465	Sekundärtreffer
+4466	laufender Schaden
+4467	Treffer
+4940	Projektilgeschwindigkeit
+4941	Geschwindigkeit Nahkampfprojektil
+4942	Geschwindigkeit Fernkampfprojektil
+5744	Ressource bei Tötung
+5745	Ressourcenbonus bei Tötung gegen
+5746	Sammel-Nebenprodukt
+5800	Durchdringen Nahkampf-Linie
+5801	Durchdringen Fernkampf-Linie
+5802	Breite Nahkampf-Durchdringen
+5803	Breite Fernkampf-Durchdringen
+5804	Obergrenze zusätzlicher Nahkampf-Treffer
+5805	Obergrenze zusätzlicher Fernkampf-Treffer
+5806	zusätzlicher Nahkampfschaden
+5807	zusätzlicher Fernkampfschaden
+5808	Abpraller Nahkampf
+5809	Abpraller Fernkampf
+5810	Abprallreichweite Nahkampf
+5811	Abprallreichweite Fernkampf
+5812	Abprall-Abklingen Nahkampf
+5813	Abprall-Abklingen Fernkampf
+5814	erzeugt Einheit
+5815	Erzeugungsintervall
+5816	lokale Erzeugungsobergrenze
+5817	Spieler-Erzeugungsobergrenze
+5818	Erzeugung bei Fertigstellung
+5819	beanspruchbar
+5820	kann gehütet werden
+5821	speichert Ressourcen
+5900	Spieler online
+5901	Wähle mit Pfeiltasten einen Spieler, Eingabetaste für Details, G für mehr Informationen
+5902	Zurzeit ist kein anderer Spieler online
+5903	wartet in der Lobby
+5904	in einem Raum
+5905	in einem Spiel
+5906	schaut zu
+5907	Spielerdetails
+5908	Aktionen
+5909	Freunde, Anfragen und Blockierte
+5910	verbunden seit
+5911	Raum
+5912	Spiel läuft seit
+5913	Spiele
+5914	Siege
+5915	Niederlagen
+5916	Unentschieden
+5917	Siegesquote
+5918	Rang
+5919	Medaillen
+5920	Ehren
+5921	beste Punktezahl
+5922	durchschnittliche Punktezahl
+5923	Profilquelle: Aufzeichnungen dieses Servers; Rang und Ehren meldet der Spieler-Client
+5924	nur Name, nicht verifiziert
+5925	per Freundcode verifiziert
+5926	über Freundesliste verifiziert
+5927	Dieser Spieler verwendet eine inkompatible Version
+5928	Das bist du
+5929	Noch keine Spielergebnisse auf diesem Server
+5930	beschäftigt, bitte nicht stören
+5931	möglicherweise abwesend
+5932	Private Nachricht
+5933	Private Nachricht an
+5934	Private Nachricht von
+5935	gesendet
+5936	Dieser Spieler ist nicht online
+5937	Der andere Spieler nimmt deine Nachrichten nicht an
+5938	Du hast diesen Spieler blockiert
+5939	Zu schnell, bitte warte
+5940	Dieser Server unterstützt diese Funktion nicht
+5941	Antworten
+5942	Niemand, dem du antworten kannst
+5943	Freund hinzufügen
+5944	Freund entfernen
+5945	blockieren
+5946	Blockierung aufheben
+5947	Freundcode
+5948	Der Freundcode erkennt dieselbe Installation wieder, kein Passwort
+5949	Freunde
+5950	blockiert
+5951	Die Liste ist leer
+5952	hinzugefügt
+5953	entfernt
+5954	Einladen
+5955	Zuschauen
+5956	Privater Chat
+5957	unsichtbar, andere Spieler können dich nicht sehen
+5958	Liste aktualisieren
+5959	unsichtbar, andere Spieler können dich nicht sehen
+5960	Unsichtbarkeit umschalten
+5961	Freundschaftsanfrage von
+5962	Freundschaftsanfrage gesendet an
+5963	Freundschaftsanfrage angenommen
+5964	Freundschaftsanfrage abgelehnt
+5965	Freundschaftsanfrage abgebrochen
+5966	Der andere Spieler hat deine Anfrage abgelehnt
+5967	Eine Freundschaftsanfrage ist bereits ausstehend
+5968	Annehmen
+5969	Ablehnen
+5970	Ausstehende Freundschaftsanfragen
+5971	Freundesliste aktualisiert
+5972	Blockierung aufgehoben
+5995	Der aktuelle Metaserver hat keinen Kontodienst
+5996	Erstelle oder betrete zuerst einen Raum
+5997	Dieser Spieler spielt bereits oder ist in einem Raum
+5998	Einladung gesendet an
+5999	Ranglistenspiel: Sieg gezählt
+6000	Sieg nicht gezählt: Ergebnis war umstritten oder ein Spieler ging zu früh
+6001	Ranglistenspiel: Niederlage verzeichnet
+6002	Ranglistenspiel: Unentschieden verzeichnet
+6011	Chateingabe
+6012	Chatnachrichten
+6013	Tab wechselt zwischen Eingabefeld und Nachrichtenliste, Escape schließt
+6014	noch keine Chatnachrichten
+6015	Nachricht gesendet
+6016	ältere Nachrichten
+6019	Bündniskanal
+6020	Bündniskanal: gesendet
+6021	kein Verbündeter: der Bündniskanal ist der öffentliche Chat
+6022	Kanal
+6023	Strg+Tab wechselt zwischen öffentlichem und Bündniskanal
+6024	(Bündnis)
+5706	Bündnis-Chat öffnen

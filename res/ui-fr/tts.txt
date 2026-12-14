@@ -1594,3 +1594,140 @@
 7808	canal nydus
 7809	bâtiment en feu
 7810	abattus
+7811	voix
+7812	voix du jeu (TTS)
+7813	lecteur d'écran
+7814	qui parle : la voix du jeu utilise toujours les bibliothèques de voix intégrées, même lorsqu'un lecteur d'écran fonctionne ; lecteur d'écran confie la parole au lecteur ; automatique laisse le lecteur prendre le relais lorsqu'un est détecté.
+7815	automatique
+
+; online players, social lists and newer ids (added to match ui/tts.txt)
+4460	séquence d'attaque au corps à corps
+4461	séquence d'attaque à distance
+4462	tirs
+4463	intervalle
+4464	impact principal
+4465	impact secondaire
+4466	dégâts en cours
+4467	impact
+4940	vitesse du projectile
+4941	vitesse du projectile au corps à corps
+4942	vitesse du projectile à distance
+5744	ressource à la mise à mort
+5745	bonus de ressource à la mise à mort contre
+5746	sous-produit de récolte
+5800	perforation de ligne au corps à corps
+5801	perforation de ligne à distance
+5802	largeur de perforation au corps à corps
+5803	largeur de perforation à distance
+5804	plafond des impacts supplémentaires au corps à corps
+5805	plafond des impacts supplémentaires à distance
+5806	dégâts supplémentaires au corps à corps
+5807	dégâts supplémentaires à distance
+5808	rebonds au corps à corps
+5809	rebonds à distance
+5810	portée de rebond au corps à corps
+5811	portée de rebond à distance
+5812	atténuation du rebond au corps à corps
+5813	atténuation du rebond à distance
+5814	fait apparaître une unité
+5815	intervalle d'apparition
+5816	plafond local d'apparition
+5817	plafond d'apparition du joueur
+5818	apparition à l'achèvement
+5819	appropriable
+5820	peut être gardé
+5821	stocke des ressources
+5900	joueurs en ligne
+5901	Choisis un joueur avec les flèches, Entrée pour les détails, G pour plus d'informations
+5902	Aucun autre joueur n'est en ligne pour le moment
+5903	en attente dans le salon
+5904	dans une salle
+5905	en partie
+5906	en observation
+5907	détails du joueur
+5908	actions du joueur
+5909	amis, demandes et bloqués
+5910	connecté depuis
+5911	salle
+5912	partie en cours depuis
+5913	parties
+5914	victoires
+5915	défaites
+5916	nuls
+5917	taux de victoire
+5918	grade
+5919	médailles
+5920	honneurs
+5921	meilleur score
+5922	score moyen
+5923	source du profil : les enregistrements de ce serveur ; le grade et les honneurs sont déclarés par le client du joueur
+5924	nom seul, non vérifié
+5925	vérifié par code d'ami
+5926	vérifié via la liste d'amis
+5927	Ce joueur utilise une version incompatible
+5928	C'est toi
+5929	Pas encore d'historique de parties sur ce serveur
+5930	occupé, ne pas déranger
+5931	peut-être absent
+5932	message privé
+5933	message privé à
+5934	message privé de
+5935	envoyé
+5936	Ce joueur n'est pas en ligne
+5937	L'autre joueur n'accepte pas vos messages
+5938	Vous avez bloqué ce joueur
+5939	Trop rapide, patientez
+5940	Ce serveur ne prend pas en charge cette fonctionnalité
+5941	répondre
+5942	Personne à qui répondre
+5943	ajouter un ami
+5944	retirer un ami
+5945	bloquer
+5946	débloquer
+5947	code d'ami
+5948	le code d'ami reconnaît la même installation, ce n'est pas un mot de passe
+5949	amis
+5950	bloqué
+5951	la liste est vide
+5952	ajouté
+5953	retiré
+5954	inviter
+5955	observer
+5956	discussion privée
+5957	détails
+5958	actualiser la liste
+5959	invisible, les autres joueurs ne te voient pas
+5960	basculer l'invisibilité
+5961	demande d'ami de
+5962	demande d'ami envoyée à
+5963	demande d'ami acceptée
+5964	demande d'ami refusée
+5965	demande d'ami annulée
+5966	L'autre joueur a refusé ta demande d'ami
+5967	Une demande d'ami est déjà en attente
+5968	accepter
+5969	refuser
+5970	demandes d'ami en attente
+5971	liste d'amis mise à jour
+5972	débloqué
+5995	le métaserveur actuel n'a pas de service de comptes
+5996	Crée ou rejoins d'abord une salle
+5997	Ce joueur joue déjà ou est dans une salle
+5998	invitation envoyée à
+5999	match classé : victoire comptée
+6000	victoire non comptée : résultat contesté ou un joueur est parti trop tôt
+6001	match classé : défaite enregistrée
+6002	match classé : nul enregistré
+6011	saisie du chat
+6012	messages du chat
+6013	Tab bascule entre le champ de saisie et la liste des messages, Échap ferme
+6014	aucun message du chat pour l'instant
+6015	message envoyé
+6016	messages plus anciens
+6019	canal d'alliance
+6020	canal d'alliance : envoyé
+6021	aucun allié : le canal d'alliance est le chat public
+6022	canal
+6023	Ctrl+Tab bascule entre le chat public et le canal d'alliance
+6024	(alliance)
+5706	ouvrir le chat d'alliance

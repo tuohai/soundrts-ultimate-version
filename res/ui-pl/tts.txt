@@ -1594,3 +1594,140 @@
 7808	kanał nydus
 7809	płonący budynek
 7810	zabite
+7811	mówca
+7812	głos gry (TTS)
+7813	czytnik ekranu
+7814	kto mówi: głos gry zawsze używa wbudowanych bibliotek głosu, nawet gdy działa czytnik ekranu; czytnik ekranu przekazuje mowę czytnikowi; automatycznie pozwala czytnikowi przejąć mowę, gdy zostanie wykryty.
+7815	automatycznie
+
+; online players, social lists and newer ids (added to match ui/tts.txt)
+4460	sekwencja ataku wręcz
+4461	sekwencja ataku dystansowego
+4462	strzały
+4463	odstęp
+4464	trafienie główne
+4465	trafienie poboczne
+4466	trwające obrażenia
+4467	trafienie
+4940	prędkość pocisku
+4941	prędkość pocisku wręcz
+4942	prędkość pocisku dystansowego
+5744	zasób za zabójstwo
+5745	bonus zasobu za zabójstwo przeciw
+5746	produkt uboczny zbierania
+5800	przebicie linii wręcz
+5801	przebicie linii dystansowe
+5802	szerokość przebicia wręcz
+5803	szerokość przebicia dystansowego
+5804	limit dodatkowych trafień wręcz
+5805	limit dodatkowych trafień dystansowych
+5806	dodatkowe obrażenia wręcz
+5807	dodatkowe obrażenia dystansowe
+5808	odbicia wręcz
+5809	odbicia dystansowe
+5810	zasięg odbicia wręcz
+5811	zasięg odbicia dystansowego
+5812	zanik odbicia wręcz
+5813	zanik odbicia dystansowego
+5814	tworzy jednostkę
+5815	odstęp tworzenia
+5816	lokalny limit tworzenia
+5817	limit tworzenia gracza
+5818	tworzenie po ukończeniu
+5819	możliwy do przejęcia
+5820	może być pilnowany
+5821	przechowuje zasoby
+5900	gracze online
+5901	Wybierz gracza strzałkami, Enter — szczegóły, G — więcej informacji
+5902	Żaden inny gracz nie jest teraz online
+5903	czeka w lobby
+5904	w pokoju
+5905	w grze
+5906	jako widz
+5907	szczegóły gracza
+5908	akcje
+5909	przyjaciele, prośby i zablokowani
+5910	połączony od
+5911	pokój
+5912	mecz trwa od
+5913	mecze
+5914	wygrane
+5915	przegrane
+5916	remisy
+5917	procent wygranych
+5918	stopień
+5919	medale
+5920	honory
+5921	najlepszy wynik
+5922	średni wynik
+5923	źródło profilu: zapisy tego serwera; stopień i honory zgłasza klient gracza
+5924	tylko nazwa, niezweryfikowane
+5925	zweryfikowano kodem znajomego
+5926	zweryfikowano przez listę znajomych
+5927	Ten gracz używa niekompatybilnej wersji
+5928	To ty
+5929	Brak historii meczów na tym serwerze
+5930	zajęty, nie przeszkadzać
+5931	może być nieaktywny
+5932	wiadomość prywatna
+5933	wiadomość prywatna do
+5934	wiadomość prywatna od
+5935	wysłano
+5936	Ten gracz nie jest online
+5937	Drugi gracz nie przyjmuje twoich wiadomości
+5938	Zablokowałeś tego gracza
+5939	Za szybko, poczekaj
+5940	Ten serwer nie obsługuje tej funkcji
+5941	odpowiedz
+5942	Nie ma komu odpowiedzieć
+5943	dodaj znajomego
+5944	usuń znajomego
+5945	blokuj
+5946	odblokuj
+5947	kod znajomego
+5948	kod znajomego rozpoznaje tę samą instalację, to nie hasło
+5949	znajomi
+5950	zablokowany
+5951	lista jest pusta
+5952	dodano
+5953	usunięto
+5954	zaproś
+5955	obejrzyj
+5956	czat prywatny
+5957	szczegóły
+5958	odśwież listę
+5959	niewidoczny, inni gracze cię nie widzą
+5960	przełącz niewidoczność
+5961	prośba o znajomość od
+5962	prośba o znajomość wysłana do
+5963	prośba o znajomość zaakceptowana
+5964	prośba o znajomość odrzucona
+5965	prośba o znajomość anulowana
+5966	Drugi gracz odrzucił twoją prośbę o znajomość
+5967	Prośba o znajomość już oczekuje
+5968	zaakceptuj
+5969	odrzuć
+5970	oczekujące prośby o znajomość
+5971	lista znajomych zaktualizowana
+5972	odblokowano
+5995	bieżący metaserver nie ma usługi kont
+5996	Najpierw utwórz lub dołącz do pokoju
+5997	Ten gracz już gra lub jest w pokoju
+5998	zaproszenie wysłane do
+5999	mecz rankingowy: zwycięstwo zaliczone
+6000	zwycięstwo niezaliczone: wynik sporny lub gracz wyszedł wcześnie
+6001	mecz rankingowy: porażka zapisana
+6002	mecz rankingowy: remis zapisany
+6011	wprowadzanie czatu
+6012	wiadomości czatu
+6013	Tab przełącza między polem wprowadzania a listą wiadomości, Escape zamyka
+6014	brak wiadomości czatu
+6015	wiadomość wysłana
+6016	starsze wiadomości
+6019	kanał sojuszu
+6020	kanał sojuszu: wysłano
+6021	brak sojusznika: kanał sojuszu to czat publiczny
+6022	kanał
+6023	Ctrl+Tab przełącza między czatem publicznym a kanałem sojuszu
+6024	(sojusz)
+5706	otwórz czat sojuszu

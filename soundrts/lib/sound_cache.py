@@ -9,7 +9,7 @@ from typing import Dict, Optional, Union
 import pygame
 
 from soundrts import parameters
-from soundrts.lib.log import debug, warning
+from soundrts.lib.log import warning
 from soundrts.lib.msgs import NB_ENCODE_SHIFT
 
 TXT_FILE = "ui/tts"
@@ -126,7 +126,7 @@ class Layer:
     def _load_sound(self, key, file_ref):
         # if a text exists with the same name, the sound won't be loaded
         if key in self.txt:
-            debug("didn't load %s.ogg (text exists)", key)
+            pass  # expected: TTS text replaces this sound
         elif key not in self.sounds:
             self.sounds[key] = file_ref
 

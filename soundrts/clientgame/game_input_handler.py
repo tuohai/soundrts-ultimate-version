@@ -81,7 +81,28 @@ def _process_events(interface):
     # Warning: only sound/voice/keyboard events here, no server event.
     # Because a bad loop might occur when called from a function
     # waiting for a combat sound to end.
-    for e in _collapse_keydown_repeats(pygame.event.get()):
+    # The pygame chat panel (F7 without the native window) is modeless:
+    # it is a stepwise object driven from here, so the game keeps running
+    # instead of blocking in its loop.  Its events are not collapsed:
+    # a held key repeats in the chat box as it repeats in any text box.
+    from ..clientmenu import pygame_chat_is_open, step_active_pygame_chat
+    from pygame.locals import TEXTINPUT
+
+    chat_open = pygame_chat_is_open()
+    seen_keys = set()
+    for e in pygame.event.get():
+        # Like the native chat window, only the keyboard goes to the
+        # chat: the game keeps handling its own timers and the mouse.
+        if chat_open and e.type in (KEYDOWN, TEXTINPUT, QUIT):
+            step_active_pygame_chat(e)
+            chat_open = pygame_chat_is_open()
+            continue
+        if e.type == KEYDOWN:
+            # One key press must move one square: drop the repeats that
+            # pygame queued while the previous one was handled.
+            if e.key in seen_keys:
+                continue
+            seen_keys.add(e.key)
         if e.type == USEREVENT:
             voice.update()
         elif e.type == USEREVENT + 1:
@@ -645,6 +666,14 @@ def _loop(interface):
                 interface._ask_for_update()
             from .game_display import _animate_objects
             _animate_objects(interface)
+            # The chat window (F7) is a second, modeless window: keep it
+            # alive without stopping the game.
+            try:
+                from .. import native_input
+
+                native_input.pump_active()
+            except Exception:
+                pass
             _process_events(interface)
             # 帝国式边缘滚屏：每帧根据鼠标贴边平移镜头
             if (

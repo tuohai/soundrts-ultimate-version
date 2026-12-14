@@ -9,7 +9,9 @@ from typing import Optional
 
 from .lib import chronometer as chrono
 from .lib.log import exception, info, warning
+from .lib.msgs import encode_msg
 from .metaserver import METASERVER_URL
+from .player_text import unescape_text
 from .version import IS_DEV_VERSION, VERSION
 from .worldplayerbase import Player
 from .worldplayercomputer import Computer
@@ -540,6 +542,22 @@ class Coordinator(_Client):  # client coordinator for multiplayer games
             elif args[0] in ("spectator_joined", "spectator_left"):
                 if len(args) >= 2:
                     self.push(args[0], args[1])
+            elif args[0] == "whisper_from":
+                # Private chat is not a game order: show it, never replay it.
+                login = unescape_text(args[1]) if len(args) > 1 else ""
+                text = unescape_text(" ".join(args[2:]))
+                from . import msgparts as mp
+                from .lib.msgs import literal_text_msg
+
+                self.push(
+                    "msg",
+                    encode_msg(
+                        mp.WHISPER_FROM + [login] + mp.PERIOD + literal_text_msg(text)
+                    ),
+                )
+                from . import chat_log
+
+                chat_log.add(text, "whisper", login)
             elif args[0] == "synchronization_error":
                 if IS_DEV_VERSION:
                     # 在开发版本中，保存更详细的调试信息

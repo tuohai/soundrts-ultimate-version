@@ -1594,3 +1594,140 @@
 7808	canale nydus
 7809	edificio in fiamme
 7810	sacrificati
+7811	voce
+7812	voce del gioco (TTS)
+7813	lettore di schermo
+7814	chi parla: la voce del gioco usa sempre le librerie vocali integrate, anche mentre è in esecuzione un lettore di schermo; lettore di schermo affida la parola al lettore; automatico lascia che il lettore subentri quando ne viene rilevato uno.
+7815	automatico
+
+; online players, social lists and newer ids (added to match ui/tts.txt)
+4460	sequenza attacco corpo a corpo
+4461	sequenza attacco a distanza
+4462	colpi
+4463	intervallo
+4464	colpo principale
+4465	colpo secondario
+4466	danno continuo
+4467	colpo
+4940	velocità del proiettile
+4941	velocità proiettile corpo a corpo
+4942	velocità proiettile a distanza
+5744	risorsa all'uccisione
+5745	bonus risorsa all'uccisione contro
+5746	sottoprodotto della raccolta
+5800	perforazione linea corpo a corpo
+5801	perforazione linea a distanza
+5802	larghezza perforazione corpo a corpo
+5803	larghezza perforazione a distanza
+5804	limite colpi extra corpo a corpo
+5805	limite colpi extra a distanza
+5806	danno extra corpo a corpo
+5807	danno extra a distanza
+5808	rimbalzi corpo a corpo
+5809	rimbalzi a distanza
+5810	portata rimbalzo corpo a corpo
+5811	portata rimbalzo a distanza
+5812	decadimento rimbalzo corpo a corpo
+5813	decadimento rimbalzo a distanza
+5814	genera unità
+5815	intervallo di generazione
+5816	limite locale di generazione
+5817	limite di generazione del giocatore
+5818	generazione al completamento
+5819	rivendicabile
+5820	può essere pascolato
+5821	immagazzina risorse
+5900	giocatori online
+5901	Scegli un giocatore con le frecce, Invio per i dettagli, G per altre informazioni
+5902	Nessun altro giocatore è online al momento
+5903	in attesa nella lobby
+5904	in una stanza
+5905	in partita
+5906	spettatore
+5907	dettagli del giocatore
+5908	azioni
+5909	amici, richieste e bloccati
+5910	connesso da
+5911	stanza
+5912	partita in corso da
+5913	partite
+5914	vittorie
+5915	sconfitte
+5916	pareggi
+5917	percentuale di vittorie
+5918	grado
+5919	medaglie
+5920	onori
+5921	miglior punteggio
+5922	punteggio medio
+5923	fonte del profilo: record di questo server; grado e onori sono dichiarati dal client del giocatore
+5924	solo nome, non verificato
+5925	verificato con codice amico
+5926	verificato tramite elenco amici
+5927	Questo giocatore usa una versione incompatibile
+5928	Sei tu
+5929	Nessuna cronologia partite su questo server
+5930	occupato, non disturbare
+5931	forse assente
+5932	messaggio privato
+5933	messaggio privato a
+5934	messaggio privato da
+5935	inviato
+5936	Questo giocatore non è online
+5937	L'altro giocatore non accetta i tuoi messaggi
+5938	Hai bloccato questo giocatore
+5939	Troppo veloce, attendi
+5940	Questo server non supporta questa funzione
+5941	rispondi
+5942	Nessuno a cui rispondere
+5943	aggiungi amico
+5944	rimuovi amico
+5945	blocca
+5946	sblocca
+5947	codice amico
+5948	il codice amico riconosce la stessa installazione, non è una password
+5949	amici
+5950	bloccato
+5951	l'elenco è vuoto
+5952	aggiunto
+5953	rimosso
+5954	invita
+5955	guarda
+5956	chat privata
+5957	dettagli
+5958	aggiorna elenco
+5959	invisibile, gli altri giocatori non ti vedono
+5960	attiva/disattiva invisibilità
+5961	richiesta di amicizia da
+5962	richiesta di amicizia inviata a
+5963	richiesta di amicizia accettata
+5964	richiesta di amicizia rifiutata
+5965	richiesta di amicizia annullata
+5966	L'altro giocatore ha rifiutato la tua richiesta di amicizia
+5967	Una richiesta di amicizia è già in sospeso
+5968	accetta
+5969	rifiuta
+5970	richieste di amicizia in sospeso
+5971	elenco amici aggiornato
+5972	sbloccato
+5995	il metaserver attuale non ha un servizio account
+5996	Prima crea o entra in una stanza
+5997	Questo giocatore sta già giocando o è in una stanza
+5998	invito inviato a
+5999	partita classificata: vittoria conteggiata
+6000	vittoria non conteggiata: risultato contestato o un giocatore è uscito presto
+6001	partita classificata: sconfitta registrata
+6002	partita classificata: pareggio registrato
+6011	input chat
+6012	messaggi chat
+6013	Tab passa dal campo di input alla lista dei messaggi, Esc chiude
+6014	nessun messaggio chat per ora
+6015	messaggio inviato
+6016	messaggi precedenti
+6019	canale alleanza
+6020	canale alleanza: inviato
+6021	nessun alleato: il canale alleanza è la chat pubblica
+6022	canale
+6023	Ctrl+Tab passa dalla chat pubblica al canale alleanza
+6024	(alleanza)
+5706	apri chat alleanza

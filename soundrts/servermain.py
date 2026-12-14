@@ -128,6 +128,13 @@ class Server(asyncore.dispatcher):
         self.login = config.login
         self.clients = []
         self.games = []
+        # Per-server player records (matches, wins, best score) and the
+        # friends / blocked lists. Both live in the user folder.
+        from .player_records import PlayerRecords
+        from .player_social import SocialLists
+
+        self.player_records = PlayerRecords()
+        self.social_lists = SocialLists()
         if "admin_only" in parameters:
             self.nb_games_max = 1
             self.nb_clients_max = 20

@@ -1595,3 +1595,140 @@
 7808	đường hầm nydus
 7809	công trình đang cháy
 7810	bị thịt
+7811	người nói
+7812	giọng nói trò chơi (TTS)
+7813	trình đọc màn hình
+7814	ai nói: giọng nói trò chơi luôn dùng thư viện giọng nói tích hợp, kể cả khi trình đọc màn hình đang chạy; trình đọc màn hình giao lời nói cho trình đọc; tự động để trình đọc tiếp quản khi phát hiện có.
+7815	tự động
+
+; online players, social lists and newer ids (added to match ui/tts.txt)
+4460	chuỗi tấn công cận chiến
+4461	chuỗi tấn công tầm xa
+4462	phát bắn
+4463	khoảng thời gian
+4464	đòn trúng chính
+4465	đòn trúng phụ
+4466	sát thương đang chịu
+4467	trúng đòn
+4940	tốc độ đạn
+4941	tốc độ đạn cận chiến
+4942	tốc độ đạn tầm xa
+5744	tài nguyên khi hạ gục
+5745	thưởng tài nguyên khi hạ gục đối với
+5746	sản phẩm phụ khi thu thập
+5800	xuyên tuyến cận chiến
+5801	xuyên tuyến tầm xa
+5802	độ rộng xuyên cận chiến
+5803	độ rộng xuyên tầm xa
+5804	giới hạn đòn đánh thêm cận chiến
+5805	giới hạn đòn đánh thêm tầm xa
+5806	sát thương thêm cận chiến
+5807	sát thương thêm tầm xa
+5808	cú nảy cận chiến
+5809	cú nảy tầm xa
+5810	tầm nảy cận chiến
+5811	tầm nảy tầm xa
+5812	suy giảm nảy cận chiến
+5813	suy giảm nảy tầm xa
+5814	tạo đơn vị
+5815	khoảng thời gian tạo
+5816	giới hạn tạo tại chỗ
+5817	giới hạn tạo của người chơi
+5818	tạo khi hoàn thành
+5819	có thể chiếm
+5820	có thể chăn
+5821	chứa tài nguyên
+5900	người chơi trực tuyến
+5901	Chọn người chơi bằng phím mũi tên, Enter để xem chi tiết, G để biết thêm
+5902	Hiện không có người chơi nào khác trực tuyến
+5903	đang chờ ở sảnh
+5904	trong phòng
+5905	trong trận đấu
+5906	đang xem
+5907	chi tiết người chơi
+5908	hành động
+5909	bạn bè, lời mời và đã chặn
+5910	đã kết nối
+5911	phòng
+5912	trận đấu đang diễn ra
+5913	trận đấu
+5914	thắng
+5915	thua
+5916	hòa
+5917	tỉ lệ thắng
+5918	cấp bậc
+5919	huy chương
+5920	danh hiệu
+5921	điểm cao nhất
+5922	điểm trung bình
+5923	nguồn hồ sơ: hồ sơ của máy chủ này; cấp bậc và danh hiệu do máy khách của người chơi báo cáo
+5924	chỉ có tên, chưa xác minh
+5925	đã xác minh bằng mã bạn bè
+5926	đã xác minh qua danh sách bạn bè
+5927	Người chơi này dùng phiên bản không tương thích
+5928	Đây là bạn
+5929	Chưa có lịch sử trận đấu trên máy chủ này
+5930	bận, không làm phiền
+5931	có thể đang vắng
+5932	tin nhắn riêng
+5933	tin nhắn riêng đến
+5934	tin nhắn riêng từ
+5935	đã gửi
+5936	Người chơi này không trực tuyến
+5937	Người chơi kia không nhận tin nhắn của bạn
+5938	Bạn đã chặn người chơi này
+5939	Quá nhanh, hãy chờ
+5940	Máy chủ này không hỗ trợ tính năng này
+5941	trả lời
+5942	Không có ai để trả lời
+5943	thêm bạn
+5944	xóa bạn
+5945	chặn
+5946	bỏ chặn
+5947	mã bạn bè
+5948	mã bạn bè nhận ra cùng bản cài đặt, không phải mật khẩu
+5949	bạn bè
+5950	đã chặn
+5951	danh sách trống
+5952	đã thêm
+5953	đã xóa
+5954	mời
+5955	xem
+5956	trò chuyện riêng
+5957	chi tiết
+5958	làm mới danh sách
+5959	vô hình, người chơi khác không thấy bạn
+5960	bật tắt vô hình
+5961	lời mời kết bạn từ
+5962	đã gửi lời mời kết bạn đến
+5963	đã chấp nhận lời mời kết bạn
+5964	đã từ chối lời mời kết bạn
+5965	đã hủy lời mời kết bạn
+5966	Người chơi kia đã từ chối lời mời kết bạn của bạn
+5967	Đã có lời mời kết bạn đang chờ
+5968	chấp nhận
+5969	từ chối
+5970	lời mời kết bạn đang chờ
+5971	danh sách bạn bè đã cập nhật
+5972	đã bỏ chặn
+5995	máy chủ meta hiện tại không có dịch vụ tài khoản
+5996	Hãy tạo hoặc vào phòng trước
+5997	Người chơi này đang chơi hoặc đã ở trong phòng
+5998	đã gửi lời mời đến
+5999	trận xếp hạng: đã tính thắng
+6000	chiến thắng không được tính: kết quả tranh chấp hoặc người chơi rời sớm
+6001	trận xếp hạng: đã ghi nhận thua
+6002	trận xếp hạng: đã ghi nhận hòa
+6011	ô nhập chat
+6012	tin nhắn chat
+6013	Tab chuyển giữa ô nhập và danh sách tin nhắn, Esc đóng
+6014	chưa có tin nhắn chat
+6015	đã gửi tin nhắn
+6016	tin nhắn cũ hơn
+6019	kênh đồng minh
+6020	kênh đồng minh: đã gửi
+6021	không có đồng minh: kênh đồng minh chính là trò chuyện công khai
+6022	kênh
+6023	Ctrl+Tab chuyển giữa trò chuyện công khai và kênh đồng minh
+6024	(đồng minh)
+5706	mở trò chuyện đồng minh

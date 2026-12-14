@@ -10,6 +10,23 @@ def test_tts_exposes_using_screen_reader():
     assert "_SYSTEM_TTS_NAMES" in text
 
 
+def test_speaker_setting_overrides_detection(monkeypatch):
+    """Options → voice libraries → speaker: tts keeps the game voice even
+    with a reader running; screen_reader always hands over."""
+    import soundrts.config as config
+    import soundrts.lib.tts as tts
+
+    monkeypatch.setattr(tts, "_sr_cache", None)
+    monkeypatch.setattr(tts, "_sr_cache_at", 0.0)
+    monkeypatch.setattr(config, "speaker", "screen_reader")
+    assert tts.using_screen_reader() is True
+
+    monkeypatch.setattr(tts, "_sr_cache", None)
+    monkeypatch.setattr(tts, "_sr_cache_at", 0.0)
+    monkeypatch.setattr(config, "speaker", "tts")
+    assert tts.using_screen_reader() is False
+
+
 def test_game_tts_primary_delegates_to_ao2_when_sr(monkeypatch):
     import soundrts.lib.game_tts as game_tts
 

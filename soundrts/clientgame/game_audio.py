@@ -2,22 +2,161 @@ import time
 
 from .. import msgparts as mp
 from ..clientmedia import modify_sfx_volume, modify_volume, sounds, voice
-from ..clientmenu import _is_valid_chat_char, input_text
+from ..clientmenu import _is_valid_chat_char, chat_panel, input_text
 from ..lib import sound
 from ..lib.log import warning, exception, debug
 from ..lib.msgs import literal_text_msg, nb2msg
 
 
 # 基础音频和语音功能
-def cmd_say(interface):
-    """发送聊天消息"""
-    msg = input_text(msg=mp.ENTER_MESSAGE, max_length=200, char_filter=_is_valid_chat_char)
-    if not msg:
+def _has_allies(interface):
+    """True when another human shares my alliance (a team channel makes sense).
+
+    The server only sends the chat to human players, so an allied computer
+    does not count: the team channel would reach nobody but me.
+    """
+    player = getattr(interface, "player", None)
+    game = getattr(interface, "game", None)
+    humans = getattr(game, "humans", None) or ()
+    for p in getattr(player, "allied", None) or ():
+        if p is player:
+            continue
+        client = getattr(p, "client", None)
+        if client is not None and client in humans:
+            return True
+    return False
+
+
+def cmd_say(interface, *mode):
+    """发送聊天消息（F7：公聊 / 联盟两个频道，Ctrl+Tab 切换）。
+
+    ``SHIFT F7`` (``mode`` = ``("team",)``) opens the alliance channel
+    straight away; in a match with no ally it says so and opens the
+    public chat instead.
+    """
+    login = getattr(getattr(interface, "player", None), "client", None)
+    login = getattr(login, "login", "") or ""
+    team_available = _has_allies(interface)
+    channel = {"team": team_available and "team" in mode}
+
+    def current_send():
+        if channel["team"]:
+            return send_team
+        return send
+
+    def send(text):
+        interface.server.write_line("say " + text)
+        # Say it back like the old inline chat did, and keep it in the
+        # message list: the server only echoes a ``say`` to the other
+        # players, so this client would never see its own line.
+        voice.confirmation([login] + mp.SAYS + literal_text_msg(text))
+        from .. import chat_log
+
+        chat_log.add(text, "say", login)
+
+    def send_team(text):
+        if not team_available:
+            # No ally: the alliance channel would reach nobody, so it
+            # falls back to the public one (and says so).
+            voice.item(mp.CHAT_NO_TEAM)
+            send(text)
+            return
+        interface.server.write_line("team_say " + text)
+        voice.confirmation(
+            [login] + mp.TEAM_SAYS_MARKER + mp.SAYS + literal_text_msg(text)
+        )
+        from .. import chat_log
+
+        chat_log.add(text, "team_say", login)
+
+    def switch_channel():
+        """Ctrl+Tab: switch the channel; returns the new window caption."""
+        if not team_available:
+            voice.item(mp.CHAT_NO_TEAM)
+            return None
+        channel["team"] = not channel["team"]
+        voice.item(
+            mp.CHAT_CHANNEL
+            + (mp.CHAT_TEAM if channel["team"] else mp.CHAT_PUBLIC)
+        )
+        return _msg_text(title())
+
+    if "team" in mode and not team_available:
+        voice.item(mp.CHAT_NO_TEAM)
+
+    def title():
+        return mp.CHAT_TEAM if channel["team"] else mp.CHAT_PUBLIC
+
+    chat_panel(
+        send=lambda text: current_send()(text),
+        login=login,
+        title=title(),
+        window_title=_msg_text(title()),
+        on_switch=switch_channel,
+        modeless=True,
+    )
+
+
+def cmd_team_say(interface):
+    """SHIFT F7: open the chat directly on the alliance channel."""
+    return cmd_say(interface, "team")
+
+
+def _msg_text(parts):
+    """A msgparts list as plain text (the window caption)."""
+    from .. import chat_log
+
+    return chat_log.msg_text(parts)
+
+
+def cmd_whisper(interface):
+    """Send a private message to one online player (<login> <text>)."""
+    from ..player_text import escape_text
+
+    raw = input_text(
+        msg=mp.WHISPER_TO + mp.ENTER_MESSAGE,
+        max_length=200,
+        char_filter=_is_valid_chat_char,
+    )
+    if not raw:
+        return
+    login, _, text = raw.partition(" ")
+    text = text.strip()
+    if not login or not text:
+        voice.alert(mp.BEEP)
+        return
+    interface.server.write_line(f"whisper {login} {escape_text(text)}")
+
+
+def cmd_reply(interface):
+    """Reply to the last private message received in this match.
+
+    Opens the private chat window (input box + the private conversation),
+    like F7 does for the public chat.
+    """
+    from .. import chat_log
+    from ..player_text import escape_text
+
+    login = getattr(interface, "last_whisper_from", None)
+    if not login:
+        voice.item(mp.WHISPER_NOBODY_TO_REPLY)
         return
 
-    # 确保消息作为文本发送而不是声音播放命令
-    voice.confirmation([interface.player.client.login] + mp.SAYS + literal_text_msg(msg))
-    interface.server.write_line("say " + msg)
+    def send(text):
+        interface.server.write_line(f"whisper {login} {escape_text(text)}")
+        # The server only confirms a whisper to its sender, so keep our
+        # own line in the private list (the echo would be a separate
+        # "whisper_sent" entry showing the same text twice).
+        chat_log.add(text, "whisper_me", login)
+        voice.confirmation([login] + mp.WHISPER_SENT + literal_text_msg(text))
+
+    chat_panel(
+        send=send,
+        title=mp.CHAT_PRIVATE + [login],
+        window_title=_msg_text(mp.CHAT_PRIVATE) + ": " + login,
+        kinds=("whisper", "whisper_me"),
+        modeless=True,
+    )
 
 
 def cmd_flare(interface):
@@ -50,6 +189,25 @@ def cmd_say_players(interface):
             continue
         msg += name_with_faction_msgs(p)
     voice.item(msg)
+
+
+def cmd_social(interface):
+    """Friends, blocked players and the friend code (server side)."""
+    from ..player_social import friend_code_for
+    from ..lib.resource import res
+
+    voice.info(
+        mp.FRIEND_CODE
+        + [friend_code_for(res, getattr(interface.player.client, "login", ""))]
+        + mp.PERIOD
+        + mp.FRIEND_CODE_EXPLANATION
+    )
+    server = getattr(interface, "server", None)
+    write_line = getattr(server, "write_line", None)
+    if callable(write_line):
+        write_line("social")
+    else:
+        voice.item(mp.SOCIAL_EMPTY)
 
 
 def cmd_say_time(interface):
@@ -858,7 +1016,7 @@ def cmd_voice_lib_append_copy(interface, which=""):
 
 # 导出的函数供其他模块使用
 __all__ = [
-    'cmd_say', 'cmd_flare', 'cmd_say_players', 'cmd_say_time', 'cmd_toggle_speech', 'cmd_toggle_music',
+    'cmd_say', 'cmd_team_say', 'cmd_flare', 'cmd_say_players', 'cmd_say_time', 'cmd_toggle_speech', 'cmd_toggle_music',
     'cmd_music_volume_up', 'cmd_music_volume_down', 'cmd_volume', 'cmd_sfx_volume',
     'cmd_history_previous', 'cmd_history_stop',
     'cmd_history_stop_primary', 'cmd_history_stop_secondary',

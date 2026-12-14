@@ -273,6 +273,7 @@ ALT F4: gamemenu
 F11: say_players
 
 F7: say
+SHIFT F7: team_say
 
 ; 第一人称模式控制
 ALT SPACE: immersion    ; 切换到第一人称模式

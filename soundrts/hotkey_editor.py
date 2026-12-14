@@ -196,6 +196,7 @@ GLOBAL_PRIMARY_CATALOG: List[Tuple[str, list]] = [
     ("global.objectives.1", list(mp.HOTKEY_OBJECTIVES_NEXT)),
     ("global.objectives.-1", list(mp.HOTKEY_OBJECTIVES_PREV)),
     ("global.say_players", list(mp.HOTKEY_SAY_PLAYERS)),
+    ("global.team_say", list(mp.HOTKEY_SAY_TEAM)),
     ("global.history_previous", list(mp.HOTKEY_HISTORY_PREV)),
     ("global.history_next", list(mp.HOTKEY_HISTORY_NEXT)),
     ("global.gamemenu", list(mp.HOTKEY_GAME_MENU)),

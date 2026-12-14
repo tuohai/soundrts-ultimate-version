@@ -652,6 +652,7 @@ def chat_panel(
     kinds=None,
     window_title=None,
     on_switch=None,
+    modeless=False,
 ):
     """Chat input plus a list of the messages already exchanged.
 
@@ -672,6 +673,11 @@ def chat_panel(
     window passes ``("whisper",)``); ``window_title`` is the window caption.
     ``on_switch`` is called on Ctrl+Tab (the in-game panel uses it to switch
     between the public and the alliance channel).
+
+    ``modeless`` is used in a match: the pygame panel is then returned as a
+    ``_PygameChatPanel`` that the game loop pumps every frame instead of
+    running its own blocking loop, so the match keeps running while the
+    chat is open (the native window is already modeless).
     """
     from . import native_input
 
@@ -711,168 +717,233 @@ def chat_panel(
         record = False
 
     filter_fn = lambda text: "".join(c for c in text if char_filter(c))
-    buf = _EditableTextBuffer("", max_length)
-    focus = "input"  # or "list"
-    list_index = None  # None: on the newest message
-
-    def messages():
-        return chat_log.messages(kinds)
-
-    def announce_list():
-        nonlocal list_index
-        msgs = messages()
-        if not msgs:
-            voice.item(mp.CHAT_NO_MESSAGES)
-            return
-        if list_index is None:
-            list_index = len(msgs) - 1
-        list_index = max(0, min(len(msgs) - 1, list_index))
-        _t, kind, text = msgs[list_index]
-        voice.item(literal_text_msg(text))
-
+    if modeless:
+        global _active_pygame_chat
+        if _active_pygame_chat is not None:
+            # Already open: keep the existing panel instead of stacking two.
+            return None
     spoken_title = []
     for part in title or []:
         spoken_title.extend(part if isinstance(part, (list, tuple)) else [part])
-    voice.item(spoken_title + mp.PERIOD + mp.ENTER_MESSAGE)
-    pygame.event.clear([KEYDOWN, TEXTINPUT])
-    try:
-        pygame.key.start_text_input()
-    except Exception:
-        pass
     expected_queue: list[str] = []
-    try:
-        while True:
-            e = pygame.event.poll()
+
+    class _PygameChatPanel:
+        """Stepwise pygame chat panel.
+
+        ``step(event)`` handles one event and returns False once the panel
+        is closed.  In a match the game loop feeds it the events
+        (``step_active_pygame_chat``), so the game keeps running while the
+        chat is open; the menu loops keep the old blocking behaviour by
+        polling it in a loop.
+        """
+
+        def __init__(self):
+            self.buf = _EditableTextBuffer("", max_length)
+            self.focus = "input"  # or "list"
+            self.list_index = None  # None: on the newest message
+            self.expected_queue = expected_queue
+            self.is_open = True
+
+        def messages(self):
+            return chat_log.messages(kinds)
+
+        def announce_list(self):
+            msgs = self.messages()
+            if not msgs:
+                voice.item(mp.CHAT_NO_MESSAGES)
+                return
+            if self.list_index is None:
+                self.list_index = len(msgs) - 1
+            self.list_index = max(0, min(len(msgs) - 1, self.list_index))
+            _t, kind, text = msgs[self.list_index]
+            voice.item(literal_text_msg(text))
+
+        def start(self):
+            voice.item(spoken_title + mp.PERIOD + mp.ENTER_MESSAGE)
+            pygame.event.clear([KEYDOWN, TEXTINPUT])
+            try:
+                pygame.key.start_text_input()
+            except Exception:
+                pass
+            global _pygame_chat_open
+            _pygame_chat_open = True
+
+        def close(self):
+            global _pygame_chat_open, _active_pygame_chat
+            if not self.is_open:
+                return
+            self.is_open = False
+            if _active_pygame_chat is self:
+                _active_pygame_chat = None
+            _pygame_chat_open = False
+            try:
+                pygame.key.stop_text_input()
+            except Exception:
+                pass
+
+        def step(self, e):
+            """Handle one event; returns False once the panel is closed."""
+            if not self.is_open:
+                return False
             if e.type == QUIT:
                 sys.exit()
             elif e.type == KEYDOWN:
-                mod = _input_key_mod(e)
-                key = _input_key_code(e.key, mod)
-                if e.key == K_TAB and (mod & KMOD_CTRL) and on_switch is not None:
-                    # Ctrl+Tab: the channel of the message to send (the
-                    # team channel in a match).  Plain Tab keeps moving
-                    # between the input box and the message list.  The
-                    # callback may return the new window caption.
-                    new_caption = on_switch()
-                    if new_caption:
-                        try:
-                            pygame.display.set_caption(new_caption)
-                        except Exception:
-                            pass
-                    continue
-                if e.key == K_TAB:
-                    if focus == "input":
-                        focus = "list"
-                        announce_list()
-                    else:
-                        focus = "input"
-                        voice.item(mp.CHAT_INPUT + mp.PERIOD + literal_text_msg(buf.s))
-                    continue
-                if focus == "list":
-                    msgs = messages()
-                    if e.key == K_ESCAPE:
-                        focus = "input"
-                        voice.item(mp.CHAT_INPUT)
-                    elif e.key in (K_UP, K_LEFT):
-                        if list_index is None:
-                            list_index = len(msgs) - 1
-                        else:
-                            list_index -= 1
-                        announce_list()
-                    elif e.key in (K_DOWN, K_RIGHT):
-                        if list_index is not None:
-                            list_index += 1
-                        announce_list()
-                    elif e.key in (K_RETURN, K_KP_ENTER) or getattr(e, "unicode", "") == "r":
-                        if msgs:
-                            if list_index is None:
-                                list_index = len(msgs) - 1
-                            buf = _EditableTextBuffer(
-                                msgs[list_index][2], max_length
-                            )
-                            focus = "input"
-                            _announce_typed_text(buf.s)
-                        else:
-                            voice.item(mp.CHAT_NO_MESSAGES)
-                    else:
-                        voice.item(mp.CHAT_PANEL_HINT)
-                    continue
-                if e.key in (K_RETURN, K_KP_ENTER):
-                    text = buf.s.strip()
-                    if text:
-                        send(text)
-                        if record:
-                            chat_log.add(text, "me")
-                        voice.item(mp.CHAT_MESSAGE_SENT)
-                    buf = _EditableTextBuffer("", max_length)
-                    continue
-                if e.key == K_ESCAPE:
-                    return None
-                if mod & KMOD_CTRL:
-                    expected_queue.clear()
-                    if buf.handle_ctrl_key(key, mod, filter_fn, _announce_typed_text):
-                        continue
-                    continue
-                if e.key in (K_LEFT, K_RIGHT, K_HOME, K_END):
-                    expected_queue.clear()
-                    buf.handle_ctrl_key(e.key, mod, filter_fn, _announce_typed_text)
-                elif e.key == K_BACKSPACE:
-                    expected_queue.clear()
-                    if not buf.delete_selection() and buf.cursor > 0:
-                        buf.replace_range(buf.cursor - 1, buf.cursor, "")
-                    _announce_typed_text(buf.s)
-                elif e.key == K_DELETE:
-                    expected_queue.clear()
-                    if not buf.delete_selection() and buf.cursor < len(buf.s):
-                        buf.replace_range(buf.cursor, buf.cursor + 1, "")
-                    _announce_typed_text(buf.s)
-                elif getattr(e, "unicode", "") and char_filter(e.unicode):
-                    if not expected_queue:
-                        buf.push_undo()
-                    if buf.insert_filtered(e.unicode, filter_fn, record_undo=False):
-                        expected_queue.append(e.unicode)
-                        _announce_typed_text(buf.s)
-                    else:
-                        voice.item(mp.BEEP + literal_text_msg(buf.s))
-                elif e.key not in (K_LCTRL, K_RCTRL, K_LSHIFT, K_RSHIFT):
-                    voice.item(mp.BEEP + literal_text_msg(buf.s))
+                self._keydown(e)
             elif e.type == TEXTINPUT:
-                ch = getattr(e, "text", "") or ""
-                if not ch:
-                    continue
-                filtered = filter_fn(ch)
-                if not filtered:
-                    voice.item(mp.BEEP + literal_text_msg(buf.s))
-                    continue
-                if expected_queue:
-                    n = len(filtered)
-                    if (
-                        len(expected_queue) >= n
-                        and "".join(expected_queue[:n]) == filtered
-                    ):
-                        del expected_queue[:n]
-                        continue
-                    n = len(expected_queue)
-                    start = max(0, buf.cursor - n)
-                    buf.s = buf.s[:start] + buf.s[buf.cursor:]
-                    buf.cursor = start
-                    buf.sel_anchor = start
-                    expected_queue.clear()
-                else:
-                    buf.push_undo()
-                if not buf.insert_filtered(filtered, filter_fn, record_undo=False):
-                    voice.item(mp.BEEP + literal_text_msg(buf.s))
-                    continue
-                _announce_typed_text(buf.s)
+                self._textinput(e)
             elif e.type == USEREVENT:
                 voice.update()
             voice.update()
+            return self.is_open
+
+        def pump(self):
+            """Poll and handle one event (for loops that do not route them)."""
+            self.step(pygame.event.poll())
+
+        def _keydown(self, e):
+            mod = _input_key_mod(e)
+            key = _input_key_code(e.key, mod)
+            if e.key == K_TAB and (mod & KMOD_CTRL) and on_switch is not None:
+                # Ctrl+Tab: the channel of the message to send (the team
+                # channel in a match).  Plain Tab keeps moving between the
+                # input box and the message list.  The callback may return
+                # the new window caption.
+                new_caption = on_switch()
+                if new_caption:
+                    try:
+                        pygame.display.set_caption(new_caption)
+                    except Exception:
+                        pass
+                return
+            if e.key == K_TAB:
+                if self.focus == "input":
+                    self.focus = "list"
+                    self.announce_list()
+                else:
+                    self.focus = "input"
+                    voice.item(
+                        mp.CHAT_INPUT + mp.PERIOD + literal_text_msg(self.buf.s)
+                    )
+                return
+            if self.focus == "list":
+                self._list_keydown(e)
+                return
+            self._input_keydown(e, mod, key)
+
+        def _list_keydown(self, e):
+            msgs = self.messages()
+            if e.key == K_ESCAPE:
+                self.focus = "input"
+                voice.item(mp.CHAT_INPUT)
+            elif e.key in (K_UP, K_LEFT):
+                if self.list_index is None:
+                    self.list_index = len(msgs) - 1
+                else:
+                    self.list_index -= 1
+                self.announce_list()
+            elif e.key in (K_DOWN, K_RIGHT):
+                if self.list_index is not None:
+                    self.list_index += 1
+                self.announce_list()
+            elif e.key in (K_RETURN, K_KP_ENTER) or getattr(e, "unicode", "") == "r":
+                if msgs:
+                    if self.list_index is None:
+                        self.list_index = len(msgs) - 1
+                    self.buf = _EditableTextBuffer(
+                        msgs[self.list_index][2], max_length
+                    )
+                    self.focus = "input"
+                    _announce_typed_text(self.buf.s)
+                else:
+                    voice.item(mp.CHAT_NO_MESSAGES)
+            else:
+                voice.item(mp.CHAT_PANEL_HINT)
+
+        def _input_keydown(self, e, mod, key):
+            if e.key in (K_RETURN, K_KP_ENTER):
+                text = self.buf.s.strip()
+                if text:
+                    send(text)
+                    if record:
+                        chat_log.add(text, "me")
+                self.buf = _EditableTextBuffer("", max_length)
+                return
+            if e.key == K_ESCAPE:
+                self.close()
+                return
+            buf = self.buf
+            expected = self.expected_queue
+            if mod & KMOD_CTRL:
+                expected.clear()
+                buf.handle_ctrl_key(key, mod, filter_fn, _announce_typed_text)
+                return
+            if e.key in (K_LEFT, K_RIGHT, K_HOME, K_END):
+                expected.clear()
+                buf.handle_ctrl_key(e.key, mod, filter_fn, _announce_typed_text)
+            elif e.key == K_BACKSPACE:
+                expected.clear()
+                if not buf.delete_selection() and buf.cursor > 0:
+                    buf.replace_range(buf.cursor - 1, buf.cursor, "")
+                _announce_typed_text(buf.s)
+            elif e.key == K_DELETE:
+                expected.clear()
+                if not buf.delete_selection() and buf.cursor < len(buf.s):
+                    buf.replace_range(buf.cursor, buf.cursor + 1, "")
+                _announce_typed_text(buf.s)
+            elif getattr(e, "unicode", "") and char_filter(e.unicode):
+                if not expected:
+                    buf.push_undo()
+                if buf.insert_filtered(e.unicode, filter_fn, record_undo=False):
+                    expected.append(e.unicode)
+                    _announce_typed_text(buf.s)
+                else:
+                    voice.item(mp.BEEP + literal_text_msg(buf.s))
+            elif e.key not in (K_LCTRL, K_RCTRL, K_LSHIFT, K_RSHIFT):
+                voice.item(mp.BEEP + literal_text_msg(buf.s))
+
+        def _textinput(self, e):
+            ch = getattr(e, "text", "") or ""
+            if not ch:
+                return
+            filtered = filter_fn(ch)
+            if not filtered:
+                voice.item(mp.BEEP + literal_text_msg(self.buf.s))
+                return
+            expected = self.expected_queue
+            if expected:
+                n = len(filtered)
+                if len(expected) >= n and "".join(expected[:n]) == filtered:
+                    del expected[:n]
+                    return
+                n = len(expected)
+                start = max(0, self.buf.cursor - n)
+                self.buf.s = self.buf.s[:start] + self.buf.s[self.buf.cursor:]
+                self.buf.cursor = start
+                self.buf.sel_anchor = start
+                expected.clear()
+            else:
+                self.buf.push_undo()
+            if not self.buf.insert_filtered(filtered, filter_fn, record_undo=False):
+                voice.item(mp.BEEP + literal_text_msg(self.buf.s))
+                return
+            _announce_typed_text(self.buf.s)
+
+    panel = _PygameChatPanel()
+    panel.start()
+    if modeless:
+        _active_pygame_chat = panel
+        return None
+    # In the menus the panel still owns the loop: poll its events here.
+    # While it is open it must also poll the connection, which the menu
+    # loop (blocked below this one) normally reads.
+    try:
+        while panel.is_open:
+            panel.step(pygame.event.poll())
+            poll_chat_lines_if_open()
             _time.sleep(0.005)
     finally:
-        try:
-            pygame.key.stop_text_input()
-        except Exception:
-            pass
+        panel.close()
+    return None
 
 
 def confirm_yes_no(prompt_msg):
@@ -997,6 +1068,36 @@ def _first_letter(choice):
 # chat echo must be read while they wait for a key.
 _active_server = None
 _active_poller = None
+# True while the pygame chat panel (not the native window) is open: in the
+# menus its own loop blocks the menu loop, so it must poll the connection
+# itself.
+_pygame_chat_open = False
+# The modeless pygame chat panel of a match (driven by the game loop).
+_active_pygame_chat = None
+
+
+def pygame_chat_is_open():
+    """True while a modeless pygame chat panel is open."""
+    return _active_pygame_chat is not None
+
+
+def step_active_pygame_chat(event):
+    """Feed one event to the modeless pygame chat panel, if one is open.
+
+    Called by the game loop: the panel does not run a loop of its own in a
+    match, so the game keeps running while the chat is open.
+    """
+    panel = _active_pygame_chat
+    if panel is None:
+        return
+    panel.step(event)
+
+
+def close_pygame_chat():
+    """Close the modeless pygame chat panel, if any (the match ended)."""
+    panel = _active_pygame_chat
+    if panel is not None:
+        panel.close()
 
 
 def set_active_server(server, poll=None):
@@ -1013,7 +1114,9 @@ def poll_chat_lines_if_open():
     """
     from . import native_input
 
-    if _active_poller is None or not native_input.chat_is_open():
+    if _active_poller is None:
+        return
+    if not _pygame_chat_open and not native_input.chat_is_open():
         return
     try:
         _active_poller()
