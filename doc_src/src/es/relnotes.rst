@@ -4,6 +4,58 @@ Notas de la versión
 
 .. contents::
 
+1.5.2.9
+-------
+
+**Añadido: jugadores en línea, chat privado, amigos y un resultado oficial de clasificación**
+
+- **Añadido**: el vestíbulo tiene ahora una **lista de jugadores en línea** (una entrada «jugadores»): quién está conectado, su estado (en el vestíbulo, en una sala, jugando, inactivo, invisible), su relación contigo (amigo / bloqueado), y una pantalla de **detalles del jugador** con su perfil y su historial.
+- **Añadido**: **chat privado** (``whisper``) con cualquier jugador en línea, y el servidor guarda una lista de **amigos** y otra de jugadores **bloqueados** (``friend`` / ``block``). Añadir un amigo es inmediato -- sin solicitud que aceptar -- porque en un servidor sin cuentas una solicitud mutua no demuestra nada; el otro jugador conserva la última palabra mediante la lista de bloqueados. Un jugador bloqueado no puede susurrarte.
+- **Añadido**: un modo **invisible** (``invisible``) -- no apareces en las listas de los demás.
+- **Añadido**: el servidor decide ahora el **resultado oficial de una partida multijugador**. No simula nada: cada cliente envía su propio ``match_result`` (victoria / derrota / empate) al terminar, el servidor compara los informes y, cuando coinciden, anota una victoria al ganador y una derrota al perdedor en el historial de los jugadores, y luego envía a ambos el resultado oficial. Cuando los informes **no coinciden** (dos jugadores se atribuyen la victoria), nadie recibe una victoria. El resultado también se muestra como título de rango de clasificación.
+- **Alcance**: ``soundrts/serverroom.py``, ``soundrts/servermain.py``, ``soundrts/serverclient.py``, ``soundrts/clientservermenu.py``, ``soundrts/player_records.py``, ``soundrts/player_social.py``, ``soundrts/player_text.py``, ``soundrts/tests/test_online_players.py``, ``soundrts/tests/test_official_match_result.py``.
+
+**Añadido: el panel de chat (F7)**
+
+- **Añadido**: **F7** abre un panel de chat sobre la partida: una caja de entrada y la lista de mensajes con la que comparte pantalla (Tab cambia entre las dos, Esc cierra). Los mensajes públicos y privados se marcan como tales, y se pueden consultar los mensajes anteriores.
+- **Corregido**: en partida, la lista de mensajes de F7 podía quedarse **vacía** aunque el chat se locutara, porque el chat de los demás jugadores llega como mensaje importante y solo los avisos normales se guardaban en la lista. Ahora se guardan ambos caminos (los avisos de alianza siguen fuera de ella), y Tab sigue recorriendo la lista.
+- **Corregido**: Tab podía dejar de funcionar en el panel de chat de la partida tras añadir el canal de alianza (una constante de tecla sin definir en la ventana nativa). Tab recorre la lista de mensajes y Ctrl+Tab cambia de canal.
+- **Añadido**: un **canal de alianza** en partida. **Ctrl+Tab** alterna el panel entre el chat público y el chat de alianza, y **Mayús+F7** lo abre directamente en el canal de alianza: un mensaje enviado ahí solo llega a los jugadores de tu alianza, nunca a los demás. Sin ningún aliado humano, el canal vuelve al chat público (y lo avisa). Las líneas de alianza se locutan con la marca «(alianza)» y se guardan aparte, para poder verlas de nuevo en la ventana.
+- **Alcance**: ``soundrts/msgparts.py`` (``CHAT_*``), ``soundrts/serverroom.py``, ``soundrts/serverclient.py``, ``soundrts/worldplayerbase/commands.py``, ``soundrts/clientgame/game_audio.py``, ``soundrts/clientmenu.py``, ``soundrts/native_input.py``, ``soundrts/tests/test_chat_panel.py``, ``soundrts/tests/test_team_chat_channel.py``, ``soundrts/tests/test_say_team_allowed_states.py``.
+
+**Corregido: los menús se abrían uno encima de otro en el vestíbulo**
+
+- **Problema**: salir del menú de amigos acababa en la lista de jugadores en línea en vez del vestíbulo («un lugar vacío donde ninguna tecla hace nada»), y el menú de jugadores abría otro menú de jugadores desde dentro de su propio bucle, así que Esc nunca volvía al vestíbulo.
+- **Solución**: el menú de amigos vuelve al vestíbulo, y el menú de jugadores se refresca en el sitio.
+- **Problema**: se perdían líneas leídas entre menús: tras una partida se perdía la línea de invitaciones refrescada (una invitación a una sala que ya no existía) y la respuesta de jugadores (el menú de jugadores se abría vacío).
+- **Solución**: las líneas leídas mientras se espera el resultado oficial se conservan en vez de descartarse.
+- **Alcance**: ``soundrts/clientservermenu.py``, ``soundrts/tests/test_friends_menu.py``, ``soundrts/tests/test_server_menu_line_polling.py``.
+
+**Corregido: las salas multijugador terminadas seguían en la lista de partidas del servidor**
+
+- **Solución**: una partida terminada sale de ``games`` / ``list_games`` del servidor.
+- **Alcance**: ``soundrts/serverroom.py``, ``soundrts/tests/test_server_game_cleanup.py``.
+
+1.5.2.8
+-------
+
+**Añadido: el ajuste de locutor (lector de pantalla, TTS o automático)**
+
+- **Añadido**: los ajustes de la biblioteca de voz tienen ahora una opción de **locutor**: elegir **lector de pantalla**, **TTS** o **automático** (el que esté disponible). Se guarda en ``SoundRTS.ini`` como ``speaker``.
+- **Alcance**: ``soundrts/clientmain.py``, ``soundrts/msgparts.py`` (``VOICE_SPEAKER*``).
+
+**Corregido: el TTS no leía el historial (F5) y se saltaba el objetivo inicial**
+
+- **Problema**: en modo TTS, F5 no repetía el mensaje anterior.
+- **Causa 1**: cuando aún no se había dicho nada (partida nueva, ``current`` al final de la lista), ``previous()`` retrocedía desde la primera entrada en vez de empezar por la última.
+- **Causa 2**: los trozos de la línea interrumpida que seguían en cola se confundían con el final de la línea repetida, así que la reproducción la sobrepasaba y F5 nunca podía retroceder.
+- **Solución**: ``previous()`` ahora empieza por el último mensaje cuando aún no se ha dicho nada, y la cola se vacía al repetir una línea.
+- **Problema**: al pulsar Iniciar se saltaba el objetivo inicial y se pasaba directamente a la partida, y los mensajes en cola tras repetir con F5 no se reproducían solos.
+- **Causa 3**: la parada del TTS se ejecutaba un momento tarde en el hilo de voz y borraba el estado «aún hablando» de una línea **más reciente**, así que el objetivo se daba por terminado de inmediato.
+- **Causa 4**: la tecla Enter que confirmaba el elemento de menú se quedaba en la cola de eventos y el objetivo desplazable la leía como «saltar».
+- **Solución**: la parada lleva ahora un contador de generación y solo borra el estado de la línea que detuvo; los eventos Enter/Esc sobrantes se descartan al empezar el objetivo; y los mensajes en cola siguen con normalidad tras repetir.
+- **Alcance**: ``soundrts/lib/voice.py``, ``soundrts/lib/voicechannel.py``, ``soundrts/lib/game_tts.py``.
+
 1.5.2.7
 -------
 

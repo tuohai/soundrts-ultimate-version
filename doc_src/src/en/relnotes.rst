@@ -4,6 +4,58 @@ Release notes
 
 .. contents::
 
+1.5.2.9
+-------
+
+**Added: online players, private chat, friends and an official ladder result**
+
+- **Added**: the lobby now has an **online players list** (a "players" entry): who is connected, their status (in the lobby, in a room, playing, idle, invisible), their relation to you (friend / blocked), and a **player details** screen with their profile and record.
+- **Added**: **private chat** (``whisper``) with any online player, and the server keeps a list of **friends** and a list of **blocked** players (``friend`` / ``block``). Adding a friend is immediate -- no request to accept -- because on a server without accounts a two-way request proves nothing; the other player keeps the final word through the blocked list. A blocked player cannot whisper you.
+- **Added**: an **invisible** mode (``invisible``) -- you do not show up in other players' lists.
+- **Added**: the server now decides the **official result of a multiplayer match**. It does not simulate anything: each client sends its own ``match_result`` (win / loss / draw) when the match ends, the server compares the reports, and when they agree it records one win for the winner and one loss for the loser in the players' records, then sends both of them the official result. When the reports **disagree** (two players each claim a win), nobody is credited a win. The result is also shown on a ladder rank title.
+- **Scope**: ``soundrts/serverroom.py``, ``soundrts/servermain.py``, ``soundrts/serverclient.py``, ``soundrts/clientservermenu.py``, ``soundrts/player_records.py``, ``soundrts/player_social.py``, ``soundrts/player_text.py``, ``soundrts/tests/test_online_players.py``, ``soundrts/tests/test_official_match_result.py``.
+
+**Added: the chat panel (F7)**
+
+- **Added**: **F7** opens a chat panel over the game: an input box and the list of messages it shares the screen with (Tab switches between the two, Esc closes). Public and private messages are marked as such, and older messages can be scrolled back.
+- **Fixed**: in a match the F7 message list could stay **empty** while the chat was spoken aloud, because the chat of the other players arrives as an important message and only the plain notices were filed in the list. Both paths are kept now (alliance notices still stay out of it), and Tab keeps browsing the list.
+- **Fixed**: Tab could stop working in the in-game chat panel after the alliance channel was added (an undefined key constant in the native window). Tab browses the message list, and Ctrl+Tab switches the channel.
+- **Added**: an **alliance channel** in a match. **Ctrl+Tab** switches the panel between the public chat and the alliance chat, and **Shift+F7** opens it directly on the alliance channel: a message sent there only reaches the players of your alliance, never the other ones. With no human ally the channel falls back to the public chat (and says so). Alliance lines are spoken with an "(alliance)" marker and filed under their own kind, so the window can show them again.
+- **Scope**: ``soundrts/msgparts.py`` (``CHAT_*``), ``soundrts/serverroom.py``, ``soundrts/serverclient.py``, ``soundrts/worldplayerbase/commands.py``, ``soundrts/clientgame/game_audio.py``, ``soundrts/clientmenu.py``, ``soundrts/native_input.py``, ``soundrts/tests/test_chat_panel.py``, ``soundrts/tests/test_team_chat_channel.py``, ``soundrts/tests/test_say_team_allowed_states.py``.
+
+**Fixed: menus opened on top of each other in the lobby**
+
+- **Problem**: leaving the friends menu landed in the online players list instead of the lobby ("an empty place where no key does anything"), and the players menu opened another players menu from inside its own loop, so Esc never got back to the lobby.
+- **Fix**: the friends menu returns to the lobby, and the players menu refreshes in place.
+- **Problem**: lines read between menus were dropped: after a match, the refreshed invitations line was lost (an invitation to a room that no longer existed) and the players answer was lost (the players menu opened empty).
+- **Fix**: the lines read while polling for the official result are kept instead of discarded.
+- **Scope**: ``soundrts/clientservermenu.py``, ``soundrts/tests/test_friends_menu.py``, ``soundrts/tests/test_server_menu_line_polling.py``.
+
+**Fixed: finished multiplayer rooms stayed in the server's game list**
+
+- **Fix**: a game that has ended leaves the server's ``games`` / ``list_games``.
+- **Scope**: ``soundrts/serverroom.py``, ``soundrts/tests/test_server_game_cleanup.py``.
+
+1.5.2.8
+-------
+
+**Added: the speaker setting (screen reader, TTS or automatic)**
+
+- **Added**: the voice library settings now have a **speaker** option: choose **screen reader**, **TTS** or **automatic** (whichever is available). It is saved in ``SoundRTS.ini`` as ``speaker``.
+- **Scope**: ``soundrts/clientmain.py``, ``soundrts/msgparts.py`` (``VOICE_SPEAKER*``).
+
+**Fixed: TTS did not read the history (F5), and skipped the opening objective**
+
+- **Problem**: in TTS mode, F5 did not replay the previous message.
+- **Cause 1**: when nothing had been said yet (a fresh game, ``current`` at the end of the list), ``previous()`` stepped back from the first entry instead of starting from the last one.
+- **Cause 2**: the parts of the interrupted line that were still queued were mistaken for the end of the replayed line, so playback advanced past it and F5 could never walk back.
+- **Fix**: ``previous()`` now starts from the last message when nothing was said yet, and the queue is cleared when a line is replayed.
+- **Problem**: clicking Start skipped the opening objective and jumped straight into the match, and the queued messages after an F5 replay did not play on their own.
+- **Cause 3**: the TTS stop ran on the speech worker thread a moment late and cleared the "still speaking" state of a **newer** line, so the objective was considered finished immediately.
+- **Cause 4**: the Enter key that confirmed the menu item stayed in the event queue and was read as "skip" by the scrolling objective.
+- **Fix**: the stop is now tagged with a generation counter and only clears the state of the line it stopped; the leftover Enter/Esc events are dropped when the objective starts; and queued messages resume normally after a replay.
+- **Scope**: ``soundrts/lib/voice.py``, ``soundrts/lib/voicechannel.py``, ``soundrts/lib/game_tts.py``.
+
 1.5.2.7
 -------
 

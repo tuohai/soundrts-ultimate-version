@@ -3,6 +3,58 @@
 
 .. contents::
 
+1.5.2.9
+-------
+
+**新增：在线玩家、私聊、好友，以及官方的排位战绩**
+
+- **新增**：大厅里现在有**在线玩家列表**（「玩家」一项）：谁在线、状态如何（在大厅、在房间、对战中、挂机、隐身）、和你的关系（好友 / 屏蔽），还有一个**玩家详情**界面，显示资料和战绩。
+- **新增**：可以和任何在线玩家**私聊**（``whisper``），服务器会保存**好友**名单和**屏蔽**名单（``friend`` / ``block``）。加好友是立即生效的，不需要对方接受 —— 在没有账号体系的服务器上，双向申请并不能证明什么；对方仍然可以通过屏蔽名单拒绝。被屏蔽的玩家无法私聊你。
+- **新增**：**隐身**模式（``invisible``）—— 不出现在其他玩家的列表里。
+- **新增**：多人对局的**官方结果现在由服务器判定**。服务器不模拟任何东西：对局结束时每个客户端都会发送自己的 ``match_result``（胜 / 负 / 平），服务器比对各方报告，一致时就在玩家记录里给胜者记一胜、给败者记一负，然后把官方结果发回给双方。如果报告**互相矛盾**（两个人都自称获胜），则谁都不记胜。结果也会显示在排位称号上。
+- **改动范围**：``soundrts/serverroom.py``、``soundrts/servermain.py``、``soundrts/serverclient.py``、``soundrts/clientservermenu.py``、``soundrts/player_records.py``、``soundrts/player_social.py``、``soundrts/player_text.py``、``soundrts/tests/test_online_players.py``、``soundrts/tests/test_official_match_result.py``。
+
+**新增：聊天面板（F7）**
+
+- **新增**：**F7** 在对局中打开聊天面板：一个输入框和它共享一屏的消息列表（Tab 在两者之间切换，Esc 关闭）。公聊和私聊会分别标记，可以往回翻阅更早的消息。
+- **修复**：对局里 F7 的消息列表可能**是空的**，但聊天其实已经播报出来了：其他玩家的聊天是以重要消息到达的，而之前只把普通消息记入列表。现在两条路径都会记录（联盟通知仍不会混进聊天列表），Tab 也照常可以翻阅列表。
+- **修复**：加入联盟频道后，对局聊天面板里的 Tab 可能失效（原生窗口里用到了一个未定义的按键常量）。现在 Tab 翻阅消息列表，Ctrl+Tab 切换频道。
+- **新增**：对局中的**联盟频道**。**Ctrl+Tab** 在公聊和联盟频道之间切换，**Shift+F7** 直接打开联盟频道：在那里发送的消息只有你所在联盟的玩家能听见，其他联盟的玩家收不到。没有人类盟友时，该频道退回公聊（并会提示）。联盟消息会带「（联盟）」标记播报，并单独归类，方便在窗口里回看。
+- **改动范围**：``soundrts/msgparts.py``（``CHAT_*``）、``soundrts/serverroom.py``、``soundrts/serverclient.py``、``soundrts/worldplayerbase/commands.py``、``soundrts/clientgame/game_audio.py``、``soundrts/clientmenu.py``、``soundrts/native_input.py``、``soundrts/tests/test_chat_panel.py``、``soundrts/tests/test_team_chat_channel.py``、``soundrts/tests/test_say_team_allowed_states.py``。
+
+**修复：大厅里的菜单层层叠开**
+
+- **问题**：退出好友菜单会落到在线玩家列表而不是大厅（「一个按什么键都没反应的空地方」），而且玩家菜单在自己的循环里又打开了另一个玩家菜单，Esc 永远回不到大厅。
+- **修复**：好友菜单回到大厅，玩家菜单原地刷新。
+- **问题**：菜单之间读到的行被丢掉了：对局结束后，刷新过的邀请行丢失（邀请了一个已经不存在的房间），玩家答案也丢失（玩家菜单打开是空的）。
+- **修复**：在等待官方结果时读到的行会被保留，而不是丢弃。
+- **改动范围**：``soundrts/clientservermenu.py``、``soundrts/tests/test_friends_menu.py``、``soundrts/tests/test_server_menu_line_polling.py``。
+
+**修复：已结束的多人房间留在服务器的对局列表里**
+
+- **修复**：已经结束的对局会从服务器的 ``games`` / ``list_games`` 里移除。
+- **改动范围**：``soundrts/serverroom.py``、``soundrts/tests/test_server_game_cleanup.py``。
+
+1.5.2.8
+-------
+
+**新增：演讲者设置（屏幕阅读器、TTS 或自动）**
+
+- **新增**：语音库设置里现在有**演讲者**选项：可以选择**屏幕阅读器**、**TTS** 或**自动**（哪个可用就用哪个）。保存在 ``SoundRTS.ini`` 的 ``speaker`` 里。
+- **改动范围**：``soundrts/clientmain.py``、``soundrts/msgparts.py``（``VOICE_SPEAKER*``）。
+
+**修复：TTS 无法朗读历史（F5），并且跳过了开局目标**
+
+- **问题**：在 TTS 模式下，F5 不会重放上一条消息。
+- **原因一**：还没说过话时（刚开局，``current`` 指向列表末尾），``previous()`` 是从第一条往回退，而不是从最后一条开始。
+- **原因二**：被打断的那一行还留在队列里的片段被当成了重放行的结尾，于是播放越过了它，F5 永远退不回去。
+- **修复**：``previous()`` 在还没说过话时从最后一条开始；重放一行时会清空队列。
+- **问题**：点击开始会跳过开局目标直接进入对局，而且 F5 重放后排队的消息不会自己读下去。
+- **原因三**：TTS 的停止操作在语音工作线程上晚一步执行，把**更新的**那一行的「仍在朗读」状态清掉了，于是目标被当成已经读完。
+- **原因四**：确认菜单项的 Enter 键留在了事件队列里，被滚动目标读成了「跳过」。
+- **修复**：停止操作现在带上代数计数器，只清除它停止的那一行的状态；目标开始时丢弃残留的 Enter/Esc 事件；重放后排队的消息照常继续播放。
+- **改动范围**：``soundrts/lib/voice.py``、``soundrts/lib/voicechannel.py``、``soundrts/lib/game_tts.py``。
+
 1.5.2.7
 -------
 

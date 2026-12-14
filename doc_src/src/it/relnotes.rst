@@ -3,6 +3,58 @@ Note di rilascio
 
 .. contents::
 
+1.5.2.9
+-------
+
+**Aggiunto: giocatori online, chat privata, amici e un risultato ufficiale per la classifica**
+
+- **Aggiunto**: la lobby ha ora un **elenco dei giocatori online** (una voce «giocatori»): chi è connesso, il suo stato (in lobby, in una stanza, in partita, inattivo, invisibile), il rapporto con te (amico / bloccato), e una schermata di **dettagli del giocatore** con profilo e storico.
+- **Aggiunto**: **chat privata** (``whisper``) con qualsiasi giocatore online, e il server tiene un elenco di **amici** e uno di giocatori **bloccati** (``friend`` / ``block``). Aggiungere un amico è immediato -- nessuna richiesta da accettare -- perché su un server senza account una richiesta reciproca non dimostra nulla; l'altro giocatore ha comunque l'ultima parola tramite l'elenco dei bloccati. Un giocatore bloccato non può sussurrarti.
+- **Aggiunto**: una modalità **invisibile** (``invisible``): non compari negli elenchi degli altri.
+- **Aggiunto**: ora è il server a decidere il **risultato ufficiale di una partita multigiocatore**. Non simula nulla: ogni client invia il proprio ``match_result`` (vittoria / sconfitta / pareggio) a fine partita, il server confronta i resoconti e, quando concordano, registra una vittoria al vincitore e una sconfitta allo sconfitto nello storico dei giocatori, poi invia a entrambi il risultato ufficiale. Quando i resoconti **non concordano** (due giocatori si attribuiscono la vittoria), nessuno riceve una vittoria. Il risultato compare anche come titolo di grado in classifica.
+- **Ambito**: ``soundrts/serverroom.py``, ``soundrts/servermain.py``, ``soundrts/serverclient.py``, ``soundrts/clientservermenu.py``, ``soundrts/player_records.py``, ``soundrts/player_social.py``, ``soundrts/player_text.py``, ``soundrts/tests/test_online_players.py``, ``soundrts/tests/test_official_match_result.py``.
+
+**Aggiunto: il pannello della chat (F7)**
+
+- **Aggiunto**: **F7** apre un pannello di chat sopra la partita: una casella di inserimento e l'elenco dei messaggi con cui condivide lo schermo (Tab passa dall'una all'altro, Esc chiude). I messaggi pubblici e privati sono distinti, e si possono rileggere i messaggi precedenti.
+- **Corretto**: in partita l'elenco dei messaggi di F7 poteva restare **vuoto** anche se la chat veniva letta, perché la chat degli altri giocatori arriva come messaggio importante e solo gli avvisi normali finivano nell'elenco. Ora vengono salvati entrambi i percorsi (gli avvisi dell'alleanza restano fuori) e Tab continua a scorrere l'elenco.
+- **Corretto**: dopo l'aggiunta del canale alleanza, Tab poteva smettere di funzionare nel pannello chat in partita (una costante di tasto non definita nella finestra nativa). Tab scorre l'elenco dei messaggi e Ctrl+Tab cambia canale.
+- **Aggiunto**: un **canale alleanza** in partita. **Ctrl+Tab** scambia il pannello tra la chat pubblica e quella dell'alleanza, e **Maiusc+F7** lo apre direttamente sul canale alleanza: un messaggio inviato lì raggiunge solo i giocatori della tua alleanza, mai gli altri. Senza alleati umani il canale torna alla chat pubblica (e lo dice). Le righe dell'alleanza sono lette con il marcatore «(alleanza)» e archiviate a parte, così la finestra può mostrarle di nuovo.
+- **Ambito**: ``soundrts/msgparts.py`` (``CHAT_*``), ``soundrts/serverroom.py``, ``soundrts/serverclient.py``, ``soundrts/worldplayerbase/commands.py``, ``soundrts/clientgame/game_audio.py``, ``soundrts/clientmenu.py``, ``soundrts/native_input.py``, ``soundrts/tests/test_chat_panel.py``, ``soundrts/tests/test_team_chat_channel.py``, ``soundrts/tests/test_say_team_allowed_states.py``.
+
+**Corretto: nella lobby i menu si aprivano uno sopra l'altro**
+
+- **Problema**: uscendo dal menu degli amici si finiva nell'elenco dei giocatori online invece che nella lobby («un posto vuoto dove nessun tasto fa nulla»), e il menu dei giocatori ne apriva un altro dall'interno del proprio ciclo, così Esc non tornava mai alla lobby.
+- **Soluzione**: il menu degli amici torna alla lobby e il menu dei giocatori si aggiorna sul posto.
+- **Problema**: le righe lette tra un menu e l'altro andavano perse: dopo una partita si perdeva la riga degli inviti aggiornata (un invito a una stanza che non esisteva più) e la risposta dei giocatori (il menu dei giocatori si apriva vuoto).
+- **Soluzione**: le righe lette in attesa del risultato ufficiale vengono conservate invece di essere scartate.
+- **Ambito**: ``soundrts/clientservermenu.py``, ``soundrts/tests/test_friends_menu.py``, ``soundrts/tests/test_server_menu_line_polling.py``.
+
+**Corretto: le stanze multigiocatore finite restavano nell'elenco delle partite del server**
+
+- **Soluzione**: una partita conclusa esce da ``games`` / ``list_games`` del server.
+- **Ambito**: ``soundrts/serverroom.py``, ``soundrts/tests/test_server_game_cleanup.py``.
+
+1.5.2.8
+-------
+
+**Aggiunto: l'impostazione del parlatore (screen reader, TTS o automatico)**
+
+- **Aggiunto**: le impostazioni della libreria vocale hanno ora un'opzione **parlatore**: scegliere **screen reader**, **TTS** o **automatico** (quello disponibile). Viene salvata in ``SoundRTS.ini`` come ``speaker``.
+- **Ambito**: ``soundrts/clientmain.py``, ``soundrts/msgparts.py`` (``VOICE_SPEAKER*``).
+
+**Corretto: il TTS non leggeva lo storico (F5) e saltava l'obiettivo iniziale**
+
+- **Problema**: in modalità TTS, F5 non ripeteva il messaggio precedente.
+- **Causa 1**: quando non era ancora stato detto nulla (partita nuova, ``current`` in fondo all'elenco), ``previous()`` tornava indietro dalla prima voce invece di partire dall'ultima.
+- **Causa 2**: i frammenti ancora in coda della riga interrotta venivano scambiati per la fine della riga ripetuta, così la riproduzione la superava e F5 non poteva mai tornare indietro.
+- **Soluzione**: ``previous()`` ora parte dall'ultimo messaggio quando non è ancora stato detto nulla, e la coda viene svuotata quando si ripete una riga.
+- **Problema**: premendo Avvia si saltava l'obiettivo iniziale entrando subito in partita, e i messaggi in coda dopo una ripetizione con F5 non venivano letti da soli.
+- **Causa 3**: l'arresto del TTS veniva eseguito in ritardo nel thread vocale e cancellava lo stato «sta ancora parlando» di una riga **più recente**, così l'obiettivo veniva considerato subito concluso.
+- **Causa 4**: il tasto Invio che confermava la voce di menu restava nella coda degli eventi e l'obiettivo scorrevole lo leggeva come «salta».
+- **Soluzione**: l'arresto ora porta un contatore di generazione e cancella solo lo stato della riga che ha fermato; gli eventi Invio/Esc rimasti vengono scartati all'inizio dell'obiettivo; e i messaggi in coda riprendono normalmente dopo una ripetizione.
+- **Ambito**: ``soundrts/lib/voice.py``, ``soundrts/lib/voicechannel.py``, ``soundrts/lib/game_tts.py``.
+
 1.5.2.7
 -------
 
