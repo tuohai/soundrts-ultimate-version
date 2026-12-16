@@ -6,14 +6,11 @@
 from soundrts.lib.voice import voice
 from ..lib.msgs import nb2msg, nb2msg_float
 from ..lib.nofloat import PRECISION
-from .. import config
 from .. import msgparts as mp
 
 
 def _debug(*args):
-    """Developer trace output, only shown when debug mode is enabled."""
-    if getattr(config, "debug_mode", 0):
-        print(*args)
+    print(*args)
 from ..definitions import style
 from .effect_formatter import EffectFormatter
 from .utils import (
