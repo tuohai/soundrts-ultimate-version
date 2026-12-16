@@ -119,3 +119,65 @@ def test_game_tts_secondary_does_not_delegate_to_ao2(monkeypatch):
 
     assert not ao2_calls
     assert nuance_calls or game_tts.last_spoken(game_tts.SECONDARY) == "伤亡提示"
+
+
+def test_letter_digit_key_detection():
+    import soundrts.lib.tts as tts
+
+    assert tts.is_letter_or_digit_key(97)  # a
+    assert tts.is_letter_or_digit_key(122)  # z
+    assert tts.is_letter_or_digit_key(48)  # 0
+    assert tts.is_letter_or_digit_key(57)  # 9
+    assert tts.is_letter_or_digit_key(1073741922)  # KP0
+    assert tts.is_letter_or_digit_key(1073741931)  # KP9
+    assert not tts.is_letter_or_digit_key(13)  # Return
+    assert not tts.is_letter_or_digit_key(27)  # Escape
+    assert not tts.is_letter_or_digit_key(1073741881)  # KP_ENTER
+
+
+def test_muzzle_cancels_reader_only_for_game_tts_speaker(monkeypatch):
+    """speaker=tts + reader running: a letter keydown cancels the reader."""
+    import soundrts.config as config
+    import soundrts.lib.tts as tts
+
+    import time
+
+    cancels = []
+    monkeypatch.setattr(tts, "_cancel_reader_speech", lambda: cancels.append(1))
+    monkeypatch.setattr(tts, "_reader_cache", True)
+    monkeypatch.setattr(tts, "_reader_cache_at", time.time())
+    monkeypatch.setattr(tts, "_last_muzzle_at", 0.0)
+    monkeypatch.setattr(tts, "_muzzle_until", 0.0)
+    monkeypatch.setattr(config, "speaker", "tts")
+    assert tts.muzzle_for_pygame_key(97, 0) is True  # a
+    assert cancels
+
+    # Ctrl chords are reader commands, not game hotkeys: leave them alone.
+    cancels.clear()
+    monkeypatch.setattr(tts, "_last_muzzle_at", 0.0)
+    assert tts.muzzle_for_pygame_key(99, 0x0040) is False  # Ctrl+c
+    assert not cancels
+
+    # Non-letter keys do nothing.
+    monkeypatch.setattr(tts, "_last_muzzle_at", 0.0)
+    assert tts.muzzle_for_pygame_key(13, 0) is False
+    assert not cancels
+
+
+def test_muzzle_off_when_screen_reader_is_speaker(monkeypatch):
+    """speaker=screen_reader: the reader owns speech, never muzzle it."""
+    import soundrts.config as config
+    import soundrts.lib.tts as tts
+
+    import time
+
+    cancels = []
+    monkeypatch.setattr(tts, "_cancel_reader_speech", lambda: cancels.append(1))
+    monkeypatch.setattr(tts, "_reader_cache", True)
+    monkeypatch.setattr(tts, "_reader_cache_at", time.time())
+    monkeypatch.setattr(tts, "_last_muzzle_at", 0.0)
+    monkeypatch.setattr(config, "speaker", "screen_reader")
+    assert tts.muzzle_for_pygame_key(97, 0) is False
+    assert not cancels
+    tts.pump_reader_muzzle()
+    assert not cancels

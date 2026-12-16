@@ -1601,6 +1601,14 @@ ALT MINUS: music_volume_down
         if e.type == USEREVENT:
             voice.update()
         elif e.type == KEYDOWN:
+            # TTS speaker + screen reader running: menu letter-jump keys
+            # are navigation, not text -- muzzle the reader's key echo.
+            try:
+                from .lib import tts as _tts
+
+                _tts.muzzle_for_pygame_key(e.key, getattr(e, "mod", 0))
+            except Exception:
+                pass
             # Selection handlers (_say_choice / Esc confirm) already redraw.
             # Do not redraw again here — rebuilding labels used to stall ~0.8s.
             self._process_keydown(e)

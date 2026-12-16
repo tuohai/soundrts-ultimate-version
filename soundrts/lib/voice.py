@@ -347,6 +347,15 @@ class _Voice:
             self.current = max(0, self.current)
 
     def update(self):
+        # Repeat any armed screen-reader muzzle (letter/digit echo
+        # may be queued a frame after the keypress). No-op unless a
+        # recent game key armed it; see lib/tts.py.
+        try:
+            from . import tts as _tts
+
+            _tts.pump_reader_muzzle()
+        except Exception:
+            pass
         if not self.speech_enabled and not self.muted:
             # 无障碍语音关闭：让当前强制播报播完，不再接队列
             if self.channel.get_busy():

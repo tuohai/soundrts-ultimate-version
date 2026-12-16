@@ -64,6 +64,11 @@ _pending_speak = 0
 _sr_cache: Optional[bool] = None
 _sr_cache_at = 0.0
 _SR_CACHE_TTL = 2.0
+# Reader-key muzzle (speaker == "tts"): see muzzle_reader_for_key().
+_reader_cache: Optional[bool] = None
+_reader_cache_at = 0.0
+_muzzle_until = 0.0
+_last_muzzle_at = 0.0
 
 _queue: Queue[Tuple[Callable, List]] = Queue()
 
@@ -102,6 +107,172 @@ def using_screen_reader() -> bool:
     _sr_cache = active
     _sr_cache_at = now
     return active
+
+
+def _reader_running() -> bool:
+    """True when a dedicated screen reader is actually running.
+
+    Unlike :func:`using_screen_reader` this ignores the ``speaker``
+    choice: with ``speaker == "tts"`` the reader does not own primary
+    speech, but it is still running and still echoes typed keys.
+    """
+    global _reader_cache, _reader_cache_at
+    now = time.time()
+    if _reader_cache is not None and (now - _reader_cache_at) < _SR_CACHE_TTL:
+        return _reader_cache
+    active = False
+    try:
+        if _tts is not None and getattr(_tts, "o", None) is not None:
+            out = _tts.o.get_first_available_output()
+            if out is not None:
+                name = (getattr(out, "name", None) or type(out).__name__ or "").lower()
+                active = bool(name) and name not in _SYSTEM_TTS_NAMES and "sapi" not in name
+    except Exception:
+        active = False
+    _reader_cache = active
+    _reader_cache_at = now
+    return active
+
+
+def speaker_is_game_tts() -> bool:
+    """True when the game voice (not the reader) is the speaker.
+
+    ``speaker == "tts"`` always qualifies; ``auto`` qualifies when no
+    dedicated reader is detected -- but then a reader is not running
+    either, so there is nothing to muzzle.
+    """
+    try:
+        from .. import config
+
+        speaker = (getattr(config, "speaker", "auto") or "auto").strip().lower()
+    except Exception:
+        speaker = "auto"
+    if speaker == "screen_reader":
+        return False
+    if speaker == "tts":
+        return True
+    return not _reader_running()
+
+
+def _cancel_reader_speech() -> None:
+    """Cancel whatever the screen reader is saying right now.
+
+    AO2 outputs have no ``silence()`` on the ``Auto`` wrapper, so talk
+    to the active output directly: NVDA ``cancelSpeech``, ZDSR
+    ``StopSpeak``, JAWS ``SayString("", 1)``, Dolphin ``Action(141)``,
+    PC Talker ``PCTKVReset``. Falls back to an empty interrupt output,
+    which every backend treats as "stop".
+    """
+    try:
+        if _tts is None or getattr(_tts, "o", None) is None:
+            return
+        out = _tts.o.get_first_available_output()
+        if out is None:
+            return
+        name = type(out).__name__.lower()
+        try:
+            if "nvda" in name:
+                out.lib.nvdaController_cancelSpeech()
+            elif "zdsr" in name:
+                out.silence()
+            elif "jaws" in name:
+                out.object.SayString("", 1)
+            elif "dolphin" in name:
+                out.silence()
+            elif "pctalker" in name or "pc_talker" in name:
+                out.silence()
+            elif "window" in name and "eye" in name:
+                out.silence()
+            else:
+                out.speak("", interrupt=True)
+        except Exception:
+            try:
+                out.speak("", interrupt=True)
+            except Exception:
+                pass
+    except Exception:
+        pass
+
+
+def muzzle_reader_for_key() -> bool:
+    """Silence the reader's key echo while the game voice speaks.
+
+    When the game TTS is the speaker (Options → speaker → tts) and a
+    dedicated reader (NVDA / 争渡 / JAWS / …) is running, the reader
+    reads every letter/digit the player presses -- speech echo for a
+    plain pygame window that has no editable text. No AO2 backend
+    exposes "turn off keyboard echo", so cancel the reader's current
+    utterance instead; the echo is a single character and cancelling
+    it leaves the reader silent in the game window.
+
+    The cancel is repeated for a short window (the echo may be queued
+    a frame after the keypress) and throttled so holding a key down
+    cannot flood the reader. Returns True when a cancel was issued.
+    """
+    global _muzzle_until, _last_muzzle_at
+    try:
+        if not speaker_is_game_tts():
+            return False
+        if not _reader_running():
+            return False
+    except Exception:
+        return False
+    now = time.time()
+    if now - _last_muzzle_at < 0.08:
+        # Too soon after the previous cancel: the muzzle window is
+        # already armed, and the repeat pump will cancel again.
+        return False
+    _last_muzzle_at = now
+    _muzzle_until = now + 0.6
+    _cancel_reader_speech()
+    return True
+
+
+def pump_reader_muzzle() -> None:
+    """Repeat the cancel while a muzzle window is armed.
+
+    A letter echo is usually spoken within a frame of the keypress,
+    but the reader may queue it slightly later; cancelling again for
+    ~0.6 s after the keypress covers that without a busy loop. When
+    the game TTS itself just started speaking through the reader
+    backend (speaker == "screen_reader"), nothing is cancelled:
+    :func:`speaker_is_game_tts` already gates that off.
+    """
+    global _muzzle_until
+    now = time.time()
+    if now > _muzzle_until:
+        return
+    try:
+        if not speaker_is_game_tts() or not _reader_running():
+            _muzzle_until = 0.0
+            return
+    except Exception:
+        return
+    _cancel_reader_speech()
+
+
+def is_letter_or_digit_key(key: int) -> bool:
+    """True for pygame key codes of A-Z, 0-9 and the keypad digits.
+
+    pygame-ce: ``K_0``..``K_9`` are 48..57, ``K_a``..``K_z`` are
+    97..122, ``K_KP0``..``K_KP9`` are 1073741922..1073741931. Plain
+    ranges are used so this works without importing pygame.
+    """
+    try:
+        key = int(key)
+    except Exception:
+        return False
+    return (48 <= key <= 57) or (97 <= key <= 122) or (1073741922 <= key <= 1073741931)
+
+
+def muzzle_for_pygame_key(key: int, mod: int = 0) -> bool:
+    """Muzzle the reader for a letter/digit keydown (no Ctrl/Alt chord)."""
+    # KMOD_CTRL = 0x0040 | 0x0080, KMOD_ALT = 0x0100 | 0x0200 (pygame-ce)
+    if mod & 0x03C0:
+        return False
+    if not is_letter_or_digit_key(key):
+        return False
+    return muzzle_reader_for_key()
 
 
 def is_speaking():

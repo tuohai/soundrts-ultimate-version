@@ -98,6 +98,16 @@ def _process_events(interface):
             chat_open = pygame_chat_is_open()
             continue
         if e.type == KEYDOWN:
+            # TTS speaker + screen reader running: letters/digits are
+            # game hotkeys here, not text -- muzzle the reader's key
+            # echo so it does not talk over the game voice. (Chat/text
+            # input above is exempt: the reader must echo typing there.)
+            try:
+                from ..lib import tts as _tts
+
+                _tts.muzzle_for_pygame_key(e.key, getattr(e, "mod", 0))
+            except Exception:
+                pass
             # One key press must move one square: drop the repeats that
             # pygame queued while the previous one was handled.
             if e.key in seen_keys:

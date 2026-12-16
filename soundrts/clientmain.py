@@ -8,8 +8,6 @@ if not config.debug_mode:
 
     os.environ["PYGAME_HIDE_SUPPORT_PROMPT"] = "1"
 
-import logging
-
 from .lib import log
 from .lib.log import exception, warning
 from .paths import CLIENT_LOG_PATH
@@ -20,10 +18,7 @@ log.clear_handlers()
 log.add_secure_file_handler(CLIENT_LOG_PATH, "w")
 if VERSION_FOR_BUG_REPORTS.startswith("v"):  # executable
     log.add_http_handler("http://jlpo.free.fr/soundrts/metaserver")
-# The root logger is set to DEBUG (lib/log.py), which floods the console with
-# messages such as "didn't load 6002.ogg (text exists)". Only show console
-# output in debug mode; warnings and errors still go to the log file.
-log.add_console_handler(level=logging.DEBUG if config.debug_mode else logging.WARNING)
+log.add_console_handler()
 
 import os
 from pathlib import Path
@@ -1184,6 +1179,7 @@ def voice_libs_menu():
         # choice takes effect immediately.
         try:
             _tts._sr_cache = None
+            _tts._reader_cache = None
         except Exception:
             pass
         voice.confirmation(speaker_labels[value])
