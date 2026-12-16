@@ -835,9 +835,9 @@ FRIEND_REQUESTS = [5968]               # 待处理的好友申请
 FRIEND_LIST_CHANGED = [5969]           # 好友列表已更新
 FRIEND_LIST = [5972]                  # 好友列表（好友菜单标题）
 RANKED_WIN_COUNTED = [5999]            # 排位对局：胜利已计入
-WIN_NOT_COUNTED = [6000]               # 胜利未计入：对局结果存在争议或有人中途退出
-RANKED_LOSS_RECORDED = [6001]          # 排位对局：失败已记录
-RANKED_DRAW_RECORDED = [6002]          # 排位对局：平局已记录
+WIN_NOT_COUNTED = [6025]             # 胜利未计入：对局结果存在争议或有人中途退出
+RANKED_LOSS_RECORDED = [6026]         # 排位对局：失败已记录
+RANKED_DRAW_RECORDED = [6027]         # 排位对局：平局已记录
 
 # Chat panel (F7): the input box and the message list it shares a screen with.
 # (IDs 6000-6010 already have sounds in res/ui/actor/, so start after them.)

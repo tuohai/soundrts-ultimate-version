@@ -1715,9 +1715,9 @@
 5997	Ten gracz już gra lub jest w pokoju
 5998	zaproszenie wysłane do
 5999	mecz rankingowy: zwycięstwo zaliczone
-6000	zwycięstwo niezaliczone: wynik sporny lub gracz wyszedł wcześnie
-6001	mecz rankingowy: porażka zapisana
-6002	mecz rankingowy: remis zapisany
+6025	zwycięstwo niezaliczone: wynik sporny lub gracz wyszedł wcześnie
+6026	mecz rankingowy: porażka zapisana
+6027	mecz rankingowy: remis zapisany
 6011	wprowadzanie czatu
 6012	wiadomości czatu
 6013	Tab przełącza między polem wprowadzania a listą wiadomości, Escape zamyka

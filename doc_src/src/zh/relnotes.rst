@@ -6,6 +6,12 @@
 1.5.3.0
 -------
 
+**修复：TTS 文本 ID 不再与 6000-6010 数字音效冲突**
+
+- **问题**：``res/ui/actor/6000.ogg`` 到 ``6010.ogg`` 是 0 到 10 的数字录音，但排位结果文本也用了 6000-6002 这几个 ID。冲突导致音效缓存跳过这些 OGG，并打印 ``didn't load 6000.ogg (text exists)``，尽管文件明明存在。
+- **修复**：所有语言的 ``tts.txt`` 把这三条结果文本迁到空闲 ID 6025-6027，``WIN_NOT_COUNTED`` / ``RANKED_LOSS_RECORDED`` / ``RANKED_DRAW_RECORDED`` 同步更新。音效加载规则本身没有改动。
+- **改动范围**：``soundrts/msgparts.py``、``res/ui*/tts.txt``、``soundrts/tests/test_tts_sound_id_conflict.py``。
+
 **修复：使用 TTS 演讲者时，读屏不再朗读对局中的按键**
 
 - **问题**：屏幕阅读器运行时，如果游戏内演讲者设为 TTS，按字母/数字（移动、快捷键、菜单跳转）会被读屏朗读出来，干扰操作。

@@ -1715,9 +1715,9 @@
 5997	Este jogador já está jogando ou em uma sala
 5998	convite enviado para
 5999	partida ranqueada: vitória contada
-6000	vitória não contada: resultado contestado ou um jogador saiu cedo
-6001	partida ranqueada: derrota registrada
-6002	partida ranqueada: empate registrado
+6025	vitória não contada: resultado contestado ou um jogador saiu cedo
+6026	partida ranqueada: derrota registrada
+6027	partida ranqueada: empate registrado
 6011	entrada do chat
 6012	mensagens do chat
 6013	Tab alterna entre o campo de entrada e a lista de mensagens, Escape fecha

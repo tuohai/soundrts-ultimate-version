@@ -1716,9 +1716,9 @@
 5997	Người chơi này đang chơi hoặc đã ở trong phòng
 5998	đã gửi lời mời đến
 5999	trận xếp hạng: đã tính thắng
-6000	chiến thắng không được tính: kết quả tranh chấp hoặc người chơi rời sớm
-6001	trận xếp hạng: đã ghi nhận thua
-6002	trận xếp hạng: đã ghi nhận hòa
+6025	chiến thắng không được tính: kết quả tranh chấp hoặc người chơi rời sớm
+6026	trận xếp hạng: đã ghi nhận thua
+6027	trận xếp hạng: đã ghi nhận hòa
 6011	ô nhập chat
 6012	tin nhắn chat
 6013	Tab chuyển giữa ô nhập và danh sách tin nhắn, Esc đóng

@@ -1807,9 +1807,9 @@
 7809	building burning
 7810	slaughtered
 5999	ranked match: win counted
-6000	the win is not counted: the result was contested or a player left early
-6001	ranked match: loss recorded
-6002	ranked match: draw recorded
+6025	the win is not counted: the result was contested or a player left early
+6026	ranked match: loss recorded
+6027	ranked match: draw recorded
 6011	input
 6012	chat messages
 6013	Tab switches between the input box and the message list, Escape closes

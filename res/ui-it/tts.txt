@@ -1715,9 +1715,9 @@
 5997	Questo giocatore sta già giocando o è in una stanza
 5998	invito inviato a
 5999	partita classificata: vittoria conteggiata
-6000	vittoria non conteggiata: risultato contestato o un giocatore è uscito presto
-6001	partita classificata: sconfitta registrata
-6002	partita classificata: pareggio registrato
+6025	vittoria non conteggiata: risultato contestato o un giocatore è uscito presto
+6026	partita classificata: sconfitta registrata
+6027	partita classificata: pareggio registrato
 6011	input chat
 6012	messaggi chat
 6013	Tab passa dal campo di input alla lista dei messaggi, Esc chiude

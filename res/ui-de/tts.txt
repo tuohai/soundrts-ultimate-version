@@ -1716,9 +1716,9 @@
 5997	Dieser Spieler spielt bereits oder ist in einem Raum
 5998	Einladung gesendet an
 5999	Ranglistenspiel: Sieg gezählt
-6000	Sieg nicht gezählt: Ergebnis war umstritten oder ein Spieler ging zu früh
-6001	Ranglistenspiel: Niederlage verzeichnet
-6002	Ranglistenspiel: Unentschieden verzeichnet
+6025	Sieg nicht gezählt: Ergebnis war umstritten oder ein Spieler ging zu früh
+6026	Ranglistenspiel: Niederlage verzeichnet
+6027	Ranglistenspiel: Unentschieden verzeichnet
 6011	Chateingabe
 6012	Chatnachrichten
 6013	Tab wechselt zwischen Eingabefeld und Nachrichtenliste, Escape schließt

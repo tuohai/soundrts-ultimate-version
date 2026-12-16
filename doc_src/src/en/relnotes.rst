@@ -7,6 +7,12 @@ Release notes
 1.5.3.0
 -------
 
+**Fixed: TTS text IDs no longer collide with the 6000-6010 number sounds**
+
+- **Problem**: ``res/ui/actor/6000.ogg`` ... ``6010.ogg`` are recordings of the numbers 0 to 10, but the ranked-match result texts were also stored under IDs 6000-6002. The collision made the sound-cache loader skip those OGGs and print ``didn't load 6000.ogg (text exists)`` even though the files were present.
+- **Fix**: the three result texts moved to free IDs 6025-6027 in every language's ``tts.txt``, and ``WIN_NOT_COUNTED`` / ``RANKED_LOSS_RECORDED`` / ``RANKED_DRAW_RECORDED`` were updated to match. No sound-loading rule was changed.
+- **Scope**: ``soundrts/msgparts.py``, ``res/ui*/tts.txt``, ``soundrts/tests/test_tts_sound_id_conflict.py``.
+
 **Fixed: screen-reader key echo no longer interrupts game play when TTS is the speaker**
 
 - **Problem**: with a screen reader running and the in-game speaker set to TTS, every letter/number pressed as a game hotkey (movement, shortcuts, menus) was read aloud by the reader, interrupting play.

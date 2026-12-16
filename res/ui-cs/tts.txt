@@ -1715,9 +1715,9 @@
 5997	Tento hráč už hraje nebo je v místnosti
 5998	pozvánka odeslána komu
 5999	hodnocený zápas: výhra započítána
-6000	výhra nezapočítána: výsledek byl sporný nebo hráč odešel brzy
-6001	hodnocený zápas: prohra zaznamenána
-6002	hodnocený zápas: remíza zaznamenána
+6025	výhra nezapočítána: výsledek byl sporný nebo hráč odešel brzy
+6026	hodnocený zápas: prohra zaznamenána
+6027	hodnocený zápas: remíza zaznamenána
 6011	vstup chatu
 6012	zprávy chatu
 6013	Tab přepíná mezi vstupním polem a seznamem zpráv, Escape zavírá

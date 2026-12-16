@@ -7,6 +7,12 @@ Notas de la versión
 1.5.3.0
 -------
 
+**Corregido: los IDs de texto TTS ya no colisionan con los sonidos numéricos 6000-6010**
+
+- **Problema**: ``res/ui/actor/6000.ogg`` a ``6010.ogg`` son grabaciones de los números del 0 al 10, pero los textos de resultado clasificado también usaban los IDs 6000-6002. La colisión hacía que el cargador omitiera esos OGG e imprimiera ``didn't load 6000.ogg (text exists)`` aunque los archivos estuvieran presentes.
+- **Solución**: los tres textos de resultado se movieron a los IDs libres 6025-6027 en el ``tts.txt`` de todos los idiomas, y se actualizaron ``WIN_NOT_COUNTED`` / ``RANKED_LOSS_RECORDED`` / ``RANKED_DRAW_RECORDED``. La regla de carga de sonido no se cambió.
+- **Ámbito**: ``soundrts/msgparts.py``, ``res/ui*/tts.txt``, ``soundrts/tests/test_tts_sound_id_conflict.py``.
+
 **Corregido: el eco de teclas del lector de pantalla ya no interrumpe la partida cuando el TTS es el locutor**
 
 - **Problema**: con un lector de pantalla activo y el locutor interno configurado como TTS, cada letra/número pulsado como atajo de juego (movimiento, atajos, menús) era leído por el lector e interrumpía la partida.

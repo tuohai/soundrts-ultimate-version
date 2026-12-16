@@ -1715,9 +1715,9 @@
 5997	Ce joueur joue déjà ou est dans une salle
 5998	invitation envoyée à
 5999	match classé : victoire comptée
-6000	victoire non comptée : résultat contesté ou un joueur est parti trop tôt
-6001	match classé : défaite enregistrée
-6002	match classé : nul enregistré
+6025	victoire non comptée : résultat contesté ou un joueur est parti trop tôt
+6026	match classé : défaite enregistrée
+6027	match classé : nul enregistré
 6011	saisie du chat
 6012	messages du chat
 6013	Tab bascule entre le champ de saisie et la liste des messages, Échap ferme
