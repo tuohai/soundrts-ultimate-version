@@ -3,6 +3,20 @@ Note di rilascio
 
 .. contents::
 
+1.5.3.0
+-------
+
+**Corretto: l'eco dei tasti del lettore di schermo non interrompe più il gioco quando il TTS è il locutore**
+
+- **Problema**: con un lettore di schermo attivo e il locutore interno impostato su TTS, ogni lettera/numero premuto come scorciatoia di gioco (movimento, scorciatoie, menu) veniva letto dal lettore, interrompendo la partita.
+- **Soluzione**: premendo una lettera o un numero (A-Z, 0-9, tastierino numerico) nella finestra di gioco, la frase corrente del lettore viene silenziata per un breve istante. Le combinazioni Ctrl/Alt e le caselle di testo non sono toccate, quindi i comandi del lettore e la digitazione in chat/nomi continuano a funzionare. Quando il locutore è il lettore di schermo, la sua voce non viene mai annullata.
+- **Ambito**: ``soundrts/lib/tts.py``, ``soundrts/lib/voice.py``, ``soundrts/clientgame/game_input_handler.py``, ``soundrts/clientmenu.py``, ``soundrts/clientmain.py``, ``soundrts/tests/test_sr_owns_primary.py``.
+
+**Modificato: l'output di debug è di nuovo disponibile**
+
+- **Modifica**: i log di debug soppressi nella build precedente sono tornati: i messaggi ``didn't load NNNN.ogg (text exists)`` della cache audio, il livello debug in console (non solo gli avvisi) e le tracce ``DEBUG: ...`` dei dettagli unità. Tornano utili per diagnosticare problemi di audio, TTS e attributi.
+- **Ambito**: ``soundrts/lib/sound_cache.py``, ``soundrts/clientmain.py``, ``soundrts/attributes/unit_detail.py``.
+
 1.5.2.9
 -------
 

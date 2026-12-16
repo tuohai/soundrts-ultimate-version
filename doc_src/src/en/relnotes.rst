@@ -4,6 +4,20 @@ Release notes
 
 .. contents::
 
+1.5.3.0
+-------
+
+**Fixed: screen-reader key echo no longer interrupts game play when TTS is the speaker**
+
+- **Problem**: with a screen reader running and the in-game speaker set to TTS, every letter/number pressed as a game hotkey (movement, shortcuts, menus) was read aloud by the reader, interrupting play.
+- **Fix**: pressing a letter or digit (A-Z, 0-9, keypad digits) in the game window silences the reader's current utterance for a brief moment. Ctrl/Alt combinations and text-entry boxes are left alone, so reader commands and typing in chat/name fields still work. When the screen reader is the speaker, its speech is never cancelled.
+- **Scope**: ``soundrts/lib/tts.py``, ``soundrts/lib/voice.py``, ``soundrts/clientgame/game_input_handler.py``, ``soundrts/clientmenu.py``, ``soundrts/clientmain.py``, ``soundrts/tests/test_sr_owns_primary.py``.
+
+**Changed: debug output is available again**
+
+- **Change**: the debug logs that were suppressed in the previous build are back: the ``didn't load NNNN.ogg (text exists)`` sound-cache messages, the console debug level (not just warnings), and the unit-detail ``DEBUG: ...`` traces. They are useful again when diagnosing sound, TTS and attribute issues.
+- **Scope**: ``soundrts/lib/sound_cache.py``, ``soundrts/clientmain.py``, ``soundrts/attributes/unit_detail.py``.
+
 1.5.2.9
 -------
 

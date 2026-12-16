@@ -3,6 +3,20 @@
 
 .. contents::
 
+1.5.3.0
+-------
+
+**修复：使用 TTS 演讲者时，读屏不再朗读对局中的按键**
+
+- **问题**：屏幕阅读器运行时，如果游戏内演讲者设为 TTS，按字母/数字（移动、快捷键、菜单跳转）会被读屏朗读出来，干扰操作。
+- **修复**：在游戏窗口按字母或数字（A–Z、0–9、小键盘数字）时，短暂取消读屏当前的朗读。Ctrl/Alt 组合键和文本输入框不受影响，读屏命令和聊天/昵称输入照常可用；演讲者设为屏幕阅读器时，绝不取消它的朗读。
+- **改动范围**：``soundrts/lib/tts.py``、``soundrts/lib/voice.py``、``soundrts/clientgame/game_input_handler.py``、``soundrts/clientmenu.py``、``soundrts/clientmain.py``、``soundrts/tests/test_sr_owns_primary.py``。
+
+**改动：恢复调试输出**
+
+- **改动**：上一版关闭的调试日志重新开放：音效缓存的 ``didn't load NNNN.ogg (text exists)``、控制台的 debug 级别输出（不再只显示警告），以及单位详情界面的 ``DEBUG: ...`` 跟踪信息。这些日志在排查音效、TTS 和属性问题时又派得上用场了。
+- **改动范围**：``soundrts/lib/sound_cache.py``、``soundrts/clientmain.py``、``soundrts/attributes/unit_detail.py``。
+
 1.5.2.9
 -------
 
