@@ -1,0 +1,96 @@
+"""jl3: why does the food rate stay ~10x below the gather rates?
+
+Prints the farm-vs-orchard decision inputs and the actual food income for
+the britons AI, which is the clearest case (mill=1, farm=0 at baseline).
+
+Usage: python _tools/probe_jl3_farmsplit.py [minutes]
+"""
+from __future__ import annotations
+
+import os
+import sys
+import warnings
+from pathlib import Path
+
+os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
+os.environ.setdefault("SDL_AUDIODRIVER", "dummy")
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+saved = sys.argv
+sys.argv = [saved[0] if saved else "probe"]
+with warnings.catch_warnings():
+    warnings.simplefilter("ignore")
+    from soundrts import config
+    from soundrts.definitions import VIRTUAL_TIME_INTERVAL, rules
+    from soundrts.lib.nofloat import PRECISION as P
+    from soundrts.lib.resource import res
+    from soundrts.world import World
+    from soundrts.worldclient import DummyClient
+    from soundrts.worldplayercomputer import Computer
+sys.argv = saved
+
+config.mods = "aoe2"
+res.set_mods("aoe2")
+res.load_rules_and_ai()
+
+MAP = ROOT / "mods" / "aoe2" / "multi" / "jl3.txt"
+MINUTES = int(sys.argv[1]) if len(sys.argv) > 1 else 12
+
+world = World([], 42)
+world._parse_map(MAP.read_text(encoding="utf-8"))
+world.square_width = int(world.square_width * P)
+world._build_map()
+
+clients = []
+for i, fac in enumerate(["britons", "franks", "chinese", "mongols"], start=1):
+    c = DummyClient("intermediate")
+    c.faction = fac
+    c.alliance = str(i)
+    clients.append(c)
+world.populate_map(clients, random_starts=False, equivalents=True)
+
+comps = [
+    p
+    for p in world.players
+    if isinstance(p, Computer) and getattr(p, "AI_type", None) == "intermediate"
+]
+
+
+def worker_split(c):
+    d = {}
+    for u in list(getattr(c, "_workers", []) or []):
+        o = (getattr(u, "orders", None) or ())
+        if not o:
+            k = "idle"
+        else:
+            t = getattr(o[0], "target", None)
+            k = getattr(t, "type_name", None) or getattr(o[0], "keyword", "?")
+        d[k] = d.get(k, 0) + 1
+    return d
+
+
+last = -1
+prev_food = {}
+for _ in range(int(MINUTES * 60 * 1000 / VIRTUAL_TIME_INTERVAL)):
+    world.update()
+    minute = int(world.time / 60000)
+    if minute == last:
+        continue
+    last = minute
+    if minute % 2:
+        continue
+    for c in comps:
+        f = c.resources[2] // P
+        d = f - prev_food.get(c, f)
+        prev_food[c] = f
+        print(
+            f"t={minute:3d}m {c.faction:9s} food={f:4d} d/min={d:4d} "
+            f"farms={c.nb('farm')} mill={c.nb('mill')} "
+            f"wood={c.resources[1]//P:4d} "
+            f"food_outranks_wood={c._dark_age_food_outranks_wood()} "
+            f"need_farm_wood={c._need_farm_engine_wood()} "
+            f"keep_lumber={c._keep_lumberjacks()} "
+            f"split={worker_split(c)}"
+        )

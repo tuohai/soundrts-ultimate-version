@@ -1,0 +1,50 @@
+; coding: utf-8
+; Montezuma — TTS 9700-9799
+9700 Montezuma
+9701 Kann der aztekische Kaiser sein Reich zusammenhalten, wenn die alten Götter Blut fordern und Fremde vom Meer kommen? Montezuma stellt sich beiden.
+9702 Die Geschichte Montezumas wird neben dem Großen Tempel von Tenochtitlan erzählt, wo Priester den Willen der Götter in Rauch und Feuer lesen.
+9703 Er war der Herrscher der Welt, die sein Volk kannte. Dann brachte der Horizont Männer, die sich nicht verneigen wollten.
+9710 Das Aztekenreich
+9711 Der Tribut von Tenochtitlan
+9712 Der Große Tempel
+9713 Die Blume des Krieges
+9714 Die Ankunft der Spanier
+9715 Die Trauernacht
+9720 Das Tal von Mexiko, 1300er. Die Azteken sind ein Volk unter vielen. Einige das Tal unter der Herrschaft des Sonnengottes, bevor es rivalisierende Städte tun.
+9721 Tenochtitlan, 1400er. Tribut aus unterworfenen Städten ernährt die Hauptstadt. Zerstört die Karawane, die dem Kaiser den Tribut verweigert.
+9722 Tenochtitlan, 1481. Der Große Tempel erhebt sich über der Stadt. Bring den Hohepriester zum Schweigen, der Montezumas Krönung verhindert.
+9723 Das Seenland, frühes 1500er. Die Kriegerorden schützen das Reich. Besiegt den Herrn von Chapultepec und zeigt, dass die Blume des Krieges noch blüht.
+9724 Die Golfküste, 1519. Nie gesehene Schiffe erreichen das Ufer. Zerstört das spanische Lager, bevor die Nachricht die Hauptstadt erreicht.
+9725 Tenochtitlan, 1520. Die Spanier halten den Palast, und die Stadt wendet sich gegen ihren Herrscher. kämpft euch über den Damm und vernichtet die Besatzer.
+9730 Besiegt die rivalisierenden Maya- und Inka-Anführer.
+9731 Einigt das Tal von Mexiko unter aztekischer Herrschaft.
+9732 Haltet die Tributkarawane an, die sich weigerte zu zahlen.
+9733 Zerstört die Rebellenfestung.
+9734 Besiegt die Wachen des Hohepriesters.
+9735 Nehmt den Großen Tempel ein.
+9736 Besiegt den Herrn von Chapultepec.
+9737 Zerstört die feindliche Kriegsschar.
+9738 Zerstört die spanische Burg.
+9739 Besiegt Cortes und seine Konquistadoren.
+9740 Beendet die spanische Besetzung des Palasts.
+9741 Zerstört die letzte feindliche Armee in der Stadt.
+9750 Das Tal von Mexiko
+9751 Tenochtitlan
+9752 Der Große Tempel
+9753 Chapultepec
+9754 Die Golfküste
+9755 Die Dämme
+9760 Montezuma: Die Götter haben uns eine Stadt aus Gold gegeben. Sie nehmen sie uns nicht weg.
+9761 Der Hohepriester: Blut auf den Stufen hält die Sonne in Bewegung. Wer seid Ihr, dass Ihr Geduld fordert?
+9762 Der Bote: Sie kamen aus dem Wasser in Häusern mit Flügeln, und ihr Anführer will unseren König sehen.
+9763 Cortes: Wir sind wenige. Deshalb müssen wir gefürchtet werden.
+9764 Der Erzähler: Die Azteken hielten die Spanier für Gäste, dann für Gefangene und schließlich für Feinde in ihrer eigenen Hauptstadt.
+9765 Montezuma: Ich habe die Vorzeichen gesehen. Ich weiß, wie diese Geschichte endet, und trotzdem trage ich die Krone.
+9766 Cuauhtemoc: Der Kaiser ist ein Gefangener. Die Stadt nicht.
+9767 Der Chronist: In der Trauernacht nahm der See den Schatz zurück, und das Reich begann zu sterben.
+9790 Montezuma II
+9791 Tributkarawane
+9792 Der Hohepriester
+9793 Der Herr von Chapultepec
+9794 Hernan Cortes
+9795 Cuauhtemoc

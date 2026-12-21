@@ -1,2 +1,2 @@
 def relic
-title 8640
+title 8599

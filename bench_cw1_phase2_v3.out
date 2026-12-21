@@ -1,0 +1,7 @@
+﻿pygame-ce 2.5.3 (SDL 2.30.12, Python 3.11.8)
+[bench] init_media() ...
+[bench] 启动 TrainingGame: 1 占位人类 + 14 AI, 目标 5 min 游戏内
+[bench] (cProfile 已启用, world_profile.txt 将在游戏结束后生成)
+[bench] quit triggered: game-time>=300000ms (game_time=300000ms, ticks=1000)
+[bench] 游戏结束, 采样 1000 tick
+[bench] 报告已写入 bench_cw1_report.txt (65 行)

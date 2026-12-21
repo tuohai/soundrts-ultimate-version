@@ -1,0 +1,1 @@
+﻿{"role":"user","message":{"content":[{"type":"text","text":"<timestamp>Thursday, Oct 8, 2026, 5:58 PM (UTC+8)</timestamp>\n<user_query>\n帮我继续给aoe2模组写新的文明吧。\n</user_query>"}]}}

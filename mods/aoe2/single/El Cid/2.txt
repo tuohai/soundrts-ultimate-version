@@ -33,8 +33,8 @@
 ;   two in Toledo's own buildings (e2, c4) and two in outlying
 ;   rebel posts (f5, b5).
 
-title 9161
-intro 9171
+title 9861
+intro 9871
 
 ; This mission is played as the Spanish.
 player_faction spanish
@@ -44,7 +44,7 @@ nb_columns 8
 nb_lines 6
 
 nb_players_min 1
-nb_players_max 1
+nb_players_max 2
 random_starts 0
 
 ; starting_squares MUST list every spawn slot: without it the list is
@@ -52,18 +52,18 @@ random_starts 0
 ; never even look for the player's position (see mapmaking.rst,
 ; "Defence mission: making the attackers actually attack").
 ;
-; The order matters: index 0 is the player (a1, El Cid's camp), then
-; the computer_only slots in the order in which their ``computer_only``
-; lines appear.
-starting_squares a1 b1 d4 e2 c4 f5 b5
+; The order matters: index 0 is the player (a1, El Cid's camp), index 1
+; the co-op partner (a2), then the computer_only slots in the order in
+; which their ``computer_only`` lines appear.
+starting_squares a1 a2 b1 d4 e2 c4 f5 b5
 
-square_name 9216 1,1      ; El Cid's camp (player start)
-square_name 9217 4,4      ; the Imam's island
-square_name 9218 2,1      ; Motamid's market
-square_name 9219 5,2      ; Toledo (Moorish rebels)
-square_name 9220 3,4      ; Toledo west gate (Spanish rebels)
-square_name 9221 6,5      ; Moorish rebel outpost
-square_name 9222 2,5      ; Spanish rebel outpost
+square_name 9916 1,1      ; El Cid's camp (player start)
+square_name 9917 4,4      ; the Imam's island
+square_name 9918 2,1      ; Motamid's market
+square_name 9919 5,2      ; Toledo (Moorish rebels)
+square_name 9920 3,4      ; Toledo west gate (Spanish rebels)
+square_name 9921 6,5      ; Moorish rebel outpost
+square_name 9922 2,5      ; Spanish rebel outpost
 
 ; Passages must stay inside columns a..g and rows 1..5.
 west_east_paths a1 b1 c1 d1 e1 f1 g1
@@ -84,6 +84,11 @@ nb_meadows_by_square 2
 ; can pick a relic off the ground, and the relics lie on the ground at
 ; e2 / c4 / f5 / b5.
 player 400 300 300 300 a1 10 long_swordsman 10 aoe_knight 8 aoe_archer 4 peasant 3 scout_cavalry 4 monk 1 npc_cid_mounted
+; co-op partner (AoE2 DE style): second allied camp just south of El Cid's.
+; The story hero (npc_cid_mounted) stays with player1 so the "meet the Imam"
+; and key-unit triggers stay unambiguous.  Every spawn slot needs at least
+; one unit (soundrts/world/world_map.py: empty slot -> MapError).
+player 400 300 300 300 a2 6 long_swordsman 6 aoe_knight 4 aoe_archer 2 peasant 2 monk
 
 ; Motamid -- an ally with a market and a monk who heals friends and
 ; foes alike. He is allied to every player.
@@ -112,6 +117,7 @@ relic b5
 timer_coefficient 40
 
 trigger player1 (timer 0) (alliance 1)
+trigger player2 (timer 0) (alliance 1)
 trigger computer1 (timer 0) (alliance 1)
 trigger computer2 (timer 0) (alliance 1)
 trigger computer3 (timer 0) (alliance 2)
@@ -122,11 +128,11 @@ trigger computer6 (timer 0) (alliance 2)
 ; Objective 1: meet the Imam -- he knows how to quell the unrest in
 ; Toledo. He lives on his island in the north (d4).
 trigger player1 (timer 0) (register_objective 1 2 3)
-trigger player1 (timer 0) (add_objective 1 9184)
-trigger player1 (timer 0) (add_objective 2 9185)
-trigger player1 (timer 0) (add_objective 3 9186)
+trigger player1 (timer 0) (add_objective 1 9884)
+trigger player1 (timer 0) (add_objective 2 9885)
+trigger player1 (timer 0) (add_objective 3 9886)
 
-trigger player1 (has_entered d4 npc_cid_mounted) (do (objective_complete 1) (cut_scene 9253))
+trigger player1 (has_entered d4 npc_cid_mounted) (do (objective_complete 1) (cut_scene 9953))
 
 ; Objective 2: recover the four relics from the rebel leaders.
 ; The count comes from (npc_has_items ...) -- the Imam has to have

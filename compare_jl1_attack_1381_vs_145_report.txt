@@ -1,0 +1,78 @@
+==============================================================================
+jl1 挂机开攻对比: 1.3.8.1 aggressive vs 1.4.5.1 intermediate
+==============================================================================
+
+seeds: 42,43,44,47,48,51
+timeout: 25.0 game minutes
+指标: enter=敌兵踩进出生格; damage=我方首次掉血; defeat=灭队
+
+### 1.3.8.1 / aggressive
+
+  seed  opening                  enter      damage      defeat  result
+------------------------------------------------------------------------------
+    42  early_rush             7m54.3s     7m56.7s     9m24.3s  human_defeated
+    43  phase2                 8m45.3s     8m46.5s    10m18.3s  human_defeated
+    44  rush                   7m51.3s     7m53.7s     9m21.3s  human_defeated
+    47  phase2                 8m48.3s     8m49.5s    10m22.5s  human_defeated
+    48  phase2                 8m48.3s     8m49.5s    10m22.5s  human_defeated
+    51  rush                   7m54.3s     7m56.7s     9m25.5s  human_defeated
+------------------------------------------------------------------------------
+按开局分支:
+  early_rush: n=1
+    掉血: min=7m56.7s avg=7m56.7s max=7m56.7s
+    灭队: min=9m24.3s avg=9m24.3s max=9m24.3s
+  rush: n=2
+    掉血: min=7m53.7s avg=7m55.2s max=7m56.7s
+    灭队: min=9m21.3s avg=9m23.4s max=9m25.5s
+  phase2: n=3
+    掉血: min=8m46.5s avg=8m48.5s max=8m49.5s
+    灭队: min=10m18.3s avg=10m21.1s max=10m22.5s
+全体:
+  掉血: min=7m53.7s max=8m49.5s span=0.9min
+  灭队: min=9m21.3s max=10m22.5s span=1.0min
+
+### 1.4.5.1 / intermediate
+
+  seed  opening                  enter      damage      defeat  result
+------------------------------------------------------------------------------
+    42  early_rush             5m45.6s     5m47.4s     6m55.5s  human_defeated
+    43  rush                   5m24.6s     5m26.7s     7m12.3s  human_defeated
+    44  early_rush             5m33.3s     5m34.8s     6m57.3s  human_defeated
+    47  rush                   6m55.2s     6m56.4s     9m07.5s  human_defeated
+    48  phase2                 6m06.0s     5m27.6s     6m59.4s  human_defeated
+    51  rush                   5m54.6s     5m56.7s     7m23.4s  human_defeated
+------------------------------------------------------------------------------
+按开局分支:
+  early_rush: n=2
+    掉血: min=5m34.8s avg=5m41.1s max=5m47.4s
+    灭队: min=6m55.5s avg=6m56.4s max=6m57.3s
+  rush: n=3
+    掉血: min=5m26.7s avg=6m06.6s max=6m56.4s
+    灭队: min=7m12.3s avg=7m54.4s max=9m07.5s
+  phase2: n=1
+    掉血: min=5m27.6s avg=5m27.6s max=5m27.6s
+    灭队: min=6m59.4s avg=6m59.4s max=6m59.4s
+全体:
+  掉血: min=5m26.7s max=6m56.4s span=1.5min
+  灭队: min=6m55.5s max=9m07.5s span=2.2min
+
+### 同 seed 对照 (damage)
+
+  seed  1381_opening          1381_dmg  145_opening            145_dmg  delta
+------------------------------------------------------------------------------------------
+    42  early_rush             7m56.7s  early_rush             5m47.4s  -129s
+    43  phase2                 8m46.5s  rush                   5m26.7s  -200s
+    44  rush                   7m53.7s  early_rush             5m34.8s  -139s
+    47  phase2                 8m49.5s  rush                   6m56.4s  -113s
+    48  phase2                 8m49.5s  phase2                 5m27.6s  -202s
+    51  rush                   7m56.7s  rush                   5m56.7s  -120s
+
+### ai.txt 已知差异 (aggressive/intermediate)
+
+两边都有: goto_random very_early_rush early_rush rush phase2
+1.4.5.1 intermediate 额外:
+  - starting_resources 50 50
+  - starting_population 10
+  - workers 12
+  - phase2 多一行: get ... lumbermill shipyard boat destroyer
+

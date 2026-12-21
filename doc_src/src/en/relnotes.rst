@@ -4,6 +4,32 @@ Release notes
 
 .. contents::
 
+1.5.3.1
+-------
+
+**Fixed: AoE2 units and buildings now have combat sound effects**
+
+- **Problem**: many AoE2 units and buildings lacked launch and impact sounds. The clearest case was the castle, which fired and hit with no sound at all; several DLC units, defensive buildings and war elephants had the same issue. Empty ``mdg_hit`` / ``rdg_hit`` entries in the base style acted as terminal values and blocked inheritance from reaching usable sounds.
+- **Fix**: generic combat fallbacks were added to the shared style roots, and explicit sounds were added for castles, towers, cannon towers, castle-trained units, DLC units and elephants. Twenty short sound effects and the missing falling sounds were added. All 381 armed AoE2 units and buildings now resolve launch, hit and death sounds.
+- **Scope**: ``mods/aoe2/ui/style.txt``, ``mods/aoe2/ui/sounds/``, ``soundrts/tests/test_aoe2_combat_sfx.py``.
+
+**Fixed: numeric login names are no longer replaced by sound or TTS text**
+
+- **Problem**: entering a login name that matched a sound filename or a numeric ``tts.txt`` entry (for example ``4228``) caused the server-side name to be replaced by the corresponding spoken text.
+- **Fix**: login names no longer pass through the sound/TTS numeric lookup path; the typed name is preserved.
+- **Scope**: login-name handling and related regression tests.
+
+**Fixed: Barbarossa objectives no longer complete at startup**
+
+- **Problem**: Barbarossa chapter 1 used ``(has npc_barbarossa)`` for the protect-the-crown objective. The hero starts in the player's army, so the objective completed immediately. Chapter 6 had the same issue with ``(has npc_emperor_body)`` for protecting the emperor's body.
+- **Fix**: both invalid startup conditions were removed; the objectives now advance through the proper victory and defeat triggers. Regression tests prevent the same mistake from returning.
+- **Scope**: ``mods/aoe2/single/Barbarossa/1.txt``, ``mods/aoe2/single/Barbarossa/6.txt``, ``soundrts/tests/test_barbarossa_campaign.py``.
+
+**Changed: broader AoE2 data, campaigns, translations and engine fixes**
+
+- **Change**: this build also includes the accumulated AoE2 civilization, technology, campaign, localization and map-name work, together with the associated engine, UI and test fixes that were already present in the source tree.
+- **Validation**: the full test suite passes; the only skips are the expected English-only localisation tests.
+
 1.5.3.0
 -------
 

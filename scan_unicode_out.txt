@@ -1,0 +1,10 @@
+﻿Char analysis:
+U+9225 codepoint: '閳?
+U+922B codepoint: '閳?
+U+922E codepoint: '閳?
+U+922D codepoint: '閳?
+
+First U+9225 context:
+  ...' wipes base ``res/rules.txt`` 閳?redeclare terrains + buildin'
+
+Is U+9225 == '閳?? True

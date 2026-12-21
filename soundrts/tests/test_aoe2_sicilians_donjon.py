@@ -565,7 +565,11 @@ def test_donjon_title_exists_in_style(aoe2_rules):
 
 
 def test_donjon_name_is_localised_in_every_language(aoe2_rules):
-    """Every language pack must carry a name for the Donjon (id 5544)."""
+    """Every language pack must carry a name for the Donjon (id 9224).
+
+    The old 5544 id collided with ``mp.HOTKEY_OBJECTIVES_NEXT`` and was
+    moved to the unused DLC title slot 9224.
+    """
     from soundrts.definitions import Style
 
     style = Style()
@@ -586,6 +590,6 @@ def test_donjon_name_is_localised_in_every_language(aoe2_rules):
             head = line.split(" ", 1)[0]
             if head.isdigit():
                 ids.add(head)
-        if "5544" not in ids:
+        if "9224" not in ids:
             missing.append(ui_dir.name)
     assert not missing, f"languages without a Donjon name: {missing}"

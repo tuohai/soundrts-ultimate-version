@@ -173,12 +173,13 @@
 8328 Muralha Fortificada
 8329 Portão fortificado
 8319 Posto Avançado
-5544 Donjon
+9221 Donjon
 8314 Moinho
 8315 Campo de Mineração
 8316 Mercado
 8317 Maravilha
 8318 Mina de pedra
+8640 Relíquia
 8320 Arbusto de frutas
 8321 Cervo
 8322 Ovelha
@@ -756,6 +757,134 @@
   Escorpiões atacam +33% mais rápido; Linha de Galés +2 de ataque
   Linha de Milícia, Linha de Cavaleiros e Centuriões treinam +50% mais rápido e recebem um ataque de carga
   Bônus de equipe: Alcance mínimo de Escorpiões reduzido.
+8570 Unidade única: Ratha.
+  Tecnologias únicas: Paiks e Maaiana.
+  Centros Urbanos geram 2 Aldeões quando a Era seguinte é alcançada
+  Cavalaria tem +2 de ataque contra Escaramuçadores
+  Unidades de Elefante recebem -25% de dano de bônus e são mais resistentes à conversão
+  Monges +3/+3 de armadura antiprojétil
+  Navios recuperam 15 PV por minuto
+  Rathas e Unidades de Elefante atacam +20% mais rápido
+  Aldeões e Monges ocupam -10% a menos de espaço para a população
+  Bônus de equipe: Além de ouro, as unidades comerciais rendem +10% de comida.
+8571 Unidade única: Espadachim Urumi, Thirisadai.
+  Tecnologias únicas: Corpo Médico e Aço Wootz.
+  Pescadores e Barcos de Pesca carregam +15
+  Receba +200 de madeira ao avançar para a próxima Era
+  Escaramuçadores e Arqueiros a Elefante atacam +25% mais rápido
+  Tecnologias de Quartel custam -50%
+  Armas de Cerco custam -33% de madeira
+  unidades de Elefante recuperam 30 PV por minuto
+  ataques de infantaria e cavalaria ignoram armaduras
+  Bônus de equipe: Docas fornecem +5 de espaço para a população.
+8572 Unidade única: Atirador Chakram, Cavaleiro Shrivamsha, Cameleiros.
+  Tecnologias únicas: Kshatriyas e Guardas de Fronteira.
+  Comece com 2 Arbustos de Coleta
+  Pode guarnecer gado em moinhos para produzir comida passivamente
+  Unidades Montadas causam +20/30/40% de dano bônus na Era Feudal/Castelos/Imperial
+  Unidades Militares custam -25% de comida
+  Cameleiros e Arqueiros a Elefante +4 armadura corpo a corpo
+  Bônus de equipe: Unidades de Camelo e Elefante treinam +25% mais rápido.
+8573 Unidade única: Pagode de Ferro, Granadeiro.
+  Tecnologias únicas: Bastiões Fortificados e Bombas Trovejantes.
+  Carne de animais caçados e de criação não apodrece
+  Unidades Montadas e Lanceiros de Fogo atacam +25% mais rápido a partir da Era Feudal
+  Engenheiros de Cerco disponíveis na Era dos Castelos
+  Aprimoramentos de Cerco e Fortificação custam -75% de madeira e pesquisam +100% mais rápido
+  As unidades recebem -50% de dano de fogo amigo
+  Fortificações regeneram 500 PV por minuto
+  Carroças de Foguete, Granadeiros e Lou Chuans detonam quando derrotados; projéteis produzem explosões adicionais
+  Bônus de equipe: Unidades de Pólvora +2 linha de visão.
+8574 Unidade única: Liao Dao, Trabuco Montado.
+  Tecnologias únicas: Armadura Lamelar e Cavalaria Ordo.
+  Substitui Fazendas com Pastos
+  Efeitos de aprimoramento de ataque corpo a corpo são dobrados
+  Escaramuçadores, Lanceiros e Batedores da Cavalaria treinam e aprimoram +15% mais rápido
+  Melhoria de Arqueiro Pesado de Cavalaria disponível na Era dos Castelos e custa -50%
+  Infantaria e Escaramuçadores refletem 25% de dano corpo a corpo de volta ao atacante
+  Cavalaria regenera PV em combate
+  Bônus de equipe: Infantaria +2 de ataque contra Soldados de Longo Alcance.
+8575 Unidade única: Guarda da Pluma Branca, Carruagem de Guerra, Liu Bei.
+  Tecnologias únicas: Formação da Serpente Enrolada e Carregador de Virotes.
+  Lenhadores geram comida além de madeira
+  Tecnologias de Unidades de Arqueiros no Campo de Arqueiros e na Ferraria custam -25%
+  Armas de Cerco e Navios de Guerra de Cerco movem-se +10/15% mais rápido nas Eras dos Castelos e Imperial
+  linha de Lanceiros e Guardas da Pluma Branca ganham PV adicional quando estão próximos uns dos outros
+  Linha de Arqueiros, Bigas de Guerra e Lou Chuans disparam projéteis adicionais
+  Bônus de equipe: Arqueiros a Pé +2 de linha de visão.
+8576 Unidade única: Cavalaria Tigre, Invasor Xianbei, Cao Cao.
+  Tecnologias únicas: Tuntian e Armadura Ming Guang.
+  Receba um Aldeão grátis para cada melhoria econômica pesquisada
+  Cavalaria Hei Guang e Invasor Xianbei +20/30% de PV nas Eras dos Castelos e Imperial
+  Manganelas e Lou Chuans custam -25%
+  Soldados produzem comida passivamente
+  Unidades Montadas +4 de armadura corpo a corpo
+  Bônus de equipe: Cavalaria +2 de ataque contra Armas de Cerco.
+8577 Unidade única: Arqueiro de Fogo, Espadachim de Jian, Sun Jian.
+  Tecnologias únicas: Tática dos Penhascos Vermelhos e Tigre Sentado.
+  Construções de produção militar e Docas fornecem +55 de comida quando concluídas
+  A infantaria regenera 10/15/30 PV por minuto nas Eras Feudal/Castelos/Imperial
+  Espadachins de Jian e Cavalaria Hei Guang +2 de ataque na Era Imperial
+  Carenagem, Doca Seca gratuita
+  Navios de Demolição e Arqueiros de Fogo causam dano de fogo a navios e construções
+  Manganelas e armas de trabuco Lou Chuan disparam projéteis adicionais
+  Bônus de equipe: Casas construídas +100% mais rápido.
+8578 Unidade única: Kona, Cavaleiro Boleador.
+  Tecnologias únicas: Malon e Butalmapu.
+  Forrageadores entregam +25% de comida
+  Assentamentos podem treinar unidades da linha de Lanceiros e Escaramuçadores
+  Infantaria, Fundeiros e Escaramuçadores recebem +5/10/15 de vida nas Eras Feudal/Castelos/Imperial
+  Unidades Montadas geram +3 de ouro ao derrotar unidades militares
+  Castelos Inimigos são revelados no mapa
+  Cavaleiros Boleadores, Fundeiros e Escaramuçadores causam dano transpassante
+  Unidades Exclusivas de Castelo de Equipe e Cavaleiros Boleadores custam -15%
+  Bônus de equipe: Linha de Lanceiros e Escaramuçadores +2 de linha de visão.
+8579 Unidade única: Guerreiro Guecha, Guarda do Templo.
+  Tecnologias únicas: Herbalismo e Huaracas.
+  Avançar para a próxima Era custa -50% de ouro
+  Assentamentos custam -33% e curam unidades próximas
+  Guerreiros Champi e unidades de Campo de Arqueiros recebem +1/2/3 de armadura corpo a corpo nas Eras Feudal/dos Castelos/Imperial
+  Monges recuperam fé +50% mais rápido
+  Caravanas e Guildas grátis
+  linha de Arqueiros e Guerreiros Champi movem-se +15% mais rápido
+  Fundeiros +1 de alcance; treinamento +50% mais rápido
+  Bônus de equipe: Fontes naturais de ouro duram +15% mais tempo.
+8580 Unidade única: Arqueiro Tupi, Guerreiro Ibirapema.
+  Tecnologias únicas: Caciques e Curare.
+  Começa com +25 de cada recurso
+  Aldeões podem se abrigar em Assentamentos
+  Unidades caídas retornam 15% de seu custo
+  Aprimoramentos do Campo de Arqueiros e Quartéis custam -50% de comida
+  Guerreiros Champi e Fundeiros atacam +25% mais rápido
+  Arqueiros a Pé e Fortificações causam dano de veneno
+  Bônus de equipe: Torres e Castelos fornecem +10 de espaço populacional.
+8581 Unidade única: Viquingues de Jomsburgo.
+  Tecnologias únicas: Hamask e Fúria dos Nórdicos.
+  Barcos de Pesca e Aldeões fornecem +5% de comida
+  Saqueie 25% do custo de recursos de cada construção destruída
+  Melhorias de Quartéis e Oficinas de Cerco custam -66% de ouro
+  Guardas Varegues e Dracares se movem +10% mais rápido
+  Infantaria causa mais dano conforme perde PV
+  Linha de Manganela e Galeões com Catapulta têm +1 de alcance; Armas de Cerco e Navios de Guerra de Cerco têm +40% de ataque contra construções
+  Bônus de equipe: Armas de Cerco +2 de linha de visão.
+8582 Unidade única: Tropa da Forja.
+  Tecnologias únicas: Recrutamento Clerical e Parede de Escudos.
+  Moinhos, Campos de Lenha e Mineração fornecem +50 de comida e +10 de pedra quando construídos
+  Soldados de Infantaria custam -5% por Centro Urbano ou Castelo controlado (máximo -20%)
+  Torres e Castelos disparam +100% de flechas base a partir da Era dos Castelos
+  Dracares e Galeões Catapulta possuem +20% de PV
+  Monges +1 de alcance de conversão; treinam +33% mais rápido
+  Infantaria ganha armadura adicional quando agrupada
+  Bônus de equipe: Reparadores trabalham +25% mais rápido.
+8583 Unidade única: Jarl.
+  Tecnologias únicas: Legado Vendel e Gothikon.
+  Pastoreio, pesca e caça também geram ouro
+  Linhagens e efeitos de Caravana +50%
+  Guardas Varegues atacam +25% mais rápido e geram +50% ouro
+  Dracares e Galeões Catapulta atacam +15% mais rápido
+  linha de cavaleiros causa dano por pisoteio
+  Guardas Varegues lançam machados periodicamente
+  Bônus de equipe: Ataque em linha de cavalaria +1 vs. Infantaria.
 
 ; New unique unit titles (9029-9039)
 9029 Konnik
@@ -876,3 +1005,114 @@
 9129 Sacerdote Guerreiro
 9130 Barco Dragão
 9131 Savar
+
+8331 pasture
+9132 Arrowslits
+9133 Bombard Tower
+9134 Incendiaries
+9135 Ratha
+9136 Elite Ratha
+9137 Urumi Swordsman
+9138 Elite Urumi Swordsman
+9139 Thirisadai
+9140 Chakram Thrower
+9141 Elite Chakram Thrower
+9142 Shrivamsha Rider
+9143 Elite Shrivamsha Rider
+9144 Camel Scout
+9145 Iron Pagoda
+9146 Elite Iron Pagoda
+9147 Grenadier
+9148 Liao Dao
+9149 Elite Liao Dao
+9150 Mounted Trebuchet
+9151 White Feather Guard
+9152 Elite White Feather Guard
+9153 War Chariot
+9154 Tiger Cavalry
+9155 Elite Tiger Cavalry
+9156 Xianbei Raider
+9157 Jian Swordsman
+9158 Fire Archer
+9159 Elite Fire Archer
+9160 Kona
+9161 Elite Kona
+9162 Bolas Rider
+9163 Elite Bolas Rider
+9164 Temple Guard
+9165 Elite Temple Guard
+9166 Guecha Warrior
+9167 Elite Guecha Warrior
+9168 Ibirapema Warrior
+9169 Elite Ibirapema Warrior
+9170 Blackwood Archer
+9171 Elite Blackwood Archer
+9172 Jomsviking
+9173 Elite Jomsviking
+9174 Hearth Troop
+9175 Elite Hearth Troop
+9176 Jarl
+9177 Elite Jarl
+9178 Hei Guang Cavalry
+9179 Elite Hei Guang Cavalry
+9180 Traction Trebuchet
+9181 Lou Chuan
+9182 Fire Lancer
+9183 Elite Fire Lancer
+9184 Rocket Cart
+9185 Elite Rocket Cart
+9186 Catapult Galleon
+9187 Champi Scout
+9188 Champi Runner
+9189 Champi Warrior
+9190 Elite Champi Warrior
+9191 Varangian Guard
+9192 Elite Varangian Guard
+9193 Liu Bei
+9194 Cao Cao
+9195 Sun Jian
+9196 Paiks
+9197 Mahayana
+9198 Medical Corps
+9199 Wootz Steel
+9200 Kshatriyas
+9201 Frontier Guards
+9202 Fortified Bastions
+9203 Thunderclap Bombs
+9204 Lamellar Armor
+9205 Ordo Cavalry
+9206 Coiled Serpent Array
+9207 Bolt Magazine
+9208 Tuntian
+9209 Ming Kuang Armor
+9210 Red Cliff Tactics
+9211 Sitting Tiger
+9212 Malon
+9213 Butalmapu
+9214 Herbalism
+9215 Huaracas
+9216 Caciques
+9217 Curare
+9218 Hamask
+9219 Northmen S Fury
+9220 Clerical Recruitment
+9222 Vendel Legacy
+9223 Gothikon
+; >>> 14 DLC civilizations (generated by _gen14.py)
+8730 Bengalis
+8731 Dravidianos
+8732 Os gurjares
+8733 Jurchéns
+8734 Quitais
+8735 Shu
+8736 Wei
+8737 Wu
+8738 Mapuches
+8739 Chibchas
+8740 Tupi
+8741 Dinamarqueses
+8742 Saxões
+8743 Varangianos
+; <<< 14 DLC civilizations
+9224 Donjon
+9225 Arqueiro de Cavalaria Pesada Khitan

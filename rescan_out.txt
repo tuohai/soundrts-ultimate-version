@@ -1,0 +1,43 @@
+﻿Total CJK comment lines: 263
+Garbled: 38
+Clean: 225
+
+=== Garbled (first 50) ===
+L18: ';   resource3=food 妞嬬喓澧? resource4=stone 閻櫕鏋?
+L726: '; 閻啿灏?Masonry 鈥?buildings +10% HP, +1/+1 armor'
+L782: '; 瀹搞儱鍙?Sappers 鈥?villagers +15 vs buildings, +15 vs stone buildings'
+L1040: '; 涓嶅垪棰?閼昏京娈楁笟宥呭醇璺幋妯煎閸?| 娉曞叞鍏?妤犳垵+缁墽缁旇矾閼烘帒鍩￠弬; 涓浗 闂€鍨厔璺悘绠瓟閺?| 钂欏彜 濞撳摜澧借矾閹垮秶绮?| 鎷滃崰搴?鐢矁鍘炴稊瀣紑璺崥搴″珶鐎? 鏃ユ湰 鐏忓嫮瀛旂€涙枀宄拌剨鐏忓嫬娅?| 鏉￠】 闁插秷濉旈悽鐚滃嘲绱戦崹娑樺經 | 缁翠含 闁板鏆辫矾瀵挾鐓曢崗; 瓒婂崡 鐎规繀绱磋矾缁剧绔?| 钁¤悇鐗欓悧?閻滆鎮嗛懜鍣ㄥ姟璺悘绠€€閺?| 闃垮吂鐗瑰厠鐟板帬 閹舵洜鐓曢崳浜х柉濮抽悳鍏嬪灛娴? 鍑皵鐗?閸€崇€胯矾鍑皵鐗瑰湱濯弳; Benefi'
+L1094: '; 閻忕瀛旈張?Rocketry 鈥?Chu Ko Nu +2 attack, Scorpions +4 (classic; mod has no rocket carts)'
+L1121: '; 鐢矁鍘炴稊瀣紑 Greek Fire 鈥?fire ships +1 range; dromons +0.2 blast; bombard towers +0.5 blast'
+L1198: '; 闁板鏆?Chieftains 鈥?infantry +5 vs cavalry, +4 vs camel; +5 gold on villager/trade/monk kills'
+L1254: '; 閻忕鎬€閺?Arquebus 鈥?Ballistics for gunpowder; +0.5 proj speed (HC/organ); +0.2 (BBC/BBT/CG)'
+L1301: '; 鍑皵鐗瑰湱濯弳?Furor Celtica 鈥?Siege Workshop units +40% HP (not trebuchet)'
+L1319: '; 濞夋洘鐏勫?Farimba 鈥?Malians Imperial UT: cavalry +5 melee attack'
+L1934: '; 閻忓叺鐏欓崗?Hand Cannoneer (Imperial + Chemistry; train at Archery Range)'
+L2493: '; 瀵晝鍋?鈥?DE pierce attack (rdg) + line pierce-through'
+L2527: '; 闁插秴鐎峰鈺冨仏 鈥?DE Imperial at Siege Workshop'
+L2686: '; biligame: 濞撴棁鍩?鏉╂劘绶懜?缁犺埞鍩炩啋鎺撳灛閼告壋鍟嬫径褍鐎烽幋妯垮煂閿涙稓浼€娴艰棄鍩勨啋鎺斾紑閹存鍩炩啋鎺戞彥闁喓浼€閹存鍩為敍; 閻栧棛鐗粵蹇婂晪閻栧棛鐗懜鍏夊晪闁插秴鐎烽悥鍡欑壃閼哥櫢绱遍悙鑸板煂鈫掓帞绨挎劗鍋栭懜甯幢姒喕鍩?闂€鑳煘/閸椻剝濯虹紒鏉戠毜/缂冩鈹堥悙鑸板煂'
+L2781: '; 婢堆冪€烽幋妯垮煂 Galleon (biligame; unit row missing in techtree dump)'
+L2979: '; 妤傛ü闄勬Λ鐔诲煘'
+L3115: '; 閹锋粌宕版惔鐐稄妞硅‖鍋栭懜?Dromon'
+L3551: '; Malians 鈥?婵傚啿宕奸崗?Gbeto (DE: 50F+40G, 17s; melee projectile, RoF 2 / delay 1)'
+L4054: '; 閺傛柉濯烘径?Boyar 鈥?Slavs unique (DE: 40F+65G, 21s; HP130/170 Atk10/13 Arm2+8/3+8 vs'
+L4450: '; 閺傛柉濯烘径?Druzhina 鈥?Farmers generate gold when working (DE: 1 gold per 10'
+L4460: '; 閺傛柉濯烘径?Orthodoxy 鈥?Barracks units +5/+0/+0/+0/+3 attack/Range鈥?DE: infantry'
+L5276: '; 婢堆呰溅鏉?Caravan 鈥?trade units +50% speed'
+L5342: '; 婢堆冩櫌缁?Feitoria 鈥?Portuguese unique (DE). Defined here for later civ wiring:'
+L6255: '; 涓嶅垪棰犫€?濮濄儱绱﹂幍瀣殸缁嬪鐓勯崼?鐢繄甯?1/+2閿涘潌iligame閿涘绱遍弮鐘烘棤缂?閹佃櫕瀵?
+L6396: '; biligame: 鐢繄甯囬弮鏈靛敩鐠愬湱鏁?-33%閿涘潊dvance_cost_discount閿涘本瀵滅悮涔板枠娑旂増妞傛禒f鐓＄悰鏍囩礆'
+L6895: '; 閽伮ゆ倗閻椻€?閼哥懓褰?HP+10%; 婢堆冩櫌缁斺€?妞嬪海鎯旈悙?'
+L7166: '; 閺夋垶鐨稉濠勫嵆姒涘嫰鍣?10%閿涙稒褰侀崷鐐敄娑撶妇+8缁?绱卞▔鏇熺亜瀹告挳鐛為崗?5閺€浼欑幢婢堆冪偖閸ャ垽妲?80%'
+L7261: '; 閸濄儳澹? 濮濄儱鍙烘笟鍨杹+0/-25%/+0/+0 鐏忎礁缂撶挧鈥?閻溾晛6+10閺夋垶鐨稉濠囨(house_carry); Huskarl妤ｆ澘濯锋竟寮撴倖+0.5s/姒涙垶娲旈惌; DE: infantry -10/-15/-20/-25% food Dark/Feudal/Castle/Imperial; +5/+5/+5/+5 villager pop cap'
+L7396: '; ---------- 閺傛柉濯烘径?Slavs ----------'
+L7459: '; 閺傛柉濯烘径鈥?閸忎絻鎯€/闂堣泛婧€-10%/+0/+0/+0 鐏忎礁缂撶挧鈥?閸愭粍鐨疕P+10/+15/+20/+25 閺?鐏?閸?鐢?'
+L7647: '; 閸栧牆銈? 鐠ч攱閿嬫径?妞?鏉炲鐛?閸?scout); TC閻?閺堛劋绌剁€?15%/+0/-15%/+0 鐏忎礁缂?
+L7740: '; 闂娾晛娴? 娴兼劖婀?10%鈫?15% Castle/Imp; 閻灝灏繅?1/+2/+3 鐟欏棜绐涢弳?鐏?閸┾€?閻じ绨?125%閻啿銇?
+L7826: '; 閻滄盯娉? 鐠ч攱閿?1閺夋垶鐨? 鐠у嫭绨崷銊︾槨閺冩湹鍞?1/-1/-1/-1閺夋垶鐨? 瀵?閻?30%HP Castle/Imp'
+L7923: '; 閸楁澘瀹? 閺夋垶鐨稉濠佹唉妤犲棝鈹?15% (DE: villager carry -5 gold 鈫?0.95x food delivery); 閸楁澘婀村铏圭摎娓氬灝鐤?15% 閺? Forest: 閺夋垶鐨稉宥夋付绾俱劌娼?(omitted); 妤犲棝鈹樻鎴濆徍娓氬灝鐤?15%/+0/+0/+0'
+L8113: '; 妞瑰寛鐗欏埄澧＄亸鈥?閸愭粍鐨笟锕€鐧傜憴鍡涘櫣+2/+4 閺?鐏忊€?濮濄儱绱?閻?10% wood cost; trade cart閼藉婧€娑撳秹娓?
+L8204: '; 濞夈垹鍙? 閻磭鐔?25%; 瀵?閻?妤犳垵鐨?1 LOS'
+L8300: '; 閹板繐銇囬崚鈥?濞撴棁鍩炴径姘虫祰-1/+5 wood; 閻礁銇?10%HP; 瀵?瀵?閺?1 LOS; 鐢繂鏅㈤幋妯圭┒鐎?'
+L8396: '; 濞夈垼銈跨猾鍏呯肮: 閽伮ゆ倗閸?閸熴倝鍘?; 閻灝浼?15%/+20%/+25% stone; 婢堆冪偖缁夋垶濡?15%/+0/-50% cost'

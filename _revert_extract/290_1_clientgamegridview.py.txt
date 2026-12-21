@@ -1,0 +1,114 @@
+PATH: C:\Users\Administrator\Desktop\soundrts1.3.8.1项目\soundrts-1.4.5.1\soundrts\clientgamegridview.py
+===== OLD =====
+        kind_of = _kind_from_model
+        layer_of = _KIND_LAYER
+
+        buckets = ([], [], [], [])
+        sel_buckets = ([], [], [], [])
+
+        hurt_until = self.fx.hurt_until
+        now = time.time() if hurt_until else 0.0
+        team_colors = self._team_color_by_pid
+        team_colors.clear()
+
+        is_visible = self._is_object_visible
+        unplaced = _model_unplaced
+        for o in self.interface.dobjets.values():
+            od = o.__dict__
+            model = od.get("model")
+            if model is None:
+                if not is_visible(o):
+                    continue
+                kind = od.get("_map_kind") or self._object_kind(o)
+                try:
+                    xy = self._object_coords(o)
+                except Exception:
+                    continue
+                oid = od.get("id")
+                selected = oid in group if oid is not None else False
+                item = (o, o, kind, xy, selected)
+                layer = layer_of.get(kind, 3)
+                (sel_buckets if selected else buckets)[layer].append(item)
+                continue
+            if unplaced(model):
+                continue
+            try:
+                xy = (int(ox0 + model.x * w2px), int(oy0 + ymax - model.y * h2px))
+            except Exception:
+                continue
+            if zoom:
+                if not is_visible(o):
+                    continue
+            else:
+                x, y = xy
+                if x < -margin or y < -margin or x > sw + margin or y > sh + margin:
+                    continue
+===== NEW =====
+        kind_of = _kind_from_model
+        layer_of = _KIND_LAYER
+
+        buckets = ([], [], [], [])
+        sel_buckets = ([], [], [], [])
+
+        hurt_until = self.fx.hurt_until
+        now = time.time() if hurt_until else 0.0
+        team_colors = self._team_color_by_pid
+        team_colors.clear()
+
+        cols = self.interface.xcmax + 1
+        rows = self.interface.ycmax + 1
+        use_cells = (not zoom) and sw and sh
+        if use_cells:
+            c0, c1, r0, r1 = visible_cell_range(
+                ox0, oy0, ymax, self.square_view_width, self.square_view_height,
+                sw, sh, margin, cols, rows,
+            )
+        else:
+            c0 = r0 = 0
+            c1, r1 = cols, rows
+
+        is_visible = self._is_object_visible
+        unplaced = _model_unplaced
+        for o in self.interface.dobjets.values():
+            od = o.__dict__
+            model = od.get("model")
+            if model is None:
+                if not is_visible(o):
+                    continue
+                kind = od.get("_map_kind") or self._object_kind(o)
+                try:
+                    xy = self._object_coords(o)
+                except Exception:
+                    continue
+                oid = od.get("id")
+                selected = oid in group if oid is not None else False
+                item = (o, o, kind, xy, selected)
+                layer = layer_of.get(kind, 3)
+                (sel_buckets if selected else buckets)[layer].append(item)
+                continue
+            if unplaced(model):
+                continue
+            if use_cells:
+                place = model.place
+                col = getattr(place, "col", None) if place is not None else None
+                if col is not None:
+                    row = getattr(place, "row", None)
+                    if (
+                        row is None
+                        or col < c0
+                        or col >= c1
+                        or row < r0
+                        or row >= r1
+                    ):
+                        continue
+            try:
+                xy = (int(ox0 + model.x * w2px), int(oy0 + ymax - model.y * h2px))
+            except Exception:
+                continue
+            if zoom:
+                if not is_visible(o):
+                    continue
+            else:
+                x, y = xy
+                if x < -margin or y < -margin or x > sw + margin or y > sh + margin:
+                    continue

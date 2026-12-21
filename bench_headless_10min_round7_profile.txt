@@ -1,0 +1,131 @@
+==============================================================================
+bench_headless - 无头 World.update 紧循环报告
+==============================================================================
+
+说明: 不打开游戏窗口；不按实时倍速等待。墙钟 ≈ CPU 仿真成本。
+
+配置:
+  地图:           D:\Documents\Downloads\Compressed\soundrts-ultimate-version-main\res\multi\cw1.txt
+  mods:           (none)
+  AI:             15 x beginner (all-ai, no idle human)
+  seed:           42
+  game-minutes:   10.0
+  ticks limit:    (none)
+  wall-seconds:   (none)
+  warmup-ticks:   50
+  profile:        True
+  display:        True  (Ctrl+F2 grid_view)
+
+实测:
+  停止原因:       game-minutes
+  测量 tick:      1950
+  游戏时间:       600.0 s (600000 ms)
+  实时耗时:       283.4 s
+  实测倍速:       2.12x  (游戏时间/墙钟)
+  玩家/单位:      15 / 1845
+  每 tick 游戏时: 300 ms
+  客户端视图对象: 6046
+
+------------------------------------------------------------------------------
+单 tick 墙钟时长 (ms) — World.update
+------------------------------------------------------------------------------
+  count=1950  min=35.541  avg=98.637
+  p50=90.643  p95=184.725  p99=239.252  max=340.997
+
+------------------------------------------------------------------------------
+单 tick 墙钟时长 (ms) — Ctrl+F2 display + voila drain
+------------------------------------------------------------------------------
+  count=1950  min=14.998  avg=33.055
+  p50=28.005  p95=54.003  p99=104.035  max=142.129
+
+------------------------------------------------------------------------------
+cProfile 摘要 (全文另见 world_profile_headless.txt)
+------------------------------------------------------------------------------
+         555434012 function calls (550554431 primitive calls) in 281.431 seconds
+
+   Ordered by: internal time, cumulative time
+   List reduced from 1918 to 40 due to restriction <40>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+110834879   15.514    0.000   15.514    0.000 {method 'get' of 'dict' objects}
+  4896406   13.573    0.000   38.411    0.000 clientgamegridview.py:1114(_paint_object)
+85221699/81363824   13.153    0.000   17.107    0.000 {built-in method builtins.getattr}
+     1950   12.294    0.006   53.563    0.027 clientgamegridview.py:1335(display_objects)
+2952350/2951706    6.780    0.000   73.201    0.000 world_status_update.py:344(update)
+   5311/0    6.646    0.001    0.000          {built-in method time.sleep}
+  2392946    6.453    0.000   30.428    0.000 world_ai_decision.py:343(decide)
+  7010623    6.352    0.000    8.068    0.000 perception.py:180(known_enemies)
+    18224    5.956    0.000    9.228    0.001 worldroom.py:400(_shortest_path_to)
+    29250    5.288    0.000   11.614    0.000 resources.py:64(_update_actual_speed)
+  9870785    5.014    0.000    5.014    0.000 {built-in method pygame.draw.circle}
+     1950    4.771    0.002   11.338    0.006 game_navigation.py:1214(update_fog_of_war)
+     7305    4.716    0.001   17.305    0.002 perception.py:567(_update_perception)
+    29169    4.311    0.000    5.482    0.000 perception.py:1428(_update_memory)
+     7305    3.638    0.000    4.708    0.001 world_ecs.py:203(batch_see_enemies)
+     2925    3.306    0.001    3.576    0.001 worldplayercomputer.py:4584(_compute)
+    29250    3.278    0.000    4.481    0.000 world_game.py:52(_incremental_player_buckets)
+    80652    2.863    0.000    5.839    0.000 world_objects.py:39(get_objects2)
+ 27013040    2.802    0.000    2.807    0.000 {built-in method builtins.isinstance}
+    29250    2.605    0.000   32.908    0.001 perception.py:1568(_update_perception_and_memory)
+ 20523972    2.319    0.000    2.319    0.000 {method 'add' of 'set' objects}
+  4896406    2.274    0.000    3.831    0.000 clientgamegridview.py:94(map_icon_size_for)
+  1602765    2.180    0.000   20.481    0.000 targeting.py:113(_choose_enemy)
+1951/1950    2.153    0.001  237.270    0.122 world_game.py:288(update)
+     7305    2.110    0.000    2.110    0.000 perception.py:82(collect_partial_static_cap)
+13205389/13163963    1.986    0.000    2.193    0.000 {built-in method builtins.hasattr}
+ 15415473    1.924    0.000    1.924    0.000 {method 'append' of 'list' objects}
+     1950    1.871    0.001    2.295    0.001 perception.py:1813(memory_for_display)
+  1849222    1.798    0.000    4.550    0.000 clientgamegridview.py:1059(_try_blit_map_icon)
+  3458744    1.780    0.000    2.568    0.000 definitions.py:896(get)
+     7305    1.722    0.000    2.153    0.000 perception.py:1835(_refresh_combat_snapshot)
+     1950    1.696    0.001    2.806    0.001 game_navigation.py:1159(_purge_placeless_world_models)
+  2951104    1.689    0.000    2.134    0.000 world_aura.py:238(aura_speed_bonus_pct)
+ 10041818    1.551    0.000    1.551    0.000 worldentity.py:355(is_inside)
+   885581    1.546    0.000    3.103    0.000 world_status_update.py:80(slow_update)
+  5639302    1.525    0.000    1.908    0.000 clientgamegridview.py:910(_color_from_model)
+ 14762571    1.488    0.000    1.488    0.000 {built-in method builtins.id}
+   188442    1.473    0.000    3.019    0.000 world_civ_bonuses.py:698(team_share_train_entries)
+   410437    1.432    0.000   16.079    0.000 world_movement.py:297(_try)
+       39    1.403    0.036    1.403    0.036 {built-in method pygame.mixer_music.load}
+
+
+         555434012 function calls (550554431 primitive calls) in 281.431 seconds
+
+   Ordered by: cumulative time
+   List reduced from 1918 to 40 due to restriction <40>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+1952/1950    0.031    0.000  558.296    0.286 bench_headless.py:325(_one_tick)
+     1950    0.060    0.000  299.528    0.154 bench_headless.py:289(_drain_display)
+1951/1950    2.153    0.001  237.270    0.122 world_game.py:288(update)
+    29250    0.416    0.000  102.595    0.004 __init__.py:42(update)
+    14717    0.020    0.000   81.507    0.006 game_interface_base.py:150(_process_srv_event)
+     1950    0.147    0.000   77.255    0.040 game_interface_base.py:283(srv_voila)
+2952350/2951706    6.780    0.000   73.201    0.000 world_status_update.py:344(update)
+     1950    0.039    0.000   64.493    0.033 game_display.py:23(display)
+     1950    0.426    0.000   64.124    0.033 clientgamegridview.py:1957(display)
+     1950   12.294    0.006   53.563    0.027 clientgamegridview.py:1335(display_objects)
+    29250    0.032    0.000   48.941    0.002 worldplayercomputer.py:6528(play)
+     2925    0.115    0.000   48.645    0.017 worldplayercomputer.py:6539(_play_body)
+  4896406   13.573    0.000   38.411    0.000 clientgamegridview.py:1114(_paint_object)
+    29250    2.605    0.000   32.908    0.001 perception.py:1568(_update_perception_and_memory)
+  2392946    6.453    0.000   30.428    0.000 world_ai_decision.py:343(decide)
+947638/556274    0.429    0.000   26.033    0.000 worldplayercomputer.py:651(_play_memo_get)
+  1602765    2.180    0.000   20.481    0.000 targeting.py:113(_choose_enemy)
+   332142    0.572    0.000   17.535    0.000 worldaction.py:127(update)
+     7305    4.716    0.001   17.305    0.002 perception.py:567(_update_perception)
+   360955    0.570    0.000   17.235    0.000 world_movement.py:324(_reach)
+85221699/81363824   13.153    0.000   17.107    0.000 {built-in method builtins.getattr}
+   410437    1.432    0.000   16.079    0.000 world_movement.py:297(_try)
+110834879   15.514    0.000   15.514    0.000 {method 'get' of 'dict' objects}
+   252389    0.370    0.000   12.441    0.000 world_movement.py:583(go_to_xy)
+    29250    5.288    0.000   11.614    0.000 resources.py:64(_update_actual_speed)
+     1950    4.771    0.002   11.338    0.006 game_navigation.py:1214(update_fog_of_war)
+  ... (16 more lines in world_profile_headless.txt)
+
+如何缩短等待:
+  --wall-seconds 30     最多跑 30 秒墙钟就出报告
+  --ticks 300           只测固定 tick 数
+  --game-minutes 0.5    游戏内 30 秒就停
+  --no-profile          关掉 cProfile 略快
+  完整 20 分钟游戏内负载仍需执行约 4000 tick，无法「凭空缩短」。

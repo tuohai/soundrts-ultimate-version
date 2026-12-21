@@ -8,7 +8,7 @@ nb_columns 6
 nb_lines 5
 
 nb_players_min 1
-nb_players_max 1
+nb_players_max 2
 random_starts 0
 
 square_name 8634 1,2 2,2
@@ -25,6 +25,10 @@ nb_meadows_by_square 3
 
 ; Castle Age base with stone for a castle (650)
 player 200 200 800 200 a1 town_center barracks archery_range blacksmith stables workshop 6 house 8 peasant 6 militia 4 aoe_archer 2 aoe_knight castle_age
+; co-op partner (AoE2 DE style): second allied camp on the same northern
+; line.  d1 is inside the west_east_paths network; every spawn slot needs
+; at least one unit (soundrts/world/world_map.py: empty slot -> MapError).
+player 200 200 800 200 d1 town_center barracks archery_range blacksmith stables workshop 6 house 8 peasant 6 militia 4 aoe_archer 2 aoe_knight castle_age
 
 ; English fortified base with castle.
 ;
@@ -39,6 +43,7 @@ computer_only 800 600 800 600 non_neutral faction britons f5 aoe_castle town_cen
 timer_coefficient 40
 
 trigger player1 (timer 0) (alliance 1)
+trigger player2 (timer 0) (alliance 1)
 trigger computers (timer 0) (alliance 2)
 
 ; ---------------------------------------------------------------------------
@@ -60,7 +65,10 @@ trigger player1 (timer 0) (add_objective 2 8627)
 ; objectives are done (see _all_required_objectives_done), i.e. the
 ; player must ALSO destroy the English castle (objective 2).
 trigger player1 (has aoe_castle) (objective_complete 1)
+trigger player2 (has aoe_castle) (objective_complete 1)
 trigger computer1 (building_lost aoe_castle) (defeat)
 trigger player1 (no_enemy_left) (objective_complete 2)
+trigger player2 (no_enemy_left) (objective_complete 2)
 
 trigger player1 (building_lost town_center) (defeat)
+trigger player2 (building_lost town_center) (defeat)

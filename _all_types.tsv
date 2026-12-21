@@ -1,0 +1,871 @@
+plain	class terrain	
+rocky_plain	class terrain	
+plateau	class terrain	
+hill	class terrain	
+high_rocky_plain	class terrain	
+mountain_pass	class terrain	
+basin	class terrain	
+lake	class terrain	
+sea	class terrain	
+ocean	class terrain	
+river	class terrain	
+creek	class terrain	
+ford	class terrain	
+big_bridge	class terrain	
+bridge_deck	class terrain	
+marsh	class terrain	
+mountain	class terrain	
+town	class terrain	
+meadows	class terrain	
+build_sites	class terrain	
+forest	class terrain	
+dense_forest	class terrain	
+parameters		
+formation_line	class formation	
+formation_box	class formation	
+formation_staggered	class formation	
+formation_flank	class formation	
+goldmine	class deposit	
+wood	class deposit	
+stone_mine	class deposit	
+orchard	class deposit	
+shore_fish	class deposit	
+deep_fish	class deposit	
+food_carcass	class deposit	
+food_livestock	class deposit	
+meadow	class building_land	
+build_site	class building_land	
+deer	class soldier	
+sheep	class soldier	
+boar	class soldier	
+infantry	class armor	
+cavalry	class armor	
+archer_unit	class armor	
+siege_unit	class armor	
+unique_unit	class armor	
+building	class building	
+forging	class upgrade	
+iron_casting	class upgrade	
+blast_furnace	class upgrade	
+scale_mail_armor	class upgrade	
+chain_mail_armor	class upgrade	
+plate_mail_armor	class upgrade	
+scale_barding_armor	class upgrade	
+chain_barding_armor	class upgrade	
+plate_barding_armor	class upgrade	
+fletching	class upgrade	
+bodkin_arrow	class upgrade	
+bracer	class upgrade	
+padded_archer_armor	class upgrade	
+leather_archer_armor	class upgrade	
+ring_archer_armor	class upgrade	
+bloodlines	class upgrade	
+husbandry	class upgrade	
+tracking	class upgrade	
+squires	class upgrade	
+arson	class upgrade	
+gambesons	class upgrade	
+supplies	class upgrade	
+thumb_ring	class upgrade	
+parthian_tactics	class upgrade	
+ballistics	class upgrade	
+chemistry	class upgrade	
+siege_engineers	class upgrade	
+murder_holes	class upgrade	
+masonry	class upgrade	
+architecture	class upgrade	
+heated_shot	class upgrade	
+treadmill_crane	class upgrade	
+conscription	class upgrade	
+hoardings	class upgrade	
+sappers	class upgrade	
+spies	class upgrade	
+redemption	class upgrade	
+atonement	class upgrade	
+herbal_medicine	class upgrade	
+heresy	class upgrade	
+sanctity	class upgrade	
+fervor	class upgrade	
+faith	class upgrade	
+illumination	class upgrade	
+block_printing	class upgrade	
+theocracy	class upgrade	
+loom	class upgrade	
+wheelbarrow	class upgrade	
+hand_cart	class upgrade	
+town_watch	class upgrade	
+town_patrol	class upgrade	
+double_bit_axe	class upgrade	
+bow_saw	class upgrade	
+two_man_saw	class upgrade	
+gold_mining	class upgrade	
+gold_shaft_mining	class upgrade	
+stone_mining	class upgrade	
+stone_shaft_mining	class upgrade	
+yeomen	class upgrade	
+warwolf	class upgrade	
+chivalry	class upgrade	
+bearded_axe	class upgrade	
+great_wall	class upgrade	
+rocketry	class upgrade	
+nomads	class upgrade	
+drill	class upgrade	
+greek_fire	class upgrade	
+logistica	class upgrade	
+yasama	class upgrade	
+kataparuto	class upgrade	
+ironclad	class upgrade	
+crenellations	class upgrade	
+chieftains	class upgrade	
+bogsveigar	class upgrade	
+chatras	class upgrade	
+paper_money	class upgrade	
+circumnavigation	class upgrade	
+arquebus	class upgrade	
+atlatl	class upgrade	
+garland_wars	class upgrade	
+stronghold	class upgrade	
+furor_celtica	class upgrade	
+tigui	class upgrade	
+farimba	class upgrade	
+militia	class soldier	is_a infantry
+man_at_arms		is_a militia
+long_swordsman		is_a man_at_arms
+two_handed_swordsman		is_a long_swordsman
+champion		is_a two_handed_swordsman
+spearman	class soldier	is_a infantry
+pikeman		is_a spearman
+halberdier		is_a pikeman
+aoe_archer	class soldier	is_a archer_unit
+crossbowman		is_a aoe_archer
+arbalester		is_a crossbowman
+skirmisher	class soldier	is_a archer_unit
+elite_skirmisher		is_a skirmisher
+imperial_skirmisher		is_a elite_skirmisher
+cavalry_archer	class soldier	is_a archer_unit,is_a cavalry
+mongol_cavalry_archer		is_a cavalry_archer
+heavy_cavalry_archer		is_a cavalry_archer
+scout_cavalry	class soldier	is_a cavalry
+light_cavalry		is_a scout_cavalry
+hussar		is_a light_cavalry
+aoe_knight	class soldier	is_a cavalry
+cavalier		is_a aoe_knight
+paladin		is_a cavalier
+camel_rider	class soldier	is_a cavalry
+heavy_camel_rider		is_a camel_rider
+imperial_camel_rider		is_a heavy_camel_rider
+battle_elephant	class soldier	is_a cavalry
+elite_battle_elephant		is_a battle_elephant
+steppe_lancer	class soldier	is_a cavalry
+elite_steppe_lancer		is_a steppe_lancer
+hand_cannoneer	class soldier	is_a archer_unit
+eagle_scout	class soldier	is_a infantry
+aztec_eagle_scout		is_a eagle_scout
+eagle_warrior		is_a eagle_scout
+elite_eagle_warrior		is_a eagle_warrior
+jaguar_warrior	class soldier	is_a infantry,is_a unique_unit
+elite_jaguar_warrior		is_a jaguar_warrior
+condottiero	class soldier	is_a infantry,is_a unique_unit
+war_elephant	class soldier	is_a cavalry,is_a unique_unit
+elite_war_elephant		is_a war_elephant
+armored_elephant	class soldier	is_a cavalry,is_a siege_unit
+elite_armored_elephant		is_a armored_elephant
+ghulam	class soldier	is_a infantry,is_a unique_unit
+elite_ghulam		is_a ghulam
+obuch	class soldier	is_a footman,is_a unique_unit
+elite_obuch		is_a obuch
+houfnice	class soldier	is_a bombard_cannon,is_a unique_unit
+misionero	class soldier	is_a monk,is_a unique_unit
+elite_misionero		is_a misionero
+elephant_archer	class soldier	is_a archer_unit,is_a cavalry
+elite_elephant_archer		is_a elephant_archer
+battering_ram	class soldier	is_a siege_unit
+capped_ram		is_a battering_ram
+siege_ram		is_a capped_ram
+mangonel	class soldier	is_a siege_unit
+onager		is_a mangonel
+siege_onager		is_a onager
+scorpion	class soldier	is_a siege_unit
+heavy_scorpion		is_a scorpion
+bombard_cannon	class soldier	is_a siege_unit
+petard	class soldier	is_a siege_unit
+siege_tower	class soldier	is_a siege_unit
+trebuchet	class soldier	is_a siege_unit
+ship		
+fishing_ship	class worker	is_a ship
+transport_ship	class soldier	is_a ship
+galley	class soldier	is_a ship
+war_galley		is_a galley
+galleon		is_a war_galley
+fire_galley	class soldier	is_a ship
+fire_ship		is_a fire_galley
+fast_fire_ship		is_a fire_ship
+demolition_raft	class soldier	is_a ship
+demolition_ship		is_a demolition_raft
+heavy_demolition_ship		is_a demolition_ship
+cannon_galleon	class soldier	is_a ship
+elite_cannon_galleon		is_a cannon_galleon
+turtle_ship	class soldier	is_a ship,is_a unique_unit
+elite_turtle_ship		is_a turtle_ship
+longboat	class soldier	is_a ship,is_a unique_unit
+elite_longboat		is_a longboat
+caravel	class soldier	is_a ship,is_a unique_unit
+elite_caravel		is_a caravel
+dromon	class soldier	is_a ship,is_a unique_unit
+longbowman	class soldier	is_a archer_unit,is_a unique_unit
+elite_longbowman		is_a longbowman
+throwing_axeman	class soldier	is_a infantry,is_a unique_unit
+elite_throwing_axeman		is_a throwing_axeman
+chu_ko_nu	class soldier	is_a archer_unit,is_a unique_unit
+elite_chu_ko_nu		is_a chu_ko_nu
+mangudai	class soldier	is_a archer_unit,is_a cavalry,is_a unique_unit
+elite_mangudai		is_a mangudai
+cataphract	class soldier	is_a cavalry,is_a unique_unit
+elite_cataphract		is_a cataphract
+samurai	class soldier	is_a infantry,is_a unique_unit
+elite_samurai		is_a samurai
+teutonic_knight	class soldier	is_a infantry,is_a unique_unit
+elite_teutonic_knight		is_a teutonic_knight
+berserk	class soldier	is_a infantry,is_a unique_unit
+elite_berserk		is_a berserk
+woad_raider	class soldier	is_a infantry,is_a unique_unit
+elite_woad_raider		is_a woad_raider
+gbeto	class soldier	is_a infantry,is_a unique_unit
+elite_gbeto		is_a gbeto
+rattan_archer	class soldier	is_a archer_unit,is_a unique_unit
+elite_rattan_archer		is_a rattan_archer
+organ_gun	class soldier	is_a siege_unit,is_a unique_unit
+elite_organ_gun		is_a organ_gun
+huskarl	class soldier	is_a infantry,is_a unique_unit
+elite_huskarl		is_a huskarl
+tarkan	class soldier	is_a cavalry,is_a unique_unit
+elite_tarkan		is_a tarkan
+janissary	class soldier	is_a archer_unit,is_a unique_unit
+elite_janissary		is_a janissary
+conquistador	class soldier	is_a archer_unit,is_a cavalry,is_a unique_unit
+elite_conquistador		is_a conquistador
+kamayuk	class soldier	is_a infantry,is_a unique_unit
+elite_kamayuk		is_a kamayuk
+magyar_huszar	class soldier	is_a cavalry,is_a unique_unit
+elite_magyar_huszar		is_a magyar_huszar
+winged_hussar	class soldier	is_a cavalry,is_a unique_unit
+elite_winged_hussar		is_a winged_hussar
+boyar	class soldier	is_a cavalry,is_a unique_unit
+elite_boyar		is_a boyar
+war_wagon	class soldier	is_a archer_unit,is_a unique_unit
+elite_war_wagon		is_a war_wagon
+plumed_archer	class soldier	is_a archer_unit,is_a unique_unit
+elite_plumed_archer		is_a plumed_archer
+genoese_crossbowman	class soldier	is_a archer_unit,is_a unique_unit
+elite_genoese_crossbowman		is_a genoese_crossbowman
+hussite_wagon	class soldier	is_a archer_unit,is_a siege_unit,is_a unique_unit
+elite_hussite_wagon		is_a hussite_wagon
+kipchak	class soldier	is_a archer_unit,is_a cavalry,is_a unique_unit
+elite_kipchak		is_a kipchak
+perfusion	class upgrade	
+anarchy	class upgrade	
+kamandaran	class upgrade	
+silk_road	class upgrade	
+druzhina	class upgrade	
+orthodoxy	class upgrade	
+huskarl_loot	class upgrade	
+cuman_mercenaries	class upgrade	
+steppe_husbandry	class upgrade	
+marauders	class upgrade	
+atheism	class upgrade	
+panokseon	class upgrade	
+shinkichon	class upgrade	
+el_dorado	class upgrade	
+maya_architecture	class upgrade	
+grand_trunk_road	class upgrade	
+shatagni	class upgrade	
+supremacy	class upgrade	
+inquisition	class upgrade	
+magyar_raid	class upgrade	
+szlachta_privileges	class upgrade	
+lechitic_legacy	class upgrade	
+pavise	class upgrade	
+wagon	class upgrade	
+boiling_oil	class upgrade	
+mahouts	class upgrade	
+detinets	class upgrade	
+atikulu	class upgrade	
+eupseong	class upgrade	
+obsidian_arrows	class upgrade	
+frontier_defense	class upgrade	
+fogarasi_mercenaries	class upgrade	
+corvinian_army	class upgrade	
+hussite_reforms	class upgrade	
+wagenburg_tactics	class upgrade	
+sipahi	class upgrade	
+artillery	class upgrade	
+cavalier_end		is_a cavalier
+briton_knight		is_a aoe_knight
+chinese_knight		is_a aoe_knight
+mongol_lancer		is_a aoe_knight
+byzantine_knight_line		is_a aoe_knight
+frankish_knight		is_a aoe_knight
+frankish_cavalier		is_a cavalier
+frankish_paladin		is_a paladin
+briton_militia		is_a militia
+chinese_militia		is_a militia
+byzantine_infantry		is_a militia
+frankish_archer		is_a aoe_archer
+byzantine_archer		is_a aoe_archer
+mongol_scout		is_a scout_cavalry
+peasant	class worker	
+chinese_villager		is_a peasant
+mongol_herdsman		is_a peasant
+frank_villager		is_a peasant
+town_center	class building	is_a building
+townhall	class building	is_a building
+keep	class building	is_a building
+house	class building	is_a building
+farm	class building	is_a building
+pasture	class building	is_a building
+horse_collar	class upgrade	
+heavy_plow	class upgrade	
+crop_rotation	class upgrade	
+frank_horse_collar		is_a horse_collar
+frank_heavy_plow		is_a heavy_plow
+frank_crop_rotation		is_a crop_rotation
+mill	class building	is_a building
+lumbermill	class building	is_a building
+mining_camp	class building	is_a building
+caravan	class upgrade	
+guilds	class upgrade	
+coinage	class upgrade	
+banking	class upgrade	
+trade_cart	class soldier	
+market	class building	is_a building
+feitoria	class building	is_a building
+barracks	class building	is_a building
+archery_range	class building	is_a building
+blacksmith	class building	is_a building
+stables	class building	is_a building
+workshop	class building	is_a building
+careening	class upgrade	
+dry_dock	class upgrade	
+gillnets	class upgrade	
+shipwright	class upgrade	
+trade_cog	class soldier	is_a ship
+fish_trap	class building	is_a building
+shipyard	class building	is_a building
+wall	class building	is_a building
+gate	class building	is_a building
+fortified_wall	class building	is_a wall
+fortified_gate	class building	is_a gate
+palisade_wall	class building	is_a building
+palisade_gate	class building	is_a building
+outpost	class building	is_a building
+scouttower		is_a building
+guardtower	class building	is_a scouttower
+keeptower	class building	is_a guardtower
+cannontower	class building	is_a building
+university	class building	is_a building
+monastery	class building	is_a building
+a_conversion	class skill	
+monk	class soldier	
+relic	class item	
+missionary	class soldier	is_a monk
+aoe_castle	class building	is_a building
+byzantine_town_center		is_a town_center
+byzantine_house		is_a house
+byzantine_barracks		is_a barracks
+byzantine_wall		is_a wall
+byzantine_scouttower		is_a scouttower
+byzantine_guardtower		is_a guardtower
+byzantine_mill		is_a mill
+byzantine_lumbermill		is_a lumbermill
+byzantine_mining_camp		is_a mining_camp
+byzantine_market		is_a market
+byzantine_archery		is_a archery_range
+byzantine_stable		is_a stables
+byzantine_blacksmith		is_a blacksmith
+byzantine_university		is_a university
+byzantine_monastery		is_a monastery
+byzantine_workshop		is_a workshop
+byzantine_shipyard		is_a shipyard
+byzantine_castle		is_a aoe_castle
+briton_barracks		is_a barracks
+briton_archery		is_a archery_range
+briton_stable		is_a stables
+briton_blacksmith		is_a blacksmith
+briton_university		is_a university
+briton_castle		is_a aoe_castle
+briton_shipyard		is_a shipyard
+frank_mill		is_a mill
+frank_barracks		is_a barracks
+frank_archery		is_a archery_range
+frank_stable		is_a stables
+frank_blacksmith		is_a blacksmith
+frank_university		is_a university
+frank_castle		is_a aoe_castle
+frank_shipyard		is_a shipyard
+chinese_town_center		is_a town_center
+chinese_barracks		is_a barracks
+chinese_archery		is_a archery_range
+chinese_stable		is_a stables
+chinese_blacksmith		is_a blacksmith
+chinese_university		is_a university
+chinese_castle		is_a aoe_castle
+chinese_shipyard		is_a shipyard
+mongol_barracks		is_a barracks
+mongol_archery		is_a archery_range
+mongol_stable		is_a stables
+mongol_blacksmith		is_a blacksmith
+mongol_university		is_a university
+mongol_castle		is_a aoe_castle
+mongol_shipyard		is_a shipyard
+mongol_market		is_a market
+dark_age	class phase	
+feudal_age	class phase	
+castle_age	class phase	
+imperial_age	class phase	
+Civilization	class race	
+britons	class race	is_a Civilization
+franks	class race	is_a Civilization
+chinese	class race	is_a Civilization
+mongols	class race	is_a Civilization
+byzantines	class race	is_a Civilization
+japanese_mill		is_a mill
+japanese_lumbermill		is_a lumbermill
+japanese_mining_camp		is_a mining_camp
+japanese_barracks		is_a barracks
+japanese_archery		is_a archery_range
+japanese_stable		is_a stables
+japanese_blacksmith		is_a blacksmith
+japanese_university		is_a university
+japanese_workshop		is_a workshop
+japanese_castle		is_a aoe_castle
+japanese_shipyard		is_a shipyard
+japanese_knight		is_a aoe_knight
+teuton_farm		is_a farm
+teuton_town_center		is_a town_center
+teuton_barracks		is_a barracks
+teuton_archery		is_a archery_range
+teuton_stable		is_a stables
+teuton_blacksmith		is_a blacksmith
+teuton_university		is_a university
+teuton_castle		is_a aoe_castle
+teuton_workshop		is_a workshop
+teuton_shipyard		is_a shipyard
+viking_barracks		is_a barracks
+viking_archery		is_a archery_range
+viking_stable		is_a stables
+viking_blacksmith		is_a blacksmith
+viking_university		is_a university
+viking_workshop		is_a workshop
+viking_shipyard		is_a shipyard
+viking_castle		is_a aoe_castle
+viking_knight		is_a aoe_knight
+vietnamese_barracks		is_a barracks
+vietnamese_archery		is_a archery_range
+vietnamese_stable		is_a stables
+vietnamese_blacksmith		is_a blacksmith
+vietnamese_university		is_a university
+vietnamese_workshop		is_a workshop
+vietnamese_shipyard		is_a shipyard
+vietnamese_castle		is_a aoe_castle
+vietnamese_knight		is_a aoe_knight
+portuguese_villager		is_a peasant
+portuguese_barracks		is_a barracks
+portuguese_archery		is_a archery_range
+portuguese_stable		is_a stables
+portuguese_blacksmith		is_a blacksmith
+portuguese_university		is_a university
+portuguese_workshop		is_a workshop
+portuguese_shipyard		is_a shipyard
+portuguese_castle		is_a aoe_castle
+portuguese_knight		is_a aoe_knight
+japanese	class race	is_a Civilization
+teutons	class race	is_a Civilization
+vikings	class race	is_a Civilization
+vietnamese	class race	is_a Civilization
+portuguese	class race	is_a Civilization
+aztec_villager		is_a peasant
+aztec_barracks		is_a barracks
+aztec_archery		is_a archery_range
+aztec_blacksmith		is_a blacksmith
+aztec_university		is_a university
+aztec_workshop		is_a workshop
+aztec_shipyard		is_a shipyard
+aztec_castle		is_a aoe_castle
+aztec_monastery		is_a monastery
+aztecs	class race	is_a Civilization
+celtic_mill		is_a mill
+celtic_barracks		is_a barracks
+celtic_archery		is_a archery_range
+celtic_stable		is_a stables
+celtic_blacksmith		is_a blacksmith
+celtic_university		is_a university
+celtic_shipyard		is_a shipyard
+celtic_monastery		is_a monastery
+celtic_castle		is_a aoe_castle
+celtic_knight		is_a aoe_knight
+celts	class race	is_a Civilization
+malian_barracks		is_a barracks
+malian_archery		is_a archery_range
+malian_stable		is_a stables
+malian_blacksmith		is_a blacksmith
+malian_university		is_a university
+malian_workshop		is_a workshop
+malian_shipyard		is_a shipyard
+malian_monastery		is_a monastery
+malian_castle		is_a aoe_castle
+malians	class race	is_a Civilization
+goth_villager		is_a peasant
+goth_barracks		is_a barracks
+goth_archery		is_a archery_range
+goth_stable		is_a stables
+goth_blacksmith		is_a blacksmith
+goth_university		is_a university
+goth_workshop		is_a workshop
+goth_shipyard		is_a shipyard
+goth_monastery		is_a monastery
+goth_castle		is_a aoe_castle
+goths	class race	is_a Civilization
+persian_villager		is_a peasant
+persian_barracks		is_a barracks
+persian_archery		is_a archery_range
+persian_stable		is_a stables
+persian_blacksmith		is_a blacksmith
+persian_university		is_a university
+persian_workshop		is_a workshop
+persian_shipyard		is_a shipyard
+persian_castle		is_a aoe_castle
+persian_knight		is_a aoe_knight
+persians	class race	is_a Civilization
+slav_villager		is_a peasant
+slav_barracks		is_a barracks
+slav_archery		is_a archery_range
+slav_stable		is_a stables
+slav_blacksmith		is_a blacksmith
+slav_university		is_a university
+slav_workshop		is_a workshop
+slav_shipyard		is_a shipyard
+slav_farm		is_a farm
+slav_castle		is_a aoe_castle
+slav_knight		is_a aoe_knight
+slavs	class race	is_a Civilization
+cuman_villager		is_a peasant
+cuman_barracks		is_a barracks
+cuman_archery		is_a archery_range
+cuman_stable		is_a stables
+cuman_blacksmith		is_a blacksmith
+cuman_university		is_a university
+cuman_workshop		is_a workshop
+cuman_shipyard		is_a shipyard
+cuman_castle		is_a aoe_castle
+cuman_knight		is_a aoe_knight
+cumans	class race	is_a Civilization
+hun_villager		is_a peasant
+hun_barracks		is_a barracks
+hun_archery		is_a archery_range
+hun_stable		is_a stables
+hun_blacksmith		is_a blacksmith
+hun_university		is_a university
+hun_workshop		is_a workshop
+hun_shipyard		is_a shipyard
+hun_castle		is_a aoe_castle
+hun_knight		is_a aoe_knight
+huns	class race	is_a Civilization
+korean_villager		is_a peasant
+korean_barracks		is_a barracks
+korean_archery		is_a archery_range
+korean_stable		is_a stables
+korean_blacksmith		is_a blacksmith
+korean_university		is_a university
+korean_workshop		is_a workshop
+korean_shipyard		is_a shipyard
+korean_castle		is_a aoe_castle
+korean_knight		is_a aoe_knight
+koreans	class race	is_a Civilization
+mayan_villager		is_a peasant
+mayan_barracks		is_a barracks
+mayan_archery		is_a archery_range
+mayan_blacksmith		is_a blacksmith
+mayan_university		is_a university
+mayan_workshop		is_a workshop
+mayan_shipyard		is_a shipyard
+mayan_monastery		is_a monastery
+mayan_castle		is_a aoe_castle
+mayan_house		is_a house
+mayans	class race	is_a Civilization
+hindustani_villager		is_a peasant
+hindustani_barracks		is_a barracks
+hindustani_archery		is_a archery_range
+hindustani_stable		is_a stables
+hindustani_blacksmith		is_a blacksmith
+hindustani_university		is_a university
+hindustani_workshop		is_a workshop
+hindustani_shipyard		is_a shipyard
+hindustani_castle		is_a aoe_castle
+hindustani_knight		is_a aoe_knight
+hindustanis	class race	is_a Civilization
+spanish_villager		is_a peasant
+spanish_barracks		is_a barracks
+spanish_archery		is_a archery_range
+spanish_stable		is_a stables
+spanish_blacksmith		is_a blacksmith
+spanish_university		is_a university
+spanish_workshop		is_a workshop
+spanish_shipyard		is_a shipyard
+spanish_monastery		is_a monastery
+spanish_castle		is_a aoe_castle
+spanish_knight		is_a aoe_knight
+spanish	class race	is_a Civilization
+magyar_villager		is_a peasant
+magyar_barracks		is_a barracks
+magyar_archery		is_a archery_range
+magyar_stable		is_a stables
+magyar_blacksmith		is_a blacksmith
+magyar_university		is_a university
+magyar_workshop		is_a workshop
+magyar_shipyard		is_a shipyard
+magyar_castle		is_a aoe_castle
+magyar_knight		is_a aoe_knight
+magyars	class race	is_a Civilization
+polish_villager		is_a peasant
+polish_barracks		is_a barracks
+polish_archery		is_a archery_range
+polish_stable		is_a stables
+polish_blacksmith		is_a blacksmith
+polish_university		is_a university
+polish_workshop		is_a workshop
+polish_shipyard		is_a shipyard
+polish_castle		is_a aoe_castle
+polish_knight		is_a aoe_knight
+poles	class race	is_a Civilization
+italian_villager		is_a peasant
+italian_barracks		is_a barracks
+italian_archery		is_a archery_range
+italian_stable		is_a stables
+italian_blacksmith		is_a blacksmith
+italian_university		is_a university
+italian_workshop		is_a workshop
+italian_shipyard		is_a shipyard
+italian_monastery		is_a monastery
+italian_castle		is_a aoe_castle
+italian_knight		is_a aoe_knight
+italians	class race	is_a Civilization
+bohemian_villager		is_a peasant
+bohemian_barracks		is_a barracks
+bohemian_archery		is_a archery_range
+bohemian_stable		is_a stables
+bohemian_blacksmith		is_a blacksmith
+bohemian_university		is_a university
+bohemian_workshop		is_a workshop
+bohemian_shipyard		is_a shipyard
+bohemian_castle		is_a aoe_castle
+bohemian_knight		is_a aoe_knight
+bohemians	class race	is_a Civilization
+turk_villager		is_a peasant
+turk_barracks		is_a barracks
+turk_archery		is_a archery_range
+turk_stable		is_a stables
+turk_blacksmith		is_a blacksmith
+turk_university		is_a university
+turk_workshop		is_a workshop
+turk_shipyard		is_a shipyard
+turk_castle		is_a aoe_castle
+turk_knight		is_a aoe_knight
+turks	class race	is_a Civilization
+footman	class soldier	
+archer	class soldier	
+darkarcher	class soldier	
+knight	class soldier	
+dragon	class soldier	
+catapult	class soldier	
+mage	class soldier	
+skeleton	class soldier	
+zombie	class soldier	
+dragonslair	class building	is_a building
+magestower	class building	is_a building
+mameluke	class soldier	is_a camel_rider,is_a unique_unit
+elite_mameluke		is_a mameluke
+zealotry	class upgrade	
+madrasah	class upgrade	
+saracen_castle		is_a aoe_castle
+saracens	class race	is_a Civilization
+bulgarian_barracks		is_a barracks
+bulgarian_archery		is_a archery_range
+bulgarian_stable		is_a stables
+bulgarian_blacksmith		is_a blacksmith
+bulgarian_university		is_a university
+bulgarian_workshop		is_a workshop
+bulgarian_shipyard		is_a shipyard
+bulgarian_mill		is_a mill
+bulgarian_monastery		is_a monastery
+bulgarian_castle		is_a aoe_castle
+bulgarian_villager		is_a peasant
+bulgarians	class race	is_a Civilization
+lithuanian_barracks		is_a barracks
+lithuanian_archery		is_a archery_range
+lithuanian_stable		is_a stables
+lithuanian_blacksmith		is_a blacksmith
+lithuanian_university		is_a university
+lithuanian_workshop		is_a workshop
+lithuanian_shipyard		is_a shipyard
+lithuanian_castle		is_a aoe_castle
+lithuanian_villager		is_a peasant
+lithuanians	class race	is_a Civilization
+tartar_barracks		is_a barracks
+tartar_archery		is_a archery_range
+tartar_stable		is_a stables
+tartar_blacksmith		is_a blacksmith
+tartar_university		is_a university
+tartar_workshop		is_a workshop
+tartar_shipyard		is_a shipyard
+tartar_castle		is_a aoe_castle
+tartar_villager		is_a peasant
+tartar_monastery		is_a monastery
+tatars	class race	is_a Civilization
+keshik	class soldier	is_a cavalry,is_a unique_unit
+elite_keshik		is_a keshik
+berber_barracks		is_a barracks
+berber_archery		is_a archery_range
+berber_stable		is_a stables
+berber_blacksmith		is_a blacksmith
+berber_university		is_a university
+berber_workshop		is_a workshop
+berber_shipyard		is_a shipyard
+berber_castle		is_a aoe_castle
+berber_villager		is_a peasant
+berber_monastery		is_a monastery
+berbers	class race	is_a Civilization
+camel_archer	class soldier	is_a archer_unit,is_a cavalry,is_a unique_unit
+elite_camel_archer		is_a camel_archer
+ethiopian_barracks		is_a barracks
+ethiopian_archery		is_a archery_range
+ethiopian_stable		is_a stables
+ethiopian_blacksmith		is_a blacksmith
+ethiopian_university		is_a university
+ethiopian_workshop		is_a workshop
+ethiopian_shipyard		is_a shipyard
+ethiopian_castle		is_a aoe_castle
+ethiopian_villager		is_a peasant
+ethiopians	class race	is_a Civilization
+khmer_barracks		is_a barracks
+khmer_archery		is_a archery_range
+khmer_stable		is_a stables
+khmer_blacksmith		is_a blacksmith
+khmer_university		is_a university
+khmer_workshop		is_a workshop
+khmer_shipyard		is_a shipyard
+khmer_castle		is_a aoe_castle
+khmer_villager		is_a peasant
+khmer_monastery		is_a monastery
+khmer	class race	is_a Civilization
+malay_barracks		is_a barracks
+malay_archery		is_a archery_range
+malay_stable		is_a stables
+malay_blacksmith		is_a blacksmith
+malay_university		is_a university
+malay_workshop		is_a workshop
+malay_shipyard		is_a shipyard
+malay_castle		is_a aoe_castle
+malay_villager		is_a peasant
+malay_monastery		is_a monastery
+malays	class race	is_a Civilization
+burmese_barracks		is_a barracks
+burmese_archery		is_a archery_range
+burmese_stable		is_a stables
+burmese_blacksmith		is_a blacksmith
+burmese_university		is_a university
+burmese_workshop		is_a workshop
+burmese_shipyard		is_a shipyard
+burmese_castle		is_a aoe_castle
+burmese_villager		is_a peasant
+burmese_monastery		is_a monastery
+burmese	class race	is_a Civilization
+burgundian_barracks		is_a barracks
+burgundian_archery		is_a archery_range
+burgundian_stable		is_a stables
+burgundian_blacksmith		is_a blacksmith
+burgundian_university		is_a university
+burgundian_workshop		is_a workshop
+burgundian_shipyard		is_a shipyard
+burgundian_castle		is_a aoe_castle
+burgundian_villager		is_a peasant
+burgundians	class race	is_a Civilization
+sicilian_barracks		is_a barracks
+sicilian_archery		is_a archery_range
+sicilian_stable		is_a stables
+sicilian_blacksmith		is_a blacksmith
+sicilian_university		is_a university
+sicilian_workshop		is_a workshop
+sicilian_shipyard		is_a shipyard
+sicilian_castle		is_a aoe_castle
+sicilian_villager		is_a peasant
+sicilians	class race	is_a Civilization
+armenian_barracks		is_a barracks
+armenian_archery		is_a archery_range
+armenian_stable		is_a stables
+armenian_blacksmith		is_a blacksmith
+armenian_university		is_a university
+armenian_workshop		is_a workshop
+armenian_shipyard		is_a shipyard
+armenian_castle		is_a aoe_castle
+armenian_villager		is_a peasant
+armenians	class race	is_a Civilization
+georgian_barracks		is_a barracks
+georgian_archery		is_a archery_range
+georgian_stable		is_a stables
+georgian_blacksmith		is_a blacksmith
+georgian_university		is_a university
+georgian_workshop		is_a workshop
+georgian_shipyard		is_a shipyard
+georgian_castle		is_a aoe_castle
+georgian_villager		is_a peasant
+georgians	class race	is_a Civilization
+konnik	class soldier	is_a cavalry,is_a unique_unit
+elite_konnik		is_a konnik
+leitis	class soldier	is_a cavalry,is_a unique_unit
+elite_leitis		is_a leitis
+shotel_warrior	class soldier	is_a infantry,is_a unique_unit
+elite_shotel_warrior		is_a shotel_warrior
+ballista_elephant	class soldier	is_a cavalry,is_a siege_unit,is_a unique_unit
+elite_ballista_elephant		is_a ballista_elephant
+karambit_warrior	class soldier	is_a infantry,is_a unique_unit
+elite_karambit_warrior		is_a karambit_warrior
+arambai	class soldier	is_a archer_unit,is_a cavalry,is_a unique_unit
+elite_arambai		is_a arambai
+coustillier	class soldier	is_a cavalry,is_a unique_unit
+elite_coustillier		is_a coustillier
+flemish_militia	class soldier	is_a infantry,is_a unique_unit
+serjeant	class soldier	is_a infantry,is_a unique_unit
+elite_serjeant		is_a serjeant
+monaspa	class soldier	is_a infantry,is_a unique_unit
+elite_monaspa		is_a monaspa
+incan_barracks		is_a barracks
+incan_archery		is_a archery_range
+incan_stable		is_a stables
+incan_blacksmith		is_a blacksmith
+incan_university		is_a university
+incan_workshop		is_a workshop
+incan_shipyard		is_a shipyard
+incan_castle		is_a aoe_castle
+incan_villager		is_a peasant
+incas	class race	is_a Civilization
+ballistas	class upgrade	
+comitatenses	class upgrade	
+roman_barracks		is_a barracks
+roman_archery		is_a archery_range
+roman_stable		is_a stables
+roman_blacksmith		is_a blacksmith
+roman_university		is_a university
+roman_workshop		is_a workshop
+roman_shipyard		is_a shipyard
+roman_castle		is_a aoe_castle
+roman_villager		is_a peasant
+romans	class race	is_a Civilization
+centurion	class soldier	is_a cavalry,is_a unique_unit
+elite_centurion	class soldier	is_a centurion
+legionary	class soldier	is_a long_swordsman,is_a unique_unit
+slinger	class soldier	is_a infantry,is_a archer_unit,is_a unique_unit
+elite_slinger		is_a slinger
+genitour	class soldier	is_a cavalry,is_a archer_unit,is_a unique_unit
+elite_genitour	class soldier	is_a genitour
+composite_bowman	class soldier	is_a archer_unit,is_a unique_unit
+elite_composite_bowman	class soldier	is_a composite_bowman

@@ -1,0 +1,49 @@
+; Saladin 1 — An Arabian Knight
+title 9310
+intro 9320
+
+player_faction saracens
+square_width 12
+nb_columns 6
+nb_lines 5
+nb_players_min 1
+nb_players_max 2
+random_starts 0
+starting_squares a1 b1 c4 d4 e5
+
+square_name 9360 1,1
+square_name 9360 5,4
+square_name 9362 6,4
+square_name 9363 1,1
+
+west_east_paths a1 b1 c1 d1 e1
+west_east_paths a2 b2 c2 d2 e2
+west_east_paths a3 b3 c3 d3 e3
+west_east_paths a4 b4 c4 d4 e4
+south_north_paths a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 d1 d2 d3 d4 e1 e2 e3 e4
+
+goldmines 200 a1 b1 c4
+woods 300 a1 b1
+orchard 150 a1
+nb_meadows_by_square 2
+
+player 200 100 200 100 a1 8 1 town_center militia 4 peasant 2 scout_cavalry 1 npc_norman
+player 200 100 200 100 b1 6 1 town_center militia 3 peasant 2 scout_cavalry
+computer_only 0 0 0 0 non_neutral faction britons d4 1 town_center 3 pikeman 3 aoe_archer 1 npc_guy
+computer_only 0 0 0 0 neutral faction saracens e5 1 npc_saladin 2 camel_rider
+
+timer_coefficient 40
+trigger player1 (timer 0) (alliance 1)
+trigger player2 (timer 0) (alliance 1)
+trigger computer1 (timer 0) (alliance 2)
+trigger computer2 (timer 0) (alliance 1)
+trigger player1 (timer 0) (register_objective 1 2)
+trigger player1 (timer 0) (add_objective 1 9330)
+trigger player1 (timer 0) (add_objective 2 9337)
+trigger player1 (has_entered e5 npc_norman) (do (objective_complete 1) (cut_scene 9371))
+trigger player1 (has_brought_item a1 relic 1) (do (objective_complete 2) (victory))
+trigger player2 (has_brought_item a1 relic 1) (do (objective_complete 2) (victory))
+trigger player1 (key_unit_killed npc_norman) (defeat)
+trigger player1 (building_lost town_center) (defeat)
+trigger player2 (building_lost town_center) (defeat)
+relic e5

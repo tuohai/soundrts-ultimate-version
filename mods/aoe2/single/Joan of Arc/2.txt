@@ -33,7 +33,7 @@ nb_columns 12
 nb_lines 8
 
 nb_players_min 1
-nb_players_max 1
+nb_players_max 2
 random_starts 0
 
 ; Place names for minimap / intro
@@ -181,6 +181,15 @@ additional_meadows a1 b1 c1 d1 e1 f1 g1 h1 i1 j1 k1 l1 a2 b2 c2 d2 e2 f2 g2 h2 i
 ;   ``market`` (h7) -- exactly two, as in the AoE2 DE chapter, where the
 ;   city of Orleans already stands with its market.
 player 300 300 1000 150 a1 town_center 4 peasant 4 house npc_joan npc_d_alencon 1 scout_cavalry 2 man_at_arms 4 aoe_knight 6 trade_cart b1 mill 3 farm -imperial_age
+; co-op partner (AoE2 DE style): the second allied player starts at b1,
+; sharing Chinon's economy.  The partner is a SUPPORT slot -- Joan and
+; the story units stay with player1, so no second copy of the hero is
+; spawned (a duplicated npc_joan would make key_unit_killed ambiguous).
+; It gets its own town center so it has the same age-up menu, the same
+; forbidden Imperial Age, and its own population headroom.  Every spawn
+; slot needs at least one unit (soundrts/world/world_map.py: empty slot
+; -> MapError).
+player 300 300 1000 150 b2 town_center 4 house 4 peasant 2 man_at_arms 1 aoe_knight mill 2 farm -imperial_age
 
 ; The trailing "-imperial_age" forbids the Imperial Age research
 ; for the entire chapter (soundrts parse_assets treats any
@@ -315,6 +324,7 @@ global_population_limit 125
 ; have exactly one alliance line — a slot without one would stay on the
 ; default "ai" alliance and belong to nobody.
 trigger player1 (timer 0) (alliance 1)
+trigger player2 (timer 0) (alliance 1)
 trigger blois_e2 (timer 0) (alliance 1)   ; Blois (e2) — French ally
 trigger blois_e3 (timer 0) (alliance 1)   ; Blois (e3) — French ally
 trigger burgundy_f3 (timer 0) (alliance 2)   ; Burgundy (f3) — enemy

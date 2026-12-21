@@ -1312,7 +1312,66 @@ class ResearchOrder(ProductionOrder):
                     apply_unit_line_upgrade(self.player, extra)
         elif hasattr(self.type, "upgrade_player"):
             self.type.upgrade_player(self.player)
+        # 规则驱动 ``on_research_grant_unit <unit> <count>``（魏：经济科技
+        # 研究后免费获得村民）。字段由 effect bonus 写到玩家上。
+        self._grant_research_rewards()
         self.unit.notify("research_complete")
+
+    def _grant_research_rewards(self):
+        """研究完成后按玩家规则字段赠予单位。"""
+        player = getattr(self, "player", None)
+        if player is None:
+            return
+        entries = getattr(player, "on_research_grant_unit", None)
+        if not entries:
+            return
+        # 每个科技只结算一次：以 (科技名, 序号) 记录。
+        done = getattr(player, "_research_grant_done", None)
+        if done is None:
+            done = set()
+            player._research_grant_done = done
+        tech_name = getattr(self.type, "type_name", None) or getattr(
+            self.type, "__name__", ""
+        )
+        for index, entry in enumerate(entries):
+            try:
+                unit_name, count = entry[0], entry[1]
+                techs = entry[2] if len(entry) > 2 else ()
+            except (TypeError, ValueError, IndexError):
+                continue
+            if techs and tech_name not in techs:
+                continue
+            key = (tech_name, index)
+            if key in done:
+                continue
+            done.add(key)
+            try:
+                self._spawn_granted_units(str(unit_name), int(count))
+            except Exception as e:
+                from ..lib.log import warning
+
+                warning("on_research_grant_unit %s failed: %s", unit_name, e)
+
+    def _spawn_granted_units(self, unit_name, count):
+        """在训练者（或任意己方建筑/单位）旁生成 ``count`` 个 ``unit_name``。"""
+        player = self.player
+        world = getattr(player, "world", None)
+        if world is None:
+            return
+        unit_cls = world.unit_class(unit_name)
+        if unit_cls is None:
+            return
+        host = getattr(self, "unit", None)
+        place = getattr(host, "place", None) if host is not None else None
+        if place is None:
+            for u in list(getattr(player, "units", ()) or ()):
+                place = getattr(u, "place", None)
+                if place is not None:
+                    break
+        if place is None:
+            return
+        for _ in range(max(1, int(count))):
+            player.add_unit(unit_cls, place)
 
     @staticmethod
     def additional_condition(unit, type_name):

@@ -1,0 +1,188 @@
+civ	type	de_name	rule_id	de_hosts	rule_hosts	reach	replaces
+armenians	UniqueTech	Cilician Fleet	cilician_fleet	Castle	armenian_castle	research:armenian_castle	
+armenians	UniqueUnit	Composite Bowman	composite_bowman	Castle	armenian_castle	train:armenian_castle	
+armenians	UniqueUnit	Elite Composite Bowman	elite_composite_bowman	Castle	armenian_castle	research:armenian_castle	Composite Bowman
+armenians	UniqueTech	Fereters	fereters	Castle	armenian_castle	research:armenian_castle	
+armenians	UniqueUnit	Warrior Priest	warrior_priest	Fortified Church	armenian_monastery	train:armenian_monastery	
+aztecs	UniqueTech	Atlatl	atlatl	Castle	aztec_castle	research:aztec_castle	
+aztecs	UniqueUnit	Elite Jaguar Warrior	elite_jaguar_warrior	Castle	aztec_castle	research:aztec_castle	Jaguar Warrior
+aztecs	UniqueTech	Garland Wars	garland_wars	Castle	aztec_castle	research:aztec_castle	
+aztecs	UniqueUnit	Jaguar Warrior	jaguar_warrior	Castle	aztec_castle	train:aztec_castle	
+berbers	UniqueUnit	Camel Archer	camel_archer	Castle	berber_castle	train:berber_castle	
+berbers	UniqueUnit	Elite Camel Archer	elite_camel_archer	Castle	berber_castle	research:berber_castle	Camel Archer
+berbers	UniqueUnit	Elite Genitour	elite_genitour	Archery Range	berber_archery	research:berber_archery	Genitour
+berbers	UniqueUnit	Genitour	genitour	Archery Range	berber_archery	train:berber_archery	
+berbers	UniqueTech	Kasbah	kasbah	Castle	berber_castle	research:berber_castle	
+berbers	UniqueTech	Maghrebi Camels	maghrebi_camels	Castle	berber_castle	research:berber_castle	
+bohemians	UniqueUnit	Elite Hussite Wagon	elite_hussite_wagon	Castle	bohemian_castle	research:bohemian_castle	Hussite Wagon
+bohemians	UniqueUnit	Houfnice	houfnice	Siege Workshop	bohemian_workshop	train:bohemian_workshop	Bombard Cannon
+bohemians	UniqueTech	Hussite Reforms	hussite_reforms	Castle	bohemian_castle	research:bohemian_castle	
+bohemians	UniqueUnit	Hussite Wagon	hussite_wagon	Castle	bohemian_castle	train:bohemian_castle	
+bohemians	UniqueTech	Wagenburg Tactics	wagenburg_tactics	Castle	bohemian_castle	research:bohemian_castle	
+britons	UniqueUnit	Elite Longbowman	elite_longbowman	Castle	briton_castle	research:briton_castle	Town Watch
+britons	UniqueUnit	Longbowman	longbowman	Castle	briton_castle	train:briton_castle	
+britons	UniqueTech	Warwolf	warwolf	Castle	briton_castle	research:briton_castle	
+britons	UniqueTech	Yeomen	yeomen	Castle	briton_castle	research:briton_castle	
+bulgarians	UniqueTech	Bagains	bagains	Castle	bulgarian_castle	research:bulgarian_castle	
+bulgarians	UniqueUnit	Elite Konnik	elite_konnik	Castle,Krepost	,bulgarian_castle	research:bulgarian_castle	Konnik
+bulgarians	UniqueUnit	Konnik	konnik	Castle,Krepost	,bulgarian_castle	train:bulgarian_castle	
+bulgarians	UniqueTech	Stirrups	stirrups	Castle	bulgarian_castle	research:bulgarian_castle	
+burgundians	UniqueTech	Burgundian Vineyards	burgundian_vineyards	Castle	burgundian_castle	research:burgundian_castle	
+burgundians	UniqueUnit	Coustillier	coustillier	Castle	burgundian_castle	train:burgundian_castle	
+burgundians	UniqueUnit	Elite Coustillier	elite_coustillier	Castle	burgundian_castle	research:burgundian_castle	Coustillier
+burgundians	UniqueUnit	Flemish Militia	flemish_militia	Barracks	burgundian_barracks	train:burgundian_barracks	
+burgundians	UniqueTech	Flemish Revolution	flemish_revolution	Castle	burgundian_castle	research:burgundian_castle	
+burmese	UniqueUnit	Arambai	arambai	Castle	burmese_castle	train:burmese_castle	
+burmese	UniqueUnit	Elite Arambai	elite_arambai	Castle	burmese_castle	research:burmese_castle	Arambai
+burmese	UniqueTech	Howdah	howdah	Castle	burmese_castle	research:burmese_castle	
+burmese	UniqueTech	Manipur Cavalry	manipur_cavalry	Castle	burmese_castle	research:burmese_castle	
+byzantines	UniqueUnit	Cataphract	cataphract	Castle	byzantine_castle	train:byzantine_castle	
+byzantines	UniqueUnit	Elite Cataphract	elite_cataphract	Castle	byzantine_castle	research:byzantine_castle	Cataphract
+byzantines	UniqueTech	Greek Fire	greek_fire	Castle	byzantine_castle	research:byzantine_castle	
+byzantines	UniqueTech	Logistica	logistica	Castle	byzantine_castle	research:byzantine_castle	
+celts	UniqueUnit	Elite Woad Raider	elite_woad_raider	Castle	celtic_castle	research:celtic_castle	Woad Raider
+celts	UniqueTech	Furor Celtica	furor_celtica	Castle	celtic_castle	research:celtic_castle	
+celts	UniqueTech	Stronghold	stronghold	Castle	celtic_castle	research:celtic_castle	
+celts	UniqueUnit	Woad Raider	woad_raider	Castle	celtic_castle	train:celtic_castle	
+chinese	UniqueUnit	Chu Ko Nu	chu_ko_nu	Castle	chinese_castle	train:chinese_castle	
+chinese	UniqueUnit	Dragon Ship	dragon_ship	Dock	chinese_shipyard	research:chinese_shipyard	Fire Ship
+chinese	UniqueUnit	Elite Chu Ko Nu	elite_chu_ko_nu	Castle	chinese_castle	research:chinese_castle	Chu Ko Nu
+chinese	UniqueTech	Great Wall	great_wall	Castle	chinese_castle	research:chinese_castle	
+chinese	UniqueTech	Rocketry	rocketry	Castle	chinese_castle	research:chinese_castle	
+cumans	UniqueTech	Cuman Mercenaries	cuman_mercenaries	Castle	cuman_castle	research:cuman_castle	
+cumans	UniqueUnit	Elite Kipchak	elite_kipchak	Castle	cuman_castle	research:cuman_castle	Kipchak
+cumans	UniqueUnit	Kipchak	kipchak	Castle	cuman_castle	train:cuman_castle	
+cumans	UniqueTech	Steppe Husbandry	steppe_husbandry	Castle	cuman_castle	research:cuman_castle	
+ethiopians	UniqueUnit	Elite Shotel Warrior	elite_shotel_warrior	Castle	ethiopian_castle	research:ethiopian_castle	Shotel Warrior
+ethiopians	UniqueTech	Royal Heirs	royal_heirs	Castle	ethiopian_castle	research:ethiopian_castle	
+ethiopians	UniqueUnit	Shotel Warrior	shotel_warrior	Castle	ethiopian_castle	train:ethiopian_castle	
+ethiopians	UniqueTech	Torsion Engines	torsion_engines	Castle	ethiopian_castle	research:ethiopian_castle	
+franks	UniqueTech	Chivalry	chivalry	Castle	frank_castle	research:frank_castle	
+franks	UniqueUnit	Elite Throwing Axeman	elite_throwing_axeman	Castle	frank_castle	research:frank_castle	Throwing Axeman
+franks	UniqueTech	Ordonnance Companies	ordonnance_companies	Castle	frank_castle	research:frank_castle	
+franks	UniqueUnit	Throwing Axeman	throwing_axeman	Castle	frank_castle	train:frank_castle	
+georgians	UniqueTech	Aznauri Cavalry	aznauri_cavalry	Castle	georgian_castle	research:georgian_castle	
+georgians	UniqueUnit	Elite Monaspa	elite_monaspa	Castle	georgian_castle	research:georgian_castle	Monaspa
+georgians	UniqueUnit	Monaspa	monaspa	Castle	georgian_castle	train:georgian_castle	
+georgians	UniqueTech	Svan Towers	svan_towers	Castle	georgian_castle	research:georgian_castle	
+goths	UniqueTech	Anarchy	anarchy	Castle	goth_castle	research:goth_castle	
+goths	UniqueUnit	Elite Huskarl	elite_huskarl	Barracks,Castle	goth_barracks,goth_castle	research:goth_castle	Huskarl
+goths	UniqueUnit	Huskarl	huskarl	Barracks,Castle	goth_barracks,goth_castle	train:goth_castle	
+goths	UniqueTech	Perfusion	perfusion	Castle	goth_castle	research:goth_castle	
+hindustanis	UniqueUnit	Elite Ghulam	elite_ghulam	Castle	hindustani_castle	research:hindustani_castle	Ghulam
+hindustanis	UniqueUnit	Ghulam	ghulam	Castle	hindustani_castle	train:hindustani_castle	
+hindustanis	UniqueTech	Grand Trunk Road	grand_trunk_road	Castle	hindustani_castle	research:hindustani_castle	
+hindustanis	UniqueUnit	Imperial Camel Rider	imperial_camel_rider	Stable	hindustani_stable	research:hindustani_stable	Heavy Camel Rider
+hindustanis	UniqueTech	Shatagni	shatagni	Castle	hindustani_castle	research:hindustani_castle	
+huns	UniqueTech	Atheism	atheism	Castle	hun_castle	research:hun_castle	
+huns	UniqueUnit	Elite Tarkan	elite_tarkan	Castle,Stable	hun_castle,hun_stable	research:hun_castle	Tarkan
+huns	UniqueTech	Marauders	marauders	Castle	hun_castle	research:hun_castle	
+huns	UniqueUnit	Tarkan	tarkan	Castle,Stable	hun_castle,hun_stable	train:hun_castle	
+inca	UniqueTech	Andean Sling	andean_sling	Castle	incan_castle	research:incan_castle	
+inca	UniqueUnit	Elite Kamayuk	elite_kamayuk	Castle	incan_castle	research:incan_castle	Kamayuk
+inca	UniqueTech	Fabric Shields	fabric_shields	Castle	incan_castle	research:incan_castle	
+inca	UniqueUnit	Kamayuk	kamayuk	Castle	incan_castle	train:incan_castle	
+italians	UniqueUnit	Condottiero	condottiero	Barracks	italian_barracks	train:italian_barracks	
+italians	UniqueUnit	Elite Genoese Crossbowman	elite_genoese_crossbowman	Castle	italian_castle	research:italian_castle	Genoese Crossbowman
+italians	UniqueUnit	Genoese Crossbowman	genoese_crossbowman	Castle	italian_castle	train:italian_castle	
+italians	UniqueTech	Pirotechnia	pirotechnia	Castle	italian_castle	research:italian_castle	
+italians	UniqueTech	Silk Road	silk_road	Castle	italian_castle	research:italian_castle	
+japanese	UniqueUnit	Elite Samurai	elite_samurai	Castle	japanese_castle	research:japanese_castle	Samurai
+japanese	UniqueTech	Kataparuto	kataparuto	Castle	japanese_castle	research:japanese_castle	
+japanese	UniqueUnit	Samurai	samurai	Castle	japanese_castle	train:japanese_castle	
+japanese	UniqueTech	Yasama	yasama	Castle	japanese_castle	research:japanese_castle	
+khmer	UniqueUnit	Ballista Elephant	ballista_elephant	Castle	khmer_castle	train:khmer_castle	
+khmer	UniqueTech	Double Crossbow	double_crossbow	Castle	khmer_castle	research:khmer_castle	
+khmer	UniqueUnit	Elite Ballista Elephant	elite_ballista_elephant	Castle	khmer_castle	research:khmer_castle	Ballista Elephant
+khmer	UniqueTech	Tusk Swords	tusk_swords	Castle	khmer_castle	research:khmer_castle	
+koreans	UniqueUnit	Elite Turtle Ship	elite_turtle_ship	Dock	korean_shipyard	research:korean_shipyard	Turtle Ship
+koreans	UniqueUnit	Elite War Wagon	elite_war_wagon	Castle	korean_castle	research:korean_castle	War Wagon
+koreans	UniqueTech	Eupseong	eupseong	Castle	korean_castle	research:korean_castle	
+koreans	UniqueTech	Shinkichon	shinkichon	Castle	korean_castle	research:korean_castle	
+koreans	UniqueUnit	Turtle Ship	turtle_ship	Dock	korean_shipyard	train:korean_shipyard	
+koreans	UniqueUnit	War Wagon	war_wagon	Castle	korean_castle	train:korean_castle	
+lithuanians	UniqueUnit	Elite Leitis	elite_leitis	Castle	lithuanian_castle	research:lithuanian_castle	Leitis
+lithuanians	UniqueTech	Hill Forts	hill_forts	Castle	lithuanian_castle	research:lithuanian_castle	
+lithuanians	UniqueUnit	Leitis	leitis	Castle	lithuanian_castle	train:lithuanian_castle	
+lithuanians	UniqueTech	Tower Shields	tower_shields	Castle	lithuanian_castle	research:lithuanian_castle	
+lithuanians	UniqueUnit	Winged Hussar	winged_hussar	Stable	lithuanian_stable	research:lithuanian_stable	Light Cavalry
+magyars	UniqueTech	Corvinian Army	corvinian_army	Castle	magyar_castle	research:magyar_castle	
+magyars	UniqueUnit	Elite Magyar Huszar	elite_magyar_huszar	Castle	magyar_castle	research:magyar_castle	Magyar Huszar
+magyars	UniqueUnit	Magyar Huszar	magyar_huszar	Castle	magyar_castle	train:magyar_castle	
+magyars	UniqueTech	Recurve Bow	recurve_bow	Castle	magyar_castle	research:magyar_castle	
+malay	UniqueUnit	Elite Karambit Warrior	elite_karambit_warrior	Castle	malay_castle	research:malay_castle	Karambit Warrior
+malay	UniqueTech	Forced Levy	forced_levy	Castle	malay_castle	research:malay_castle	
+malay	UniqueUnit	Karambit Warrior	karambit_warrior	Castle	malay_castle	train:malay_castle	
+malay	UniqueTech	Thalassocracy	thalassocracy	Castle	malay_castle	research:malay_castle	
+malians	UniqueUnit	Elite Gbeto	elite_gbeto	Castle	malian_castle	research:malian_castle	Gbeto
+malians	UniqueTech	Farimba	farimba	Castle	malian_castle	research:malian_castle	
+malians	UniqueUnit	Gbeto	gbeto	Castle	malian_castle	train:malian_castle	
+malians	UniqueTech	Tigui	tigui	Castle	malian_castle	research:malian_castle	
+maya	UniqueUnit	Elite Plumed Archer	elite_plumed_archer	Castle	mayan_castle	research:mayan_castle	Plumed Archer
+maya	UniqueTech	Holcans	holcans	Castle	mayan_castle	research:mayan_castle	
+maya	UniqueTech	Hul'che Javelineers	hulche_javelineers	Castle	mayan_castle	research:mayan_castle	
+maya	UniqueUnit	Plumed Archer	plumed_archer	Castle	mayan_castle	train:mayan_castle	
+mongols	UniqueTech	Drill	drill	Castle	mongol_castle	research:mongol_castle	
+mongols	UniqueUnit	Elite Mangudai	elite_mangudai	Castle	mongol_castle	research:mongol_castle	Mangudai
+mongols	UniqueUnit	Mangudai	mangudai	Castle	mongol_castle	train:mongol_castle	
+mongols	UniqueTech	Nomads	nomads	Castle	mongol_castle	research:mongol_castle	
+persians	UniqueTech	Citadels	citadels	Castle	persian_castle	research:persian_castle	
+persians	UniqueUnit	Elite War Elephant	elite_war_elephant	Castle	persian_castle	research:persian_castle	War Elephant
+persians	UniqueTech	Kamandaran	kamandaran	Castle	persian_castle	research:persian_castle	
+persians	UniqueUnit	Savar	savar	Stable	persian_stable	research:persian_stable	Cavalier
+persians	UniqueUnit	War Elephant	war_elephant	Castle	persian_castle	train:persian_castle	
+poles	UniqueUnit	Elite Obuch	elite_obuch	Castle	polish_castle	research:polish_castle	Obuch
+poles	UniqueTech	Lechitic Legacy	lechitic_legacy	Castle	polish_castle	research:polish_castle	
+poles	UniqueUnit	Obuch	obuch	Castle	polish_castle	train:polish_castle	
+poles	UniqueTech	Szlachta Privileges	szlachta_privileges	Castle	polish_castle	research:polish_castle	
+poles	UniqueUnit	Winged Hussar	winged_hussar	Stable	polish_stable	research:polish_stable	Light Cavalry
+portuguese	UniqueTech	Arquebus	arquebus	Castle	portuguese_castle	research:portuguese_castle	
+portuguese	UniqueUnit	Caravel	caravel	Dock	portuguese_shipyard	train:portuguese_shipyard	
+portuguese	UniqueTech	Circumnavigation	circumnavigation	Castle	portuguese_castle	research:portuguese_castle	
+portuguese	UniqueUnit	Elite Caravel	elite_caravel	Dock	portuguese_shipyard	research:portuguese_shipyard	Caravel
+portuguese	UniqueUnit	Elite Organ Gun	elite_organ_gun	Castle	portuguese_castle	research:portuguese_castle	Organ Gun
+portuguese	UniqueUnit	Organ Gun	organ_gun	Castle	portuguese_castle	train:portuguese_castle	
+romans	UniqueTech	Ballistas	ballistas	Castle	roman_castle	research:roman_castle	
+romans	UniqueUnit	Centurion	centurion	Castle	roman_castle	train:roman_castle	
+romans	UniqueTech	Comitatenses	comitatenses	Castle	roman_castle	research:roman_castle	
+romans	UniqueUnit	Elite Centurion	elite_centurion	Castle	roman_castle	research:roman_castle	Centurion
+romans	UniqueUnit	Legionary	legionary	Barracks	roman_barracks	research:roman_barracks	Plate Mail Armor
+saracens	UniqueTech	Bimaristan	bimaristan	Castle	saracen_castle	research:saracen_castle	
+saracens	UniqueTech	Counterweights	counterweights	Castle	saracen_castle	research:saracen_castle	
+saracens	UniqueUnit	Elite Mameluke	elite_mameluke	Castle	saracen_castle	train:saracen_castle,research:saracen_castle	Mameluke
+saracens	UniqueUnit	Mameluke	mameluke	Castle	saracen_castle	train:saracen_castle	
+sicilians	UniqueUnit	Elite Serjeant	elite_serjeant	Castle,Donjon	,sicilian_castle	research:sicilian_castle	Serjeant
+sicilians	UniqueTech	First Crusade	first_crusade	Castle	sicilian_castle	research:sicilian_castle	
+sicilians	UniqueTech	Hauberk	hauberk	Castle	sicilian_castle	research:sicilian_castle	
+sicilians	UniqueUnit	Serjeant	serjeant	Castle,Donjon	,sicilian_castle	train:sicilian_castle	
+slavs	UniqueUnit	Boyar	boyar	Castle	slav_castle	train:slav_castle	
+slavs	UniqueTech	Detinets	detinets	Castle	slav_castle	research:slav_castle	
+slavs	UniqueTech	Druzhina	druzhina	Castle	slav_castle	research:slav_castle	
+slavs	UniqueUnit	Elite Boyar	elite_boyar	Castle	slav_castle	research:slav_castle	Boyar
+spanish	UniqueUnit	Conquistador	conquistador	Castle	spanish_castle	train:spanish_castle	
+spanish	UniqueUnit	Elite Conquistador	elite_conquistador	Castle	spanish_castle	research:spanish_castle	Conquistador
+spanish	UniqueTech	Inquisition	inquisition	Castle	spanish_castle	research:spanish_castle	
+spanish	UniqueUnit	Missionary	missionary	Monastery	spanish_monastery	train:spanish_monastery	
+spanish	UniqueTech	Supremacy	supremacy	Castle	spanish_castle	research:spanish_castle	
+tatars	UniqueUnit	Elite Keshik	elite_keshik	Castle	tartar_castle	research:tartar_castle	Keshik
+tatars	UniqueUnit	Flaming Camel	flaming_camel	Siege Workshop	tartar_workshop	train:tartar_workshop	Heavy Scorpion
+tatars	UniqueUnit	Keshik	keshik	Castle	tartar_castle	train:tartar_castle	
+tatars	UniqueTech	Silk Armor	silk_armor	Castle	tartar_castle	research:tartar_castle	
+tatars	UniqueTech	Timurid Siegecraft	timurid_siegecraft	Castle	tartar_castle	research:tartar_castle	
+teutons	UniqueTech	Crenellations	crenellations	Castle	teuton_castle	research:teuton_castle	
+teutons	UniqueUnit	Elite Teutonic Knight	elite_teutonic_knight	Castle	teuton_castle	research:teuton_castle	Teutonic Knight
+teutons	UniqueTech	Ironclad	ironclad	Castle	teuton_castle	research:teuton_castle	
+teutons	UniqueUnit	Teutonic Knight	teutonic_knight	Castle	teuton_castle	train:teuton_castle	
+turks	UniqueTech	Artillery	artillery	Castle	turk_castle	research:turk_castle	
+turks	UniqueUnit	Elite Janissary	elite_janissary	Castle	turk_castle	research:turk_castle	Devotion
+turks	UniqueUnit	Janissary	janissary	Castle	turk_castle	train:turk_castle	
+turks	UniqueTech	Sipahi	sipahi	Castle	turk_castle	research:turk_castle	
+vietnamese	UniqueTech	Chatras	chatras	Castle	vietnamese_castle	research:vietnamese_castle	
+vietnamese	UniqueUnit	Elite Rattan Archer	elite_rattan_archer	Castle	vietnamese_castle	research:vietnamese_castle	Rattan Archer
+vietnamese	UniqueUnit	Imperial Skirmisher	imperial_skirmisher	Archery Range	vietnamese_archery	research:vietnamese_archery	Elite Skirmisher
+vietnamese	UniqueTech	Paper Money	paper_money	Castle	vietnamese_castle	research:vietnamese_castle	
+vietnamese	UniqueUnit	Rattan Archer	rattan_archer	Castle	vietnamese_castle	train:vietnamese_castle	
+vikings	UniqueUnit	Berserk	berserk	Castle	viking_castle	train:viking_castle	
+vikings	UniqueTech	Bogsveigar	bogsveigar	Castle	viking_castle	research:viking_castle	
+vikings	UniqueTech	Chieftains	chieftains	Castle	viking_castle	research:viking_castle	
+vikings	UniqueUnit	Elite Berserk	elite_berserk	Castle	viking_castle	research:viking_castle	Berserk

@@ -1,0 +1,9 @@
+; coding: utf-8
+; AoE2 DE "Barbarossa" campaign metadata.
+title 9500
+synopsis 9501
+default_faction teutons
+intro 9502 9503
+coop_campaign 1
+coop_intro 0
+coop_missions 1 2 3 4 5 6

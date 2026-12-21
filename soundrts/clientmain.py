@@ -92,9 +92,9 @@ def choose_server_ip_in_a_list():
                 delay = server_delay(ip, port)
                 if delay is not None:
                     menu.append(
-                        [login],
+                        literal_text_msg(login),
                         (connect_and_play, ip, port),
-                        [f"{int(delay * 1000)}ms", ","] + mp.SERVER_HOSTED_BY + [login],
+                        [f"{int(delay * 1000)}ms", ","] + mp.SERVER_HOSTED_BY + literal_text_msg(login),
                     )
     menu.choices.sort(key=lambda x: int(x[2][0][:-2]))
     menu.title = nb2msg(compatible) + mp.SERVERS_ON + nb2msg(total)

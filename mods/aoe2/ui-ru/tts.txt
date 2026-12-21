@@ -173,7 +173,8 @@
 8328 Укрепленная стена
 8329 Укреплённые ворота
 8319 Застава
-5544 Башня-замок
+9224 Башня-замок
+9225 Тяжёлый конный лучник киданей
 8314 Мельница
 8315 Рудник
 8316 Рынок
@@ -876,3 +877,127 @@
 9129 Воин-жрец
 9130 драконий корабль
 9131 Савар
+9222 Vendel Legacy
+9223 Gothikon
+8331 pasture
+8570 Unique unit Ratha.
+8571 Unique unit Urumi Swordsman, Thirisadai.
+8572 Unique unit Chakram Thrower, Shrivamsha Rider, Camel Scout.
+8573 Unique unit Iron Pagoda, Grenadier.
+8574 Unique unit Liao Dao, Mounted Trebuchet.
+8575 Unique unit White Feather Guard, War Chariot, Liu Bei.
+8576 Unique unit Tiger Cavalry, Xianbei Raider, Cao Cao.
+8577 Unique unit Fire Archer, Jian Swordsman, Sun Jian.
+8578 Unique unit Kona, Bolas Rider.
+8579 Unique unit Guecha Warrior, Temple Guard.
+8580 Unique unit Blackwood Archer, Ibirapema Warrior.
+8581 Unique unit Jomsviking.
+8582 Unique unit Hearth Troop.
+8583 Unique unit Jarl.
+8640 relic
+; >>> 14 DLC civilizations
+8730 Bengalis
+8731 Dravidians
+8732 Gurjaras
+8733 Jurchens
+8734 Khitans
+8735 Shu
+8736 Wei
+8737 Wu
+8738 Mapuche
+8739 Muisca
+8740 Tupi
+8741 Danes
+8742 Saxons
+8743 Varangians
+; <<< 14 DLC civilizations
+9132 Arrowslits
+9133 Bombard Tower
+9134 Incendiaries
+9135 Ratha
+9136 Elite Ratha
+9137 Urumi Swordsman
+9138 Elite Urumi Swordsman
+9139 Thirisadai
+9140 Chakram Thrower
+9141 Elite Chakram Thrower
+9142 Shrivamsha Rider
+9143 Elite Shrivamsha Rider
+9144 Camel Scout
+9145 Iron Pagoda
+9146 Elite Iron Pagoda
+9147 Grenadier
+9148 Liao Dao
+9149 Elite Liao Dao
+9150 Mounted Trebuchet
+9151 White Feather Guard
+9152 Elite White Feather Guard
+9153 War Chariot
+9154 Tiger Cavalry
+9155 Elite Tiger Cavalry
+9156 Xianbei Raider
+9157 Jian Swordsman
+9158 Fire Archer
+9159 Elite Fire Archer
+9160 Kona
+9161 Elite Kona
+9162 Bolas Rider
+9163 Elite Bolas Rider
+9164 Temple Guard
+9165 Elite Temple Guard
+9166 Guecha Warrior
+9167 Elite Guecha Warrior
+9168 Ibirapema Warrior
+9169 Elite Ibirapema Warrior
+9170 Blackwood Archer
+9171 Elite Blackwood Archer
+9172 Jomsviking
+9173 Elite Jomsviking
+9174 Hearth Troop
+9175 Elite Hearth Troop
+9176 Jarl
+9177 Elite Jarl
+9178 Hei Guang Cavalry
+9179 Elite Hei Guang Cavalry
+9180 Traction Trebuchet
+9181 Lou Chuan
+9182 Fire Lancer
+9183 Elite Fire Lancer
+9184 Rocket Cart
+9185 Elite Rocket Cart
+9186 Catapult Galleon
+9187 Champi Scout
+9188 Champi Runner
+9189 Champi Warrior
+9190 Elite Champi Warrior
+9191 Varangian Guard
+9192 Elite Varangian Guard
+9193 Liu Bei
+9194 Cao Cao
+9195 Sun Jian
+9196 Paiks
+9197 Mahayana
+9198 Medical Corps
+9199 Wootz Steel
+9200 Kshatriyas
+9201 Frontier Guards
+9202 Fortified Bastions
+9203 Thunderclap Bombs
+9204 Lamellar Armor
+9205 Ordo Cavalry
+9206 Coiled Serpent Array
+9207 Bolt Magazine
+9208 Tuntian
+9209 Ming Kuang Armor
+9210 Red Cliff Tactics
+9211 Sitting Tiger
+9212 Malon
+9213 Butalmapu
+9214 Herbalism
+9215 Huaracas
+9216 Caciques
+9217 Curare
+9218 Hamask
+9219 Northmen S Fury
+9220 Clerical Recruitment
+9221 Shield Wall

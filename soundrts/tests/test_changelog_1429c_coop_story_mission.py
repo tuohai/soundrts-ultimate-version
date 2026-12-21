@@ -51,11 +51,18 @@ def test_cutscene_broadcasts_to_allies():
     assert "_emit(self)" in block
 
 
-def test_campaign_flag_is_noop_without_world_campaign():
-    """合作战役不设置 world.campaign，campaign_flag 读到 None 返回 False（确定性）。"""
+def test_campaign_flag_falls_back_to_shared_map_flags_in_coop():
+    """合作战役不设置 world.campaign；campaign_flag 走共享的 map_flag 世界状态。
+
+    读各客户端本地存档会导致多人不同步，因此合作模式必须改用世界内标记
+    （``_map_flags``），它由 orders 确定性同步。
+    """
     src = _source("soundrts", "worldplayerbase", "triggers.py")
     s = src.index("def lang_campaign_flag(self, args):")
-    block = src[s:s + 300]
+    block = src[s:s + 700]
     assert "campaign = self._get_campaign()" in block
     assert "if campaign is None:" in block
-    assert "return False" in block
+    assert 'getattr(self.world, "_map_flags", set())' in block
+    # set/unset 在合作模式下也写世界状态
+    s2 = src.index("def lang_set_campaign_flag(self, args):")
+    assert "self.lang_set_map_flag(args)" in src[s2:s2 + 400]

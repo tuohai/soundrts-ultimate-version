@@ -1942,8 +1942,47 @@ def finalize_new_building(building, site=None):
     _apply_farm_food_tech_bonuses(building)
     _auto_start_gas_production(building)
     _auto_enable_farm_cultivation(building)
+    _apply_build_reward_resources(building)
     if is_unit_spawn_host(building):
         init_spawn_host_on_ready(building, notify=False)
+
+
+def _apply_build_reward_resources(building):
+    """Grant resources once when a building finishes construction.
+
+    Rules-driven: a player may carry ``on_build_reward_resource`` (a dict
+    ``{resource: amount}``) filled by ``effect bonus on_build_reward_resource
+    ...`` rows.  Each finished building settles it exactly once -- the
+    ``_build_reward_settled`` flag guards against the finalize path being
+    reached twice for the same entity (e.g. addon attachment).
+    """
+    if getattr(building, "_build_reward_settled", False):
+        return
+    building._build_reward_settled = True
+    player = getattr(building, "player", None)
+    if player is None:
+        return
+    rewards = None
+    try:
+        rewards = player.get("on_build_reward_resource") if hasattr(player, "get") else getattr(player, "on_build_reward_resource", None)
+    except Exception:
+        rewards = None
+    if not rewards:
+        return
+    for resource, amount in dict(rewards).items():
+        try:
+            qty = int(amount)
+        except (TypeError, ValueError):
+            continue
+        if qty <= 0:
+            continue
+        try:
+            player.store(resource, qty)
+        except Exception:
+            try:
+                player.resources[resource] = player.resources.get(resource, 0) + qty
+            except Exception:
+                pass
 
 
 def _auto_enable_farm_cultivation(building):

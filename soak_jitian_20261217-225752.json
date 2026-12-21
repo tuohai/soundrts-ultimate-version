@@ -1,0 +1,42 @@
+{
+  "label": "realpath-smoke60",
+  "host": "49.235.166.102",
+  "port": 2500,
+  "room_id": "589",
+  "duration_seconds": 60,
+  "players": [
+    "soak5a",
+    "soak5b",
+    "soak5c",
+    "soak5d",
+    "soak5e"
+  ],
+  "final_digests": {
+    "soak5a": "55f452bcd59d12aa6a17c2b99d559b55",
+    "soak5b": "55f452bcd59d12aa6a17c2b99d559b55",
+    "soak5c": "55f452bcd59d12aa6a17c2b99d559b55",
+    "soak5d": "55f452bcd59d12aa6a17c2b99d559b55",
+    "soak5e": "55f452bcd59d12aa6a17c2b99d559b55"
+  },
+  "final_world_times": {
+    "soak5a": 59700,
+    "soak5b": 59700,
+    "soak5c": 59700,
+    "soak5d": 59700,
+    "soak5e": 59700
+  },
+  "synchronized": true,
+  "sync_errors": 0,
+  "digest_checks": 0,
+  "digest_disagreements": 0,
+  "world_updates": 995,
+  "order_packets_sent": 950,
+  "scripted_command_lines": 1990,
+  "all_orders_received": {
+    "soak5a": 190,
+    "soak5b": 190,
+    "soak5c": 190,
+    "soak5d": 190,
+    "soak5e": 190
+  }
+}

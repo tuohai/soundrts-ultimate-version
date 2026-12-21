@@ -18,6 +18,7 @@ Two families live here:
    AoE2 DE team bonus                           engine support
    ==========================================  ================================
    Building repairs cost -25% (Georgians)       ``team_repair_cost_pct``
+   Repairs work +25% faster (Saxons)             ``team_repair_speed_pct``
    Military buildings provide +5 population      ``team_military_building_pop``
    Outposts cost no stone (Ethiopians)          ``team_free_stone_buildings``
    Start with a free Llama (Incas)              ``team_start_free_llama``
@@ -765,6 +766,16 @@ def team_repair_cost_pct(player):
     path (``worldunit/world_attributes.py::repair_cost``).
     """
     return _best_allied_int_attr(player, "team_repair_cost_pct")
+
+
+def team_repair_speed_pct(player):
+    """AoE2 DE Saxons — "Repairers work +25% faster".
+
+    Rules: ``team_repair_speed_pct 25`` on the Saxons race def.  The value is
+    a plain percentage of extra repair/construction work per build tick.
+    The team-wide value is applied to every ally's worker.
+    """
+    return _best_allied_int_attr(player, "team_repair_speed_pct")
 
 
 def team_military_building_pop(player):

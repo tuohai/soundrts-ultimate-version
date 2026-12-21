@@ -1,0 +1,50 @@
+; coding: utf-8
+; Montezuma — TTS 9700-9799
+9700 Montezuma
+9701 Czy cesarz Azteków utrzyma swoje imperium, gdy dawni bogowie żądają krwi, a z morza przybywają obcy? Montezuma staje przed obiema groźbami.
+9702 Opowieść o Montezumie snuje się przy Wielkiej Świątyni w Tenochtitlanie, gdzie kapłani czytają wolę bogów w dymie i ogniu.
+9703 Był władcą świata, który znał jego lud. Potem horyzont przyniósł ludzi, którzy nie chcieli klękać.
+9710 Imperium Azteków
+9711 Trybut Tenochtitlanu
+9712 Wielka Świątynia
+9713 Kwiat wojny
+9714 Przybycie Hiszpanów
+9715 Smutna Noc
+9720 Dolina Meksyku, XIV wiek. Aztekowie są jednym z wielu narodów. Zjednocz dolinę pod władzą boga słońca, zanim zrobią to rywalizujące miasta.
+9721 Tenochtitlan, XV wiek. Trybut z podległych miast karmi stolicę. Powstrzymaj karawanę, która odmawia zapłaty cesarzowi.
+9722 Tenochtitlan, 1481. Wielka Świątynia wznosi się nad miastem. Ucisz kapłana, który blokuje koronację Montezumy.
+9723 Kraina jezior, początek XVI wieku. Zakony wojowników chronią imperium. Pobierz pana Chapultepecu i udowodnij, że kwiat wojny wciąż kwitnie.
+9724 Wybrzeże zatoki, 1519. Dotąd niewidzone statki docierają do brzegu. Zniszcz hiszpański obóz, zanim wieść dotrze do stolicy.
+9725 Tenochtitlan, 1520. Hiszpanie trzymają pałac, a miasto odwraca się przeciwko swojemu władcy. Przebij się przez groblę i zniszcz okupantów.
+9730 Pobierz rywalizujących władców Majów i Inków.
+9731 Zjednocz dolinę Meksyku pod władzą Azteków.
+9732 Zatrzymaj karawanę z trybutem, która odmówiła zapłaty.
+9733 Zniszcz fortecę buntowników.
+9734 Pobierz strażników arcykapłana.
+9735 Zdobądź Wielką Świątynię.
+9736 Pobierz pana Chapultepecu.
+9737 Zniszcz wrogą drużynę wojowników.
+9738 Zniszcz hiszpański zamek.
+9739 Pobierz Cortésa i jego konkwistadorów.
+9740 Zakończ hiszpańską okupację pałacu.
+9741 Zniszcz ostatnią wrogą armię w mieście.
+9750 Dolina Meksyku
+9751 Tenochtitlan
+9752 Wielka Świątynia
+9753 Chapultepec
+9754 Wybrzeże zatoki
+9755 Groble
+9760 Montezuma: Bogowie dali nam miasto ze złota. Nie odbiorą go nam.
+9761 Arcykapłan: Krew na schodach porusza słońce. Kim jesteś, by żądać cierpliwości?
+9762 Wysłannik: Przybyli z wody w domach ze skrzydłami, a ich wódz chce zobaczyć naszego króla.
+9763 Cortés: Jest nas mało. Dlatego musimy budzić strach.
+9764 Narrator: Aztekowie uznali Hiszpanów za gości, potem za jeńców, a wreszcie za wrogów we własnej stolicy.
+9765 Montezuma: Widziałem znaki. Wiem, jak kończy się ta opowieść, i mimo to noszę koronę.
+9766 Cuauhtémoc: Cesarz jest jeńcem. Miasto nie.
+9767 Kronikarz: W Smutną Noc jezioro odzyskało skarb, a imperium zaczęło umierać.
+9790 Montezuma II
+9791 Karawana z trybutem
+9792 Arcykapłan
+9793 Pan Chapultepecu
+9794 Hernán Cortés
+9795 Cuauhtémoc

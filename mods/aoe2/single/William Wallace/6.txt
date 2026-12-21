@@ -8,7 +8,7 @@ nb_columns 5
 nb_lines 4
 
 nb_players_min 1
-nb_players_max 1
+nb_players_max 2
 random_starts 0
 
 square_name 8633 1,4
@@ -38,6 +38,10 @@ relic a1 a4 e4
 ; back to the market, so the player can afford the militia the chapter
 ; needs.
 player 500 500 500 500 a1 town_center monastery mill market 1 trade_cart 3 monk 4 house barracks 4 peasant 6 militia castle_age
+; co-op partner (AoE2 DE style): the second allied player starts on the
+; opposite flank with the same base.  Every spawn slot needs at least
+; one unit (soundrts/world/world_map.py: empty slot -> MapError).
+player 500 500 500 500 b1 town_center monastery mill market 1 trade_cart 3 monk 4 house barracks 4 peasant 6 militia castle_age
 
 ; Scottish ally (computer1).  It keeps a do-nothing AI on purpose: it is
 ; a friendly camp, not an enemy.
@@ -56,6 +60,7 @@ computer_only 500 400 500 400 non_neutral faction britons e4 town_center 2 house
 timer_coefficient 40
 
 trigger player1 (timer 0) (alliance 1)
+trigger player2 (timer 0) (alliance 1)
 trigger computer1 (timer 0) (alliance 1)
 trigger computer2 (timer 0) (alliance 2)
 
@@ -70,9 +75,13 @@ trigger computer2 (timer 0) (ai intermediate)
 
 trigger player1 (timer 0) (register_objective 1)
 trigger player1 (timer 0) (add_objective 1 8625)
-; Three relics carried into the monastery square (a1)
+; Three relics carried into the monastery square (a1).
+; Each human's own units are checked, so the trigger is repeated for
+; player2: in co-op either player may deliver the relics.
 trigger player1 (has_brought_item a1 relic 3) (do (objective_complete 1) (victory))
+trigger player2 (has_brought_item a1 relic 3) (do (objective_complete 1) (victory))
 trigger player1 (building_lost town_center) (defeat)
+trigger player2 (building_lost town_center) (defeat)
 
 ; ---------------------------------------------------------------------------
 ; THE SCOTTISH ALLY PAYS THE PLAYER FOR THE RELICS.

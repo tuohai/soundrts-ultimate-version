@@ -173,12 +173,13 @@
 8328 Umocniony mur
 8329 Wzmocniona brama
 8319 Strażnica
-5544 Donżon
+9221 Donżon
 8314 Młyn
 8315 Kopalnia
 8316 Rynek
 8317 Cud
 8318 Kopalnia kamienia
+8640 Relikwia
 8320 Krzew jagodowy
 8321 Jeleń
 8322 Owca
@@ -756,6 +757,134 @@
   skorpiony atakują o 33% szybciej, statki pochodne od galer otrzymują +2 pkt. ataku
   jednostki pochodne od straży obywatelskiej i od rycerzy oraz centurioni szkolą się o 50% szybciej i otrzymują atak szarżą
   Bonus drużyny: Zmniejszony minimalny zasięg skorpionów.
+8570 Unikalna jednostka: Wóz ratha.
+  Unikalne technologie: Paika i Mahajana.
+  Centra miast tworzą 2 mieszkańców po przejściu do następnej ery
+  Kawaleria ma +2 pkt. ataku przeciwko oszczepnikom
+  Jednostki na słoniach otrzymują o 25% mniej dodatkowych obrażeń i są bardziej odporne na nawrócenie
+  Mnisi +3 pkt. pancerza do walki wręcz / +3 pkt. pancerza dystansowego
+  Statki regenerują 15 PW na minutę
+  wozy ratha i jednostki na słoniach atakują o 20% szybciej
+  mieszkańcy i mnisi zajmują o 10% mniej miejsca w populacji
+  Bonus drużyny: Handel oprócz złota zapewnia +10% żywności.
+8571 Unikalna jednostka: Zbrojni urumi, thirisadai.
+  Unikalne technologie: Korpus medyczny i Stal wootz.
+  Pojemność rybaków i łodzi rybackich zwiększona o 15
+  Otrzymujesz +200 szt. drewna po przejściu do kolejnej ery
+  Oszczepnicy i łucznicy na słoniach atakują o 25% szybciej
+  Technologie w koszarach są o 50% tańsze
+  Machiny oblężnicze kosztują o 33% mniej drewna
+  jednostki na słoniach regenerują 30 PW na minutę
+  ataki piechoty i kawalerii ignorują pancerz
+  Bonus drużyny: Porty zapewniają +5 miejsc populacji.
+8572 Unikalna jednostka: Miotacz czakramów, jeździec śriwamśa, zwiadowca na wielbłądzie.
+  Unikalne technologie: Kszatrijowie i Strażnicy graniczni.
+  Zaczynasz z dwoma krzewami owocowymi
+  Możesz umieszczać bydło w młynach, aby pasywnie generować żywność
+  Jednostki kawalerii zadają +20/30/40% dodatkowych obrażeń w Erze Feudalnej/Zamków/Imperiów
+  jednostki wojskowe kosztują o 25% mniej żywności
+  jeźdźcy na wielbłądach i łucznicy na słoniach mają +4 pkt. pancerza do walki w zwarciu
+  Bonus drużyny: Jednostki na wielbłądach i słoniach szkolą się o 25% szybciej.
+8573 Unikalna jednostka: Żelazna pagoda, grenadier.
+  Unikalne technologie: Ufortyfikowane bastiony i Bomby grzmotowe.
+  Mięso zwierząt łownych i hodowlanych nie ulega rozkładowi
+  Jednostki jazdy i lansjerzy ogniści atakują o 25% szybciej od Ery Feudalnej
+  Inżynierowie oblężniczy są dostępni w Erze Zamków
+  Ulepszenia oblężnicze i fortyfikacji kosztują o 75% mniej drewna i badane są o 100% szybciej
+  Jednostki otrzymują o 50% mniej obrażeń od ognia sojuszniczego
+  fortyfikacje regenerują 500 PW na minutę
+  wozy rakietowe, grenadierzy i Lou Chuany wybuchają po pokonaniu; pociski wywołują dodatkowe eksplozje
+  Bonus drużyny: Jednostki używające prochu zyskują 2 pkt. pola widzenia.
+8574 Unikalna jednostka: Liao Dao, zaprzęgnięty trebusz.
+  Unikalne technologie: Zbroja lamelkowa i Kawaleria Ordo.
+  Pastwiska zastępują farmy
+  Efekty ulepszeń ataków w zwarciu są podwojone
+  Oszczepnicy oraz jednostki pochodne od włóczników i kawalerii zwiadowczej szkolą i ulepszają się o +15% szybciej
+  Ulepszenie ciężkiej kawalerii z łukiem jest dostępne w Erze Zamków i kosztuje o 50% mniej
+  piechota i lekka piechota odbijają 25% obrażeń w walce wręcz z powrotem na atakującego
+  kawaleria regeneruje PW w walce
+  Bonus drużyny: Piechota zyskuje +2 pkt. ataku przeciwko żołnierzom walczącym z dystansu.
+8575 Unikalna jednostka: Straż białych piór, rydwan wojenny, Liu Bei.
+  Unikalne technologie: Szyk zwiniętego węża i Magazynek na bełty.
+  Drwale, oprócz drewna, wytwarzają żywność
+  Technologie jednostek łuczniczych w strzelnicy i kuźni są o 25% tańsze
+  Machiny wojenne i okręty wojenne poruszają się o 10/15% szybciej w Erze Zamków/Imperiów
+  jednostki pochodne od włóczników i straż białych piór zyskują dodatkowe PW, gdy znajdują się blisko siebie
+  jednostki pochodne od łuczników, rydwany wojenne i Lou Chuany wystrzeliwują dodatkowe pociski
+  Bonus drużyny: Piesi łucznicy +2 pkt. pola widzenia.
+8576 Unikalna jednostka: Tygrysia kawaleria, najeźdźca Xianbei, Cao Cao.
+  Unikalne technologie: Tuntian i Pancerz Ming Guang.
+  Otrzymujesz jednego darmowego mieszkańca za każdą zbadaną technologię gospodarczą
+  Kawaleria Hei Guang i najeźdźca Xianbei mają +20/30% PW w erze Zamków/Imperiów
+  Trebusze ciągnione i Lou Chuany są o 25% tańsze
+  żołnierze pasywnie produkują żywność
+  jednostki konne mają +4 pkt. pancerza do walki w zwarciu
+  Bonus drużyny: Kawaleria ma +2 pkt. do ataku przeciwko machinom wojennym.
+8577 Unikalna jednostka: Łucznik z płonącymi strzałami, szermierz Jian, Sun Jian.
+  Unikalne technologie: Taktyka Czerwonych Klifów i Siedzący tygrys.
+  Budynki produkcji wojskowej i porty zapewniają +55 szt. żywności po zbudowaniu
+  Piechota regeneruje 10/15/30 PW na minutę w erze Feudalnej/Zamków/Imperiów
+  Szermierze Jian i kawaleria Hei Guang mają +2 pkt. ataku w Erze Imperiów
+  Karenaż i Suchy dok są bezpłatne
+  wybuchowe statki i łucznicy z płonącymi strzałami zadają obrażenia od ognia statkom i budynkom
+  trebusze ciągnione i trebusz Lou Chuan wystrzeliwują dodatkowe pociski
+  Bonus drużyny: Domy budują się o +100% szybciej.
+8578 Unikalna jednostka: Kona, jeździec z bolasem.
+  Unikalne technologie: Malon i Butalmapu.
+  Zbieracze przynoszą o 25% więcej żywności
+  W osadach można szkolić jednostki pochodne od włóczników i oszczepników
+  Piechota, procarze i oszczepnicy otrzymują w erze Feudalnej/Zamków/Imperiów odpowiednio +5/10/15 PW
+  Jednostki konne generują +3 szt. złota po pokonaniu jednostek wojskowych
+  Na mapie ujawnione zostają wrogie zamki
+  jeźdźcy z bolasem, procarze i oszczepnicy zadają obrażenia przelotowe
+  w ramach drużyny unikalne jednostki z zamku i jeźdźcy z bolasem są o 15% tańsze
+  Bonus drużyny: Jednostki pochodne od włóczników i oszczepnicy otrzymują +2 pkt. do pola widzenia.
+8579 Unikalna jednostka: Wojownik Guecha, strażnik świątynny.
+  Unikalne technologie: Ziołolecznictwo i Huaracas.
+  Przejście do kolejnej ery kosztuje o 50% mniej złota
+  Osady kosztują o 33% mniej i leczą pobliskie jednostki
+  Wojownicy Champi i jednostki ze strzelnicy otrzymują w erze Feudalnej/Zamków/Imperiów odpowiednio +1/2/3 pkt. pancerza do walki w zwarciu
+  Mnisi odzyskują wiarę o 50% szybciej
+  Wózek i Gildie są darmowe
+  jednostki pochodne od łuczników i wojownicy Champi poruszają się o 15% szybciej
+  procarze otrzymują 1 pkt. zasięgu i szkolą się o 50% szybciej
+  Bonus drużyny: Naturalne źródła złota zapewniają o 15% więcej zasobów.
+8580 Unikalna jednostka: Leśny łucznik, wojownik Ibirapema.
+  Unikalne technologie: Cacique i Kurara.
+  Na początku rozgrywki masz dodatkowe 25 szt. każdego z zasobów
+  Mieszkańcy mogą stacjonować w osadach
+  Poległe jednostki zwracają 15% swojego kosztu
+  Ulepszenia w strzelnicy i koszar kosztują o 50% mniej żywności
+  wojownicy Champi i procarze atakują o 25% szybciej
+  piesi łucznicy i fortyfikacje zadają obrażenia od trucizny
+  Bonus drużyny: Wieże i zamki zapewniają 10 miejsc w populacji.
+8581 Unikalna jednostka: Jomswiking.
+  Unikalne technologie: Hamask i Gniew Nordów.
+  Łodzie rybackie i mieszkańcy przynoszą o 5% więcej żywności
+  Otrzymujesz 25% kosztu surowców z każdego zniszczonego budynku
+  Ulepszenia w koszarach i zakładach artyleryjskich kosztują o 66% mniej złota
+  Gwardia wareska i langskipy poruszają się o 10% szybciej
+  piechota zadaje większe obrażenia wraz z utratą PW
+  jednostki pochodne od mangoneli i oraz galeony z katapultami mają +1 pkt. do zasięgu; machiny wojenne i okręty oblężnicze mają +40% ataku przeciwko budynkom
+  Bonus drużyny: +2 pkt. do pola widzenia dla machin wojennych.
+8582 Unikalna jednostka: Saski huskarl.
+  Unikalne technologie: Rekrutacja duchownych i Mur tarcz.
+  Młyny, składy drewna i kopalnie dają +50 szt. żywności i 10 szt. kamienia po zbudowaniu
+  Piechurzy kosztują o 5% mniej za każde kontrolowane centrum miasta lub kontrolowany zamek (maks. -20%)
+  Wieże i zamki wystrzeliwują bazowo o 100% większą liczbę strzał od Ery Zamków
+  Langskipy i galeony z katapultami mają +20% PW
+  mnisi zyskują +1 pkt. do zasięgu nawracania i są szkoleni o 33% szybciej
+  piechota uzyskuje dodatkowy pancerz w dużych grupach
+  Bonus drużyny: Naprawiacze pracują o 25% szybciej.
+8583 Unikalna jednostka: Jarl.
+  Unikalne technologie: Dziedzictwo Vendel i Gothikon.
+  Pozyskiwanie żywności z owiec, ryb i zwierzyny łownej generuje również złoto
+  Efekt technologii Rodowodów oraz Wózka +50%
+  Gwardia wareska atakuje o 25% szybciej i generuje o 50% więcej złota
+  Langskipy i galeony z katapultami atakują o 15% szybciej
+  jednostki pochodne od rycerzy zadają obrażenia od stratowania
+  gwardia wareska co jakiś czas rzuca toporami
+  Bonus drużyny: Jednostki pochodne od rycerzy mają +1 pkt. ataku przeciwko piechocie.
 
 ; New unique unit titles (9029-9039)
 9029 Konnik
@@ -876,3 +1005,114 @@
 9129 Wojowniczy kapłan
 9130 Smoczy okręt
 9131 Aswaran
+
+8331 pasture
+9132 Arrowslits
+9133 Bombard Tower
+9134 Incendiaries
+9135 Ratha
+9136 Elite Ratha
+9137 Urumi Swordsman
+9138 Elite Urumi Swordsman
+9139 Thirisadai
+9140 Chakram Thrower
+9141 Elite Chakram Thrower
+9142 Shrivamsha Rider
+9143 Elite Shrivamsha Rider
+9144 Camel Scout
+9145 Iron Pagoda
+9146 Elite Iron Pagoda
+9147 Grenadier
+9148 Liao Dao
+9149 Elite Liao Dao
+9150 Mounted Trebuchet
+9151 White Feather Guard
+9152 Elite White Feather Guard
+9153 War Chariot
+9154 Tiger Cavalry
+9155 Elite Tiger Cavalry
+9156 Xianbei Raider
+9157 Jian Swordsman
+9158 Fire Archer
+9159 Elite Fire Archer
+9160 Kona
+9161 Elite Kona
+9162 Bolas Rider
+9163 Elite Bolas Rider
+9164 Temple Guard
+9165 Elite Temple Guard
+9166 Guecha Warrior
+9167 Elite Guecha Warrior
+9168 Ibirapema Warrior
+9169 Elite Ibirapema Warrior
+9170 Blackwood Archer
+9171 Elite Blackwood Archer
+9172 Jomsviking
+9173 Elite Jomsviking
+9174 Hearth Troop
+9175 Elite Hearth Troop
+9176 Jarl
+9177 Elite Jarl
+9178 Hei Guang Cavalry
+9179 Elite Hei Guang Cavalry
+9180 Traction Trebuchet
+9181 Lou Chuan
+9182 Fire Lancer
+9183 Elite Fire Lancer
+9184 Rocket Cart
+9185 Elite Rocket Cart
+9186 Catapult Galleon
+9187 Champi Scout
+9188 Champi Runner
+9189 Champi Warrior
+9190 Elite Champi Warrior
+9191 Varangian Guard
+9192 Elite Varangian Guard
+9193 Liu Bei
+9194 Cao Cao
+9195 Sun Jian
+9196 Paiks
+9197 Mahayana
+9198 Medical Corps
+9199 Wootz Steel
+9200 Kshatriyas
+9201 Frontier Guards
+9202 Fortified Bastions
+9203 Thunderclap Bombs
+9204 Lamellar Armor
+9205 Ordo Cavalry
+9206 Coiled Serpent Array
+9207 Bolt Magazine
+9208 Tuntian
+9209 Ming Kuang Armor
+9210 Red Cliff Tactics
+9211 Sitting Tiger
+9212 Malon
+9213 Butalmapu
+9214 Herbalism
+9215 Huaracas
+9216 Caciques
+9217 Curare
+9218 Hamask
+9219 Northmen S Fury
+9220 Clerical Recruitment
+9222 Vendel Legacy
+9223 Gothikon
+; >>> 14 DLC civilizations (generated by _gen14.py)
+8730 Bengalczycy
+8731 Drawidowie
+8732 Gurdźarowie
+8733 Dżurdżeni
+8734 Kitanowie
+8735 Shu
+8736 Wei
+8737 Wu
+8738 Mapucze
+8739 Muisca
+8740 Tupi
+8741 Duńczycy
+8742 Sasi
+8743 Waregowie
+; <<< 14 DLC civilizations
+9224 Donjon
+9225 Ciężki khitański łucznik konny

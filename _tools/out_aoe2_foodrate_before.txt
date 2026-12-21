@@ -1,0 +1,50 @@
+﻿pygame-ce 2.5.8 (SDL 2.32.10, Python 3.12.8)
+watching britons line=0
+t=  60s food=100 farms=[]
+      modes={('gather', 'orchard'): 3, ('build', 'meadow'): 1}
+      blds=[('town_center', (78000, 66000)), ('mill', (78000, 66000)), ('house', (78000, 66000))]
+      gather_places=[('orchard', (78000, 66000)), ('orchard', (78000, 66000)), ('orchard', (78000, 66000))]
+t= 120s food=0 food_rate=-1666.67/s farms=[(175, None)]
+      modes={('gather', 'farm'): 4, ('gather', 'orchard'): 2}
+      blds=[('town_center', (78000, 66000)), ('mill', (78000, 66000)), ('house', (78000, 66000)), ('farm', (54000, 66000))]
+      gather_places=[('farm', (54000, 66000)), ('farm', (54000, 66000)), ('farm', (54000, 66000)), ('orchard', (54000, 78000)), ('farm', (54000, 66000)), ('orchard', (78000, 66000))]
+t= 180s food=50 food_rate=+847.20/s farms=[(175, None)]
+      modes={('gather', 'farm'): 4, ('gather', 'orchard'): 2, ('auto_explore', None): 1}
+      blds=[('town_center', (78000, 66000)), ('mill', (78000, 66000)), ('house', (78000, 66000)), ('farm', (54000, 66000))]
+      gather_places=[('farm', (54000, 66000)), ('farm', (54000, 66000)), ('farm', (54000, 66000)), ('orchard', (54000, 78000)), ('farm', (54000, 66000)), ('orchard', (78000, 66000))]
+t= 240s food=10 food_rate=-666.67/s farms=[(173, None)]
+      modes={('gather', 'orchard'): 3, 'idle': 1, ('go', 'forest'): 1, ('auto_explore', None): 1}
+      blds=[('town_center', (78000, 66000)), ('mill', (78000, 66000)), ('house', (78000, 66000)), ('farm', (54000, 66000))]
+      gather_places=[('orchard', (30000, 78000)), ('orchard', (78000, 66000)), ('orchard', (78000, 66000))]
+t= 300s food=30 food_rate=+333.33/s farms=[(169, None)]
+      modes={('gather', 'farm'): 2, ('gather', 'orchard'): 1, ('auto_explore', None): 1}
+      blds=[('town_center', (78000, 66000)), ('mill', (78000, 66000)), ('house', (78000, 66000)), ('farm', (54000, 66000))]
+      gather_places=[('farm', (54000, 66000)), ('orchard', (78000, 66000)), ('farm', (54000, 66000))]
+t= 360s food=4 food_rate=-445.60/s farms=[(169, None)]
+      modes={('gather', 'farm'): 2, ('gather', 'orchard'): 1, ('auto_explore', None): 1}
+      blds=[('town_center', (78000, 66000)), ('mill', (78000, 66000)), ('house', (78000, 66000)), ('farm', (54000, 66000))]
+      gather_places=[('farm', (54000, 66000)), ('orchard', (78000, 66000)), ('farm', (54000, 66000))]
+t= 420s food=14 food_rate=+169.87/s farms=[(159, None)]
+      modes={('gather', 'farm'): 2, ('gather', 'orchard'): 1, 'idle': 1, ('auto_explore', None): 1}
+      blds=[('town_center', (78000, 66000)), ('mill', (78000, 66000)), ('house', (78000, 66000)), ('farm', (54000, 66000))]
+      gather_places=[('farm', (54000, 66000)), ('orchard', (78000, 66000)), ('farm', (54000, 66000))]
+t= 480s food=39 food_rate=+415.28/s farms=[(159, None)]
+      modes={('gather', 'farm'): 4, ('auto_explore', None): 1}
+      blds=[('town_center', (78000, 66000)), ('mill', (78000, 66000)), ('house', (78000, 66000)), ('farm', (54000, 66000))]
+      gather_places=[('farm', (54000, 66000)), ('farm', (54000, 66000)), ('farm', (54000, 66000)), ('farm', (54000, 66000))]
+t= 540s food=39 food_rate=+1.60/s farms=[(139, None)]
+      modes={('gather', 'farm'): 4, ('auto_explore', None): 1}
+      blds=[('town_center', (78000, 66000)), ('mill', (78000, 66000)), ('house', (78000, 66000)), ('farm', (54000, 66000))]
+      gather_places=[('farm', (54000, 66000)), ('farm', (54000, 66000)), ('farm', (54000, 66000)), ('farm', (54000, 66000))]
+t= 600s food=18 food_rate=-342.62/s farms=[(139, None)]
+      modes={('gather', 'farm'): 4, ('auto_explore', None): 1}
+      blds=[('town_center', (78000, 66000)), ('mill', (78000, 66000)), ('house', (78000, 66000)), ('farm', (54000, 66000))]
+      gather_places=[('farm', (54000, 66000)), ('farm', (54000, 66000)), ('farm', (54000, 66000)), ('farm', (54000, 66000))]
+t= 660s food=19 food_rate=+9.60/s farms=[(104, None)]
+      modes={('gather', 'farm'): 5, ('auto_explore', None): 1}
+      blds=[('town_center', (78000, 66000)), ('mill', (78000, 66000)), ('house', (78000, 66000)), ('farm', (54000, 66000))]
+      gather_places=[('farm', (54000, 66000)), ('farm', (54000, 66000)), ('farm', (54000, 66000)), ('farm', (54000, 66000)), ('farm', (54000, 66000))]
+t= 720s food=49 food_rate=+500.00/s farms=[(98, None)]
+      modes={('gather', 'farm'): 4, ('auto_explore', None): 1, ('attack', 'sheep'): 1}
+      blds=[('town_center', (78000, 66000)), ('mill', (78000, 66000)), ('house', (78000, 66000)), ('farm', (54000, 66000))]
+      gather_places=[('farm', (54000, 66000)), ('farm', (54000, 66000)), ('farm', (54000, 66000)), ('farm', (54000, 66000))]

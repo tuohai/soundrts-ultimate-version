@@ -1,0 +1,25 @@
+; coding: utf-8
+; Montezuma campaign local story-unit titles.
+def npc_montezuma
+is_a jaguar_warrior
+title 9790
+
+def npc_tribute_caravan
+is_a trade_cart
+title 9791
+
+def npc_high_priest
+is_a monk
+title 9792
+
+def npc_lord_of_chapultepec
+is_a eagle_warrior
+title 9793
+
+def npc_cortes
+is_a conquistador
+title 9794
+
+def npc_cuauhtemoc
+is_a eagle_warrior
+title 9795

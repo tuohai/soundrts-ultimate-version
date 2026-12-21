@@ -1,0 +1,34 @@
+﻿pygame-ce 2.5.8 (SDL 2.32.10, Python 3.12.8)
+watching britons
+t=  60s food=100 farms=[] workers=4 on_farm=0
+t= 120s food=0 farms=[(0, None)] workers=6 on_farm=4
+t= 180s food=50 farms=[(0, None)] workers=7 on_farm=4
+t= 240s food=10 farms=[(0, None)] workers=6 on_farm=0
+t= 300s food=30 farms=[(0, None)] workers=4 on_farm=2
+t= 360s food=4 farms=[(0, None)] workers=4 on_farm=2
+t= 420s food=14 farms=[(0, None)] workers=5 on_farm=2
+t= 480s food=39 farms=[(0, None)] workers=5 on_farm=4
+t= 540s food=39 farms=[(0, None)] workers=5 on_farm=4
+t= 600s food=18 farms=[(0, None)] workers=5 on_farm=4
+t= 660s food=19 farms=[(0, None)] workers=6 on_farm=5
+t= 720s food=49 farms=[(0, None)] workers=6 on_farm=4
+t= 780s food=13 farms=[(0, None)] workers=6 on_farm=3
+t= 840s food=33 farms=[(0, None)] workers=7 on_farm=3
+t= 900s food=3 farms=[(0, None)] workers=7 on_farm=3
+t= 960s food=13 farms=[(0, None)] workers=8 on_farm=5
+t=1020s food=34 farms=[(0, None)] workers=8 on_farm=5
+t=1080s food=44 farms=[(0, None)] workers=8 on_farm=3
+t=1140s food=97 farms=[(0, None)] workers=8 on_farm=0
+t=1200s food=148 farms=[(0, None)] workers=8 on_farm=0
+
+=== worker time by mode (seconds) ===
+              gather:go_gather:   2106.3s   28.6%
+             gather:bring_back:   2026.8s   27.6%
+                 gather:gather:   1549.2s   21.1%
+                  auto_explore:    841.2s   11.4%
+                      go_build:    192.3s    2.6%
+                         build:    157.5s    2.1%
+                        attack:    150.3s    2.0%
+                            go:    149.7s    2.0%
+                          idle:     91.5s    1.2%
+                  gather:store:     90.0s    1.2%

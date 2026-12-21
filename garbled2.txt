@@ -1,0 +1,85 @@
+﻿Total: 84
+L18: ;   resource3=food 妞嬬喓澧? resource4=stone 閻櫕鏋?
+L656: ; 鐢洘褰佹禍姘灛閺?Parthian Tactics
+L717: ; 鏉╂垵鐨犵€?Murder Holes 鈥?remove tower/castle minimum range
+L735: ; 瀵よ櫣鐡氱€?Architecture 鈥?further +10% HP, +1/+1 (after masonry)
+L744: ; 妫板嫮鍎圭亸鍕毊 Heated Shot 鈥?towers +vs ships; castles smaller bonus
+L782: ; 瀹搞儱鍙?Sappers 鈥?villagers +15 vs buildings, +15 vs stone buildings
+L1039: ; UNIQUE TECHNOLOGIES 鈥?DE effects (闁捐泛鍟?Castle / 闁叉垵鍟?Imperial)
+L1040: ; 涓嶅垪棰?閼昏京娈楁笟宥呭醇璺幋妯煎閸?| 娉曞叞鍏?妤犳垵+缁墽缁旇矾閼烘帒鍩￠弬; 涓浗 闂€鍨厔璺悘绠瓟閺?| 钂欏彜 濞撳摜澧借矾閹垮秶绮?| 鎷滃崰搴?鐢矁鍘炴稊瀣紑璺崥搴″珶鐎? 鏃ユ湰 鐏忓嫮瀛旂€涙枀宄拌剨鐏忓嫬娅?| 鏉￠】 闁插秷濉旈悽鐚滃嘲绱戦崹娑樺經 | 缁翠含 闁板鏆辫矾瀵挾鐓曢崗; 瓒婂崡 鐎规繀绱磋矾缁剧绔?| 钁¤悇鐗欓悧?閻滆鎮嗛懜鍣ㄥ姟璺悘绠€€閺?| 闃垮吂鐗瑰厠鐟板帬 閹舵洜鐓曢崳浜х柉濮抽悳鍏嬪灛娴? 鍑皵鐗?閸€崇€胯矾鍑皵鐗瑰湱濯弳; Beneficiaries must list the tech in can_use_tech (see unit lines below).
+L1054: ; 閹存瀚鹃崣?Warwolf 鈥?DE: 0.5 blast + accuracy 100% (additive rdg_hit_rate, clamped)
+L1068: ; 妤犳垵+缁墽缁?Chivalry 鈥?stables work +40% 鈫?cavalry train time -40% (via can_use_tech + global time_cost)
+L1094: ; 閻忕瀛旈張?Rocketry 鈥?Chu Ko Nu +2 attack, Scorpions +4 (classic; mod has no rocket carts)
+L1134: ; 閸氬骸瀚熺€?Logistica 鈥?Cataphracts trample (0.5 radius) +6 attack vs infantry
+L1150: ; 鐏忓嫮瀛旂€?Yasama 鈥?towers fire +2 extra arrows (3 total; secondary = live tower attack)
+L1165: ; 瀵懓鐨犻崳?Kataparuto 鈥?trebuchets fire 33% faster; unpack 4脳 faster (11s 鈫?~2.75s)
+L1217: ; 瀵挾鐓曢崗?Bogsveigar 鈥?archer line + longboats +1 attack
+L1254: ; 閻忕鎬€閺?Arquebus 鈥?Ballistics for gunpowder; +0.5 proj speed (HC/organ); +0.2 (BBC/BBT/CG)
+L1280: ; 閼鸿京骞嗛幋妯圭挨 Garland Wars 鈥?Aztecs Imperial UT: infantry +4 attack
+L1319: ; 濞夋洘鐏勫?Farimba 鈥?Malians Imperial UT: cavalry +5 melee attack
+L1833: ; 鐢繄甯囨鍡涒敇閸?鈥?DE Hindustanis unique upgrade; defined for later civs, not on generic camel line
+L1854: ; 鐠炩€冲徍 Battle Elephant (Khmer/Malay/Burmese/Vietnamese); 閼藉甯粣渚€鐛?Steppe Lancer (Mongols/Tatars/Cumans)
+L1917: ; 缁箖鏀奸懡澶婂斧缁愪線鐛?鈥?upgrade wired by Mongols/Tatars/Cumans later
+L1934: ; 閻忓叺鐏欓崗?Hand Cannoneer (Imperial + Chemistry; train at Archery Range)
+L2103: ; 濞夈垺鏌夐崺搴＄墡閹存钖?War Elephant (+ Elite)
+L2299: ; 閹存钖勭亸鍕 Elephant Archer (+ Elite)
+L2375: ; 娑撶€烽崘鑼舵簠 / 闁插秴鐎烽崘鑼舵簠 鈥?DE Imperial at Siege Workshop
+L2417: ; 鏉炶鐎烽幎鏇犵叾鏉?鈥?DE melee attack + blast (mdg_projectile), not pierce
+L2470: ; 闁插秴鐎烽幎鏇犵叾鏉?鈥?DE Imperial; civs without it omit from workshop can_research
+L2493: ; 瀵晝鍋?鈥?DE pierce attack (rdg) + line pierce-through
+L2527: ; 闁插秴鐎峰鈺冨仏 鈥?DE Imperial at Siege Workshop
+L2550: ; 閹靛甯归悙?Bombard Cannon 鈥?imperial gunpowder siege (melee damage + blast)
+L2583: ; 閻栧棛鐗崗?鈥?DE suicide (aoe2techtree PETARD): melee 25, BlastWidth 0.5, dies on hit
+L2686: ; biligame: 濞撴棁鍩?鏉╂劘绶懜?缁犺埞鍩炩啋鎺撳灛閼告壋鍟嬫径褍鐎烽幋妯垮煂閿涙稓浼€娴艰棄鍩勨啋鎺斾紑閹存鍩炩啋鎺戞彥闁喓浼€閹存鍩為敍; 閻栧棛鐗粵蹇婂晪閻栧棛鐗懜鍏夊晪闁插秴鐎烽悥鍡欑壃閼哥櫢绱遍悙鑸板煂鈫掓帞绨挎劗鍋栭懜甯幢姒喕鍩?闂€鑳煘/閸椻剝濯虹紒鏉戠毜/缂冩鈹堥悙鑸板煂
+L2737: ; 鍔犲垪鎴樿埞 Galley
+L2761: ; 閹存鍩?War Galley
+L2781: ; 婢堆冪€烽幋妯垮煂 Galleon (biligame; unit row missing in techtree dump)
+L2801: ; 鐏暱鑸?鈫?鐏埞 鈫?蹇€熺伀鑸?(melee short-range)
+L2859: ; 閻栧棛鐗粵?鈫?閻栧棛鐗懜?鈫?闁插秴鐎烽悥鍡欑壃閼?鈥?DE suicide (techtree SDGAL/RMSHP/CRMSH)
+L2927: ; 閻愯埌鍩?/ 缁箖鏀奸悙鑸板煂 (melee damage + blast, like bombard cannon)
+L2979: ; 妤傛ü闄勬Λ鐔诲煘
+L3027: ; 缁翠含闂€鑳煘
+L3070: ; 钁¤悇鐗欏崱鎷夌淮灏斿竼鑸?
+L3115: ; 閹锋粌宕版惔鐐稄妞硅‖鍋栭懜?Dromon
+L3237: ; Chinese 鈥?鐠囨瓕鎲跺?Chu Ko Nu (wiki: HP45/50 multi-shot)
+L3340: ; Byzantines 鈥?閻㈣尪鍎庢鎴濆徍 Cataphract (wiki: HP110/150 Atk9/12 +vs infantry)
+L3465: ; Vikings 鈥?閻欏倹鍨竟?Berserk (hp_regen 鈮?DE self-heal)
+L3594: ; Vietnamese 鈥?閽樸倗鏁冲鎾冲徍 Rattan Archer
+L3643: ; Portuguese 鈥?妞嬪海鎯旈悙?Organ Gun (5 projectiles; secondary pierce fixed)
+L3706: ; 閸濄儳澹?Huskarl 鈥?Goths unique (DE: 50F+30G, 16s; HP60/70 Atk10/12 Arm0+6/1+6 vs archer,
+L3964: ; 妞瑰寛鐗欏埄澧＄亸?Magyar Huszar 鈥?Magyars unique (DE: 75F+45G, 16s; HP75/95 Atk9/10 Speed1.65
+L4054: ; 閺傛柉濯烘径?Boyar 鈥?Slavs unique (DE: 40F+65G, 21s; HP130/170 Atk10/13 Arm2+8/3+8 vs
+L4396: ; 閸濄儳澹?Perfusion 鈥?Barracks units train 2脳 faster (3.2脳 time = -69%) and
+L4409: ; 閸濄儳澹?Anarchy 鈥?Huskarl/Eagle-line units trainable at Barracks without Barracks
+L4450: ; 閺傛柉濯烘径?Druzhina 鈥?Farmers generate gold when working (DE: 1 gold per 10
+L4460: ; 閺傛柉濯烘径?Orthodoxy 鈥?Barracks units +5/+0/+0/+0/+3 attack/Range鈥?DE: infantry
+L4472: ; 閸濄儳澹?Huskarl Loot 鈥?Huskarl line +5 gold per kill against infantry.
+L4620: ; 妞瑰寛鐗欏埄澧＄亸?Magyar Raid 鈥?Magyar Huszar line gets +5 gold per kill (DE steal),
+L5276: ; 婢堆呰溅鏉?Caravan 鈥?trade units +50% speed
+L5342: ; 婢堆冩櫌缁?Feitoria 鈥?Portuguese unique (DE). Defined here for later civ wiring:
+L5435: ; 娣囪埌鍩為崢?Careening 鈥?ships +0/+1 armor
+L5444: ; 楠炶尪鍩為崸?Dry Dock 鈥?ships +0/+1 armor, +15% speed
+L5465: ; 闁姾鍩為崠?Shipwright 鈥?ships 鈫?0% wood, create +54% (time 鈮?鈫?5%)
+L5476: ; 鐠愬憡妲楅懜?Trade Cog
+L5721: ; Bombard Tower (閻愬): Imperial + Chemistry; does not morph Keeps; no garrison in AoE2
+L6074: ; 涓浗: Thumb Ring + Bloodlines; no Parthian; no Siege Engineers; no Gambesons; 鐠囨瓕鎲跺?def chinese_barracks
+L6255: ; 涓嶅垪棰犫€?濮濄儱绱﹂幍瀣殸缁嬪鐓勯崼?鐢繄甯?1/+2閿涘潌iligame閿涘绱遍弮鐘烘棤缂?閹佃櫕瀵?
+L6396: ; biligame: 鐢繄甯囬弮鏈靛敩鐠愬湱鏁?-33%閿涘潊dvance_cost_discount閿涘本瀵滅悮涔板枠娑旂増妞傛禒f鐓＄悰鏍囩礆
+L6820: ; 缁翠含: 濮濄儱鍙?HP 鐏忎礁缂?10%/閸╁骸鐗?15%/鐢繄甯?20%; 閼哥懓娼梹鑳煘
+L6859: ; 瓒婂崡: 瀵挸鍙虹化?闂堢偟鐓曢幍鈥?HP+20%; 鐠炩€冲徍; 鐢繄甯囬幒椋庣厱閹?
+L6895: ; 閽伮ゆ倗閻椻€?閼哥懓褰?HP+10%; 婢堆冩櫌缁斺€?妞嬪海鎯旈悙?
+L7165: ; 椹噷: 瀵よ櫣鐡?15%閺堟爣绱欏啘鐢伴梽銈呯晫閿涘绱卞叺钀ュ崟浣?閸╁骸鐗?鐢繄甯?1/+2/+3鏉╂粎鈻奸悽璇х幢
+L7166: ; 閺夋垶鐨稉濠勫嵆姒涘嫰鍣?10%閿涙稒褰侀崷鐐敄娑撶妇+8缁?绱卞▔鏇熺亜瀹告挳鐛為崗?5閺€浼欑幢婢堆冪偖閸ャ垽妲?80%
+L7211: ; ---------- 閸濄儳澹?Goths ----------
+L7261: ; 閸濄儳澹? 濮濄儱鍙烘笟鍨杹+0/-25%/+0/+0 鐏忎礁缂撶挧鈥?閻溾晛6+10閺夋垶鐨稉濠囨(house_carry); Huskarl妤ｆ澘濯锋竟寮撴倖+0.5s/姒涙垶娲旈惌; DE: infantry -10/-15/-20/-25% food Dark/Feudal/Castle/Imperial; +5/+5/+5/+5 villager pop cap
+L7396: ; ---------- 閺傛柉濯烘径?Slavs ----------
+L7459: ; 閺傛柉濯烘径鈥?閸忎絻鎯€/闂堣泛婧€-10%/+0/+0/+0 鐏忎礁缂撶挧鈥?閸愭粍鐨疕P+10/+15/+20/+25 閺?鐏?閸?鐢?
+L7647: ; 閸栧牆銈? 鐠ч攱閿嬫径?妞?鏉炲鐛?閸?scout); TC閻?閺堛劋绌剁€?15%/+0/-15%/+0 鐏忎礁缂?
+L7740: ; 闂娾晛娴? 娴兼劖婀?10%鈫?15% Castle/Imp; 閻灝灏繅?1/+2/+3 鐟欏棜绐涢弳?鐏?閸┾€?閻じ绨?125%閻啿銇?
+L7826: ; 閻滄盯娉? 鐠ч攱閿?1閺夋垶鐨? 鐠у嫭绨崷銊︾槨閺冩湹鍞?1/-1/-1/-1閺夋垶鐨? 瀵?閻?30%HP Castle/Imp
+L7923: ; 閸楁澘瀹? 閺夋垶鐨稉濠佹唉妤犲棝鈹?15% (DE: villager carry -5 gold 鈫?0.95x food delivery); 閸楁澘婀村铏圭摎娓氬灝鐤?15% 閺? Forest: 閺夋垶鐨稉宥夋付绾俱劌娼?(omitted); 妤犲棝鈹樻鎴濆徍娓氬灝鐤?15%/+0/+0/+0
+L8054: ; ---------- 妞瑰寛鐗欏埄澧＄亸?Magyars ----------
+L8113: ; 妞瑰寛鐗欏埄澧＄亸鈥?閸愭粍鐨笟锕€鐧傜憴鍡涘櫣+2/+4 閺?鐏忊€?濮濄儱绱?閻?10% wood cost; trade cart閼藉婧€娑撳秹娓?
+L8204: ; 濞夈垹鍙? 閻磭鐔?25%; 瀵?閻?妤犳垵鐨?1 LOS
+L8300: ; 閹板繐銇囬崚鈥?濞撴棁鍩炴径姘虫祰-1/+5 wood; 閻礁銇?10%HP; 瀵?瀵?閺?1 LOS; 鐢繂鏅㈤幋妯圭┒鐎?
+L8396: ; 濞夈垼銈跨猾鍏呯肮: 閽伮ゆ倗閸?閸熴倝鍘?; 閻灝浼?15%/+20%/+25% stone; 婢堆冪偖缁夋垶濡?15%/+0/-50% cost

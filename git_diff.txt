@@ -1,0 +1,2548 @@
+﻿git : warning: in the working copy of 'mods/aoe2/rules.txt', LF will be replaced by CRLF the next time Git touches it
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-1d7ec131-a52b-489f-90f0-dd5e0d972252.ps1:83 字符: 73
++ ... ts-ultimate-version-main" ; git diff mods/aoe2/rules.txt 2>&1 | Out-F ...
++                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warning: in the... Git touches it:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+diff --git a/mods/aoe2/rules.txt b/mods/aoe2/rules.txt
+index 3a481f9b..a94df2ae 100644
+--- a/mods/aoe2/rules.txt
++++ b/mods/aoe2/rules.txt
+@@ -12,17 +12,17 @@ clear
+ ; Tech-tree availability cross-checked with SiegeEngineers aoe2techtree data:
+ ;   https://github.com/SiegeEngineers/aoe2techtree
+ ;
+-; Civs: britons 娑撳秴鍨０?/ franks 濞夋洖鍙為崗?/ chinese 娑擃厼娴?/ mongols 閽傛瑥褰?/ byzantines 閹锋粌宕版惔?;       japanese 閺冦儲婀?/ teutons 閺夛繝銆?/ vikings 缂佺繝鍚?/ vietnamese 鐡掑﹤宕?/ portuguese 閽伮ゆ倗閻?;       aztecs 闂冨灝鍚傞悧鐟板帬 / celts 閸戭垰鐨甸悧?/ malians 妞诡剟鍣?+; Civs: britons 涓嶅垪棰? franks 娉曞叞鍏? chinese 涓浗 / mongols 钂欏彜 / byzantines 鎷滃崰搴? japanese 鏃ユ湰 / teutons 鏉￠】 / vikings 缁翠含 / vietnamese 瓒婂崡 / portuguese 钁¤悇鐗? aztecs 闃垮吂鐗瑰厠 / celts 鍑皵鐗?/ malians 椹噷
+ ; AI: beginner intermediate advanced expert nightmare
+ ; Resources (SoundRTS order): resource1=gold 姒涘嫰鍣? resource2=wood 閺堛劍娼?
+ ;   resource3=food 妞嬬喓澧? resource4=stone 閻櫕鏋? ; Hotkeys: z=gold(1) x=wood(2) Shift+Z=food(3) Shift+X=stone(4)
+-; Main base building: town_center (閸╁酣鏅ｆ稉顓炵妇), not townhall
++; Main base building: town_center (鍩庨晣涓績), not townhall
+ ; Costs/times: exact AoE2 DE values from SiegeEngineers aoe2techtree (gold wood food stone).
+ ; Unit line upgrades use DE upgrade-research cost (not re-train cost).
+ ; Combat stats: exact AoE2 DE HP/Attack/Armor/Range/Reload/Speed/LOS (SiegeEngineers aoe2techtree).
+ ;
+-; ``clear`` wipes base ``res/rules.txt`` 閳?redeclare terrains + building_land below
++; ``clear`` wipes base ``res/rules.txt`` 鈥?redeclare terrains + building_land below
+ ; (maps still use nb_meadow_by_square / forest / town, etc.).
+ ; ===========================================================================
+ 
+@@ -186,7 +186,7 @@ tribute_resources resource1 resource2 resource3 resource4
+ trade_tile_scale 6
+ trade_shrink 5
+ trade_reward_cap 517
+-; Hold-all inventory victory (DE relic 閳?200 years 閳?1000s at 5s/year). 0 = off.
++; Hold-all inventory victory (DE relic 鈮?200 years 鈫?1000s at 5s/year). 0 = off.
+ inventory_victory_time 1000
+ formations 1
+ default_formation formation_line
+@@ -342,7 +342,7 @@ is_huntable 1
+ agro_on_sight 0
+ herdable 1
+ claimable 1
+-; AoE2 DE Search Radius 閳?4 tiles (not a full square / 12000).
++; AoE2 DE Search Radius 鈮?4 tiles (not a full square / 12000).
+ ; Claim check is edge-to-edge: claim_range + both collision radii.
+ claim_range 4000
+ flee_on_hit 1
+@@ -412,7 +412,7 @@ def unique_unit
+ class armor
+ 
+ ; Category root for mdg_vs / rdg_vs / effect_bonus_targets building
+-; (battering ram, arson, masonry, town_watch, 閳?. Same pattern as infantry.
++; (battering ram, arson, masonry, town_watch, 鈥?. Same pattern as infantry.
+ def building
+ class building
+ menace 0
+@@ -423,7 +423,7 @@ conversion_chance 8
+ 
+ 
+ ; ===========================================================================
+-; BLACKSMITH 閳?attack / armor (AoE2 names)
++; BLACKSMITH 鈥?attack / armor (AoE2 names)
+ ; ===========================================================================
+ 
+ ; Melee attack
+@@ -451,7 +451,7 @@ requirements iron_casting imperial_age
+ effect bonus mdg 2
+ effect_bonus_targets infantry cavalry -archer_unit
+ 
+-; Infantry armor 閳?aoetw/DE: 鐠€椋庢暢/閻╁墽澧?= mdf/rdf ; Scale/Chain +1/+1, Plate +1/+2
++; Infantry armor 鈥?aoetw/DE: 鐠€椋庢暢/閻╁墽澧?= mdf/rdf ; Scale/Chain +1/+1, Plate +1/+2
+ def scale_mail_armor
+ class upgrade
+ cost 0 0 100 0
+@@ -476,7 +476,7 @@ requirements chain_mail_armor imperial_age
+ effect bonus mdf 1 rdf 2
+ effect_bonus_targets infantry
+ 
+-; Cavalry armor 閳?Scale/Chain +1/+1, Plate +1/+2
++; Cavalry armor 鈥?Scale/Chain +1/+1, Plate +1/+2
+ def scale_barding_armor
+ class upgrade
+ cost 0 0 150 0
+@@ -552,7 +552,7 @@ effect_bonus_targets town_center townhall
+ effect bonus sight_range 1
+ effect_bonus_targets town_center townhall
+ 
+-; Archer armor 閳?Padded/Leather +1/+1, Ring +1/+2 (mdf/rdf)
++; Archer armor 鈥?Padded/Leather +1/+1, Ring +1/+2 (mdf/rdf)
+ def padded_archer_armor
+ class upgrade
+ cost 0 0 100 0
+@@ -614,7 +614,7 @@ requirements barracks castle_age
+ effect bonus speed 0.15
+ effect_bonus_targets infantry
+ 
+-; 缁剧數浼€ Arson 閳?infantry +building damage
++; 缁剧數浼€ Arson 鈥?infantry +building damage
+ def arson
+ class upgrade
+ cost 25 0 75 0
+@@ -623,7 +623,7 @@ requirements barracks castle_age
+ effect bonus mdg_vs building 2
+ effect_bonus_targets infantry
+ 
+-; 鐞涱剛鏁?Gambesons 閳?militia-line pierce armor
++; 鐞涜‖鏁?Gambesons 鈥?militia-line pierce armor
+ def gambesons
+ class upgrade
+ cost 50 0 75 0
+@@ -632,7 +632,7 @@ requirements barracks castle_age
+ effect bonus rdf 1
+ effect_bonus_targets militia
+ 
+-; 娓氭稓绮?Supplies 閳?militia line 閳?5% food (resource3)
++; 娓氭稓绮?Supplies 鈥?militia line 鈫?5% food (resource3)
+ def supplies
+ class upgrade
+ cost 75 0 75 0
+@@ -700,7 +700,7 @@ effect bonus mdg_vs building 2
+ effect_bonus_targets mangonel battering_ram bombard_cannon
+ effect bonus rdg_vs building 2
+ effect_bonus_targets scorpion trebuchet
+-; DE: +40% attack vs buildings (also walls/castles) 閳?petard bonuses are large, use ~40% of +500
++; DE: +40% attack vs buildings (also walls/castles) 鈥?petard bonuses are large, use ~40% of +500
+ effect bonus mdg_vs building 200
+ effect_bonus_targets petard
+ effect bonus mdg_vs wall 200
+@@ -714,7 +714,7 @@ effect_bonus_targets petard
+ effect bonus mdg_vs aoe_castle 200
+ effect_bonus_targets petard
+ 
+-; 鏉╂垵鐨犵€?Murder Holes 閳?remove tower/castle minimum range
++; 鏉╂垵鐨犵€?Murder Holes 鈥?remove tower/castle minimum range
+ def murder_holes
+ class upgrade
+ cost 0 0 200 100
+@@ -723,7 +723,7 @@ requirements university castle_age
+ effect bonus rdg_minimal_range -1
+ effect_bonus_targets scouttower cannontower aoe_castle
+ 
+-; 閻啿灏?Masonry 閳?buildings +10% HP, +1/+1 armor
++; 閻啿灏?Masonry 鈥?buildings +10% HP, +1/+1 armor
+ def masonry
+ class upgrade
+ cost 0 175 150 0
+@@ -732,7 +732,7 @@ requirements university castle_age
+ effect bonus hp 10% mdf 1 rdf 1
+ effect_bonus_targets building
+ 
+-; 瀵よ櫣鐡氱€?Architecture 閳?further +10% HP, +1/+1 (after masonry)
++; 瀵よ櫣鐡氱€?Architecture 鈥?further +10% HP, +1/+1 (after masonry)
+ def architecture
+ class upgrade
+ cost 0 200 200 0
+@@ -741,7 +741,7 @@ requirements university imperial_age masonry
+ effect bonus hp 10% mdf 1 rdf 1
+ effect_bonus_targets building
+ 
+-; 妫板嫮鍎圭亸鍕毊 Heated Shot 閳?towers +vs ships; castles smaller bonus
++; 妫板嫮鍎圭亸鍕毊 Heated Shot 鈥?towers +vs ships; castles smaller bonus
+ def heated_shot
+ class upgrade
+ cost 100 0 350 0
+@@ -752,7 +752,7 @@ effect_bonus_targets scouttower cannontower
+ effect bonus rdg_vs ship 3
+ effect_bonus_targets aoe_castle
+ 
+-; 閼存俺绗嶇挧鐑藉櫢閺?Treadmill Crane 閳?villagers build 20% faster (time_cost -20%)
++; 閼存俺绗嶇挧鐑藉櫢閺?Treadmill Crane 鈥?villagers build 20% faster (time_cost -20%)
+ def treadmill_crane
+ class upgrade
+ cost 0 200 300 0
+@@ -761,7 +761,7 @@ requirements university castle_age
+ effect bonus time_cost -20%
+ effect_bonus_targets peasant
+ 
+-; 瀵颁礁褰?Conscription 閳?barracks/archery/stable/castle work +33% (train time -33%)
++; 瀵颁礁褰?Conscription 鈥?barracks/archery/stable/castle work +33% (train time -33%)
+ def conscription
+ class upgrade
+ cost 150 0 150 0
+@@ -770,7 +770,7 @@ requirements aoe_castle imperial_age
+ effect bonus time_cost -33%
+ effect_bonus_targets infantry archer_unit cavalry unique_unit
+ 
+-; 閸ユ潙顣?Hoardings 閳?castle +1000 HP (DE castle tech; not 閸ㄦ稑顣?fortified_wall)
++; 閸ユ潙澧?Hoardings 鈥?castle +1000 HP (DE castle tech; not 閸ㄦ稑澧?fortified_wall)
+ def hoardings
+ class upgrade
+ cost 0 400 400 0
+@@ -779,7 +779,7 @@ requirements aoe_castle imperial_age
+ effect bonus hp 1000
+ effect_bonus_targets aoe_castle
+ 
+-; 瀹搞儱鍙?Sappers 閳?villagers +15 vs buildings, +15 vs stone buildings
++; 瀹搞儱鍙?Sappers 鈥?villagers +15 vs buildings, +15 vs stone buildings
+ def sappers
+ class upgrade
+ cost 200 0 400 0
+@@ -812,7 +812,7 @@ effect_bonus_targets peasant
+ effect bonus mdg_vs outpost 15
+ effect_bonus_targets peasant
+ 
+-; 闂傜鐨?閸欐稑绶?Spies 閳?see all enemy units/buildings; gold = 200 鑴?enemy villagers
++; 闂傜鐨?閸欐稑绶?Spies 鈥?see all enemy units/buildings; gold = 200 脳 enemy villagers
+ def spies
+ class upgrade
+ cost 0 0 0 0
+@@ -822,11 +822,11 @@ reveal_enemies 1
+ cost_per_enemy_worker 200
+ 
+ ; ===========================================================================
+-; MONASTERY 閳?monk techs (AoE2 DE costs; gold wood food stone)
++; MONASTERY 鈥?monk techs (AoE2 DE costs; gold wood food stone)
+ ; Missionary is Spanish UU (defined below; not on generic monastery can_train).
+ ; ===========================================================================
+ 
+-; 閺佹垼绁?Redemption 閳?convert siege + most buildings
++; 閺佹垼绁?Redemption 鈥?convert siege + most buildings
+ def redemption
+ class upgrade
+ cost 475 0 0 0
+@@ -837,7 +837,7 @@ conversion_allows_building 1
+ research_stack_hp 1
+ effect info 8511
+ 
+-; 鐠у海濮?Atonement 閳?convert enemy monks
++; 鐠у海濮?Atonement 鈥?convert enemy monks
+ def atonement
+ class upgrade
+ cost 325 0 0 0
+@@ -847,7 +847,7 @@ conversion_allows_monk 1
+ research_stack_hp 1
+ effect info 8512
+ 
+-; 閼藉宓傜€?Herbal Medicine 閳?DE 鑴? garrison heal (heal_level 1閳?; same heal_cd 閳?TC/tower 0.6 HP/s, castle 1.2 HP/s)
++; 鑽夎嵂瀛erbal Medicine  鈥?DE 脳6 garrison heal (heal_level 1鈫? same heal_cd  鈫?TC/tower 0.6 HP/s, castle 1.2 HP/s)
+ def herbal_medicine
+ class upgrade
+ cost 200 0 0 0
+@@ -857,7 +857,7 @@ research_stack_hp 1
+ effect bonus heal_level 5
+ effect_bonus_targets town_center townhall aoe_castle scouttower guardtower keeptower
+ 
+-; 瀵倹鏆€ Heresy 閳?converted units die
++; 瀵倹鏆€ Heresy 鈥?converted units die
+ def heresy
+ class upgrade
+ cost 1000 0 0 0
+@@ -867,7 +867,7 @@ conversion_victim_dies 1
+ research_stack_hp 1
+ effect info 8513
+ 
+-; 閸︼絾纾?Sanctity 閳?monks +15 HP
++; 閸纾?Sanctity 鈥?monks +15 HP
+ def sanctity
+ class upgrade
+ cost 175 0 0 0
+@@ -877,7 +877,7 @@ research_stack_hp 1
+ effect bonus hp 15
+ effect_bonus_targets monk missionary
+ 
+-; 閻戭厽鍎?Fervor 閳?monks +15% speed
++; 閻戠┖鍎?Fervor 鈥?monks +15% speed
+ def fervor
+ class upgrade
+ cost 140 0 0 0
+@@ -887,7 +887,7 @@ research_stack_hp 1
+ effect bonus speed 15%
+ effect_bonus_targets monk missionary
+ 
+-; 娣団€冲悍 Faith 閳?enemy conversions take much longer (channel resist)
++; 娣団€冲悍 Faith 鈥?enemy conversions take much longer (channel resist)
+ def faith
+ class upgrade
+ cost 750 0 550 0
+@@ -899,7 +899,7 @@ conversion_max_intervals_bonus 4
+ research_stack_hp 1
+ effect info 8514
+ 
+-; 閸氼垰褰?Illumination 閳?faith regen ~1.6/s 閳?~3/s (full bar ~62s 閳?~33s)
++; 閸氬厠褰?Illumination 鈥?faith regen ~1.6/s 鈫?~3/s (full bar ~62s 鈫?~33s)
+ def illumination
+ class upgrade
+ cost 120 0 0 0
+@@ -909,7 +909,7 @@ research_stack_hp 1
+ effect bonus mana_regen 87.5%
+ effect_bonus_targets monk missionary
+ 
+-; 闂嗘洜澧楅崡鏉垮煕閺?Block Printing 閳?+3 conversion range
++; 闂嗘洜澧楅崡鏉垮煕閺?Block Printing 鈥?+3 conversion range
+ def block_printing
+ class upgrade
+ cost 200 0 0 0
+@@ -919,7 +919,7 @@ research_stack_hp 1
+ effect bonus rdg_range 3
+ effect_bonus_targets monk missionary
+ 
+-; 缁佺偞娼?Theocracy 閳?group conversion: only the succeeding monk rests
++; 缁佺偞娼?Theocracy 鈥?group conversion: only the succeeding monk rests
+ def theocracy
+ class upgrade
+ cost 200 0 0 0
+@@ -959,7 +959,7 @@ time_cost 55
+ requirements wheelbarrow castle_age
+ effect bonus speed 0.15
+ effect_bonus_targets peasant
+-; DE: +7 carry (10閳?3閳?0 with wheelbarrow)
++; DE: +7 carry (10鈫?3鈫?0 with wheelbarrow)
+ effect bonus carry_capacity 7
+ effect_bonus_targets peasant
+ 
+@@ -985,7 +985,7 @@ class upgrade
+ cost 0 50 100 0
+ time_cost 25
+ requirements lumbermill feudal_age
+-; DE +20% wood 閳?time 鑴?/1.2; percent overwrites (set cumulative on later techs)
++; DE +20% wood 鈫?time 脳1/1.2; percent overwrites (set cumulative on later techs)
+ effect bonus gather_time_wood -17%
+ 
+ def bow_saw
+@@ -993,7 +993,7 @@ class upgrade
+ cost 0 100 150 0
+ time_cost 50
+ requirements double_bit_axe castle_age
+-; cumulative +20%鑴?20% 閳?time 鑴?/1.44 閳?-31%
++; cumulative +20%脳+20% 鈫?time 脳1/1.44 鈮?-31%
+ effect bonus gather_time_wood -31%
+ 
+ def two_man_saw
+@@ -1001,7 +1001,7 @@ class upgrade
+ cost 0 200 300 0
+ time_cost 100
+ requirements bow_saw imperial_age
+-; cumulative 鑴?/1.584 閳?-37%
++; cumulative 脳1/1.584 鈮?-37%
+ effect bonus gather_time_wood -37%
+ 
+ def gold_mining
+@@ -1009,7 +1009,7 @@ class upgrade
+ cost 0 75 100 0
+ time_cost 30
+ requirements mining_camp feudal_age
+-; DE +15% gold 閳?time 鑴?/1.15 閳?-13%
++; DE +15% gold 鈫?time 脳1/1.15 鈮?-13%
+ effect bonus gather_time_goldmine -13%
+ 
+ def gold_shaft_mining
+@@ -1017,7 +1017,7 @@ class upgrade
+ cost 0 75 175 0
+ time_cost 75
+ requirements gold_mining castle_age
+-; cumulative +15%鑴?15% 閳?time 鑴?/1.3225 閳?-24%
++; cumulative +15%脳+15% 鈫?time 脳1/1.3225 鈮?-24%
+ effect bonus gather_time_goldmine -24%
+ 
+ def stone_mining
+@@ -1036,11 +1036,11 @@ effect bonus gather_time_stone_mine -24%
+ 
+ 
+ ; ===========================================================================
+-; UNIQUE TECHNOLOGIES 閳?DE effects (闁捐泛鍟?Castle / 闁叉垵鍟?Imperial)
+-; 娑撳秴鍨０?閼昏京娈楁笟宥呭醇璺幋妯煎閸?| 濞夋洖鍙為崗?妤犳垵锛嬬划鍓ь殻璺懞鎺戝煛閺?; 娑擃厼娴?闂€鍨厔璺悘顐ゎ唲閺?| 閽傛瑥褰?濞撳摜澧借矾閹垮秶绮?| 閹锋粌宕版惔?鐢矁鍘炴稊瀣紑璺崥搴″珶鐎?; 閺冦儲婀?鐏忓嫮顔勭€涙枀宄拌剨鐏忓嫬娅?| 閺夛繝銆?闁插秷顥婇悽鐚滃嘲绱戦崹娑樺經 | 缂佺繝鍚?闁板鏆辫矾瀵挾鐓曢崗?; 鐡掑﹤宕?鐎规繀绱磋矾缁剧绔?| 閽伮ゆ倗閻?閻滎垳鎮嗛懜顏囶攽璺悘顐ゆ€€閺?| 闂冨灝鍚傞悧鐟板帬 閹舵洜鐓曢崳顭婄柉濮抽悳顖涘灛娴?; 閸戭垰鐨甸悧?閸€崇€胯矾閸戭垰鐨甸悧鍦閺?; Beneficiaries must list the tech in can_use_tech (see unit lines below).
++; UNIQUE TECHNOLOGIES 鈥?DE effects (闁捐泛鍟?Castle / 闁叉垵鍟?Imperial)
++; 涓嶅垪棰?閼昏京娈楁笟宥呭醇璺幋妯煎閸?| 娉曞叞鍏?妤犳垵+缁墽缁旇矾閼烘帒鍩￠弬; 涓浗 闂€鍨厔璺悘绠瓟閺?| 钂欏彜 濞撳摜澧借矾閹垮秶绮?| 鎷滃崰搴?鐢矁鍘炴稊瀣紑璺崥搴″珶鐎? 鏃ユ湰 鐏忓嫮瀛旂€涙枀宄拌剨鐏忓嫬娅?| 鏉￠】 闁插秷濉旈悽鐚滃嘲绱戦崹娑樺經 | 缁翠含 闁板鏆辫矾瀵挾鐓曢崗; 瓒婂崡 鐎规繀绱磋矾缁剧绔?| 钁¤悇鐗欓悧?閻滆鎮嗛懜鍣ㄥ姟璺悘绠€€閺?| 闃垮吂鐗瑰厠鐟板帬 閹舵洜鐓曢崳浜х柉濮抽悳鍏嬪灛娴? 鍑皵鐗?閸€崇€胯矾鍑皵鐗瑰湱濯弳; Beneficiaries must list the tech in can_use_tech (see unit lines below).
+ ; ===========================================================================
+ 
+-; 閼昏京娈楁笟宥呭醇 Yeomen 閳?foot archers + skirmishers +1 range; watch-tower line +2 attack
++; 閼昏京娈楁笟宥呭醇 Yeomen 鈥?foot archers + skirmishers +1 range; watch-tower line +2 attack
+ def yeomen
+ class upgrade
+ cost 450 750 0 0
+@@ -1051,7 +1051,7 @@ effect_bonus_targets archer_unit -cavalry
+ effect bonus rdg 2
+ effect_bonus_targets scouttower guardtower keeptower
+ 
+-; 閹存瀚鹃崣?Warwolf 閳?DE: 0.5 blast + accuracy 100% (additive rdg_hit_rate, clamped)
++; 閹存瀚鹃崣?Warwolf 鈥?DE: 0.5 blast + accuracy 100% (additive rdg_hit_rate, clamped)
+ ; splash pool matches trebuchet rdg (200); rdg_splash 1 was a leftover flag
+ def warwolf
+ class upgrade
+@@ -1065,7 +1065,7 @@ effect_bonus_targets trebuchet
+ effect bonus rdg_hit_rate 100
+ effect_bonus_targets trebuchet
+ 
+-; 妤犳垵锛嬬划鍓ь殻 Chivalry 閳?stables work +40% 閳?cavalry train time -40% (via can_use_tech + global time_cost)
++; 妤犳垵+缁墽缁?Chivalry 鈥?stables work +40% 鈫?cavalry train time -40% (via can_use_tech + global time_cost)
+ def chivalry
+ class upgrade
+ cost 500 600 0 0
+@@ -1073,7 +1073,7 @@ time_cost 40
+ requirements aoe_castle castle_age
+ effect bonus time_cost -40%
+ 
+-; 閼烘帒鍩￠弬?Bearded Axe 閳?Throwing Axemen +2 range
++; 閼烘帒鍩￠弬?Bearded Axe 鈥?Throwing Axemen +2 range
+ def bearded_axe
+ class upgrade
+ cost 300 0 300 0
+@@ -1082,7 +1082,7 @@ requirements aoe_castle imperial_age
+ effect bonus mdg_range 2
+ effect_bonus_targets throwing_axeman elite_throwing_axeman
+ 
+-; 闂€鍨厔 Great Wall 閳?walls and towers +30% HP
++; 闂€鍨厔 Great Wall 鈥?walls and towers +30% HP
+ def great_wall
+ class upgrade
+ cost 0 400 0 200
+@@ -1091,7 +1091,7 @@ requirements aoe_castle castle_age
+ effect bonus hp 30%
+ effect_bonus_targets wall gate fortified_wall fortified_gate palisade_wall palisade_gate scouttower guardtower keeptower cannontower outpost
+ 
+-; 閻忣偆顔勯張?Rocketry 閳?Chu Ko Nu +2 attack, Scorpions +4 (classic; mod has no rocket carts)
++; 閻忕瀛旈張?Rocketry 鈥?Chu Ko Nu +2 attack, Scorpions +4 (classic; mod has no rocket carts)
+ def rocketry
+ class upgrade
+ cost 900 0 1100 0
+@@ -1102,14 +1102,14 @@ effect_bonus_targets chu_ko_nu elite_chu_ko_nu
+ effect bonus rdg 4
+ effect_bonus_targets scorpion heavy_scorpion
+ 
+-; 濞撳摜澧?Nomads 閳?destroyed houses do not reduce population (Player.remove; no standing +1 stub)
++; 濞撳摜澧?Nomads 鈥?destroyed houses do not reduce population (Player.remove; no standing +1 stub)
+ def nomads
+ class upgrade
+ cost 150 300 0 0
+ time_cost 40
+ requirements aoe_castle castle_age
+ 
+-; 閹垮秶绮?Drill 閳?Siege Workshop units +50% speed
++; 閹垮秶绮?Drill 鈥?Siege Workshop units +50% speed
+ def drill
+ class upgrade
+ cost 450 500 0 0
+@@ -1118,7 +1118,7 @@ requirements aoe_castle imperial_age
+ effect bonus speed 50%
+ effect_bonus_targets mangonel onager siege_onager scorpion heavy_scorpion battering_ram capped_ram siege_ram trebuchet siege_tower
+ 
+-; 鐢矁鍘炴稊瀣紑 Greek Fire 閳?fire ships +1 range; dromons +0.2 blast; bombard towers +0.5 blast
++; 鐢矁鍘炴稊瀣紑 Greek Fire 鈥?fire ships +1 range; dromons +0.2 blast; bombard towers +0.5 blast
+ def greek_fire
+ class upgrade
+ cost 300 0 250 0
+@@ -1131,7 +1131,7 @@ effect_bonus_targets dromon
+ effect bonus rdg_radius 0.5
+ effect_bonus_targets cannontower
+ 
+-; 閸氬骸瀚熺€?Logistica 閳?Cataphracts trample (0.5 radius) +6 attack vs infantry
++; 閸氬骸瀚熺€?Logistica 鈥?Cataphracts trample (0.5 radius) +6 attack vs infantry
+ ; splash pool matches melee (9 / 12); +5 was a leftover token
+ def logistica
+ class upgrade
+@@ -1147,7 +1147,7 @@ effect_bonus_targets cataphract elite_cataphract
+ effect bonus mdg_vs infantry 6
+ effect_bonus_targets cataphract elite_cataphract
+ 
+-; 鐏忓嫮顔勭€?Yasama 閳?towers fire +2 extra arrows (3 total; secondary = live tower attack)
++; 鐏忓嫮瀛旂€?Yasama 鈥?towers fire +2 extra arrows (3 total; secondary = live tower attack)
+ def yasama
+ class upgrade
+ cost 0 300 300 0
+@@ -1162,7 +1162,7 @@ effect_bonus_targets scouttower guardtower keeptower
+ effect bonus rdg_seq_interval 0.05
+ effect_bonus_targets scouttower guardtower keeptower
+ 
+-; 瀵懓鐨犻崳?Kataparuto 閳?trebuchets fire 33% faster; unpack 4鑴?faster (11s 閳?~2.75s)
++; 瀵懓鐨犻崳?Kataparuto 鈥?trebuchets fire 33% faster; unpack 4脳 faster (11s 鈫?~2.75s)
+ def kataparuto
+ class upgrade
+ cost 300 550 0 0
+@@ -1175,7 +1175,7 @@ effect_bonus_targets trebuchet
+ effect bonus pack_time -75%
+ effect_bonus_targets trebuchet
+ 
+-; 闁插秷顥婇悽?Ironclad 閳?siege +4 melee armor
++; 闁插秷濉旈悽?Ironclad 鈥?siege +4 melee armor
+ def ironclad
+ class upgrade
+ cost 350 400 0 0
+@@ -1195,7 +1195,7 @@ effect_bonus_targets aoe_castle
+ effect bonus passenger_attack_types infantry
+ effect_bonus_targets aoe_castle scouttower guardtower keeptower town_center townhall
+ 
+-; 闁板鏆?Chieftains 閳?infantry +5 vs cavalry, +4 vs camel; +5 gold on villager/trade/monk kills
++; 闁板鏆?Chieftains 鈥?infantry +5 vs cavalry, +4 vs camel; +5 gold on villager/trade/monk kills
+ def chieftains
+ class upgrade
+ cost 450 0 600 0
+@@ -1214,7 +1214,7 @@ effect_bonus_targets infantry
+ effect bonus kill_resource_vs monk resource1 5
+ effect_bonus_targets infantry
+ 
+-; 瀵挾鐓曢崗?Bogsveigar 閳?archer line + longboats +1 attack
++; 瀵挾鐓曢崗?Bogsveigar 鈥?archer line + longboats +1 attack
+ def bogsveigar
+ class upgrade
+ cost 500 0 650 0
+@@ -1223,7 +1223,7 @@ requirements aoe_castle imperial_age
+ effect bonus rdg 1
+ effect_bonus_targets aoe_archer crossbowman arbalester longboat elite_longboat
+ 
+-; 鐎规繀绱?Chatras 閳?battle elephants +100 HP
++; 鐎规繀绱?Chatras 鈥?battle elephants +100 HP
+ def chatras
+ class upgrade
+ cost 250 0 250 0
+@@ -1232,7 +1232,7 @@ requirements aoe_castle castle_age
+ effect bonus hp 100
+ effect_bonus_targets battle_elephant elite_battle_elephant
+ 
+-; 缁剧绔?Paper Money 閳?lumberjacks generate 0.014 gold/s while chopping wood
++; 缁剧绔?Paper Money 鈥?lumberjacks generate 0.014 gold/s while chopping wood
+ def paper_money
+ class upgrade
+ cost 0 200 550 0
+@@ -1241,7 +1241,7 @@ requirements aoe_castle imperial_age
+ effect bonus gather_byproduct wood 0.014
+ effect_bonus_targets peasant
+ 
+-; 閻滎垳鎮嗛懜顏囶攽 Circumnavigation 閳?explore entire map; ships train 33% faster
++; 閻滆鎮嗛懜鍣ㄥ姟 Circumnavigation 鈥?explore entire map; ships train 33% faster
+ def circumnavigation
+ class upgrade
+ cost 0 150 250 0
+@@ -1251,7 +1251,7 @@ reveal_map 1
+ effect bonus time_cost -33%
+ effect_bonus_targets ship
+ 
+-; 閻忣偆鎬€閺?Arquebus 閳?Ballistics for gunpowder; +0.5 proj speed (HC/organ); +0.2 (BBC/BBT/CG)
++; 閻忕鎬€閺?Arquebus 鈥?Ballistics for gunpowder; +0.5 proj speed (HC/organ); +0.2 (BBC/BBT/CG)
+ def arquebus
+ class upgrade
+ cost 400 0 700 0
+@@ -1266,7 +1266,7 @@ effect_bonus_targets bombard_cannon cannon_galleon elite_cannon_galleon
+ effect bonus rdg_projectile_speed 0.2
+ effect_bonus_targets cannontower
+ 
+-; 閹舵洜鐓曢崳?Atlatl 閳?Aztecs Castle Age UT: skirmishers +1 attack +1 range
++; 閹舵洜鐓曢崳?Atlatl 鈥?Aztecs Castle Age UT: skirmishers +1 attack +1 range
+ def atlatl
+ class upgrade
+ cost 0 350 400 0
+@@ -1277,7 +1277,7 @@ effect_bonus_targets skirmisher elite_skirmisher
+ effect bonus rdg_range 1
+ effect_bonus_targets skirmisher elite_skirmisher
+ 
+-; 閼鸿京骞嗛幋妯圭挨 Garland Wars 閳?Aztecs Imperial UT: infantry +4 attack
++; 閼鸿京骞嗛幋妯圭挨 Garland Wars 鈥?Aztecs Imperial UT: infantry +4 attack
+ def garland_wars
+ class upgrade
+ cost 450 0 750 0
+@@ -1286,7 +1286,7 @@ requirements aoe_castle imperial_age
+ effect bonus mdg 4
+ effect_bonus_targets infantry
+ 
+-; 閸€崇€?Stronghold 閳?castles/towers fire 33% faster; castles +5 LoS
++; 閸€崇€?Stronghold 鈥?castles/towers fire 33% faster; castles +5 LoS
+ ; (DE also heals nearby infantry 30 HP/min; omitted: castle garrison heal is exclusive)
+ def stronghold
+ class upgrade
+@@ -1298,7 +1298,7 @@ effect_bonus_targets aoe_castle scouttower guardtower keeptower
+ effect bonus sight_range 5
+ effect_bonus_targets aoe_castle
+ 
+-; 閸戭垰鐨甸悧鍦閺?Furor Celtica 閳?Siege Workshop units +40% HP (not trebuchet)
++; 鍑皵鐗瑰湱濯弳?Furor Celtica 鈥?Siege Workshop units +40% HP (not trebuchet)
+ def furor_celtica
+ class upgrade
+ cost 450 750 0 0
+@@ -1307,7 +1307,7 @@ requirements aoe_castle imperial_age
+ effect bonus hp 40%
+ effect_bonus_targets battering_ram capped_ram siege_ram mangonel onager siege_onager scorpion heavy_scorpion siege_tower
+ 
+-; 閹绘劕婀?Tigui 閳?Malians Castle UT: Town Centers fire +8 shots even when empty
++; 閹绘劕婀?Tigui 鈥?Malians Castle UT: Town Centers fire +8 shots even when empty
+ def tigui
+ class upgrade
+ cost 0 300 200 0
+@@ -1316,7 +1316,7 @@ requirements aoe_castle castle_age
+ effect bonus base_shots 8
+ effect_bonus_targets town_center townhall
+ 
+-; 濞夋洘鐏勫?Farimba 閳?Malians Imperial UT: cavalry +5 melee attack
++; 濞夋洘鐏勫?Farimba 鈥?Malians Imperial UT: cavalry +5 melee attack
+ def farimba
+ class upgrade
+ cost 400 0 650 0
+@@ -1330,7 +1330,7 @@ effect_bonus_targets cavalry
+ ; Prefer effect_bonus_targets <root> [-exclude] over listing every upgrade tier.
+ 
+ ; ===========================================================================
+-; UNIT LINES 閳?Barracks
++; UNIT LINES 鈥?Barracks
+ ; ===========================================================================
+ 
+ def militia
+@@ -1434,7 +1434,7 @@ mdg_cd 3
+ mdg_range 1
+ mdf 0
+ rdf 0
+-; DE +15 cavalry (ship/elephant/condottiero bonuses omitted 閳?no navy/elephants)
++; DE +15 cavalry (ship/elephant/condottiero bonuses omitted 鈥?no navy/elephants)
+ mdg_vs cavalry 15
+ can_upgrade_to pikeman
+ can_use_tech forging iron_casting blast_furnace scale_mail_armor chain_mail_armor plate_mail_armor tracking squires arson conscription chieftains
+@@ -1475,7 +1475,7 @@ rdf 0
+ mdg_vs cavalry 32
+ can_upgrade_to
+ ; ===========================================================================
+-; UNIT LINES 閳?Archery Range
++; UNIT LINES 鈥?Archery Range
+ ; ===========================================================================
+ def aoe_archer
+ class soldier
+@@ -1591,7 +1591,7 @@ rdg_vs archer_unit 4
+ rdg_vs spearman 4
+ rdg_vs cavalry_archer 2
+ can_upgrade_to
+-; 鐢繄甯囬幒椋庣厱閹?閳?DE Vietnamese shared UU; defined for later civs, not on generic skirm line
++; 鐢繄甯囬幒椋庣厱閹?鈥?DE Vietnamese shared UU; defined for later civs, not on generic skirm line
+ def imperial_skirmisher
+ is_a elite_skirmisher
+ cost 300 300 0 0
+@@ -1641,7 +1641,7 @@ rdg_range 4
+ rdg_vs spearman 2
+ can_upgrade_to heavy_cavalry_archer
+ can_use_tech fletching bodkin_arrow bracer padded_archer_armor leather_archer_armor ring_archer_armor thumb_ring parthian_tactics ballistics chemistry bloodlines husbandry conscription
+-; Mongol cavalry archer 閳?civ AS +25% (rdg_cd 2/1.25=1.6)
++; Mongol cavalry archer 鈥?civ AS +25% (rdg_cd 2/1.25=1.6)
+ def mongol_cavalry_archer
+ is_a cavalry_archer
+ 
+@@ -1678,7 +1678,7 @@ rdg_range 4
+ rdg_vs spearman 4
+ can_upgrade_to
+ ; ===========================================================================
+-; UNIT LINES 閳?Stable
++; UNIT LINES 鈥?Stable
+ ; ===========================================================================
+ def scout_cavalry
+ class soldier
+@@ -1830,7 +1830,7 @@ mdf 0
+ rdf 0
+ mdg_vs cavalry 18
+ can_upgrade_to
+-; 鐢繄甯囨鍡涒敇閸?閳?DE Hindustanis unique upgrade; defined for later civs, not on generic camel line
++; 鐢繄甯囨鍡涒敇閸?鈥?DE Hindustanis unique upgrade; defined for later civs, not on generic camel line
+ def imperial_camel_rider
+ is_a heavy_camel_rider
+ cost 500 0 1000 0
+@@ -1850,7 +1850,7 @@ rdf 0
+ mdg_vs cavalry 18
+ can_upgrade_to
+ ; ===========================================================================
+-; FUTURE CIV LINES 閳?defined for later wiring (not on current civ train/upgrade paths)
++; FUTURE CIV LINES 鈥?defined for later wiring (not on current civ train/upgrade paths)
+ ; 鐠炩€冲徍 Battle Elephant (Khmer/Malay/Burmese/Vietnamese); 閼藉甯粣渚€鐛?Steppe Lancer (Mongols/Tatars/Cumans)
+ ; ===========================================================================
+ def battle_elephant
+@@ -1875,7 +1875,7 @@ rdf 2
+ mdg_vs building 4
+ can_upgrade_to elite_battle_elephant
+ can_use_tech forging iron_casting blast_furnace scale_barding_armor chain_barding_armor plate_barding_armor bloodlines husbandry conscription chatras
+-; 缁箖鏀肩挒鈥冲徍 閳?upgrade wired by SE Asian civs later
++; 缁箖鏀肩挒鈥冲徍 鈥?upgrade wired by SE Asian civs later
+ def elite_battle_elephant
+ is_a battle_elephant
+ cost 700 0 1100 0
+@@ -1914,7 +1914,7 @@ mdf 0
+ rdf 1
+ can_upgrade_to
+ can_use_tech forging iron_casting blast_furnace scale_barding_armor chain_barding_armor plate_barding_armor bloodlines husbandry conscription
+-; 缁箖鏀奸懡澶婂斧缁愪線鐛?閳?upgrade wired by Mongols/Tatars/Cumans later
++; 缁箖鏀奸懡澶婂斧缁愪線鐛?鈥?upgrade wired by Mongols/Tatars/Cumans later
+ def elite_steppe_lancer
+ is_a steppe_lancer
+ cost 550 0 600 0
+@@ -1931,7 +1931,7 @@ mdg_range 1
+ mdf 0
+ rdf 2
+ can_upgrade_to
+-; 閻忣偅鐏欓崗?Hand Cannoneer (Imperial + Chemistry; train at Archery Range)
++; 閻忓叺鐏欓崗?Hand Cannoneer (Imperial + Chemistry; train at Archery Range)
+ def hand_cannoneer
+ class soldier
+ is_a archer_unit
+@@ -1960,7 +1960,7 @@ rdg_vs infantry 10
+ rdg_vs spearman 1
+ can_upgrade_to
+ can_use_tech chemistry padded_archer_armor leather_archer_armor ring_archer_armor arquebus conscription
+-; 妤ｆ澘濯锋竟顐ゅ殠 Eagle Scout 閳?Eagle Warrior 閳?Elite Eagle Warrior
++; 妤ｆ澘濯锋竟绠殠 Eagle Scout 鈫?Eagle Warrior 鈫?Elite Eagle Warrior
+ def eagle_scout
+ class soldier
+ is_a infantry
+@@ -2034,7 +2034,7 @@ mdg_vs camel_rider 10
+ mdg_vs cavalry 4
+ mdg_vs siege_unit 5
+ can_upgrade_to
+-; 缂囧孩搴婄挒瑙勵劅婢?Jaguar Warrior (+ Elite) 閳?Aztecs unique
++; 缂囧孩搴婄挒瑙勭偖婢?Jaguar Warrior (+ Elite) 鈥?Aztecs unique
+ def jaguar_warrior
+ class soldier
+ is_a infantry
+@@ -2076,7 +2076,7 @@ mdf 2
+ rdf 0
+ mdg_vs infantry 12
+ can_upgrade_to
+-; 閹板繐銇囬崚鈺呮厂娴ｏ絽鍙?Condottiero 閳?Italians shared UU (barracks, Imperial); no elite
++; 閹板繐銇囬崚鈺呮厂娴鍙?Condottiero 鈥?Italians shared UU (barracks, Imperial); no elite
+ def condottiero
+ class soldier
+ is_a infantry
+@@ -2143,7 +2143,7 @@ mdf 1
+ rdf 3
+ mdg_vs building 50
+ can_upgrade_to
+-; 鐟佸懐鏁崇挒?Armored Elephant (+ Elite) 閳?Hindustanis stable anti-building
++; 鐟佸懐鏁崇挒?Armored Elephant (+ Elite) 鈥?Hindustanis stable anti-building
+ def armored_elephant
+ class soldier
+ is_a cavalry
+@@ -2177,6 +2177,114 @@ no_auto_upgrade 1
+ mdg_splash 4
+ mdg_radius 1.5
+ 
++; 娉㈠叞 Obuch - heavy two-handed mace infantry UU, AoE2 DE stat clone
++def obuch
++class soldier
++is_a footman
++is_a unique_unit
++cost 35 40 0 0
++population_cost 1
++time_cost 16
++space 0.5
++requirements castle_age
++no_auto_upgrade 1
++line_upgrade 1
++
++hp_max 80
++speed 0.9
++sight_range 3
++mdg 12
++mdg_cd 2
++mdg_range 1
++mdf 2
++rdf 2
++can_upgrade_to elite_obuch
++can_use_tech forging iron_casting blast_furnace scale_mail_armor chain_mail_armor plate_mail_armor conscription
++
++def elite_obuch
++is_a obuch
++cost 0 0 450 0
++time_cost 30
++requirements imperial_age
++no_auto_upgrade 1
++hp_max 100
++mdg 17
++mdf 3
++
++; 娉㈣タ绫充簹 Coustillier - cavalry with charge attack, AoE2 DE stat clone
++def coustillier
++class soldier
++is_a cavalry
++is_a unique_unit
++cost 60 0 70 0
++population_cost 2
++time_cost 18
++space 0.5
++requirements castle_age
++no_auto_upgrade 1
++line_upgrade 1
++
++hp_max 90
++speed 1.45
++sight_range 4
++mdg 12
++mdg_cd 2
++mdg_range 1
++mdf 2
++rdf 2
++mdg_vs building 20
++can_upgrade_to elite_coustillier
++can_use_tech bloodlines husbandry conscription scale_barding_armor chain_barding_armor plate_barding_armor
++
++def elite_coustillier
++is_a coustillier
++cost 0 0 800 0
++time_cost 30
++requirements imperial_age
++no_auto_upgrade 1
++hp_max 130
++mdg 17
++mdf 3
++mdg_vs building 40
++
++; 瑗跨彮鐗?Misionero - missionary monk variant, AoE2 DE stat clone
++def misionero
++class soldier
++is_a monk
++is_a unique_unit
++cost 0 100 0 0
++population_cost 1
++time_cost 22
++space 0.3
++requirements castle_age
++no_auto_upgrade 1
++line_upgrade 1
++
++hp_max 60
++speed 1.0
++sight_range 9
++mdg 12
++mdg_cd 2
++mdg_range 6
++mdf 3
++rdf 3
++heal_level 2
++heal_cd 0.5
++can_upgrade_to elite_misionero
++can_use_tech redemption atonement herbal_medicine heresy sanctity fervor faith illumination block_printing theocracy
++
++def elite_misionero
++is_a misionero
++cost 0 0 500 0
++time_cost 35
++requirements imperial_age
++no_auto_upgrade 1
++hp_max 90
++mdg 18
++mdf 5
++heal_level 3
++heal_cd 0.4
++
+ hp_max 250
+ speed 0.6
+ sight_range 4
+@@ -2233,7 +2341,7 @@ rdg_cd 2.0
+ rdg_range 4
+ can_upgrade_to
+ ; ===========================================================================
+-; SIEGE 閳?Siege Workshop
++; SIEGE 鈥?Siege Workshop
+ ; ===========================================================================
+ def battering_ram
+ class soldier
+@@ -2264,7 +2372,7 @@ mdg_vs building 150
+ mdg_vs siege_unit 40
+ can_upgrade_to capped_ram
+ can_use_tech drill ironclad siege_engineers furor_celtica
+-; 娑擃厼鐎烽崘鑼舵簠 / 闁插秴鐎烽崘鑼舵簠 閳?DE Imperial at Siege Workshop
++; 娑撶€烽崘鑼舵簠 / 闁插秴鐎烽崘鑼舵簠 鈥?DE Imperial at Siege Workshop
+ def capped_ram
+ is_a battering_ram
+ cost 0 0 300 0
+@@ -2306,7 +2414,7 @@ rdf 195
+ mdg_vs building 200
+ mdg_vs siege_unit 65
+ can_upgrade_to
+-; 鏉炶鐎烽幎鏇犵叾鏉?閳?DE melee attack + blast (mdg_projectile), not pierce
++; 鏉炶鐎烽幎鏇犵叾鏉?鈥?DE melee attack + blast (mdg_projectile), not pierce
+ ; DE projectile ~3.5 tiles/s (mdg_projectile_speed; no ballistics/projectile_lead)
+ def mangonel
+ class soldier
+@@ -2359,7 +2467,7 @@ rdf 7
+ mdg_vs building 45
+ mdg_vs siege_unit 12
+ can_upgrade_to siege_onager
+-; 闁插秴鐎烽幎鏇犵叾鏉?閳?DE Imperial; civs without it omit from workshop can_research
++; 闁插秴鐎烽幎鏇犵叾鏉?鈥?DE Imperial; civs without it omit from workshop can_research
+ def siege_onager
+ is_a onager
+ cost 1000 0 1450 0
+@@ -2382,7 +2490,7 @@ rdf 8
+ mdg_vs building 60
+ mdg_vs siege_unit 12
+ can_upgrade_to
+-; 瀵晝鍋?閳?DE pierce attack (rdg) + line pierce-through
++; 瀵晝鍋?鈥?DE pierce attack (rdg) + line pierce-through
+ def scorpion
+ class soldier
+ is_a siege_unit
+@@ -2416,7 +2524,7 @@ rdg_vs infantry 1
+ rdg_vs siege_unit 1
+ can_upgrade_to heavy_scorpion
+ can_use_tech rocketry drill ironclad siege_engineers furor_celtica
+-; 闁插秴鐎峰鈺冨仏 閳?DE Imperial at Siege Workshop
++; 闁插秴鐎峰鈺冨仏 鈥?DE Imperial at Siege Workshop
+ def heavy_scorpion
+ is_a scorpion
+ cost 0 750 800 0
+@@ -2439,7 +2547,7 @@ rdg_vs building 6
+ rdg_vs infantry 2
+ rdg_vs siege_unit 2
+ can_upgrade_to
+-; 閹靛甯归悙?Bombard Cannon 閳?imperial gunpowder siege (melee damage + blast)
++; 閹靛甯归悙?Bombard Cannon 鈥?imperial gunpowder siege (melee damage + blast)
+ def bombard_cannon
+ class soldier
+ is_a siege_unit
+@@ -2472,7 +2580,7 @@ mdg_vs building 200
+ mdg_vs siege_unit 20
+ can_upgrade_to
+ can_use_tech siege_engineers arquebus
+-; 閻栧棛鐗崗?閳?DE suicide (aoe2techtree PETARD): melee 25, BlastWidth 0.5, dies on hit
++; 閻栧棛鐗崗?鈥?DE suicide (aoe2techtree PETARD): melee 25, BlastWidth 0.5, dies on hit
+ def petard
+ class soldier
+ is_a siege_unit
+@@ -2505,7 +2613,7 @@ mdg_vs aoe_castle 750
+ mdg_vs siege_unit 60
+ can_upgrade_to
+ can_use_tech siege_engineers conscription
+-; 閺€璇茬厔婵?閳?transport siege (no attack); unload infantry over walls
++; 閺€璇茬厔婵?鈥?transport siege (no attack); unload infantry over walls
+ def siege_tower
+ class soldier
+ is_a siege_unit
+@@ -2550,7 +2658,7 @@ packable 1
+ spawn_packed 1
+ unpack_time 11
+ pack_time 11
+-; Packed (travel) armor 閳?DE: melee 2 / pierce 8; unpacked uses mdf/rdf below
++; Packed (travel) armor 鈥?DE: melee 2 / pierce 8; unpacked uses mdf/rdf below
+ packed_mdf 2
+ packed_rdf 8
+ 
+@@ -2565,17 +2673,17 @@ rdf 150
+ rdg 200
+ rdg_cd 9.12
+ rdg_ready 0.88
+-; DE Accuracy Percent 15% vs units; buildings hardcoded ~80% 閳?+65 vs building
++; DE Accuracy Percent 15% vs units; buildings hardcoded ~80% 鈫?+65 vs building
+ rdg_hit_rate 15
+ rdg_hit_rate_vs building 65
+ rdg_range 16
+ rdg_minimal_range 4
+ rdg_vs building 250
+ can_use_tech warwolf kataparuto drill ironclad siege_engineers conscription
+-; Packable: spawn packed; move auto-packs, attack auto-unpacks; completeness 閳?proportion_*
++; Packable: spawn packed; move auto-packs, attack auto-unpacks; completeness 鈫?proportion_*
+ ; ===========================================================================
+-; NAVY 閳?dock lines (train base ships; line upgrades researched at shipyard)
+-; biligame: 濞撴棁鍩?鏉╂劘绶懜?缁狀叀鍩為埆鎺撳灛閼告壋鍟嬫径褍鐎烽幋妯垮煂閿涙稓浼€娴艰棄鍩勯埆鎺斾紑閹存鍩為埆鎺戞彥闁喓浼€閹存鍩為敍?; 閻栧棛鐗粵蹇婂晪閻栧棛鐗懜鍏夊晪闁插秴鐎烽悥鍡欑壃閼哥櫢绱遍悙顔垮煂閳帞绨块柨鎰仏閼稿府绱辨Λ鐔诲煘/闂€鑳煘/閸椻剝濯虹紒鏉戠毜/缂冩鈹堥悙顔垮煂
++; NAVY 鈥?dock lines (train base ships; line upgrades researched at shipyard)
++; biligame: 濞撴棁鍩?鏉╂劘绶懜?缁犺埞鍩炩啋鎺撳灛閼告壋鍟嬫径褍鐎烽幋妯垮煂閿涙稓浼€娴艰棄鍩勨啋鎺斾紑閹存鍩炩啋鎺戞彥闁喓浼€閹存鍩為敍; 閻栧棛鐗粵蹇婂晪閻栧棛鐗懜鍏夊晪闁插秴鐎烽悥鍡欑壃閼哥櫢绱遍悙鑸板煂鈫掓帞绨挎劗鍋栭懜甯幢姒喕鍩?闂€鑳煘/閸椻剝濯虹紒鏉戠毜/缂冩鈹堥悙鑸板煂
+ ; ===========================================================================
+ def ship
+ airground_type water
+@@ -2626,7 +2734,7 @@ mdf 0
+ rdf 2
+ can_use_tech shipwright careening dry_dock circumnavigation
+ can_upgrade_to
+-; 缁狀叀鍩?Galley
++; 缁犺埞鍩?Galley
+ def galley
+ class soldier
+ is_a ship
+@@ -2748,7 +2856,7 @@ rdf 7
+ mdg_vs building 3
+ can_use_tech shipwright greek_fire careening dry_dock circumnavigation
+ can_upgrade_to
+-; 閻栧棛鐗粵?閳?閻栧棛鐗懜?閳?闁插秴鐎烽悥鍡欑壃閼?閳?DE suicide (techtree SDGAL/RMSHP/CRMSH)
++; 閻栧棛鐗粵?鈫?閻栧棛鐗懜?鈫?闁插秴鐎烽悥鍡欑壃閼?鈥?DE suicide (techtree SDGAL/RMSHP/CRMSH)
+ def demolition_raft
+ class soldier
+ is_a ship
+@@ -2816,7 +2924,7 @@ rdf 0
+ mdg_vs building 280
+ can_use_tech shipwright careening dry_dock circumnavigation
+ can_upgrade_to
+-; 閻愵喛鍩?/ 缁箖鏀奸悙顔垮煂 (melee damage + blast, like bombard cannon)
++; 閻愯埌鍩?/ 缁箖鏀奸悙鑸板煂 (melee damage + blast, like bombard cannon)
+ def cannon_galleon
+ class soldier
+ is_a ship
+@@ -2916,7 +3024,7 @@ rdg_range 7
+ rdg_vs building 7
+ can_use_tech shipwright careening dry_dock circumnavigation
+ can_upgrade_to
+-; 缂佺繝鍚梹鑳煘
++; 缁翠含闂€鑳煘
+ def longboat
+ class soldier
+ is_a ship
+@@ -3004,7 +3112,7 @@ rdg_range 7
+ rdg_vs building 11
+ can_use_tech shipwright careening dry_dock circumnavigation
+ can_upgrade_to
+-; 閹锋粌宕版惔顓犵稄妞诡剛鍋栭懜?Dromon
++; 閹锋粌宕版惔鐐稄妞硅‖鍋栭懜?Dromon
+ def dromon
+ class soldier
+ is_a ship
+@@ -3034,7 +3142,7 @@ can_upgrade_to
+ ; ===========================================================================
+ ; UNIQUE UNITS (+ Elite)
+ ; ===========================================================================
+-; Britons 閳?闂€鍨处閸?Longbowman (wiki: HP35/40 Atk6/7 Range5/6)
++; Britons 鈥?闂€鍨处閸?Longbowman (wiki: HP35/40 Atk6/7 Range5/6)
+ def longbowman
+ class soldier
+ is_a archer_unit
+@@ -3082,7 +3190,7 @@ rdg_hit_rate 100
+ rdg_range 6
+ rdg_vs spearman 2
+ can_upgrade_to
+-; Franks 閳?閹洪攱鏋鹃崗?Throwing Axeman (DE: melee attack, ranged delivery)
++; Franks 鈥?閹洪攱鏋鹃崗?Throwing Axeman (DE: melee attack, ranged delivery)
+ def throwing_axeman
+ class soldier
+ is_a infantry
+@@ -3126,7 +3234,7 @@ mdg_range 4
+ mdf 1
+ rdf 0
+ can_upgrade_to
+-; Chinese 閳?鐠囨瓕鎲跺?Chu Ko Nu (wiki: HP45/50 multi-shot)
++; Chinese 鈥?鐠囨瓕鎲跺?Chu Ko Nu (wiki: HP45/50 multi-shot)
+ def chu_ko_nu
+ class soldier
+ is_a archer_unit
+@@ -3177,7 +3285,7 @@ rdg_vs spearman 2
+ ; Elite: 5 arrows (1 primary + 4 secondary)
+ damage_seq rdg 5 (secondary 3 0) (interval 0.23)
+ can_upgrade_to
+-; Mongols 閳?閽傛瑥褰滅粣渚€鐛?Mangudai (wiki: HP60 Atk6/8 Range4 Speed1.45; CA AS+25% civ bonus baked in)
++; Mongols 鈥?钂欏彜缁愪線鐛?Mangudai (wiki: HP60 Atk6/8 Range4 Speed1.45; CA AS+25% civ bonus baked in)
+ def mangudai
+ class soldier
+ is_a archer_unit
+@@ -3205,7 +3313,7 @@ rdg_hit_rate 95
+ rdg_range 4
+ rdg_vs spearman 1
+ rdg_vs siege_unit 3
+-; DE: Mangudai is not a scout unit 閳?no Auto Scout
++; DE: Mangudai is not a scout unit 鈥?no Auto Scout
+ can_auto_explore 0
+ can_upgrade_to elite_mangudai
+ can_use_tech fletching bodkin_arrow bracer padded_archer_armor leather_archer_armor thumb_ring parthian_tactics ballistics chemistry bloodlines husbandry conscription
+@@ -3229,7 +3337,7 @@ rdg_range 4
+ rdg_vs spearman 1
+ rdg_vs siege_unit 5
+ can_upgrade_to
+-; Byzantines 閳?閻㈣尪鍎庢鎴濆徍 Cataphract (wiki: HP110/150 Atk9/12 +vs infantry)
++; Byzantines 鈥?閻㈣尪鍎庢鎴濆徍 Cataphract (wiki: HP110/150 Atk9/12 +vs infantry)
+ def cataphract
+ class soldier
+ is_a cavalry
+@@ -3272,7 +3380,7 @@ rdf 1
+ mdg_vs infantry 12
+ can_upgrade_to
+ 
+-; Japanese 閳?濮濓箑锛?Samurai (DE Update 177723 techtree)
++; Japanese 鈥?濮濓箑+ Samurai (DE Update 177723 techtree)
+ def samurai
+ class soldier
+ is_a infantry
+@@ -3314,7 +3422,7 @@ rdf 1
+ mdg_vs unique_unit 10
+ mdg_vs building 3
+ can_upgrade_to
+-; Teutons 閳?閺夛繝銆戞鎴濓紜 Teutonic Knight
++; Teutons 鈥?鏉￠】楠戝＋ Teutonic Knight
+ def teutonic_knight
+ class soldier
+ is_a infantry
+@@ -3354,7 +3462,7 @@ mdf 8
+ rdf 2
+ mdg_vs building 4
+ can_upgrade_to
+-; Vikings 閳?閻欏倹鍨竟?Berserk (hp_regen 閳?DE self-heal)
++; Vikings 鈥?閻欏倹鍨竟?Berserk (hp_regen 鈮?DE self-heal)
+ def berserk
+ class soldier
+ is_a infantry
+@@ -3400,7 +3508,7 @@ mdg_vs building 3
+ hp_regen 19
+ hp_regen_cd 2
+ can_upgrade_to
+-; Celts 閳?闂堟稖鎽戠粣浣筋潹閼?Woad Raider (DE: 70F+25G, 10s; HP70/85 Atk11/15 Speed1.17)
++; Celts 鈥?闂嗘牠婀舵繅鐐存躬?Woad Raider (DE: 70F+25G, 10s; HP70/85 Atk11/15 Speed1.17)
+ def woad_raider
+ class soldier
+ is_a infantry
+@@ -3440,7 +3548,7 @@ mdf 0
+ rdf 1
+ mdg_vs building 3
+ can_upgrade_to
+-; Malians 閳?婵傚啿宕奸崗?Gbeto (DE: 50F+40G, 17s; melee projectile, RoF 2 / delay 1)
++; Malians 鈥?婵傚啿宕奸崗?Gbeto (DE: 50F+40G, 17s; melee projectile, RoF 2 / delay 1)
+ def gbeto
+ class soldier
+ is_a infantry
+@@ -3483,7 +3591,7 @@ mdg_range 6
+ mdf 0
+ rdf 0
+ can_upgrade_to
+-; Vietnamese 閳?閽樸倗鏁冲鎾冲徍 Rattan Archer
++; Vietnamese 鈥?閽樸倗鏁冲鎾冲徍 Rattan Archer
+ def rattan_archer
+ class soldier
+ is_a archer_unit
+@@ -3532,7 +3640,7 @@ rdg_hit_rate 100
+ rdg_range 6
+ rdg_vs spearman 2
+ can_upgrade_to
+-; Portuguese 閳?妞嬪海鎯旈悙?Organ Gun (5 projectiles; secondary pierce fixed)
++; Portuguese 鈥?妞嬪海鎯旈悙?Organ Gun (5 projectiles; secondary pierce fixed)
+ def organ_gun
+ class soldier
+ is_a siege_unit
+@@ -3590,12 +3698,12 @@ damage_seq rdg 6 (secondary 8 0) (interval 0.08)
+ can_upgrade_to
+ 
+ ; ===========================================================================
+-; UNIQUE UNITS 閳?second wave (8 new civs)
++; UNIQUE UNITS 鈥?second wave (8 new civs)
+ ; DE stats (HP/Atk/Arm/Range/RoF/Speed/LoS) cross-checked with SiegeEngineers
+ ; aoe2techtree, biligame, liquipedia. Costs/times DE-verified.
+ ; ===========================================================================
+ 
+-; 閸濄儳澹?Huskarl 閳?Goths unique (DE: 50F+30G, 16s; HP60/70 Atk10/12 Arm0+6/1+6 vs archer,
++; 閸濄儳澹?Huskarl 鈥?Goths unique (DE: 50F+30G, 16s; HP60/70 Atk10/12 Arm0+6/1+6 vs archer,
+ ; +3/+5 vs building Speed1.05). High pierce armor, attack bonus vs archers.
+ def huskarl
+ class soldier
+@@ -3642,7 +3750,7 @@ mdg_vs archer_unit 7
+ mdg_vs building 5
+ can_upgrade_to
+ 
+-; 閸栧牆銈?Tarkan 閳?Huns unique (DE: 60F+60G, 14s; HP110/150 Atk8/10 vs building
++; 閸栧牆銈?Tarkan 鈥?Huns unique (DE: 60F+60G, 14s; HP110/150 Atk8/10 vs building
+ ; +10/+15 vs building, +4/+5 vs ram; Speed1.4; AoE on hit; 50% convert resist)
+ def tarkan
+ class soldier
+@@ -3670,7 +3778,7 @@ mdg_vs building 10
+ mdg_vs siege_unit 4
+ can_upgrade_to elite_tarkan
+ can_use_tech forging iron_casting blast_furnace scale_barding_armor chain_barding_armor plate_barding_armor bloodlines husbandry conscription
+-; Tarkans -50% conversion resist like monks? Huns get no Anarchy; resist kept at default
++; Tarkans -50% conversion resist like monks鈥?Huns get no Anarchy; resist kept at default
+ 
+ def elite_tarkan
+ is_a tarkan
+@@ -3749,7 +3857,7 @@ rdg_vs infantry 12
+ rdg_vs spearman 1
+ can_upgrade_to
+ 
+-; 鐟楄法褰悧?Conquistador 閳?Spanish unique (DE: 60F+70G, 24s; HP55/70 Atk16/18 Rng7/8
++; 鐟楄法褰悧?Conquistador 鈥?Spanish unique (DE: 60F+70G, 24s; HP55/70 Atk16/18 Rng7/8
+ ; vs hand-cannoneer mounted. Mounted hand-cannoneer.
+ def conquistador
+ class soldier
+@@ -3806,7 +3914,7 @@ rdg_vs infantry 12
+ rdg_vs spearman 1
+ can_upgrade_to
+ 
+-; 閸楁澘濮?Kamayuk 閳?Incas unique (DE: 30F+60G, 18s; HP55/65 Atk8/8 vs cav/condottieri
++; 閸楁澘濮?Kamayuk 鈥?Incas unique (DE: 30F+60G, 18s; HP55/65 Atk8/8 vs cav/condottieri
+ ; +8/+10 vs cav). Spear-and-shield. Longer range.
+ def kamayuk
+ class soldier
+@@ -3853,7 +3961,7 @@ mdg_vs cavalry 10
+ mdg_vs camel_rider 7
+ can_upgrade_to
+ 
+-; 妞诡剚澧＄亸?Magyar Huszar 閳?Magyars unique (DE: 75F+45G, 16s; HP75/95 Atk9/10 Speed1.65
++; 妞瑰寛鐗欏埄澧＄亸?Magyar Huszar 鈥?Magyars unique (DE: 75F+45G, 16s; HP75/95 Atk9/10 Speed1.65
+ ; +1 LOS scout, +10 vs siege). Cheap light cav.
+ def magyar_huszar
+ class soldier
+@@ -3898,7 +4006,7 @@ rdf 2
+ mdg_vs siege_unit 14
+ can_upgrade_to
+ 
+-; 濞夈垹鍙?Winged Hussar 閳?Poles unique (DE: 80F+60G, 22s; HP120/150 Atk12/16 vs archer
++; 濞夈垹鍙?Winged Hussar 鈥?Poles unique (DE: 80F+60G, 22s; HP120/150 Atk12/16 vs archer
+ ; +6/+8 vs archer; Speed1.4; +1 LOS). Heavily armored anti-archer cavalry.
+ def winged_hussar
+ class soldier
+@@ -3943,7 +4051,7 @@ rdf 2
+ mdg_vs archer_unit 8
+ can_upgrade_to
+ 
+-; 閺傤垱濯烘径?Boyar 閳?Slavs unique (DE: 40F+65G, 21s; HP130/170 Atk10/13 Arm2+8/3+8 vs
++; 閺傛柉濯烘径?Boyar 鈥?Slavs unique (DE: 40F+65G, 21s; HP130/170 Atk10/13 Arm2+8/3+8 vs
+ ; pierce 1; Speed1.35; +30/+40 vs ram). Heavy cavalry with high pierce armor.
+ def boyar
+ class soldier
+@@ -3988,7 +4096,7 @@ rdf 9
+ mdg_vs siege_unit 40
+ can_upgrade_to
+ 
+-; 闂娾晛娴?War Wagon 閳?Koreans unique (DE: 50W+50G, 24s; HP120/150 Atk9/10 Rng5/6
++; 闂娾晛娴?War Wagon 鈥?Koreans unique (DE: 50W+50G, 24s; HP120/150 Atk9/10 Rng5/6
+ ; +2/+3 vs archer; Speed1.03). Mobile anti-archer chariot.
+ def war_wagon
+ class soldier
+@@ -4044,7 +4152,7 @@ rdg_range 6
+ rdg_vs archer_unit 3
+ can_upgrade_to
+ 
+-; 閻滄盯娉?Plumed Archer 閳?Mayans unique (DE: 30F+50G, 16s; HP50/60 Atk5/6 Rng5/6
++; 閻滄盯娉?Plumed Archer 鈥?Mayans unique (DE: 30F+50G, 16s; HP50/60 Atk5/6 Rng5/6
+ ; +2 vs archer). Quasi-skirmisher with high accuracy.
+ def plumed_archer
+ class soldier
+@@ -4100,7 +4208,7 @@ rdg_vs archer_unit 3
+ rdg_vs spearman 2
+ can_upgrade_to
+ 
+-; 閹板繐銇囬崚?Genoese Crossbowman 閳?Italians unique (DE: 40W+40G, 22s; HP45/55 Atk5/6
++; 閹板繐銇囬崚?Genoese Crossbowman 鈥?Italians unique (DE: 40W+40G, 22s; HP45/55 Atk5/6
+ ; Rng6/7 +3/+4 vs cav). Foot crossbowman with mounted bonus; available at
+ ; Archery Range. Replaces hand_cannoneer for Italians.
+ def genoese_crossbowman
+@@ -4157,7 +4265,7 @@ rdg_vs cavalry 4
+ rdg_vs camel_rider 4
+ can_upgrade_to
+ 
+-; 濞夈垼銈跨猾鍏呯肮 Hussite Wagon 閳?Bohemians unique (DE: 95W+50G, 24s; HP125/155 Atk8/9
++; 濞夈垼銈跨猾鍏呯肮 Hussite Wagon 鈥?Bohemians unique (DE: 95W+50G, 24s; HP125/155 Atk8/9
+ ; Rng6/7 +1 vs archer; AoE; Speed0.96). Heavy mobile cannon platform.
+ def hussite_wagon
+ class soldier
+@@ -4218,7 +4326,7 @@ rdg_vs archer_unit 1
+ rdg_vs building 2
+ can_upgrade_to
+ 
+-; 鎼存挻娴?Kipchak 閳?Cumans unique (DE: 35W+60G, 21s; HP40/55 Atk4/6 Rng4/5
++; 鎼存挻娴?Kipchak 鈥?Cumans unique (DE: 35W+60G, 21s; HP40/55 Atk4/6 Rng4/5
+ ; +1 vs archer; can shoot on the move). Mounted skirmisher with kipchak
+ ; (cuman) merge arrow.
+ def kipchak
+@@ -4280,14 +4388,14 @@ rdg_vs spearman 2
+ can_upgrade_to
+ 
+ ; ===========================================================================
+-; UNIQUE TECHNOLOGIES 閳?second wave (8 new civs 鑴?2 = 16 techs)
++; UNIQUE TECHNOLOGIES 鈥?second wave (8 new civs 脳 2 = 16 techs)
+ ; Costs/times DE-aligned where applicable. Where a target is a category root
+ ; (e.g. ``infantry``), the bonus is applied via bonus stack to all subtypes.
+ ; ===========================================================================
+ 
+-; 閸濄儳澹?Perfusion 閳?Barracks units train 2鑴?faster (3.2鑴?time = -69%) and
++; 閸濄儳澹?Perfusion 鈥?Barracks units train 2脳 faster (3.2脳 time = -69%) and
+ ; infantry created -20% food cost. We model as time_cost -50% (close approximation
+-; since full 2鑴?would require restructuring training) + cost -20% food on infantry.
++; since full 2脳 would require restructuring training) + cost -20% food on infantry.
+ def perfusion
+ class upgrade
+ cost 0 450 600 0
+@@ -4298,7 +4406,7 @@ effect_bonus_targets militia spearman
+ effect bonus cost 0 0 -20% 0
+ effect_bonus_targets militia spearman
+ 
+-; 閸濄儳澹?Anarchy 閳?Huskarl/Eagle-line units trainable at Barracks without Barracks
++; 閸濄儳澹?Anarchy 鈥?Huskarl/Eagle-line units trainable at Barracks without Barracks
+ ; after researching Anarchy. Modelled as making ``can_research anarchy`` unlock
+ ; unique train at barracks (handled in goths race def).
+ def anarchy
+@@ -4309,11 +4417,11 @@ requirements aoe_castle castle_age
+ ; Unlock itself; effect target: enable barracks direct train of unique line.
+ ; In ``goths_barracks``, the can_train list is augmented on grant (handled in race def).
+ 
+-; 濞夈垺鏌?Kamandaran 閳?Archery Range units cost gold converted from wood
+-; (DE: 1 wood 閳?1 gold for the entire upgrade cost). Modelled as: archery range
++; 濞夈垺鏌?Kamandaran 鈥?Archery Range units cost gold converted from wood
++; (DE: 1 wood 鈫?1 gold for the entire upgrade cost). Modelled as: archery range
+ ; units cost 0 gold but pay 1 gold per 1 wood. We apply -100% gold cost on
+ ; archer_unit and a per-cost adjustment for wood (handled by the global
+-; ``gather_byproduct``); simpler: gold閳姶ood for archery units, modelled as
++; ``gather_byproduct``); simpler: gold鈫掓姶ood for archery units, modelled as
+ ; ``cost 0 0 0 0`` on archer_unit with a side bonus for wood compensation.
+ def kamandaran
+ class upgrade
+@@ -4326,7 +4434,7 @@ effect_bonus_targets archer_unit -cavalry
+ effect bonus gather_byproduct wood 0.30
+ effect_bonus_targets peasant
+ 
+-; 濞夈垺鏌?Silk Road 閳?Trade carts generate +15% gold; markets cost -50% wood
++; 濞夈垺鏌?Silk Road 鈥?Trade carts generate +15% gold; markets cost -50% wood
+ ; D-Phase 2: ``trade_reward_bonus_pct`` is now a real effect bonus stat
+ ; (engine stores it on the player and applies it in ``_credit_reward``).
+ ; Market wood discount via ``effect bonus cost`` (engine supports).
+@@ -4339,7 +4447,7 @@ effect bonus trade_reward_bonus_pct 15
+ effect bonus cost 0 -50% 0 0
+ effect_bonus_targets market
+ 
+-; 閺傤垱濯烘径?Druzhina 閳?Farmers generate gold when working (DE: 1 gold per 10
++; 閺傛柉濯烘径?Druzhina 鈥?Farmers generate gold when working (DE: 1 gold per 10
+ ; food). Modelled as gather byproduct.
+ def druzhina
+ class upgrade
+@@ -4349,7 +4457,7 @@ requirements aoe_castle castle_age
+ effect bonus gather_byproduct farm resource1 0.10
+ effect_bonus_targets peasant
+ 
+-; 閺傤垱濯烘径?Orthodoxy 閳?Barracks units +5/+0/+0/+0/+3 attack/Range? DE: infantry
++; 閺傛柉濯烘径?Orthodoxy 鈥?Barracks units +5/+0/+0/+0/+3 attack/Range鈥?DE: infantry
+ ; +3/+0/+0/+0/+3 attack bonus; we model as +3 attack and +1 range for spearman line.
+ def orthodoxy
+ class upgrade
+@@ -4361,7 +4469,7 @@ effect_bonus_targets infantry
+ effect bonus mdf 3
+ effect_bonus_targets spearman pikeman halberdier
+ 
+-; 閸濄儳澹?Huskarl Loot 閳?Huskarl line +5 gold per kill against infantry.
++; 閸濄儳澹?Huskarl Loot 鈥?Huskarl line +5 gold per kill against infantry.
+ ; D-Phase 2: stacked on top of base target.resource_rewards; also
+ ; multiplied by faction ``kill_resource_bonus_pct`` (goths +30%).
+ ; Targets ``infantry`` covers militia / man_at_arms / champion / spearman /
+@@ -4374,7 +4482,7 @@ requirements aoe_castle castle_age
+ effect bonus kill_resource_vs infantry resource1 5
+ effect_bonus_targets huskarl elite_huskarl
+ 
+-; 鎼存挻娴?Cuman Mercenaries 閳?Player may build a second Town Center in Castle Age
++; 鎼存挻娴?Cuman Mercenaries 鈥?Player may build a second Town Center in Castle Age
+ ; after researching this tech. D-Phase 2: engine supports ``allow_extra_town_center``
+ ; as a player flag, so the upgrade now lifts ``player.town_center_max`` by 1.
+ def cuman_mercenaries
+@@ -4384,7 +4492,7 @@ time_cost 60
+ requirements aoe_castle castle_age
+ allow_extra_town_center 1
+ 
+-; 鎼存挻娴?Steppe Husbandry 閳?Steppe Lancers created 100% faster
++; 鎼存挻娴?Steppe Husbandry 鈥?Steppe Lancers created 100% faster
+ def steppe_husbandry
+ class upgrade
+ cost 0 0 200 300
+@@ -4393,7 +4501,7 @@ requirements aoe_castle castle_age
+ effect bonus time_cost -100%
+ effect_bonus_targets steppe_lancer elite_steppe_lancer
+ 
+-; 閸栧牆銈?Marauders 閳?Tarkans (and cavalry raiders) gain +5 gold per kill;
++; 閸栧牆銈?Marauders 鈥?Tarkans (and cavalry raiders) gain +5 gold per kill;
+ ; Tarkans get +8 vs building.
+ def marauders
+ class upgrade
+@@ -4407,7 +4515,7 @@ effect_bonus_targets cavalry
+ effect bonus mdg_vs building 8
+ effect_bonus_targets tarkan elite_tarkan
+ 
+-; 閸栧牆銈?Atheism 閳?Relics never lost when monastery destroyed; +1 monastery
++; 閸栧牆銈?Atheism 鈥?Relics never lost when monastery destroyed; +1 monastery
+ ; healing range for monks; conversion times favor defender by 30%.
+ ; D-Phase 2: engine now supports ``relic_loss_immunity`` as a player flag.
+ def atheism
+@@ -4419,7 +4527,7 @@ relic_loss_immunity 1
+ effect bonus conversion_resist 30
+ effect_bonus_targets monk
+ 
+-; 闂娾晛娴?Panokseon 閳?Warships +15% HP; Cannon Galleon +2 range
++; 闂娾晛娴?Panokseon 鈥?Warships +15% HP; Cannon Galleon +2 range
+ def panokseon
+ class upgrade
+ cost 0 0 400 300
+@@ -4430,7 +4538,7 @@ effect_bonus_targets galley war_galley galleon fire_galley fire_ship fast_fire_s
+ effect bonus rdg_range 2
+ effect_bonus_targets cannon_galleon elite_cannon_galleon
+ 
+-; 闂娾晛娴?Shinkichon 閳?Mangonels +30% accuracy; Trebuchets can fire from
++; 闂娾晛娴?Shinkichon 鈥?Mangonels +30% accuracy; Trebuchets can fire from
+ ; significantly further (no blast penalty). We model: siege splash radius +0.5.
+ def shinkichon
+ class upgrade
+@@ -4442,7 +4550,7 @@ effect_bonus_targets mangonel onager siege_onager
+ effect bonus mdg_radius 0.5
+ effect_bonus_targets mangonel onager siege_onager
+ 
+-; 閻滄盯娉?El Dorado 閳?Eagle-line +40 HP, +6 attack vs archers
++; 閻滄盯娉?El Dorado 鈥?Eagle-line +40 HP, +6 attack vs archers
+ def el_dorado
+ class upgrade
+ cost 0 0 750 0
+@@ -4453,7 +4561,7 @@ effect_bonus_targets eagle_scout eagle_warrior elite_eagle_warrior aztec_eagle_s
+ effect bonus mdg_vs archer_unit 6
+ effect_bonus_targets eagle_scout eagle_warrior elite_eagle_warrior aztec_eagle_scout
+ 
+-; 閻滄盯娉?Maya Architecture 閳?Walls cost -50% (any wall/gate)
++; 閻滄盯娉?Maya Architecture 鈥?Walls cost -50% (any wall/gate)
+ def maya_architecture
+ class upgrade
+ cost 0 0 400 0
+@@ -4462,7 +4570,7 @@ requirements aoe_castle castle_age
+ effect bonus cost 0 -50% 0 -50%
+ effect_bonus_targets wall gate fortified_wall palisade_wall palisade_gate
+ 
+-; 閸楁澘瀹?Grand Trunk Road 閳?Town Centers (and Outposts) +2 range; villagers
++; 閸楁澘瀹?Grand Trunk Road 鈥?Town Centers (and Outposts) +2 range; villagers
+ ; build structures +25% faster (model as builder bonus via ``time_cost -20%`` on buildings).
+ def grand_trunk_road
+ class upgrade
+@@ -4474,7 +4582,7 @@ effect_bonus_targets town_center townhall outpost
+ effect bonus sight_range 1
+ effect_bonus_targets town_center townhall
+ 
+-; 閸楁澘瀹?Shatagni 閳?Hand Cannoneers +1 range
++; 閸楁澘瀹?Shatagni 鈥?Hand Cannoneers +1 range
+ def shatagni
+ class upgrade
+ cost 0 0 600 0
+@@ -4486,7 +4594,7 @@ effect_bonus_targets hand_cannoneer
+ ; 涓嶅垪椤?/ 娉曞叞鍏?/ 涓浗 / 钂欏彜 / 鎷滃彅搴?/ 鏃ユ湰 / 鏉￠】 / 缁翠含 / 瓒婂崡 / 钁ｈ尪鐗?/ 闃垮吂鐗瑰厠 / 鍑皵鐗?/ 椹噷 / 钀ㄦ媺妫? ; (technology stubs ready; race defs below reference these via can_research.)
+ 
+-; 鐟楄法褰悧?Supremacy 閳?Conquistador +20 attack vs buildings and ships
++; 鐟楄法褰悧?Supremacy 鈥?Conquistador +20 attack vs buildings and ships
+ ; (DE: Conquistador cannon attack bonus; we model as +20 mdg_vs building/ship)
+ def supremacy
+ class upgrade
+@@ -4498,18 +4606,18 @@ effect_bonus_targets conquistador elite_conquistador
+ effect bonus mdg_vs ship 20
+ effect_bonus_targets conquistador elite_conquistador
+ 
+-; 鐟楄法褰悧?Inquisition 閳?Villagers cannot be converted by enemy monks
++; 鐟楄法褰悧?Inquisition 鈥?Villagers cannot be converted by enemy monks
+ ; (DE: friendly villagers + allied monk conversion immunity)
+ def inquisition
+ class upgrade
+ cost 1000 0 0 0
+ time_cost 40
+ requirements aoe_castle imperial_age
+-; Engine reads this flag in world_conversion.py; bypasses monk閳姵illager targeting.
++; Engine reads this flag in world_conversion.py; bypasses monk鈫掓姵illager targeting.
+ effect bonus conversion_resist 100
+ effect_bonus_targets peasant
+ 
+-; 妞诡剚澧＄亸?Magyar Raid 閳?Magyar Huszar line gets +5 gold per kill (DE steal),
++; 妞瑰寛鐗欏埄澧＄亸?Magyar Raid 鈥?Magyar Huszar line gets +5 gold per kill (DE steal),
+ ; trains 100% faster in Castle/Imperial.
+ def magyar_raid
+ class upgrade
+@@ -4521,7 +4629,7 @@ effect_bonus_targets magyar_huszar elite_magyar_huszar
+ effect bonus time_cost -50%
+ effect_bonus_targets magyar_huszar elite_magyar_huszar
+ 
+-; 濞夈垹鍙?Szlachta Privileges 閳?Knight line +1/+1/+0/+0 armor when adjacent to
++; 濞夈垹鍙?Szlachta Privileges 鈥?Knight line +1/+1/+0/+0 armor when adjacent to
+ ; another knight (formation-flavoured: applies when in formation slot).
+ ; Modelled as: +1/+1 armor always on knight line.
+ def szlachta_privileges
+@@ -4534,7 +4642,18 @@ effect_bonus_targets aoe_knight cavalier paladin
+ effect bonus rdf 1
+ effect_bonus_targets aoe_knight cavalier paladin
+ 
+-; 閹板繐銇囬崚?Pavise 閳?Genoese Crossbowman +1/+1 armor, +1 attack
++; 娉㈠叞 Lechitic Legacy - scout cavalry line +2 LOS, +30 gold per kill
++def lechitic_legacy
++class upgrade
++cost 0 0 500 300
++time_cost 40
++requirements aoe_castle castle_age
++effect bonus sight_range 2
++effect_bonus_targets scout_cavalry light_cavalry hussar
++effect bonus kill_resource_bonus_pct 30
++effect_bonus_targets scout_cavalry light_cavalry hussar
++
++; 閹板繐銇囬崚?Pavise 鈥?Genoese Crossbowman +1/+1 armor, +1 attack
+ ; (DE: ranged armor +1, +1 attack vs cavalry)
+ def pavise
+ class upgrade
+@@ -4548,7 +4667,7 @@ effect_bonus_targets genoese_crossbowman elite_genoese_crossbowman
+ effect bonus mdg_vs cavalry 1
+ effect_bonus_targets genoese_crossbowman elite_genoese_crossbowman
+ 
+-; 濞夈垼銈跨猾鍏呯肮 Wagon 閳?Hussite Wagon deploy bonus (already a unit); we model
++; 濞夈垼銈跨猾鍏呯肮 Wagon 鈥?Hussite Wagon deploy bonus (already a unit); we model
+ ; as a +1 attack and +20 HP on the hussite line for tech-tree parity.
+ def wagon
+ class upgrade
+@@ -4560,6 +4679,113 @@ effect_bonus_targets hussite_wagon elite_hussite_wagon
+ effect bonus mdg 1
+ effect_bonus_targets hussite_wagon elite_hussite_wagon
+ 
++; 娉㈡柉 Boiling Oil - castle deals 40 dmg in splash, +1 attack
++def boiling_oil
++class upgrade
++cost 0 400 400 0
++time_cost 40
++requirements aoe_castle imperial_age
++effect bonus mdg_vs siege_unit 40
++effect_bonus_targets aoe_castle
++
++; 娉㈡柉 Mahouts - war elephants move +30% speed
++def mahouts
++class upgrade
++cost 0 300 300 0
++time_cost 40
++requirements aoe_castle imperial_age
++effect bonus speed 30%
++effect_bonus_targets war_elephant elite_war_elephant
++
++; 鏂媺澶?Detinets - castles fire 25% faster
++def detinets
++class upgrade
++cost 0 400 300 0
++time_cost 40
++requirements aoe_castle imperial_age
++effect bonus mdg_cd -25%
++effect_bonus_targets aoe_castle
++
++; 鍖堜汉 Atikulu - cavalry archers +2 attack, -2 attack taken
++def atikulu
++class upgrade
++cost 0 450 300 0
++time_cost 40
++requirements aoe_castle imperial_age
++effect bonus mdg_vs cavalry 2
++effect_bonus_targets cavalry_archer heavy_cavalry_archer
++effect bonus mdf -2
++effect_bonus_targets cavalry_archer heavy_cavalry_archer
++
++; 鏈濋矞 Eupseong - towers +3 range
++def eupseong
++class upgrade
++cost 0 300 300 0
++time_cost 40
++requirements aoe_castle castle_age
++effect bonus mdg_range 3
++effect_bonus_targets guard_tower watch_tower bombard_tower
++
++; 鐜涢泤 Obsidian Arrows - archers +6 attack (huge vs buildings)
++def obsidian_arrows
++class upgrade
++cost 0 300 300 0
++time_cost 40
++requirements aoe_castle castle_age
++effect bonus mdg 6
++effect_bonus_targets aoe_archer elite_aoe_archer cavalry_archer heavy_cavalry_archer plumed_archer elite_plumed_archer
++
++; 鍗板害鏂潶 Frontier Defense - villagers +2 LOS, build speed +30%
++def frontier_defense
++class upgrade
++cost 0 300 300 0
++time_cost 40
++requirements aoe_castle castle_age
++effect bonus sight_range 2
++effect_bonus_targets villager
++effect bonus time_cost -30%
++effect_bonus_targets villager
++
++; 椹墡灏?Fogarasi Mercenaries - magyar_huszar +30% HP
++def fogarasi_mercenaries
++class upgrade
++cost 0 500 500 0
++time_cost 40
++requirements aoe_castle imperial_age
++effect bonus hp_max 30%
++effect_bonus_targets magyar_huszar elite_magyar_huszar
++
++; 椹墡灏?Corvinian Army - magyar_huszar +25% attack, +25% HP
++def corvinian_army
++class upgrade
++cost 0 500 500 0
++time_cost 40
++requirements aoe_castle imperial_age
++effect bonus mdg 25%
++effect_bonus_targets magyar_huszar elite_magyar_huszar
++effect bonus hp_max 25%
++effect_bonus_targets magyar_huszar elite_magyar_huszar
++
++; 娉㈣タ绫充簹 Hussite Reforms - hussite_wagon +25% HP, +25% attack
++def hussite_reforms
++class upgrade
++cost 0 500 500 0
++time_cost 40
++requirements aoe_castle imperial_age
++effect bonus hp_max 25%
++effect_bonus_targets hussite_wagon elite_hussite_wagon
++effect bonus mdg 25%
++effect_bonus_targets hussite_wagon elite_hussite_wagon
++
++; 娉㈣タ绫充簹 Wagenburg Tactics - hussite_wagon +4 melee armor
++def wagenburg_tactics
++class upgrade
++cost 0 400 400 0
++time_cost 40
++requirements aoe_castle imperial_age
++effect bonus mdf 4
++effect_bonus_targets hussite_wagon elite_hussite_wagon
++
+ ; 濂ユ柉鏇?Sipahi 鈥?Cavalry archer line +40 HP (DE: +40 HP for cav archers)
+ def sipahi
+ class upgrade
+@@ -4799,17 +5025,17 @@ rdf 0
+ mdg_vs building 3
+ can_herd 0
+ can_gather_deposit goldmine wood orchard food_carcass food_livestock stone_mine shore_fish
+-; AoE4-like: no farm/mill 閳?pastures spawn sheep; food drop-off is TC or pasture
++; AoE4-like: no farm/mill 鈥?pastures spawn sheep; food drop-off is TC or pasture
+ can_build house pasture lumbermill mining_camp market barracks archery_range blacksmith stables workshop university monastery aoe_castle wall gate palisade_wall palisade_gate outpost scouttower cannontower town_center shipyard
+ ; No horse_collar / heavy_plow / crop_rotation (farm mill line)
+ can_use_tech loom wheelbarrow hand_cart double_bit_axe bow_saw two_man_saw gold_mining gold_shaft_mining stone_mining stone_shaft_mining treadmill_crane sappers town_watch town_patrol paper_money
+ ; Franks: mill researches 0-cost aliases; keep those on the Frank villager only
+-; so other civs' attribute UI does not list 妞诡剝姹?闁插秶濡?鏉烆喕缍?twice.
++; so other civs' attribute UI does not list 妞硅江姹?闁插秶濡?鏉炰綔缍?twice.
+ def frank_villager
+ is_a peasant
+ can_use_tech loom wheelbarrow hand_cart frank_horse_collar frank_heavy_plow frank_crop_rotation double_bit_axe bow_saw two_man_saw gold_mining gold_shaft_mining stone_mining stone_shaft_mining treadmill_crane sappers town_watch town_patrol paper_money
+ ; AoE2 Town Center (replaces base-game townhall as the playable main base)
+-; HP fixed 2400; melee/pierce armor scales by age (3/5 閳?4/6 閳?5/7 閳?6/8)
++; HP fixed 2400; melee/pierce armor scales by age (3/5 鈫?4/6 鈫?5/7 鈫?6/8)
+ def town_center
+ class building
+ is_a building
+@@ -4820,7 +5046,7 @@ mdf 3
+ rdf 5
+ time_cost 100
+ conversion_immune 1
+-; AoE2 DE garrison heal: 0.1 HP/s (1 HP / 10s); Herbal Medicine 鑴? via heal_level +5
++; AoE2 DE garrison heal: 0.1 HP/s (1 HP / 10s); Herbal Medicine 脳6 via heal_level +5
+ heal_level 1
+ heal_cd 10
+ heal_garrisoned 1
+@@ -4843,7 +5069,7 @@ transport_capacity 15
+ transport_volume 99
+ transport_passenger_types infantry archer_unit peasant monk -cavalry -siege_unit
+ passenger_attack_types archer_unit peasant
+-; Town Bell: Euclidean meters (1 square 閳?12 m). 24 閳?two squares around the TC.
++; Town Bell: Euclidean meters (1 square 鈮?12 m). 24 鈮?two squares around the TC.
+ town_bell 1
+ town_bell_range 24
+ storable_resource_types resource1 resource2 resource3 resource4
+@@ -4892,7 +5118,7 @@ square_terrain town 60
+ can_upgrade_to
+ can_use_tech herbal_medicine masonry architecture fletching bodkin_arrow bracer ballistics crenellations town_watch town_patrol tigui
+ 
+-; Disable base keep閳妽astle chain (AoE2 uses town_center only)
++; Disable base keep鈫掓妽astle chain (AoE2 uses town_center only)
+ def keep
+ class building
+ is_a building
+@@ -4961,7 +5187,7 @@ spawn_player_cap 30
+ spawn_immediate 1
+ can_use_tech masonry architecture town_watch town_patrol
+ 
+-; Mill farm upgrades (妞诡剝姹?/ 闁插秶濡?/ 鏉烆喕缍?
++; Mill farm upgrades (妞硅江姹?/ 闁插秶濡?/ 鏉炰綔缍?
+ def horse_collar
+ class upgrade
+ cost 0 75 75 0
+@@ -5044,10 +5270,10 @@ can_research gold_mining gold_shaft_mining stone_mining stone_shaft_mining
+ can_use_tech masonry architecture town_watch town_patrol
+ 
+ ; ===========================================================================
+-; MARKET 閳?buy/sell / tribute / trade carts (AoE2 DE)
++; MARKET 鈥?buy/sell / tribute / trade carts (AoE2 DE)
+ ; ===========================================================================
+ 
+-; 婢堆咁嚞鏉?Caravan 閳?trade units +50% speed
++; 婢堆呰溅鏉?Caravan 鈥?trade units +50% speed
+ def caravan
+ class upgrade
+ cost 200 0 200 0
+@@ -5056,7 +5282,7 @@ requirements market castle_age
+ effect bonus speed 0.5
+ effect_bonus_targets trade_cart trade_cog
+ 
+-; 鐞涘奔绱?Guilds 閳?commodity tax 30% 閳?15%
++; 鐞涘奔绱?Guilds 鈥?commodity tax 30% 鈫?15%
+ def guilds
+ class upgrade
+ cost 0 200 300 0
+@@ -5064,7 +5290,7 @@ time_cost 50
+ requirements market imperial_age
+ market_tax_guilds 1
+ 
+-; 闁剧绔甸張?Coinage 閳?tribute fee 30% 閳?20%
++; 闁剧绔甸張?Coinage 鈥?tribute fee 30% 鈫?20%
+ def coinage
+ class upgrade
+ cost 100 0 200 0
+@@ -5072,7 +5298,7 @@ time_cost 70
+ requirements market castle_age
+ tribute_fee_permille 200
+ 
+-; 闁炬儼顢戞稉?Banking 閳?tribute fee 閳?0%
++; 闁炬儼鍔℃稉?Banking 鈥?tribute fee 鈫?0%
+ def banking
+ class upgrade
+ cost 200 0 300 0
+@@ -5080,7 +5306,7 @@ time_cost 70
+ requirements market imperial_age coinage
+ tribute_fee_permille 0
+ 
+-; 鐠愬憡妲楁す顒冩簠 Trade Cart
++; 鐠愬憡妲楁す杞簠 Trade Cart
+ def trade_cart
+ class soldier
+ cost 50 100 0 0
+@@ -5113,7 +5339,7 @@ can_train trade_cart
+ can_research caravan guilds coinage banking
+ can_use_tech masonry architecture town_watch town_patrol
+ 
+-; 婢堆冩櫌缁?Feitoria 閳?Portuguese unique (DE). Defined here for later civ wiring:
++; 婢堆冩櫌缁?Feitoria 鈥?Portuguese unique (DE). Defined here for later civ wiring:
+ ; add ``feitoria`` only to that civ's villager ``can_build`` (not generic peasant).
+ ; rates/sec: gold 0.7, wood 1.0, food 1.6, stone 0.3
+ def feitoria
+@@ -5188,7 +5414,7 @@ requirements feudal_age
+ can_train scout_cavalry aoe_knight camel_rider
+ can_research bloodlines husbandry light_cavalry hussar cavalier paladin heavy_camel_rider
+ 
+-; Siege workshop unlocks Castle here 閳?use Castle-age base (1800/2/9); Imperial +300/+1/+1
++; Siege workshop unlocks Castle here 鈫?use Castle-age base (1800/2/9); Imperial +300/+1/+1
+ can_use_tech masonry architecture town_watch town_patrol
+ 
+ def workshop
+@@ -5205,8 +5431,8 @@ can_train battering_ram mangonel scorpion siege_tower
+ ; DE: siege line upgrades researched here (Imperial), not at University
+ can_research capped_ram siege_ram onager siege_onager heavy_scorpion
+ 
+-; Dock: HP 1800 fixed; armor scales. Mod unlocks Feudal 閳?Feudal base 1/8
+-; 娣囶喛鍩為崢?Careening 閳?ships +0/+1 armor
++; Dock: HP 1800 fixed; armor scales. Mod unlocks Feudal 鈫?Feudal base 1/8
++; 娣囪埌鍩為崢?Careening 鈥?ships +0/+1 armor
+ def careening
+ class upgrade
+ cost 0 150 250 0
+@@ -5215,7 +5441,7 @@ requirements shipyard castle_age
+ effect bonus rdf 1
+ effect_bonus_targets ship
+ 
+-; 楠炶尪鍩為崸?Dry Dock 閳?ships +0/+1 armor, +15% speed
++; 楠炶尪鍩為崸?Dry Dock 鈥?ships +0/+1 armor, +15% speed
+ def dry_dock
+ class upgrade
+ cost 0 400 600 0
+@@ -5226,7 +5452,7 @@ effect_bonus_targets ship
+ effect bonus speed 15%
+ effect_bonus_targets ship
+ 
+-; 閸掕櫣缍?Gillnets 閳?fishing ships +25% food gather (time 閳?0%)
++; 閸掕櫣缍?Gillnets 鈥?fishing ships +25% food gather (time 鈫?0%)
+ def gillnets
+ class upgrade
+ cost 0 200 150 0
+@@ -5236,7 +5462,7 @@ effect bonus gather_time_fish_trap -20%
+ effect bonus gather_time_shore_fish -20%
+ effect bonus gather_time_deep_fish -20%
+ 
+-; 闁姾鍩為崠?Shipwright 閳?ships 閳?0% wood, create +54% (time 閳?閳?5%)
++; 闁姾鍩為崠?Shipwright 鈥?ships 鈫?0% wood, create +54% (time 鈮?鈫?5%)
+ def shipwright
+ class upgrade
+ cost 300 0 1000 0
+@@ -5266,7 +5492,7 @@ trade_hubs is_dock shipyard
+ trade_rewards resource1
+ can_use_tech caravan shipwright careening dry_dock
+ 
+-; 閸忓濂旈崷?Fish Trap 閳?water farm for fishing ships (715 food); DE: Dark Age
++; 閸忓濂旈崷?Fish Trap 鈥?water farm for fishing ships (715 food); DE: Dark Age
+ def fish_trap
+ class building
+ is_a building
+@@ -5340,7 +5566,7 @@ requirements feudal_age
+ can_use_tech great_wall masonry architecture town_watch town_patrol
+ can_upgrade_to fortified_gate
+ 
+-; Fortified Wall / Gate (閸ㄦ稑顣? 閳?Castle Age university research; morphs stone walls+gates
++; Fortified Wall / Gate (閸ㄦ稑澧? 鈥?鈥?Castle Age university research; morphs stone walls+gates
+ 
+ def fortified_wall
+ class building
+@@ -5376,7 +5602,7 @@ line_upgrade 1
+ can_use_tech great_wall masonry architecture town_watch town_patrol
+ can_upgrade_to
+ 
+-; Palisade (閺堛劍鐖￠弽?/ 閺堛劌鐓勯梻?: Dark Age wood walls 閳?cheap early walling
++; Palisade (閺堛劍鐖￠弽/ 閺堛劌鐓勯梻?: Dark Age wood walls 鈥?cheap early walling
+ 
+ def palisade_wall
+ class building
+@@ -5405,7 +5631,7 @@ is_a_gate 1
+ requirements town_center
+ can_use_tech masonry architecture great_wall town_watch town_patrol
+ 
+-; Outpost (閸濄劍澧?: Dark Age LOS only 閳?no attack, no garrison. DE 25w/5s, 500 HP, 15s, LOS 6/8/10/12
++; Outpost (閸濄劍澧?: Dark Age LOS only 鈥?no attack, no garrison. DE 25w/5s, 500 HP, 15s, LOS 6/8/10/12
+ def outpost
+ class building
+ is_a building
+@@ -5492,7 +5718,7 @@ transport_capacity 5
+ can_use_tech yeomen yasama crenellations great_wall herbal_medicine ballistics chemistry fletching bodkin_arrow bracer murder_holes heated_shot masonry architecture town_watch town_patrol stronghold
+ can_upgrade_to
+ 
+-; Bombard Tower (閻愵喖顢?: Imperial + Chemistry; does not morph Keeps; no garrison in AoE2
++; Bombard Tower (閻愬): Imperial + Chemistry; does not morph Keeps; no garrison in AoE2
+ def cannontower
+ class building
+ is_a building
+@@ -5556,7 +5782,7 @@ can_train monk
+ can_research redemption atonement herbal_medicine heresy sanctity fervor faith illumination block_printing theocracy
+ can_use_tech herbal_medicine masonry architecture town_watch town_patrol
+ 
+-; AoE2 conversion (mana 閳?DE faith bar)
++; AoE2 conversion (mana 鈮?DE faith bar)
+ ; Interval rolls (DE): ~1.25s CI, first roll at 5, guaranteed at 9, 38%/CI
+ ; Resist upgrades add conversion_min/max_intervals_bonus
+ def a_conversion
+@@ -5579,11 +5805,11 @@ cost 100 0 0 0
+ population_cost 1
+ time_cost 51
+ mana_max 100
+-; DE: ~1.6 faith/s 閳?empty閳姁ull 閳?62.5s; Illumination 鑴?.875 閳?33.3s
++; DE: ~1.6 faith/s 鈫?empty鈫掓姁ull 鈮?62.5s; Illumination 脳1.875 鈮?33.3s
+ mana_regen 1.6
+ mana_regen_cd 1
+ space 0.25
+-; DE: ~150 HP/min 閳?2.5 HP/s 閳?1 HP / 0.4s (AoEZone)
++; DE: ~150 HP/min 鈮?2.5 HP/s 鈮?1 HP / 0.4s (AoEZone)
+ heal_level 1
+ heal_cd 0.4
+ ; Relics / campaign items (pick up, carry to monastery)
+@@ -5605,14 +5831,14 @@ rdg_range 9
+ can_use_skill a_conversion
+ can_use_tech sanctity fervor illumination block_printing redemption atonement
+ 
+-; Relic 閳?DE: 0.5 gold/s when held by apply_inventory_production host (monastery)
++; Relic 鈥?DE: 0.5 gold/s when held by apply_inventory_production host (monastery)
+ def relic
+ class item
+ transport_volume 1
+ inventory_production_rates 0.5 0 0 0
+ inventory_victory 1
+ 
+-; 娴肩姵鏆€婢?Missionary 閳?Spanish unique (mounted monk); not trained until Spanish is wired
++; 娴肩姵鏆€婢?Missionary 鈥?Spanish unique (mounted monk); not trained until Spanish is wired
+ def missionary
+ class soldier
+ is_a monk
+@@ -5624,7 +5850,7 @@ mana_max 100
+ mana_regen 1.6
+ mana_regen_cd 1
+ space 0.25
+-; DE: half of monk heal rate 閳?1 HP / 0.8s
++; DE: half of monk heal rate 鈮?1 HP / 0.8s
+ heal_level 1
+ heal_cd 0.8
+ hp_max 30
+@@ -5650,7 +5876,7 @@ rdf 11
+ time_cost 200
+ requirements castle_age
+ conversion_immune 1
+-; AoE2 DE garrison heal: 0.2 HP/s (1 HP / 5s); Herbal Medicine 鑴? 閳?1.2 HP/s
++; AoE2 DE garrison heal: 0.2 HP/s (1 HP / 5s); Herbal Medicine 脳6 鈫?1.2 HP/s
+ heal_level 1
+ heal_cd 5
+ heal_garrisoned 1
+@@ -5672,7 +5898,7 @@ can_use_tech herbal_medicine ballistics chemistry fletching bodkin_arrow bracer
+ 
+ 
+ ; Byzantine buildings: cheaper costs; HP/armor inherit age-scaled bases.
+-; Civ +10% HP per age (Dark閳ヮ毌mperial 閳?+10/20/30/40%) via race on_phase below.
++; Civ +10% HP per age (Dark鈥斿笣mperial 鈫?+10/20/30/40%) via race on_phase below.
+ def byzantine_town_center
+ is_a town_center
+ cost 0 234 0 85
+@@ -5764,7 +5990,7 @@ can_research elite_cataphract greek_fire logistica conscription hoardings sapper
+ 
+ ; ---------- civ-specific military buildings (tech tree from aoe2techtree) ----------
+ 
+-; 娑撳秴鍨０? no Thumb Ring, no Bloodlines; foot archers; Longbowman castle
++; 涓嶅垪棰犫€?no Thumb Ring, no Bloodlines; foot archers; Longbowman castle
+ def briton_barracks
+ is_a barracks
+ can_train militia spearman
+@@ -5803,7 +6029,7 @@ def frank_mill
+ is_a mill
+ can_research frank_horse_collar frank_heavy_plow frank_crop_rotation
+ 
+-; 濞夋洖鍙為崗? no Bracer, no Ring Archer Armor, no Bloodlines, no Thumb Ring; Paladin; Bearded Axe
++; 娉曞叞鍏嬧€?no Bracer, no Ring Archer Armor, no Bloodlines, no Thumb Ring; Paladin; Bearded Axe
+ def frank_barracks
+ is_a barracks
+ can_train militia spearman
+@@ -5845,7 +6071,7 @@ is_a town_center
+ population_provided 15
+ sight_range 15
+ 
+-; 娑擃厼娴? Thumb Ring + Bloodlines; no Parthian; no Siege Engineers; no Gambesons; 鐠囨瓕鎲跺?def chinese_barracks
++; 涓浗: Thumb Ring + Bloodlines; no Parthian; no Siege Engineers; no Gambesons; 鐠囨瓕鎲跺?def chinese_barracks
+ is_a barracks
+ can_train militia spearman
+ can_research squires arson man_at_arms long_swordsman two_handed_swordsman champion pikeman halberdier
+@@ -5879,7 +6105,7 @@ is_a shipyard
+ can_train fishing_ship trade_cog transport_ship galley fire_galley demolition_raft
+ can_research war_galley galleon fire_ship demolition_ship heavy_demolition_ship gillnets shipwright careening dry_dock
+ 
+-; 閽傛瑥褰? no Plate Barding, no Ring Archer Armor; Parthian+Thumb Ring; Hussar; no Halberdier/Champion in DE
++; 钂欏彜: no Plate Barding, no Ring Archer Armor; Parthian+Thumb Ring; Hussar; no Halberdier/Champion in DE
+ def mongol_barracks
+ is_a barracks
+ can_train militia spearman
+@@ -5913,7 +6139,7 @@ is_a shipyard
+ ; DE: no Dry Dock; no Elite Cannon Galleon
+ can_research war_galley galleon fire_ship fast_fire_ship demolition_ship heavy_demolition_ship gillnets shipwright careening
+ 
+-; AoE4-like: no mill 閳?market gated by town center + Feudal instead of mill
++; AoE4-like: no mill 鈥?market gated by town center + Feudal instead of mill
+ def mongol_market
+ is_a market
+ requirements town_center feudal_age
+@@ -5937,7 +6163,7 @@ class phase
+ cost 0 0 500 0
+ time_cost 130
+ requirements dark_age
+-; Clear res demo combat buffs, then Dark閳墯eudal building deltas
++; Clear res demo combat buffs, then Dark鈫掓墯eudal building deltas
+ phase bonus clear
+ phase bonus hp 200 mdf 1 rdf 1
+ phase_bonus_targets mill lumbermill mining_camp
+@@ -5959,7 +6185,7 @@ cost 200 0 800 0
+ time_cost 160
+ requirements feudal_age any_buildings 2 feudal_age_buildings
+ phase bonus clear
+-; Feudal閳墫astle: continue dark lines; raise feudal-unlock buildings; watch tower HP
++; Feudal鈫抍astle: continue dark lines; raise feudal-unlock buildings; watch tower HP
+ phase bonus hp 200 mdf 1 rdf 1
+ phase_bonus_targets mill lumbermill mining_camp
+ phase bonus hp 150 mdf 2 rdf 1
+@@ -5986,7 +6212,7 @@ cost 800 0 1000 0
+ time_cost 190
+ requirements castle_age any_buildings 2 castle_age_buildings
+ phase bonus clear
+-; Castle閳墳mperial (econ HP plateaus; barracks/mil keep climbing; castle-unlock armor)
++; Castle鈫掓墳mperial (econ HP plateaus; barracks/mil keep climbing; castle-unlock armor)
+ phase bonus mdf 1 rdf 1
+ phase_bonus_targets mill lumbermill mining_camp
+ phase bonus mdf 2 rdf 1
+@@ -6009,7 +6235,7 @@ phase bonus sight_range 2
+ phase_bonus_targets outpost
+ 
+ ; ===========================================================================
+-; CIVILIZATIONS 閳?bonuses from current AoE2 DE wiki (Fandom civ bonus list)
++; CIVILIZATIONS 鈥?bonuses from current AoE2 DE wiki (Fandom civ bonus list)
+ ; Cross-check: biligame names, SiegeEngineers aoe2techtree, liquipedia.
+ ; Base template: ``is_a Civilization`` inherits starting_resources / starting_units.
+ ; A civ may override either field; omit to keep the Civilization defaults.
+@@ -6026,7 +6252,7 @@ starting_units town_center 3 peasant scout_cavalry
+ 
+ ; AI ``get footman/archer/knight`` must map to dark/feudal trainables
+ ; (barracks / archery_range / stables). Castle unique units stay castle-only.
+-; 娑撳秴鍨０? 濮濄儱绱﹂幍瀣殸缁嬪鐓勯崼?鐢繄甯?1/+2閿涘潌iligame閿涘绱遍弮鐘侯攨缂?閹佃櫕瀵?+; 涓嶅垪棰犫€?濮濄儱绱﹂幍瀣殸缁嬪鐓勯崼?鐢繄甯?1/+2閿涘潌iligame閿涘绱遍弮鐘烘棤缂?閹佃櫕瀵? def britons
+ class race
+ is_a Civilization
+@@ -6046,11 +6272,11 @@ shipyard briton_shipyard
+ townhall town_center
+ on_phase castle_age rdg_range 1 aoe_archer crossbowman arbalester longbowman elite_longbowman
+ on_phase imperial_age rdg_range 1 aoe_archer crossbowman arbalester longbowman elite_longbowman
+-; DE: shepherds +25% 閳?livestock gather time 鑴?1/1.25 閳?-20%
++; DE: shepherds +25% 鈫?livestock gather time 脳 1/1.25 鈮?-20%
+ on_phase dark_age gather_time_food_livestock -20%
+ ; DE: Town Centers -50% wood from Castle Age
+ on_phase castle_age cost 0 -50% 0 0 town_center
+-; Team: Archery Ranges work 10% faster 閳?train time 鑴?/1.1 閳?-9%
++; Team: Archery Ranges work 10% faster 鈫?train time 脳1/1.1 鈮?-9%
+ team_on_phase dark_age time_cost -9% aoe_archer crossbowman arbalester skirmisher elite_skirmisher imperial_skirmisher cavalry_archer heavy_cavalry_archer longbowman elite_longbowman
+ beginner britons_beginner
+ intermediate britons_intermediate
+@@ -6079,7 +6305,7 @@ shipyard frank_shipyard
+ townhall town_center
+ ; DE: cavalry HP +20% from Feudal (mounted units). ``hp`` raises max and current.
+ on_phase feudal_age hp 20% cavalry
+-; DE: foragers +15% 閳?orchard gather time 鑴?1/1.15 閳?-13%
++; DE: foragers +15% 鈫?orchard gather time 脳 1/1.15 鈮?-13%
+ on_phase dark_age gather_time_orchard -13%
+ ; DE: Castles 15%/25% cheaper Castle/Imperial Age (stone)
+ on_phase castle_age cost 0 0 0 -15% aoe_castle
+@@ -6116,7 +6342,7 @@ townhall chinese_town_center
+ town_center chinese_town_center
+ research_cost_discount feudal_age -5% castle_age -10% imperial_age -15%
+ team_farm_food_pct 10
+-; DE: Town Centers +7 LOS / pop 10/15/20/25 (Dark/Feudal/Castle/Imperial) 閳?base pop 5 + age bonus
++; DE: Town Centers +7 LOS / pop 10/15/20/25 (Dark/Feudal/Castle/Imperial) 鈥?base pop 5 + age bonus
+ on_phase dark_age population_provided 5 town_center townhall
+ on_phase feudal_age population_provided 5 town_center townhall
+ on_phase castle_age population_provided 10 town_center townhall
+@@ -6149,7 +6375,7 @@ shipyard mongol_shipyard
+ market mongol_market
+ monastery monastery
+ townhall town_center
+-; DE: hunters +40% 閳?carcass gather time 鑴?1/1.4 閳?-29%
++; DE: hunters +40% 鈫?carcass gather time 脳 1/1.4 鈮?-29%
+ on_phase dark_age gather_time_food_carcass -29%
+ ; DE: scout cavalry line +20%/+30% HP Castle/Imperial. ``hp`` raises max and current.
+ on_phase castle_age hp 20% scout_cavalry
+@@ -6167,8 +6393,8 @@ expert mongols_expert
+ nightmare mongols_nightmare
+ 
+ ; Byzantines: building HP+/cost-; cavalry re-armor; archer trading; knight trade knight
+-; biligame: 鐢繄甯囬弮鏈靛敩鐠愬湱鏁?-33%閿涘潊dvance_cost_discount閿涘本瀵滅悮顐ュ枠娑旂増妞傛禒锝嗙叀鐞涱煉绱?-; DE buildings +10%/20%/30%/40% HP by age 閳?+10% on_phase each age (stacks with shared age tables)
++; biligame: 鐢繄甯囬弮鏈靛敩鐠愬湱鏁?-33%閿涘潊dvance_cost_discount閿涘本瀵滅悮涔板枠娑旂増妞傛禒f鐓＄悰鏍囩礆
++; DE buildings +10%/20%/30%/40% HP by age 鈫?+10% on_phase each age (stacks with shared age tables)
+ def byzantines
+ class race
+ is_a Civilization
+@@ -6203,11 +6429,11 @@ on_phase castle_age hp 10% house barracks mill lumbermill mining_camp market tow
+ on_phase imperial_age hp 10% house barracks mill lumbermill mining_camp market town_center townhall wall fortified_wall palisade_wall palisade_gate scouttower outpost guardtower archery_range stables blacksmith shipyard university monastery workshop aoe_castle farm
+ ; DE: camel / skirmisher / spearman lines 25% cheaper
+ on_phase dark_age cost -25% spearman pikeman halberdier skirmisher elite_skirmisher imperial_skirmisher camel_rider heavy_camel_rider
+-; DE: fire ships fire 25% faster 閳?reload 鑴?/1.25 = -20%
++; DE: fire ships fire 25% faster 鈫?reload 脳1/1.25 = -20%
+ on_phase dark_age mdg_cd -20% fire_galley fire_ship fast_fire_ship
+ grant_tech_on_phase feudal_age town_watch
+ grant_tech_on_phase castle_age town_patrol
+-; Team: monks heal 100% faster 閳?heal_cd -50%
++; Team: monks heal 100% faster 鈫?heal_cd -50%
+ team_on_phase dark_age heal_cd -50% monk
+ beginner byzantines_beginner
+ intermediate byzantines_intermediate
+@@ -6216,7 +6442,7 @@ expert byzantines_expert
+ nightmare byzantines_nightmare
+ 
+ 
+-; ---------- 閺冦儲婀?Japanese ----------
++; ---------- 鏃ユ湰 Japanese ----------
+ ; no Plate Barding, Architecture, Bombard Tower, Heated Shot, Sappers, Crop Rotation, Stone Shaft; Cavalier end (no Paladin)
+ def japanese_mill
+ is_a mill
+@@ -6281,7 +6507,7 @@ mdf 2
+ rdf 2
+ can_upgrade_to cavalier_end
+ 
+-; ---------- 閺夛繝銆?Teutons ----------
++; ---------- 鏉￠】 Teutons ----------
+ ; no Bracer, Thumb Ring, Husbandry, Light Cav/Hussar, Architecture, Gold Shaft, Shipwright, Dry Dock; Paladin; Siege Onager
+ def teuton_farm
+ is_a farm
+@@ -6332,7 +6558,7 @@ is_a shipyard
+ ; DE: no Shipwright, no Dry Dock; no Elite Cannon Galleon
+ can_research war_galley galleon fire_ship fast_fire_ship demolition_ship heavy_demolition_ship gillnets careening
+ 
+-; ---------- 缂佺繝鍚?Vikings ----------
++; ---------- 缁翠含 Vikings ----------
+ ; no Bloodlines, Thumb Ring, Husbandry, Plate Barding, Halberdier, Bombard Tower, Shipwright, Stone Shaft, Guilds; Siege Ram; Longboat
+ def viking_barracks
+ is_a barracks
+@@ -6385,7 +6611,7 @@ mdf 2
+ rdf 2
+ can_upgrade_to cavalier_end
+ 
+-; ---------- 鐡掑﹤宕?Vietnamese ----------
++; ---------- 瓒婂崡 Vietnamese ----------
+ ; no Blast Furnace, Gambesons, Parthian, Architecture, Heavy CA, Siege Ram, Gold Shaft, Shipwright; Battle Elephant; Imperial Skirmisher; Rattan
+ def vietnamese_barracks
+ is_a barracks
+@@ -6549,7 +6775,7 @@ advanced japanese_advanced
+ expert japanese_expert
+ nightmare japanese_nightmare
+ 
+-; 閺夛繝銆? 濮濄儱鍙洪悽?Castle/Imp +1; 閸愭粎鏁?40%; 閸忓秷鍨傛潻鎴濈殸鐎涙柡澧楁径褍顒熸禒宥呭讲閻?
++; 鏉￠】: 姝ュ叺鐢?Castle/Imp +1; 鍐滅敯-40%; 鍏嶈垂杩戝皠瀛斺増澶у浠嶅彲鐮? def teutons
+ class race
+ is_a Civilization
+@@ -6577,9 +6803,9 @@ town_center teuton_town_center
+ ; DE: barracks and stable units +1/+2 melee armor Castle/Imperial
+ on_phase castle_age mdf 1 infantry cavalry
+ on_phase imperial_age mdf 1 infantry cavalry
+-; DE: monks double heal range (generic area 閳?targeted 8)
++; DE: monks double heal range (generic area 鈫?targeted 8)
+ on_phase dark_age heal_range 8 monk
+-; DE: towers garrison twice as many (5閳?0)
++; DE: towers garrison twice as many (5鈫?0)
+ on_phase dark_age transport_capacity 5 scouttower
+ grant_tech_on_phase castle_age murder_holes herbal_medicine
+ team_conversion_channel_bonus_pct 50
+@@ -6591,7 +6817,7 @@ advanced teutons_advanced
+ expert teutons_expert
+ nightmare teutons_nightmare
+ 
+-; 缂佺繝鍚? 濮濄儱鍙?HP 鐏忎礁缂?10%/閸╁骸鐗?15%/鐢繄甯?20%; 閼哥懓娼梹鑳煘
++; 缁翠含: 濮濄儱鍙?HP 鐏忎礁缂?10%/閸╁骸鐗?15%/鐢繄甯?20%; 閼哥懓娼梹鑳煘
+ def vikings
+ class race
+ is_a Civilization
+@@ -6630,7 +6856,7 @@ advanced vikings_advanced
+ expert vikings_expert
+ nightmare vikings_nightmare
+ 
+-; 鐡掑﹤宕? 瀵挸鍙虹化?闂堢偟鐓曢幍? HP+20%; 鐠炩€冲徍; 鐢繄甯囬幒椋庣厱閹?
++; 瓒婂崡: 瀵挸鍙虹化?闂堢偟鐓曢幍鈥?HP+20%; 鐠炩€冲徍; 鐢繄甯囬幒椋庣厱閹?
+ def vietnamese
+ class race
+ is_a Civilization
+@@ -6666,7 +6892,7 @@ advanced vietnamese_advanced
+ expert vietnamese_expert
+ nightmare vietnamese_nightmare
+ 
+-; 閽伮ゆ倗閻? 閼哥懓褰?HP+10%; 婢堆冩櫌缁? 妞嬪海鎯旈悙?
++; 閽伮ゆ倗閻椻€?閼哥懓褰?HP+10%; 婢堆冩櫌缁斺€?妞嬪海鎯旈悙?
+ def portuguese
+ class race
+ is_a Civilization
+@@ -6689,7 +6915,7 @@ on_phase dark_age hp 10% ship
+ on_phase dark_age cost -20% 0 0 0 infantry archer_unit cavalry siege_unit ship peasant monk
+ ; DE: foragers generate 0.33 wood per food
+ on_phase dark_age gather_byproduct orchard resource2 0.33 per_food peasant
+-; Team: all technologies (not age-ups) researched 25% faster 閳?time 鑴?/1.25 = -20%
++; Team: all technologies (not age-ups) researched 25% faster 鈫?time 脳1/1.25 = -20%
+ team_on_phase dark_age research_time -20%
+ beginner portuguese_beginner
+ intermediate portuguese_intermediate
+@@ -6698,7 +6924,7 @@ expert portuguese_expert
+ nightmare portuguese_nightmare
+ 
+ 
+-; ---------- 闂冨灝鍚傞悧鐟板帬 Aztecs ----------
++; ---------- 闃垮吂鐗瑰厠 Aztecs ----------
+ ; Meso: no cavalry/stables, no stone walls/gates/bombard tower/keep;
+ ; no Thumb Ring / Ring Archer Armor / Galleon / Heated Shot; eagles + jaguar;
+ ; team bonus relics +33% gold; monks +5 HP per monastery tech (research_stack_hp).
+@@ -6772,7 +6998,7 @@ starting_resources 150 200 200 200
+ starting_units town_center 3 peasant aztec_eagle_scout
+ team_inventory_production_bonus_pct 33
+ research_stack_hp_bonus 5 monk
+-; DE: military created 15% faster 閳?time 鑴?/1.15 閳?-13%
++; DE: military created 15% faster 鈫?time 脳1/1.15 鈮?-13%
+ on_phase dark_age time_cost -13% infantry archer_unit siege_unit monk jaguar_warrior elite_jaguar_warrior eagle_scout eagle_warrior elite_eagle_warrior aztec_eagle_scout petard
+ beginner aztecs_beginner
+ intermediate aztecs_intermediate
+@@ -6781,7 +7007,7 @@ expert aztecs_expert
+ nightmare aztecs_nightmare
+ 
+ 
+-; ---------- 閸戭垰鐨甸悧?Celts ----------
++; ---------- 鍑皵鐗?Celts ----------
+ ; no 2HS/Champion, Arbalester, Thumb Ring, CA, HC, Bloodlines, Hussar, Paladin,
+ ; Plate Barding, Bracer, Architecture, Bombard Tower, Crop Rotation, Cannon Galleon, BBC;
+ ; Ring Archer Armor yes; Woad Raider; Stronghold / Furor Celtica
+@@ -6868,15 +7094,15 @@ on_phase dark_age speed 5% infantry
+ on_phase feudal_age speed 5% infantry
+ on_phase castle_age speed 5% infantry
+ on_phase imperial_age speed 5% infantry
+-; DE lumberjacks +15% 閳?wood gather time 鑴?/1.15 閳?-13%
++; DE lumberjacks +15% 鈫?wood gather time 脳1/1.15 鈮?-13%
+ on_phase dark_age gather_time_wood -13%
+ ; steal guarded enemy herdables; own flock ignores that steal bonus
+ herdable_steal_ignore_guards 1
+ herdable_steal_protected 1
+-; DE siege fire 25% faster 閳?reload 鑴?/1.25 = -20%
++; DE siege fire 25% faster 鈫?reload 脳1/1.25 = -20%
+ on_phase castle_age mdg_cd -20% siege_unit
+ on_phase castle_age rdg_cd -20% siege_unit
+-; Team: Siege Workshops work 20% faster 閳?train time 鑴?/1.2 閳?-17%
++; Team: Siege Workshops work 20% faster 鈫?train time 脳1/1.2 鈮?-17%
+ team_on_phase castle_age time_cost -17% battering_ram mangonel scorpion siege_tower
+ beginner celts_beginner
+ intermediate celts_intermediate
+@@ -6885,7 +7111,7 @@ expert celts_expert
+ nightmare celts_nightmare
+ 
+ 
+-; ---------- 妞诡剟鍣?Malians ----------
++; ---------- 椹噷 Malians ----------
+ ; no Gambesons, Halberdier, Blast Furnace, Bracer, Plate Barding, Arbalester,
+ ; Heavy CA, Hand Cannoneer, Paladin, Hussar, Parthian, Architecture,
+ ; Siege Engineers, Bombard Tower, Siege Ram, Galleon, Elite Cannon Galleon,
+@@ -6936,8 +7162,8 @@ is_a aoe_castle
+ can_train gbeto trebuchet
+ can_research elite_gbeto tigui farimba conscription hoardings sappers spies
+ 
+-; 妞诡剟鍣? 瀵よ櫣鐡?15%閺堫煉绱欓崘婊呮暞闂勩倕顦婚敍澶涚幢閸忎絻鎯€閸楁洑缍呯亸浣哥紦/閸╁骸鐗?鐢繄甯?1/+2/+3鏉╂粎鈻奸悽璇х幢
+-; 閺夋垶鐨稉濠勫嵆姒涘嫰鍣?10%閿涙稒褰侀崷顓犫敄娑擃厼绺?8缁狀叏绱卞▔鏇熺亜瀹告挳鐛為崗?5閺€浼欑幢婢堆冾劅閸ャ垽妲?80%
++; 椹噷: 瀵よ櫣鐡?15%閺堟爣绱欏啘鐢伴梽銈呯晫閿涘绱卞叺钀ュ崟浣?閸╁骸鐗?鐢繄甯?1/+2/+3鏉╂粎鈻奸悽璇х幢
++; 閺夋垶鐨稉濠勫嵆姒涘嫰鍣?10%閿涙稒褰侀崷鐐敄娑撶妇+8缁?绱卞▔鏇熺亜瀹告挳鐛為崗?5閺€浼欑幢婢堆冪偖閸ャ垽妲?80%
+ def malians
+ class race
+ is_a Civilization
+@@ -6968,7 +7194,7 @@ on_phase castle_age rdf 1 militia spearman
+ on_phase imperial_age rdf 1 militia spearman
+ ; DE update 87863: villagers drop off +10% gold
+ on_phase dark_age gather_qty_goldmine 10%
+-; Team: Universities work 80% faster 閳?research time 鑴?/1.8 閳?-44%
++; Team: Universities work 80% faster 鈫?research time 脳1/1.8 鈮?-44%
+ team_on_phase dark_age time_cost -44% ballistics chemistry siege_engineers guardtower keeptower cannontower fortified_wall murder_holes masonry architecture heated_shot treadmill_crane
+ beginner malians_beginner
+ intermediate malians_intermediate
+@@ -6978,7 +7204,7 @@ nightmare malians_nightmare
+ 
+ 
+ ; ===========================================================================
+-; NEW CIVS 閳?second wave (8 civilizations, AoE2 DE-aligned)
++; NEW CIVS 鈥?second wave (8 civilizations, AoE2 DE-aligned)
+ ; Each civ: building variants + race def with bonuses + 5-difficulty AI hooks
+ ; ===========================================================================
+ 
+@@ -7032,7 +7258,7 @@ is_a aoe_castle
+ can_train huskarl trebuchet
+ can_research elite_huskarl huskarl_loot perfusion anarchy conscription sappers spies
+ 
+-; 閸濄儳澹? 濮濄儱鍙烘笟鍨杹+0/-25%/+0/+0 鐏忎礁缂撶挧? 閻溾晛顔?10閺夋垶鐨稉濠囨(house_carry); Huskarl妤ｆ澘濯锋竟顐㈡倖+0.5s/姒涙垶娲旈惌?; DE: infantry -10/-15/-20/-25% food Dark/Feudal/Castle/Imperial; +5/+5/+5/+5 villager pop cap
++; 閸濄儳澹? 濮濄儱鍙烘笟鍨杹+0/-25%/+0/+0 鐏忎礁缂撶挧鈥?閻溾晛6+10閺夋垶鐨稉濠囨(house_carry); Huskarl妤ｆ澘濯锋竟寮撴倖+0.5s/姒涙垶娲旈惌; DE: infantry -10/-15/-20/-25% food Dark/Feudal/Castle/Imperial; +5/+5/+5/+5 villager pop cap
+ def goths
+ class race
+ is_a Civilization
+@@ -7115,7 +7341,7 @@ can_research war_galley galleon fire_ship fast_fire_ship demolition_ship heavy_d
+ def persian_castle
+ is_a aoe_castle
+ can_train war_elephant trebuchet
+-can_research elite_war_elephant kamandaran silk_road conscription hoardings sappers spies
++can_research elite_war_elephant kamandaran silk_road conscription hoardings sappers spies boiling_oil mahouts
+ 
+ def persian_knight
+ is_a aoe_knight
+@@ -7167,7 +7393,7 @@ expert persians_expert
+ nightmare persians_nightmare
+ 
+ 
+-; ---------- 閺傤垱濯烘径?Slavs ----------
++; ---------- 閺傛柉濯烘径?Slavs ----------
+ ; no Plate Barding, no Halberdier, no Cavalier, no Paladin, no Heavy CA, no Hand Cannoneer,
+ ; no Arbalester, no Siege Engineers, no Architecture, no Bombard Tower, no Crop Rotation;
+ ; no Gold Shaft, no Stone Shaft; Boyar (heavy cav +8 pierce armor)
+@@ -7216,7 +7442,7 @@ cost 0 50 0 0
+ def slav_castle
+ is_a aoe_castle
+ can_train boyar trebuchet
+-can_research elite_boyar druzhina orthodoxy conscription hoardings sappers spies
++can_research elite_boyar druzhina orthodoxy conscription hoardings sappers spies detinets
+ 
+ def slav_knight
+ is_a aoe_knight
+@@ -7230,7 +7456,7 @@ mdf 2
+ rdf 2
+ can_upgrade_to cavalier_end
+ 
+-; 閺傤垱濯烘径? 閸忎絻鎯€/闂堣泛婧€-10%/+0/+0/+0 鐏忎礁缂撶挧? 閸愭粍鐨疕P+10/+15/+20/+25 閺?鐏?閸?鐢?
++; 閺傛柉濯烘径鈥?閸忎絻鎯€/闂堣泛婧€-10%/+0/+0/+0 鐏忎礁缂撶挧鈥?閸愭粍鐨疕P+10/+15/+20/+25 閺?鐏?閸?鐢?
+ def slavs
+ class race
+ is_a Civilization
+@@ -7249,7 +7475,7 @@ workshop slav_workshop
+ shipyard slav_shipyard
+ farm slav_farm
+ townhall town_center
+-; DE: farmers HP +10/+15/+20/+25 (25閳?0閳?5閳?0) via % of base peasant HP
++; DE: farmers HP +10/+15/+20/+25 (25鈫?0鈫?5鈫?0) via % of base peasant HP
+ ; Note: dark_age bonus never fires (player starts there); use feudal+5/castle+10/imp+15
+ on_phase feudal_age hp 5% peasant
+ on_phase castle_age hp 10% peasant
+@@ -7404,7 +7630,7 @@ can_research war_galley galleon fire_ship fast_fire_ship demolition_ship gillnet
+ def hun_castle
+ is_a aoe_castle
+ can_train tarkan trebuchet
+-can_research elite_tarkan marauders atheism conscription sappers spies
++can_research elite_tarkan marauders atheism conscription sappers spies atikulu
+ 
+ def hun_knight
+ is_a aoe_knight
+@@ -7418,7 +7644,7 @@ mdf 2
+ rdf 2
+ can_upgrade_to cavalier_end
+ 
+-; 閸栧牆銈? 鐠ч攱顒炴径?妞?鏉炲鐛?閸?scout); TC閻?閺堛劋绌剁€?15%/+0/-15%/+0 鐏忎礁缂?+; 閸栧牆銈? 鐠ч攱閿嬫径?妞?鏉炲鐛?閸?scout); TC閻?閺堛劋绌剁€?15%/+0/-15%/+0 鐏忎礁缂? def huns
+ class race
+ is_a Civilization
+@@ -7436,7 +7662,7 @@ aoe_castle hun_castle
+ workshop hun_workshop
+ shipyard hun_shipyard
+ townhall town_center
+-; DE: starting Scout Cavalry is a free one (in addition to 3 vils) 閳?modelled via
++; DE: starting Scout Cavalry is a free one (in addition to 3 vils) 鈥?modelled via
+ ; starting_units. We have starting_units inherit from base; we override.
+ starting_units town_center 3 peasant scout_cavalry
+ ; DE: cavalry archers -10% wood cost in Castle
+@@ -7491,13 +7717,13 @@ can_research capped_ram siege_ram onager siege_onager heavy_scorpion
+ 
+ def korean_shipyard
+ is_a shipyard
+-can_train fishing_ship trade_cog transport_ship galley fire_galley
+-can_research war_galley galleon fire_ship fast_fire_ship demolition_ship heavy_demolition_ship gillnets careening dry_dock
++can_train fishing_ship trade_cog transport_ship galley fire_galley turtle_ship
++can_research war_galley galleon fire_ship fast_fire_ship demolition_ship heavy_demolition_ship gillnets careening dry_dock elite_turtle_ship
+ 
+ def korean_castle
+ is_a aoe_castle
+ can_train war_wagon trebuchet
+-can_research elite_war_wagon panokseon shinkichon conscription hoardings sappers spies
++can_research elite_war_wagon panokseon shinkichon conscription hoardings sappers spies eupseong
+ 
+ def korean_knight
+ is_a aoe_knight
+@@ -7511,7 +7737,7 @@ mdf 2
+ rdf 2
+ can_upgrade_to cavalier_end
+ 
+-; 闂娾晛娴? 娴兼劖婀?10%閳?15% Castle/Imp; 閻灝灏繅?1/+2/+3 鐟欏棜绐涢弳?鐏?閸? 閻じ绨?125%閻啿銇?+; 闂娾晛娴? 娴兼劖婀?10%鈫?15% Castle/Imp; 閻灝灏繅?1/+2/+3 鐟欏棜绐涢弳?鐏?閸┾€?閻じ绨?125%閻啿銇? def koreans
+ class race
+ is_a Civilization
+@@ -7590,14 +7816,14 @@ can_research redemption atonement herbal_medicine heresy sanctity fervor faith i
+ def mayan_castle
+ is_a aoe_castle
+ can_train plumed_archer trebuchet
+-can_research elite_plumed_archer el_dorado maya_architecture conscription hoardings sappers spies
++can_research elite_plumed_archer el_dorado maya_architecture conscription hoardings sappers spies obsidian_arrows
+ 
+ def mayan_house
+ is_a house
+ cost 0 25 0 0
+ population_provided 5
+ 
+-; 閻滄盯娉? 鐠ч攱顒?1閺夋垶鐨? 鐠у嫭绨崷銊︾槨閺冩湹鍞?1/-1/-1/-1閺夋垶鐨? 瀵?閻?30%HP Castle/Imp
++; 閻滄盯娉? 鐠ч攱閿?1閺夋垶鐨? 鐠у嫭绨崷銊︾槨閺冩湹鍞?1/-1/-1/-1閺夋垶鐨? 瀵?閻?30%HP Castle/Imp
+ def mayans
+ class race
+ is_a Civilization
+@@ -7656,8 +7882,8 @@ can_research crossbowman elite_skirmisher
+ 
+ def hindustani_stable
+ is_a stables
+-can_train scout_cavalry aoe_knight camel_rider
+-can_research bloodlines husbandry light_cavalry hussar cavalier heavy_camel_rider
++can_train scout_cavalry aoe_knight camel_rider elephant_archer
++can_research bloodlines husbandry light_cavalry hussar cavalier heavy_camel_rider elite_elephant_archer
+ 
+ def hindustani_blacksmith
+ is_a blacksmith
+@@ -7680,7 +7906,7 @@ can_research war_galley galleon fire_ship fast_fire_ship demolition_ship heavy_d
+ def hindustani_castle
+ is_a aoe_castle
+ can_train armored_elephant trebuchet
+-can_research elite_armored_elephant grand_trunk_road shatagni conscription hoardings sappers spies
++can_research elite_armored_elephant grand_trunk_road shatagni conscription hoardings sappers spies frontier_defense
+ 
+ def hindustani_knight
+ is_a aoe_knight
+@@ -7694,7 +7920,7 @@ mdf 2
+ rdf 2
+ can_upgrade_to cavalier_end
+ 
+-; 閸楁澘瀹? 閺夋垶鐨稉濠佹唉妤犲棝鈹?15% (DE: villager carry -5 gold 閳?0.95x food delivery); 閸楁澘婀村铏圭摎娓氬灝鐤?15% 閺?; Forest: 閺夋垶鐨稉宥夋付绾俱劌娼?(omitted); 妤犲棝鈹樻鎴濆徍娓氬灝鐤?15%/+0/+0/+0
++; 閸楁澘瀹? 閺夋垶鐨稉濠佹唉妤犲棝鈹?15% (DE: villager carry -5 gold 鈫?0.95x food delivery); 閸楁澘婀村铏圭摎娓氬灝鐤?15% 閺? Forest: 閺夋垶鐨稉宥夋付绾俱劌娼?(omitted); 妤犲棝鈹樻鎴濆徍娓氬灝鐤?15%/+0/+0/+0
+ def hindustanis
+ class race
+ is_a Civilization
+@@ -7771,8 +7997,8 @@ can_research war_galley galleon fire_ship fast_fire_ship demolition_ship heavy_d
+ 
+ def spanish_monastery
+ is_a monastery
+-can_train monk
+-can_research redemption atonement herbal_medicine heresy sanctity fervor faith illumination block_printing theocracy
++can_train monk misionero
++can_research redemption atonement herbal_medicine heresy sanctity fervor faith illumination block_printing theocracy elite_misionero
+ 
+ def spanish_castle
+ is_a aoe_castle
+@@ -7825,7 +8051,7 @@ expert spanish_expert
+ nightmare spanish_nightmare
+ 
+ 
+-; ---------- 妞诡剚澧＄亸?Magyars ----------
++; ---------- 妞瑰寛鐗欏埄澧＄亸?Magyars ----------
+ ; no Plate Barding, no Halberdier, no Cavalier, no Paladin, no Heavy CA, no Arbalester,
+ ; no Hand Cannoneer, no Bombard Tower, no Siege Engineers, no Architecture, no Heated Shot;
+ ; Magyar Huszar; no Cannon Galleon; Mercenaries
+@@ -7870,7 +8096,7 @@ can_research war_galley galleon fire_ship fast_fire_ship demolition_ship heavy_d
+ def magyar_castle
+ is_a aoe_castle
+ can_train magyar_huszar trebuchet
+-can_research elite_magyar_huszar mercenaries magyar_raid conscription hoardings sappers spies
++can_research elite_magyar_huszar mercenaries magyar_raid conscription hoardings sappers spies fogarasi_mercenaries corvinian_army
+ 
+ def magyar_knight
+ is_a aoe_knight
+@@ -7884,7 +8110,7 @@ mdf 2
+ rdf 2
+ can_upgrade_to cavalier_end
+ 
+-; 妞诡剚澧＄亸? 閸愭粍鐨笟锕€鐧傜憴鍡涘櫣+2/+4 閺?鐏? 濮濄儱绱?閻?10% wood cost; trade cart閼藉婧€娑撳秹娓?+; 妞瑰寛鐗欏埄澧＄亸鈥?閸愭粍鐨笟锕€鐧傜憴鍡涘櫣+2/+4 閺?鐏忊€?濮濄儱绱?閻?10% wood cost; trade cart閼藉婧€娑撳秹娓? def magyars
+ class race
+ is_a Civilization
+@@ -7960,8 +8186,8 @@ can_research war_galley galleon fire_ship fast_fire_ship demolition_ship heavy_d
+ 
+ def polish_castle
+ is_a aoe_castle
+-can_train winged_hussar trebuchet
+-can_research elite_winged_hussar szlachta_privileges lechitic_legacy conscription hoardings sappers spies
++can_train winged_hussar trebuchet obuch
++can_research elite_winged_hussar szlachta_privileges lechitic_legacy conscription hoardings sappers spies elite_obuch
+ 
+ def polish_knight
+ is_a aoe_knight
+@@ -8071,7 +8297,7 @@ mdf 2
+ rdf 2
+ can_upgrade_to cavalier_end
+ 
+-; 閹板繐銇囬崚? 濞撴棁鍩炴径姘虫祰-1/+5 wood; 閻礁銇?10%HP; 瀵?瀵?閺?1 LOS; 鐢繂鏅㈤幋妯圭┒鐎?
++; 閹板繐銇囬崚鈥?濞撴棁鍩炴径姘虫祰-1/+5 wood; 閻礁銇?10%HP; 瀵?瀵?閺?1 LOS; 鐢繂鏅㈤幋妯圭┒鐎?
+ def italians
+ class race
+ is_a Civilization
+@@ -8129,8 +8355,8 @@ can_research crossbowman elite_skirmisher
+ 
+ def bohemian_stable
+ is_a stables
+-can_train scout_cavalry aoe_knight
+-can_research bloodlines husbandry light_cavalry hussar
++can_train scout_cavalry aoe_knight coustillier
++can_research bloodlines husbandry light_cavalry hussar elite_coustillier
+ 
+ def bohemian_blacksmith
+ is_a blacksmith
+@@ -8153,7 +8379,7 @@ can_research war_galley galleon fire_ship fast_fire_ship demolition_ship heavy_d
+ def bohemian_castle
+ is_a aoe_castle
+ can_train hussite_wagon trebuchet
+-can_research elite_hussite_wagon wagon sappers conscription sappers spies
++can_research elite_hussite_wagon wagon sappers conscription sappers spies wagenburg_tactics hussite_reforms
+ 
+ def bohemian_knight
+ is_a aoe_knight
+@@ -8167,7 +8393,7 @@ mdf 2
+ rdf 2
+ can_upgrade_to cavalier_end
+ 
+-; 濞夈垼銈跨猾鍏呯肮: 閽伮ゆ倗閸?閸熴倝鍘?; 閻灝浼?15%/+20%/+25% stone; 婢堆冾劅缁夋垶濡?15%/+0/-50% cost
++; 濞夈垼銈跨猾鍏呯肮: 閽伮ゆ倗閸?閸熴倝鍘?; 閻灝浼?15%/+20%/+25% stone; 婢堆冪偖缁夋垶濡?15%/+0/-50% cost
+ def bohemians
+ class race
+ is_a Civilization
+@@ -8244,9 +8470,9 @@ can_research capped_ram siege_ram onager heavy_scorpion
+ 
+ def turk_shipyard
+ is_a shipyard
+-can_train fishing_ship trade_cog transport_ship galley fire_galley
++can_train fishing_ship trade_cog transport_ship galley fire_galley cannon_galleon
+ ; DE: no Cannon Galleon
+-can_research war_galley galleon fire_ship fast_fire_ship demolition_ship heavy_demolition_ship gillnets shipwright careening dry_dock
++can_research war_galley galleon fire_ship fast_fire_ship demolition_ship heavy_demolition_ship gillnets shipwright careening dry_dock elite_cannon_galleon
+ 
+ def turk_castle
+ is_a aoe_castle
+@@ -8369,7 +8595,7 @@ can_use_tech loom wheelbarrow hand_cart horse_collar heavy_plow crop_rotation do
+ 
+ 
+ ; ---------- Byzantines (Byzantine Empire) ----------
+-; DE: no Blast Furnace, no Bloodlines, no Halberdier (per current wiki 閳?but
++; DE: no Blast Furnace, no Bloodlines, no Halberdier (per current wiki 鈥?but
+ ; the existing byzantine_barracks still lists it; leaving it there so the
+ ; race stays consistent with the existing building def).  No plate barding
+ ; was already accounted for.
+@@ -8379,7 +8605,7 @@ can_build house farm mill lumbermill mining_camp market barracks archery_range b
+ can_use_tech loom wheelbarrow hand_cart horse_collar heavy_plow crop_rotation double_bit_axe bow_saw two_man_saw gold_mining gold_shaft_mining stone_mining stone_shaft_mining treadmill_crane sappers town_watch town_patrol paper_money
+ 
+ 
+-; ---------- Japanese (閺冦儲婀? ----------
++; ---------- Japanese (鏃ユ湰) ----------
+ ; DE: no Plate Barding, no Bombard Tower, no Heated Shot, no Crop Rotation,
+ ; no Stone Shaft Mining, no Architecture, no Sappers. Villager is fine to
+ ; keep the standard economic techs; the difference is in the military
+@@ -8391,7 +8617,7 @@ can_build house farm mill lumbermill mining_camp market barracks archery_range b
+ can_use_tech loom wheelbarrow hand_cart horse_collar heavy_plow double_bit_axe bow_saw two_man_saw gold_mining gold_shaft_mining stone_mining treadmill_crane sappers town_watch town_patrol paper_money
+ 
+ 
+-; ---------- Teutons (閺夛繝銆? ----------
++; ---------- Teutons (鏉￠】) ----------
+ ; DE: no Bracer, no Thumb Ring, no Husbandry, no Light Cavalry / Hussar,
+ ; no Architecture, no Gold Shaft Mining, no Shipwright, no Dry Dock.
+ ; Villager keeps the standard eco line minus gold_shaft_mining.
+@@ -8401,7 +8627,7 @@ can_build house farm mill lumbermill mining_camp market barracks archery_range b
+ can_use_tech loom wheelbarrow hand_cart horse_collar heavy_plow crop_rotation double_bit_axe bow_saw two_man_saw gold_mining stone_mining stone_shaft_mining treadmill_crane sappers town_watch town_patrol paper_money
+ 
+ 
+-; ---------- Vikings (缂佺繝鍚? ----------
++; ---------- Vikings (缁翠含) ----------
+ ; DE: no Bloodlines, no Thumb Ring, no Husbandry, no Plate Barding,
+ ; no Halberdier, no Bombard Tower, no Shipwright, no Stone Shaft Mining,
+ ; no Guilds. Standard eco line minus stone_shaft_mining.
+@@ -8411,7 +8637,7 @@ can_build house farm mill lumbermill mining_camp market barracks archery_range b
+ can_use_tech loom wheelbarrow hand_cart horse_collar heavy_plow crop_rotation double_bit_axe bow_saw two_man_saw gold_mining gold_shaft_mining stone_mining treadmill_crane sappers town_watch town_patrol paper_money
+ 
+ 
+-; ---------- Vietnamese (鐡掑﹤宕? ----------
++; ---------- Vietnamese (瓒婂崡) ----------
+ ; DE: no Blast Furnace, no Gambesons, no Parthian Tactics, no Architecture,
+ ; no Heavy Cavalry Archer, no Siege Ram, no Gold Shaft Mining, no Shipwright.
+ ; Imperial Skirmisher shared with generic skirmisher line. Eco line
+@@ -8422,7 +8648,7 @@ can_build house farm mill lumbermill mining_camp market barracks archery_range b
+ can_use_tech loom wheelbarrow hand_cart horse_collar heavy_plow crop_rotation double_bit_axe bow_saw two_man_saw gold_mining stone_mining stone_shaft_mining treadmill_crane sappers town_watch town_patrol paper_money
+ 
+ 
+-; ---------- Celts (閸戭垰鐨甸悧? ----------
++; ---------- Celts (鍑皵鐗光€?----------
+ ; DE: no Two-Handed Sword, no Champion, no Arbalester, no Thumb Ring,
+ ; no Cavalry Archer, no Hand Cannoneer, no Bloodlines, no Hussar,
+ ; no Paladin, no Plate Barding, no Bracer, no Architecture, no Bombard
+@@ -8434,7 +8660,7 @@ can_build house farm mill lumbermill mining_camp market barracks archery_range b
+ can_use_tech loom wheelbarrow hand_cart horse_collar heavy_plow double_bit_axe bow_saw two_man_saw gold_mining gold_shaft_mining stone_mining stone_shaft_mining treadmill_crane sappers town_watch town_patrol paper_money
+ 
+ 
+-; ---------- Malians (妞诡剟鍣? ----------
++; ---------- Malians (椹噷) ----------
+ ; DE: no Gambesons, no Halberdier, no Blast Furnace, no Bracer, no Plate
+ ; Barding, no Arbalester, no Heavy Cavalry Archer, no Hand Cannoneer,
+ ; no Paladin, no Hussar, no Parthian Tactics, no Architecture, no Siege
+@@ -8447,7 +8673,7 @@ can_use_tech loom wheelbarrow hand_cart horse_collar heavy_plow crop_rotation do
+ 
+ 
+ ; ===========================================================================
+-; OPTION B 閳?Saracens (27th civ) complete race def + villager.
++; OPTION B 鈥?Saracens (27th civ) complete race def + villager.
+ ; No Saracen units/buildings were ever defined in this rules.txt, so the
+ ; whole segment is added fresh. Existing mod shared types are referenced
+ ; (aoe_archer, aoe_knight, mangonel, aoe_castle, aoe_dock, market,
+@@ -8456,7 +8682,7 @@ can_use_tech loom wheelbarrow hand_cart horse_collar heavy_plow crop_rotation do
+ ; base classes.
+ ;
+ ; Saracens DE bonuses (from a combined biligame / liquipedia check):
+-;  - Market trade gold +25% (handled in market logic 閳?already general)
++;  - Market trade gold +25% (handled in market logic 鈥?already general)
+ ;  - Transport ships double HP, +5 carry, fire +2 arrows (handled in
+ ;    `transport_ship` / `aoe_dock` race-neutral code)
+ ;  - Galleys attack bonus vs. buildings (+1 attack, already in unit defs)
+@@ -8476,14 +8702,14 @@ can_build house farm mill lumbermill mining_camp market barracks archery_range b
+ can_use_tech loom wheelbarrow hand_cart horse_collar heavy_plow crop_rotation double_bit_axe bow_saw two_man_saw gold_mining gold_shaft_mining stone_mining stone_shaft_mining treadmill_crane sappers town_watch town_patrol paper_money
+ 
+ ; Mameluke (Saracen Castle unique unit, DE wiki)
+-; - Cavalry / camel chassis (is_a camel_rider 閳?cavalry, 2 pop, speed 1.45)
++; - Cavalry / camel chassis (is_a camel_rider 鈫?cavalry, 2 pop, speed 1.45)
+ ; - Throwing swords: physical/melee-type damage dealt via a projectile
+-;   (5閸欓攱濮忛悧鈺冨殠閹舵洖鐨犻悧? same as Gbeto). Damage type is melee (mdg channel),
++;   (5閸欓攱濮忛悧鈺冨殠閹舵洖鐨犻悧鈥?same as Gbeto). Damage type is melee (mdg channel),
+ ;   NOT ranged (rdf), so the engine:
+ ;     * applies melee armor (mdf) on the target, not ranged (rdf)
+ ;     * applies melee attack upgrades (forging/iron_casting/blast_furnace)
+ ;     * applies melee-defence techs vs the attacker
+-;   The projectile just extends the delivery range (3/4 tiles) 閳?the
++;   The projectile just extends the delivery range (3/4 tiles) 鈥?the
+ ;   damage type stays melee.
+ ; - Castle Age: HP 80, melee dmg 7, reload 2.0s, range 3
+ ; - Imperial (Elite): HP 130, melee dmg 11, reload 1.65s, range 4
+@@ -8680,8 +8906,11 @@ on_phase dark_age cost 0 0 0 -20% town_center
+ on_phase feudal_age cost 0 0 0 -15% town_center
+ on_phase castle_age cost 0 0 0 -15% town_center
+ on_phase imperial_age cost 0 0 0 -10% town_center
+-; DE: mill technologies -50% cost (horse_collar/heavy_plow/crop_rotation)
+-on_phase dark_age research_cost 0 -50% 0 horse_collar heavy_plow crop_rotation
++; DE: mill technologies -50% food cost (horse_collar/heavy_plow/crop_rotation)
++; Implementation: research_cost_tech_discount 0 -50% 0 <tech> 鈥?slot 0 = food, pct = -50%
++; NB: research_cost_discount is reserved for the existing per-age global discount
++;     (e.g. Chinese -5% feudal). Bulgarians need per-tech + per-slot semantics.
++on_phase dark_age research_cost_tech_discount 0 -50% 0 horse_collar heavy_plow crop_rotation
+ ; Team: Mill techs affect farms in feudal+ (already per-farm through mill is_a chain)
+ beginner bulgarians_beginner
+ intermediate bulgarians_intermediate

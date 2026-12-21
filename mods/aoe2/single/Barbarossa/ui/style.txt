@@ -1,0 +1,25 @@
+; coding: utf-8
+; Barbarossa campaign local story-unit titles.
+def npc_barbarossa
+is_a elite_teutonic_knight
+title 9590
+
+def npc_henry
+is_a aoe_knight
+title 9591
+
+def npc_antipope
+is_a monk
+title 9592
+
+def npc_envoy
+is_a monk
+title 9593
+
+def npc_frederick_son
+is_a aoe_knight
+title 9594
+
+def npc_emperor_body
+is_a trade_cart
+title 9590

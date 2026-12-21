@@ -1,0 +1,13 @@
+; coding: utf-8
+; AoE2 DE "Saladin" campaign metadata.
+;
+; Title/synopsis are TTS ids from this campaign's ui/tts.txt block
+; 9300-9399. The campaign is fully co-op capable: both classical and DE
+; allow every chapter with two allied human players.
+title 9300
+synopsis 9301
+default_faction saracens
+intro 9302 9303
+coop_campaign 1
+coop_intro 0
+coop_missions 1 2 3 4 5 6

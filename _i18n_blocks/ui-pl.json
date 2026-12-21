@@ -1,0 +1,395 @@
+{
+ "8520": [
+  "Unikalna jednostka: łucznik długi.",
+  "Unikalne technologie: Yeomen i Warwolf.",
+  "Pasterze pracują o dwadzieścia pięć procent szybciej.",
+  "Ratusze kosztują o połowę mniej drewna od epoki zamków.",
+  "Łucznicy piesi plus jeden zasięg w epoce zamków i plus jeden w imperialnej.",
+  "Trebuchety zadają obrażenia obszarowe i są celniejsze.",
+  "Bonus drużyny: strzelnice pracują szybciej."
+ ],
+ "8521": [
+  "Unikalna jednostka: miotacz toporów.",
+  "Unikalne technologie: rycerstwo i topór brodaty.",
+  "Zbieracze pracują szybciej.",
+  "Technologie młyna są darmowe.",
+  "Kawaleria plus dwadzieścia procent punktów życia od epoki feudalnej.",
+  "Zamki kosztują mniej kamienia od epoki zamków.",
+  "Bonus drużyny: rycerze plus dwa pola widzenia."
+ ],
+ "8522": [
+  "Unikalna jednostka: Chu Ko Nu.",
+  "Unikalne technologie: rakiety i Wielki Mur.",
+  "Start z trzema dodatkowymi wieśniakami, minus pięćdziesiąt drewna i dwieście żywności.",
+  "Technologie tańsze o pięć, dziesięć i piętnaście procent w epoce feudalnej, zamków i imperialnej.",
+  "Ratusze dają piętnaście populacji i plus siedem widzenia.",
+  "Jeźdźcy ogniem i okręty ogniowe poruszają się szybciej w epoce zamków i imperialnej.",
+  "Bonus drużyny: farmy zawierają o dziesięć procent więcej żywności."
+ ],
+ "8523": [
+  "Unikalna jednostka: Mangudaj.",
+  "Unikalne technologie: Drill i Nomadzi.",
+  "Myśliwi pracują szybciej.",
+  "Łucznicy konni strzelają szybciej.",
+  "Linia zwiadowców i kopinicy stepowi plus dwadzieścia, potem trzydzieści procent życia w epoce zamków i imperialnej.",
+  "Jednostki warsztatu oblężniczego poruszają się znacznie szybciej.",
+  "Bonus drużyny: linia zwiadowców plus dwa widzenia."
+ ],
+ "8524": [
+  "Unikalna jednostka: katafrakt.",
+  "Unikalne technologie: Logistyka i Ogień grecki.",
+  "Budynki zyskują dodatkowe życie z każdą epoką.",
+  "Wielbłądy, oszczepnicy i włócznicy są tańsi.",
+  "Straż miejska i Patrol miejski są darmowe.",
+  "Epoka imperialna kosztuje o trzydzieści trzy procent mniej.",
+  "Okręty ogniowe i dromony atakują szybciej.",
+  "Bonus drużyny: mnisi leczą szybciej."
+ ],
+ "8525": [
+  "Unikalna jednostka: samuraj.",
+  "Unikalne technologie: Kataparuto i Yasama.",
+  "Piechota atakuje szybciej od epoki feudalnej.",
+  "Łucznicy konni plus dwa ataku przeciw strzelcom.",
+  "Łodzie rybackie pracują szybciej i mają dodatkowe punkty życia.",
+  "Młyny i obozy są tańsze.",
+  "Bonus drużyny: galeony plus cztery widzenia."
+ ],
+ "8526": [
+  "Unikalna jednostka: rycerz teutoński.",
+  "Unikalne technologie: blanki i pancerz.",
+  "Farmy kosztują mniej drewna.",
+  "Jednostki koszar i stajni zyskują pancerz wręcz w epoce zamków i imperialnej.",
+  "Ratusze i wieże zyskują pojemność garnizonu.",
+  "Mnisi leczą z większej odległości.",
+  "Otwory strzelnicze i Ziołolecznictwo są darmowe.",
+  "Bonus drużyny: jednostki opierają się nawracaniu."
+ ],
+ "8527": [
+  "Unikalna jednostka: berserk.",
+  "Unikalne technologie: Bogsveigar i Wodzowie.",
+  "Piechota plus dwadzieścia procent życia od epoki feudalnej.",
+  "Taczka i Wózek ręczny są darmowe.",
+  "Okręty wojenne są tańsze.",
+  "Bonus drużyny: doki są tańsze."
+ ],
+ "8528": [
+  "Unikalna jednostka: łucznik rattanowy.",
+  "Unikalne technologie: Papierowy pieniądz i Chatras.",
+  "Ujawniają wrogie ratusze na starcie.",
+  "Jednostki strzelnicy plus dwadzieścia procent życia.",
+  "Pobór jest darmowy.",
+  "Technologie ekonomiczne nie kosztują drewna i badają się szybciej.",
+  "Bonus drużyny: imperialny oszczepnik jest dostępny."
+ ],
+ "8529": [
+  "Unikalna jednostka: organ.",
+  "Unikalne technologie: Arkebuz i Okrążenie świata.",
+  "Statki zyskują dodatkowe punkty życia w każdej epoce.",
+  "Wszystkie jednostki kosztują o dwadzieścia procent mniej złota.",
+  "Zbieracze zbierają też drewno.",
+  "Mogą budować Feitorię.",
+  "Jednostki prochu strzelają celniej w poruszające się cele.",
+  "Bonus drużyny: technologie badają się szybciej."
+ ],
+ "8530": [
+  "Unikalna jednostka: wojownik jaguar.",
+  "Unikalne technologie: Atlatl i Wojna kwiatów.",
+  "Start z pięćdziesięcioma złota extra.",
+  "Wieśniacy noszą o trzy więcej.",
+  "Wojsko szkoli się szybciej.",
+  "Mnisi zyskują pięć życia za każdą technologię klasztoru.",
+  "Bonus drużyny: relikwie dają extra złoto."
+ ],
+ "8531": [
+  "Unikalna jednostka: wojownik woad.",
+  "Unikalne technologie: Celtycki szał i Twierdza.",
+  "Piechota plus pięć procent szybkości w każdej epoce od epoki ciemnej.",
+  "Drwale pracują szybciej.",
+  "Machiny oblężnicze strzelają szybciej.",
+  "Mogą kraść wrogie stada nawet gdy obok stoi jednostka.",
+  "Bonus drużyny: warsztaty oblężnicze pracują szybciej."
+ ],
+ "8532": [
+  "Unikalna jednostka: Gbeto.",
+  "Unikalne technologie: Farimba i Tigui.",
+  "Budynki kosztują piętnaście procent mniej drewna, oprócz farm.",
+  "Jednostki koszar zyskują pancerz dystansowy z epoką.",
+  "Mieszkańcy oddają dziesięć procent więcej złota.",
+  "Ratusze strzelają strzałami bez garnizonu.",
+  "Bonus drużyny: uniwersytety pracują szybciej."
+ ],
+ "8533": [
+  "Unikalna jednostka: Mameluk.",
+  "Unikalne technologie: Zastępniki i Madrasa.",
+  "Opłata handlowa na targu to tylko pięć procent.",
+  "Jednostki wielbłądzie plus dwadzieścia pięć procent życia.",
+  "Linia galeonów atakuje szybciej.",
+  "Statki transportowe mają podwójne punkty życia i przewożą więcej.",
+  "Bonus drużyny: piesi łucznicy i oszczepnicy plus dwa ataku przeciw budynkom."
+ ],
+ "8540": [
+  "Unique unit Huskarl.",
+  "Unikalne technologie: Perfuzja i Anarchia.",
+  "Krosno jest badane natychmiast.",
+  "Myśliwi noszą więcej, a upolowane zwierzęta żyją dłużej.",
+  "Infantry costs less.",
+  "Piechota zyskuje atak przeciw budynkom w epoce feudalnej, zamków i imperialnej.",
+  "Bonus drużyny: koszary pracują szybciej."
+ ],
+ "8541": [
+  "Unique unit War Elephant.",
+  "Unikalne technologie: Cytadele i Kamandaran.",
+  "Start with fifty extra food and wood.",
+  "Ratusze i doki zyskują punkty życia i pracują szybciej w każdej epoce.",
+  "Taktyka Partów dostępna w epoce zamków.",
+  "Mogą zbudować karawanseraj w epoce imperialnej.",
+  "Bonus drużyny: linia rycerzy plus dwa ataku przeciw strzelcom."
+ ],
+ "8542": [
+  "Unique unit Boyar.",
+  "Unikalne technologie: Drużyna i Detinets.",
+  "Rolnicy pracują szybciej.",
+  "Podpalenie i gambesony są darmowe.",
+  "Jednostki warsztatu oblężniczego kosztują mniej.",
+  "Mnisi poruszają się szybciej.",
+  "Bonus drużyny: budynki wojskowe zapewniają plus pięć populacji."
+ ],
+ "8543": [
+  "Unique unit Kipchak.",
+  "Unique techs Cuman Mercenaries and Steppe Husbandry.",
+  "Can build a second Town Center in Feudal Age.",
+  "Jednostki konne poruszają się szybciej w każdej epoce.",
+  "Strzelnice i stajnie kosztują mniej drewna.",
+  "Warsztat oblężniczy i Taran dostępne w epoce feudalnej.",
+  "Bonus drużyny: palisady zyskują punkty życia."
+ ],
+ "8544": [
+  "Unique unit Tarkan.",
+  "Unique techs Atheism and Marauders.",
+  "Nie potrzebują domów, ale zaczynają z mniejszą ilością drewna.",
+  "Łucznicy konni kosztują mniej w epoce zamków i imperialnej.",
+  "Trebuchety są celniejsze wobec jednostek i małych celów.",
+  "Na mapach nomadycznych pierwsze ratusze tworzy konia zwiadowczego.",
+  "Bonus drużyny: stajnie pracują szybciej."
+ ],
+ "8545": [
+  "Unique unit War Wagon.",
+  "Unikalne technologie: Shinkichon i Eupseong.",
+  "Kopacze kamienia pracują szybciej.",
+  "Strzelcy i piechota kosztują połowę drewna.",
+  "Ulepszenia pancerza łucznika i wież są darmowe.",
+  "Okręty wojenne kosztują mniej drewna.",
+  "Bonus drużyny: wieśniacy plus trzy pola widzenia."
+ ],
+ "8546": [
+  "Unique unit Plumed Archer.",
+  "Unikalne technologie: Holcani i Hul'che włócznicy.",
+  "Start z jednym dodatkowym wieśniakiem, ale mniej żywności.",
+  "Resources last longer on the map.",
+  "Łucznicy piesi kosztują mniej żywności w każdej epoce.",
+  "Bonus drużyny: mury kosztują połowę."
+ ],
+ "8547": [
+  "Unikalna jednostka: Ghulam.",
+  "Unikalne technologie: Shatagni i Wielki Szlak.",
+  "Wieśniacy kosztują mniej w każdej epoce.",
+  "Wielbłądzicy atakują szybciej.",
+  "Jednostki prochu zyskują pancerz wręcz i dystansowy.",
+  "Mogą zbudować karawanseraj w epoce imperialnej.",
+  "Bonus drużyny: linia zwiadowców i jednostki wielbłądzie plus dwa ataku przeciw budynkom."
+ ],
+ "8548": [
+  "Unique unit Conquistador.",
+  "Unique techs Supremacy and Inquisition.",
+  "Builders work faster.",
+  "Otrzymują złoto za każdą zbadaną technologię.",
+  "Ulepszenia kowala nie kosztują złota.",
+  "Jednostki prochu atakują szybciej.",
+  "Galeony armatowe są celniejsze wobec poruszających się celów.",
+  "Bonus drużyny: jednostki handlowe generują dodatkowe złoto."
+ ],
+ "8549": [
+  "Unique unit Magyar Huszar.",
+  "Unikalne technologie: Łuk kompozytowy i Armia królewska.",
+  "Wieśniacy pokonują wilki jednym uderzeniem.",
+  "Linia zwiadowców kosztuje mniej.",
+  "Ulepszenia ataku wręcz są darmowe.",
+  "Łucznicy konni zyskują atak i zasięg.",
+  "Bonus drużyny: łucznicy konni szkolą się szybciej."
+ ],
+ "8550": [
+  "Unikalna jednostka: Obuch.",
+  "Unikalne technologie: Lechickie dziedzictwo i Przywileje szlachty.",
+  "Folwark zastępuje młyn.",
+  "Wieśniacy regenerują punkty życia w każdej epoce.",
+  "Kopacze kamienia generują również złoto.",
+  "Ulepszenia Krwi i linii zwiadowców kosztują połowę żywności.",
+  "Bonus drużyny: linia zwiadowców plus jeden atak przeciw strzelcom."
+ ],
+ "8551": [
+  "Unique unit Genoese Crossbowman.",
+  "Unikalne technologie: Szlak Jedwabny i Pawa.",
+  "Przejście do następnej epoki kosztuje mniej.",
+  "Łucznicy piesi i kondotierzy zyskują pancerz wręcz i dystansowy.",
+  "Technologie doków i uniwersytetu kosztują mniej.",
+  "Jednostki prochu kosztują mniej.",
+  "Łodzie rybackie kosztują mniej.",
+  "Jednostki handlowe kosztują połowę.",
+  "Bonus drużyny: kondotier dostępny w koszarach w epoce imperialnej."
+ ],
+ "8552": [
+  "Unique unit Hussite Wagon.",
+  "Unikalne technologie: Reformy husyckie i Taktyka obozu warownego.",
+  "Technologie obozu górniczego są darmowe.",
+  "Kowale i uniwersytety kosztują mniej drewna.",
+  "Linia włóczników zadaje dodatkowe obrażenia bonusowe.",
+  "Szał i Świętość dotyczą również wieśniaków.",
+  "Chemia i Mołodziernycze strzelby dostępne w epoce zamków.",
+  "Bonus drużyny: targi pracują szybciej."
+ ],
+ "8553": [
+  "Unique unit Janissary.",
+  "Unikalne technologie: Artyleria i Sipahowie.",
+  "Kopacze złota pracują szybciej.",
+  "Linia zwiadowców zyskuje pancerz dystansowy, a jej ulepszenia są darmowe.",
+  "Chemia jest darmowa, a technologie prochu kosztują mniej.",
+  "Jednostki prochu plus dwadzieścia pięć procent życia.",
+  "Wieże bombardowe i armaty zyskują zasięg.",
+  "Bonus drużyny: jednostki prochu szkolą się szybciej."
+ ],
+ "8554": [
+  "Unikalna jednostka: Konnik.",
+  "Unikalne technologie: Bagajowie i Strzemiona.",
+  "Ulepszenia linii milicji są darmowe.",
+  "Technologie kowala i warsztatu oblężniczego kosztują połowę żywności.",
+  "Ratusze kosztują połowę kamienia.",
+  "Mogą zbudować Krepost w epoce zamków.",
+  "Kawaleria atakuje szybciej.",
+  "Bonus drużyny: kowale pracują szybciej."
+ ],
+ "8555": [
+  "Unikalna jednostka: Leitis.",
+  "Unikalne technologie: Tarcze wieżowe i Grodziska.",
+  "Każde ratusze zapewnia dodatkową żywność.",
+  "Linia włóczników i oszczepnicy poruszają się szybciej.",
+  "Każda zgromadzona relikwia daje linii rycerzy i Leitis dodatkowy atak.",
+  "Ratusze zyskują zasięg.",
+  "Linia włóczników i oszczepnicy zyskują pancerz dystansowy.",
+  "Bonus drużyny: klasztory pracują szybciej."
+ ],
+ "8556": [
+  "Unikalna jednostka: Keshik.",
+  "Unikalne technologie: Timuridska sztuka oblężnicza i Jedwabny pancerz.",
+  "Zwierzęta hodowlane żyją dłużej.",
+  "Jednostki zadają dodatkowe obrażenia, gdy walczą z wyżej położonego terenu.",
+  "Nowe ratusze od epoki zamków tworzą dwie owce.",
+  "Pierścień na kciuk i Taktyka Partów są darmowe.",
+  "Trebuchety zyskują zasięg.",
+  "Bonus drużyny: jeźdźcy konni plus dwa pola widzenia."
+ ],
+ "8557": [
+  "Unikalna jednostka: Łucznik na wielblądzie.",
+  "Unikalne technologie: Magrebskie wielbłądy i Kasba.",
+  "Wieśniacy poruszają się szybciej, a od epoki feudalnej jeszcze szybciej.",
+  "Jednostki stajni kosztują mniej w epoce zamków i imperialnej.",
+  "Statki poruszają się szybciej.",
+  "Jednostki wielbłądzie regenerują punkty życia.",
+  "Bonus drużyny: genitour dostępny w strzelnicy od epoki zamków."
+ ],
+ "8558": [
+  "Unikalna jednostka: wojownik z oszcządem.",
+  "Unikalne technologie: Królewskie dziedzictwo i Maszyny skrętne.",
+  "Otrzymują dodatkowe złoto i żywność przy przechodzeniu do następnej epoki.",
+  "Łucznicy piesi atakują szybciej.",
+  "Ulepszenie włócznika jest darmowe.",
+  "Jednostki warsztatu oblężniczego mają większy promień obrażeń.",
+  "Bonus drużyny: posterunki zyskują pole widzenia i nie kosztują kamienia."
+ ],
+ "8559": [
+  "Unikalna jednostka: słoń z ballisty.",
+  "Unikalne technologie: Podwójna kusza i Mieče z kłów.",
+  "Do przejścia do następnej epoki nie są potrzebne żadne budynki.",
+  "Rolnicy nie potrzebują młynów ani ratusz, aby oddać żywność.",
+  "Wieśniacy mogą kwaterunkować w domach.",
+  "Słonie bojowe poruszają się szybciej.",
+  "Słonie bojowe zyskują atak.",
+  "Bonus drużyny: skorpiony zyskują zasięg."
+ ],
+ "8560": [
+  "Unikalna jednostka: wojownik z karambit.",
+  "Unikalne technologie: Przymusowy pobór i Talasokracja.",
+  "Przejście do następnej epoki jest znacznie szybsze.",
+  "Ulepszenia pancerza piechoty są darmowe.",
+  "Słonie bojowe kosztują mniej żywności w epoce zamków i imperialnej.",
+  "Pułapki na ryby kosztują mniej i dają więcej żywności.",
+  "Doki są przebudowywane na porty.",
+  "Bonus drużyny: doki plus sześć pól widzenia."
+ ],
+ "8561": [
+  "Unikalna jednostka: Arambai.",
+  "Unikalne technologie: Kawaleria manipurska i Howdah.",
+  "Technologie obozu drzewnego są darmowe.",
+  "Piechota zyskuje atak w epoce feudalnej, zamków i imperialnej.",
+  "Słonie bojowe zyskują pancerz wręcz i dystansowy.",
+  "Technologie klasztoru kosztują połowę.",
+  "Bonus drużyny: relikwie są widoczne na mapie od początku."
+ ],
+ "8562": [
+  "Unikalna jednostka: Kustylier.",
+  "Unikalne technologie: Rewolucja flamandzka i Winnice burgundzkie.",
+  "Ulepszenia ekonomiczne dostępne o epokę wcześniej i kosztują mniej żywności.",
+  "Technologie stajni kosztują połowę.",
+  "Ulepszenie kawalera dostępne w epoce zamków.",
+  "Jednostki prochu plus dwadzieścia pięć procent ataku.",
+  "Rolnicy powoli generują złoto oprócz żywności.",
+  "Bonus drużyny: relikwie generują żywność oprócz złota."
+ ],
+ "8563": [
+  "Unikalna jednostka: Serjeant.",
+  "Unikalne technologie: Kolczuga i Pierwsza krucjata.",
+  "Start z dodatkowym kamieniem.",
+  "Ulepszenia farm zapewniają dodatkową żywność.",
+  "Żołnierze otrzymują mniej obrażeń bonusowych.",
+  "Mogą zbudować Donżon w epoce ciemnej.",
+  "Umocnienia buduje się szybciej.",
+  "Linia rycerzy zyskuje pancerz wręcz i dystansowy.",
+  "Bonus drużyny: statki transportowe zyskują pole widzenia i kosztują połowę."
+ ],
+ "8564": [
+  "Unikalna jednostka: łucznik kompozytowy.",
+  "Unikalne technologie: Fereterzy i Flota kilijska.",
+  "Wózki mulowe kosztują mniej.",
+  "Efekty technologii wózka mulowego są silniejsze.",
+  "Ulepszenia linii włóczników i milicji dostępne o epokę wcześniej.",
+  "Pierwszy ufortyfikowany kościół otrzymuje darmową relikwię.",
+  "Linia galeonów i dromony wystrzeliwują dodatkowy pocisk.",
+  "Bonus drużyny: piechota plus dwa pola widzenia."
+ ],
+ "8565": [
+  "Unikalna jednostka: Monaspa.",
+  "Unikalne technologie: Kawaleria aznaurska i Wieże swanów.",
+  "Start z wózkiem mulowym.",
+  "Jednostki i budynki otrzymują mniej obrażeń na wyżej położonym terenie.",
+  "Jednostki konne regenerują punkty życia w każdej epoce.",
+  "Ufortyfikowane kościoły przyspieszają pobliskich wieśniaków.",
+  "Bonus drużyny: naprawa budynków kosztuje mniej."
+ ],
+ "8566": [
+  "Unikalna jednostka: Kamayuk.",
+  "Unikalne technologie: Tarcze tkane i Andaska proca.",
+  "Domy i osady zapewniają dodatkową przestrzeń populacji.",
+  "Budynki kosztują mniej kamienia.",
+  "Jednostki wojskowe kosztują mniej żywności w każdej epoce.",
+  "Wieśniacy zyskują ulepszenia kowala piechoty od epoki zamków.",
+  "Bonus drużyny: start z darmową lamą."
+ ],
+ "8567": [
+  "Unikalna jednostka: centurion.",
+  "Unikalne technologie: Comitatenses i Ballisty.",
+  "Wieśniacy zbierają, budują i naprawiają szybciej.",
+  "Efekty ulepszeń pancerza piechoty są podwojone.",
+  "Skorpiony kosztują połowę złota.",
+  "Linia galeonów i dromony zyskują pancerz wręcz i dystansowy.",
+  "Bonus drużyny: zmniejszono minimalny zasięg skorpionów."
+ ]
+}

@@ -336,7 +336,7 @@ victory_time 0
 ; 6.txt.
 ;
 ; It is a key unit, so it must have a ``title`` in ui/style.txt
-; (9270-9286 block): without one, ``EntityView.short_title`` is empty
+; (9970-9986 block): without one, ``EntityView.short_title`` is empty
 ; and the unit can neither be Tab-selected nor targeted.
 ; ---------------------------------------------------------------------
 def npc_cid_body

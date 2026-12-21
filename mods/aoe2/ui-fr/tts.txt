@@ -173,12 +173,13 @@
 8328 Mur fortifié
 8329 Porte fortifiée
 8319 Poste avancé
-5544 Donjon normand
+9221 Donjon normand
 8314 Moulin
 8315 Camp de mineurs
 8316 Marché
 8317 Merveille
 8318 Mine de pierre
+8640 Relique
 8320 Buisson de baies
 8321 Cerf
 8322 Mouton
@@ -756,6 +757,133 @@
   scorpions +33 % de vitesse d'attaque ; galères +2 d'attaque
   la milice, les chevaliers et les ceinturions se forment 50 % plus vite et bénéficient d'une attaque de charge
   Bonus d'équipe : Portée minimum des scorpions réduite.
+8570 Unité unique : Ratha.
+  Techs uniques : Païks et Mahayana.
+  2 villageois apparaissent près des forums quand vous avez atteint l'âge suivant - Cavalerie +2 attaque contre les escarmoucheurs
+  Les éléphants subissent 25 % de dégâts en moins et résistent plus à la conversion
+  + 3 d'armure au corps à corps et d'armure de perçage pour les moines
+  Les navires régénèrent 15 PV par minute
+  vitesse d'attaque des rathas et des éléphants +20 %
+  les villageois occupent 10 % d'espace de population en moins
+  Bonus d'équipe : Les unités de commerce génèrent 10 % de nourriture en plus de l'or.
+8571 Unité unique : Épéiste urumi, Thirisadai.
+  Techs uniques : Corps médical et Acier wootz.
+  Les pêcheurs et navires de pêche portent 15 unités de plus
+  +200 de bois en progressant vers l'âge suivant
+  Vitesse d'attaque des tirailleurs et des archers sur éléphant +25 %
+  Coût des technologies associées aux casernes -50 %
+  Les armes de siège coûtent -33 % de bois
+  les éléphants régénèrent 30 PV par minute
+  les attaques de l'infanterie et de la cavalerie ignorent l'armure
+  Bonus d'équipe : Espace de population +5 pour les ports.
+8572 Unité unique : Lanceur de chakrams, cavalier Shrivamsha, éclaireur de chamellerie.
+  Techs uniques : Kshatriyas et Gardes-frontières.
+  Commencez avec 2 buissons
+  Possibilité de placer du bétail en garnison dans les moulins pour une production passive de nourriture
+  Les unités montées infligent +20/30/40 % de dégâts supplémentaires à l'Âge féodal/des châteaux/impérial
+  les unités militaires coûtent -25 % de nourriture
+  chameliers et archers sur éléphant +4 d'armure de corps à corps
+  Bonus d'équipe : Les unités chamelières et éléphantines se forment +25 % plus vite.
+8573 Unité unique : Pagode de fer, grenadier.
+  Techs uniques : Bastions fortifiés et Bombes à effet de tonnerre.
+  La viande des animaux chassés et du bétail ne se décompose pas
+  Les unités montées et les lanciers de feu attaquent +25 % plus rapidement à partir de l'Âge féodal
+  Les experts de siège sont disponibles à l'Âge des châteaux
+  Les améliorations de siège et de muraille fortifiée coûtent 75 % de bois en moins et se développent +100 % plus vite
+  Les unités reçoivent 50 % de dégâts de feu des alliés en moins
+  les fortifications régénèrent 500 PV par minute
+  les chariots-fusées, les grenadiers et les lou chuans explosent une fois vaincus ; les projectiles produisent des explosions supplémentaires
+  Bonus d'équipe : +2 de ligne de mire pour les unités de poudre à canon.
+8574 Unité unique : Liao dao, trébuchet monté.
+  Techs uniques : Armure lamellaire et Cavalerie des Ordos.
+  Les pâturages remplacent les fermes
+  Les effets d’amélioration des attaques au corps à corps sont doublés
+  Les escarmoucheurs, les lanciers et les cavaliers éclaireurs se forment et s’améliorent 15 % plus rapidement
+  L’amélioration Archer de cavalerie lourde est disponible à l’âge des châteaux et coûte -50 %
+  l’infanterie et les escarmoucheurs renvoient 25 % des dégâts de corps à corps à l’attaquant
+  la cavalerie régénère des PV en combat
+  Bonus d'équipe : +2 d’attaque pour l’infanterie face à des soldats à distance.
+8575 Unité unique : Garde de la plume blanche, char de guerre, Liu Bei.
+  Techs uniques : Éventail de serpents torsadés et Arsenal à carreaux.
+  Les bûcherons génèrent de la nourriture en plus du bois
+  Les technologies des unités archères au camp de tir à l'arc et à la forge coûtent -25 %
+  Les armes de siège et les navires de guerre de siège se déplacent 10/15 % plus vite à l'âge des châteaux/impérial
+  les lanciers et les gardes de la plume blanche bénéficient de PV supplémentaires lorsqu'ils se trouvent l'un à côté de l'autre
+  les lignes d'archers, les chars de guerre et les lou chuans tirent des projectiles supplémentaires
+  Bonus d'équipe : Archers à pied +2 de ligne de mire.
+8576 Unité unique : Cavalerie du tigre, cavalier Xianbei, Cao Cao.
+  Techs uniques : Tuntian et Armure Ming Guang.
+  Recevez un villageois gratuit par amélioration économique développée
+  La cavalerie Hei Guang et les cavaliers Xianbei reçoivent +20/30 % de PV à l'âge des châteaux/impérial
+  Les trébuchets à traction et les lou chuans coûtent -25 %
+  les soldats produisent passivement de la nourriture
+  les unités montées bénéficient de +4 d'armure de corps à corps
+  Bonus d'équipe : La cavalerie bénéficie de +2 d'attaque contre les armes de siège.
+8577 Unité unique : Archer de feu, épéiste Jian, Sun Jian.
+  Techs uniques : Tactiques de la bataille de la Falaise rouge et Tigre assis.
+  Les bâtiments de production militaires et les ports fournissent +55 de nourriture une fois construits
+  L'infanterie régénère 10/15/30 PV par minute à l'Âge féodal/des châteaux/impérial
+  Les épéistes Jian et la cavalerie Hei Guang bénéficient de +2 d'attaque à l'Âge impérial
+  Technologies Carénage et Cale sèche gratuites
+  les navires de démolition et les archers de feu infligent des dégâts de feu aux navires et aux bâtiments
+  les trébuchets à traction et les trébuchets lou chuan tirent des projectiles supplémentaires
+  Bonus d'équipe : Les habitations sont construites 100 % plus rapidement.
+8578 Unité unique : Kona, Cavalier bolas.
+  Techs uniques : Malon et Butalmapu.
+  Les cueilleurs déposent +25 % de nourriture
+  Les établissements peuvent former des lanciers et des tirailleurs
+  L'infanterie, les frondeurs et les tirailleurs bénéficient de +5/10/15 PV à l'Âge féodal/des châteaux/impérial
+  Les unités montées génèrent +3 pièces d'or lorsqu'elles éliminent des unités militaires
+  Les châteaux ennemis sont révélés sur la carte
+  les cavaliers bolas, les frondeurs et les tirailleurs infligent des dégâts perforants
+  le coût des cavaliers bolas et des unités uniques de château de l'équipe est réduit de 15 %
+  Bonus d'équipe : Les lanciers et les tirailleurs bénéficient de +2 de ligne de mire.
+8579 Unité unique : Guerrier Guecha, Garde de temple.
+  Techs uniques : Herboristerie et Huaracas.
+  Passer à l'âge suivant coûte 50 % d'or en moins
+  Les colonies coûtent -33 % et soignent les unités proches
+  Les guerriers Champi et unités du camp de tir à l'arc bénéficient de +1/2/3 d'armure de corps-à-corps à l'âge féodal/des châteaux/impérial
+  Les moines retrouvent la foi 50 % plus rapidement
+  Les caravanes et les guildes sont gratuites
+  les guerriers Champi et les archers se déplacent 15 % plus rapidement
+  les frondeurs bénéficient de +1 de portée et de +50 % de vitesse de formation
+  Bonus d'équipe : Les sources d'or naturelles durent 15 % plus longtemps.
+8580 Unité unique : Archer Bois noir, Guerrier Ibirapema.
+  Techs uniques : Caciques et Curare.
+  Vous commencez avec +25 de chaque ressource
+  Les villageois peuvent êtres placés en garnison dans les établissements
+  Les unités tombées rendent 15 % de leur coût
+  Les améliorations du camp de tir à l'arc et de la caserne coûtent 50 % de nourriture en moins
+  les frondeurs et les guerriers Champi attaquent 25 % plus rapidement
+  les archers à pied et les murailles fortifiées infligent des dégâts de poison
+  Bonus d'équipe : Les tours et les châteaux confèrent +10 d'espace de population.
+8581 Unité unique : Jomsviking.
+  Techs uniques : Hamask et Furie nordique.
+  Les navires de pêche et les villageois déposent 5 % plus de nourriture
+  Le pillage rapporte 25 % du coût en ressources de chaque bâtiment détruit
+  Les améliorations de la caserne et de l'atelier de siège coûtent 66 % d'or en moins
+  Les gardes varègues et les drakkars se déplacent 10 % plus rapidement
+  l'infanterie inflige davantage de dégâts à mesure qu'elle perd des PV
+  mangonneaux et galions à catapulte : +1 de portée ; armes de siège et navires de guerre de siège : +40 % d'attaque contre les bâtiments
+  Bonus d'équipe : Les armes de siège gagnent +2 de ligne de mire.
+8582 Unité unique : Troupe du Foyer.
+  Techs uniques : Recrutement ecclésiastique et Mur de boucliers.
+  Les moulins, camps de bûcherons et camps de mineurs fournissent +50 unités de nourriture et +10 unités de pierre une fois construits
+  Les fantassins coûtent -5 % par forum ou château contrôlé (jusqu'à un maximum de -20 %)
+  À partir de l'Âge des châteaux, les tours et les châteaux tirent 100 % de flèches de base supplémentaires
+  Les drakkars et les galions à catapulte bénéficient de +20 % de points de vie
+  les moines gagnent +1 de portée de conversion et sont formés 33 % plus rapidement
+  l'infanterie gagne de l'armure supplémentaire lorsqu'elle est regroupée
+  Bonus d'équipe : Les réparateurs travaillent 25 % plus vite.
+8583 Unité unique : Jarl.
+  Techs uniques : Héritage de Vendel et Gothikon.
+  L'élevage, la pêche et la chasse génèrent également de l'or
+  Les effets de Lignes de sang et de Caravane sont augmentés de 50 %
+  Les gardes varègues attaquent 25 % plus vite et génèrent 50 % d'or supplémentaire
+  Les drakkars et les galions à catapulte attaquent 15 % plus rapidement
+  les chevaliers infligent des dégâts de piétinement
+  les gardes varègues lancent périodiquement des haches
+  Bonus d'équipe : Les chevaliers gagnent +1 d'attaque contre l'infanterie.
 
 ; New unique unit titles (9029-9039)
 9029 Konnik
@@ -876,3 +1004,114 @@
 9129 Prêtre guerrier
 9130 Navire Dragon
 9131 Savaran
+
+8331 pasture
+9132 Arrowslits
+9133 Bombard Tower
+9134 Incendiaries
+9135 Ratha
+9136 Elite Ratha
+9137 Urumi Swordsman
+9138 Elite Urumi Swordsman
+9139 Thirisadai
+9140 Chakram Thrower
+9141 Elite Chakram Thrower
+9142 Shrivamsha Rider
+9143 Elite Shrivamsha Rider
+9144 Camel Scout
+9145 Iron Pagoda
+9146 Elite Iron Pagoda
+9147 Grenadier
+9148 Liao Dao
+9149 Elite Liao Dao
+9150 Mounted Trebuchet
+9151 White Feather Guard
+9152 Elite White Feather Guard
+9153 War Chariot
+9154 Tiger Cavalry
+9155 Elite Tiger Cavalry
+9156 Xianbei Raider
+9157 Jian Swordsman
+9158 Fire Archer
+9159 Elite Fire Archer
+9160 Kona
+9161 Elite Kona
+9162 Bolas Rider
+9163 Elite Bolas Rider
+9164 Temple Guard
+9165 Elite Temple Guard
+9166 Guecha Warrior
+9167 Elite Guecha Warrior
+9168 Ibirapema Warrior
+9169 Elite Ibirapema Warrior
+9170 Blackwood Archer
+9171 Elite Blackwood Archer
+9172 Jomsviking
+9173 Elite Jomsviking
+9174 Hearth Troop
+9175 Elite Hearth Troop
+9176 Jarl
+9177 Elite Jarl
+9178 Hei Guang Cavalry
+9179 Elite Hei Guang Cavalry
+9180 Traction Trebuchet
+9181 Lou Chuan
+9182 Fire Lancer
+9183 Elite Fire Lancer
+9184 Rocket Cart
+9185 Elite Rocket Cart
+9186 Catapult Galleon
+9187 Champi Scout
+9188 Champi Runner
+9189 Champi Warrior
+9190 Elite Champi Warrior
+9191 Varangian Guard
+9192 Elite Varangian Guard
+9193 Liu Bei
+9194 Cao Cao
+9195 Sun Jian
+9196 Paiks
+9197 Mahayana
+9198 Medical Corps
+9199 Wootz Steel
+9200 Kshatriyas
+9201 Frontier Guards
+9202 Fortified Bastions
+9203 Thunderclap Bombs
+9204 Lamellar Armor
+9205 Ordo Cavalry
+9206 Coiled Serpent Array
+9207 Bolt Magazine
+9208 Tuntian
+9209 Ming Kuang Armor
+9210 Red Cliff Tactics
+9211 Sitting Tiger
+9212 Malon
+9213 Butalmapu
+9214 Herbalism
+9215 Huaracas
+9216 Caciques
+9217 Curare
+9218 Hamask
+9219 Northmen S Fury
+9220 Clerical Recruitment
+9222 Vendel Legacy
+9223 Gothikon
+; >>> 14 DLC civilizations (generated by _gen14.py)
+8730 Bengalis
+8731 Dravidiens
+8732 Gurjaras
+8733 Jürchen
+8734 Khitan
+8735 Shu
+8736 Wei
+8737 Wu
+8738 Mapuche
+8739 Muisca
+8740 Tupi
+8741 Danois
+8742 Saxons
+8743 Varègues
+; <<< 14 DLC civilizations
+9224 Donjon
+9225 Archer de cavalerie lourd khitan

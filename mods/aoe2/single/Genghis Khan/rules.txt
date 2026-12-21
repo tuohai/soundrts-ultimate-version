@@ -1,0 +1,106 @@
+; coding: utf-8
+; Campaign-local story units for Genghis Khan.
+def npc_temujin
+is_a mangudai
+decay 0
+cost 0 0 0 0
+time_cost 0
+can_upgrade_to
+hp_max 200
+speed 1.5
+sight_range 7
+mdg 11
+mdg_cd 1.5
+mdg_range 4
+mdf 2
+rdf 1
+rdg 0
+agro_on_sight 0
+counterattack_enabled 0
+
+def npc_genghis
+is_a elite_mangudai
+decay 0
+cost 0 0 0 0
+time_cost 0
+can_upgrade_to
+hp_max 260
+speed 1.5
+sight_range 8
+mdg 15
+mdg_cd 1.4
+mdg_range 4
+mdf 3
+rdf 2
+rdg 0
+agro_on_sight 0
+counterattack_enabled 0
+
+def npc_jamukha
+is_a steppe_lancer
+decay 0
+cost 0 0 0 0
+time_cost 0
+can_upgrade_to
+hp_max 200
+speed 1.45
+sight_range 6
+mdg 13
+mdg_cd 1.6
+mdg_range 1
+mdf 3
+rdf 2
+rdg 0
+agro_on_sight 0
+counterattack_enabled 0
+
+def npc_borte
+is_a monk
+decay 0
+cost 0 0 0 0
+time_cost 0
+can_upgrade_to
+hp_max 120
+sight_range 5
+mdg 0
+mdf 0
+rdf 0
+rdg 0
+agro_on_sight 0
+counterattack_enabled 0
+
+def npc_ogedei
+is_a mangudai
+decay 0
+cost 0 0 0 0
+time_cost 0
+can_upgrade_to
+hp_max 180
+speed 1.45
+sight_range 7
+mdg 10
+mdg_cd 1.6
+mdg_range 4
+mdf 2
+rdf 1
+rdg 0
+agro_on_sight 0
+counterattack_enabled 0
+
+def npc_shah
+is_a camel_rider
+decay 0
+cost 0 0 0 0
+time_cost 0
+can_upgrade_to
+hp_max 180
+speed 1.35
+sight_range 6
+mdg 10
+mdg_cd 1.8
+mdg_range 1
+mdf 3
+rdf 2
+rdg 0
+agro_on_sight 0
+counterattack_enabled 0

@@ -1,0 +1,1 @@
+stdout size: 286

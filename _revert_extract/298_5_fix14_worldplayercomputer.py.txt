@@ -1,0 +1,13 @@
+PATH: E:\代码\修复14\soundrts\worldplayercomputer.py
+===== OLD =====
+    def _try_amphibious_landings(self):
+        """Backward-compatible entry point for boat/air assault scheduling."""
+        self._try_unload_idle_loaded_transports()
+        self._try_transport_assaults()
+===== NEW =====
+    def _try_amphibious_landings(self):
+        """Backward-compatible entry point for boat/air assault scheduling."""
+        if not any(getattr(u, "transport_capacity", 0) > 0 for u in self.units):
+            return
+        self._try_unload_idle_loaded_transports()
+        self._try_transport_assaults()

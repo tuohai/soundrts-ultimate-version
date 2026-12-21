@@ -1,0 +1,30 @@
+{
+  "label": "smoke7",
+  "host": "49.235.166.102",
+  "port": 2500,
+  "room_id": "365",
+  "duration_seconds": 60,
+  "players": [
+    "soak5a",
+    "soak5b",
+    "soak5c",
+    "soak5d",
+    "soak5e"
+  ],
+  "final_digests": {
+    "soak5a": "c44014a9ae40cd3a93fee577c690209a",
+    "soak5b": "c44014a9ae40cd3a93fee577c690209a",
+    "soak5c": "c44014a9ae40cd3a93fee577c690209a",
+    "soak5d": "c44014a9ae40cd3a93fee577c690209a",
+    "soak5e": "c44014a9ae40cd3a93fee577c690209a"
+  },
+  "final_world_times": {
+    "soak5a": 0,
+    "soak5b": 0,
+    "soak5c": 0,
+    "soak5d": 0,
+    "soak5e": 0
+  },
+  "synchronized": true,
+  "rounds": 0
+}

@@ -1,0 +1,1533 @@
+diff --git a/soundrts/worldplayercomputer.py b/soundrts/worldplayercomputer.py
+index 6864680a..b6ca11f4 100644
+--- a/soundrts/worldplayercomputer.py
++++ b/soundrts/worldplayercomputer.py
+@@ -97,6 +97,10 @@ _PLAY_PROD_MEMO_PREFIXES = frozenset(
+         "saving_food",
+         "plan_prod_types",
+         "upgrade_set",
++        # The farm engine's wood need and the gather priorities derived from
++        # it change as soon as a farm is ordered or paid for.
++        "farm_engine_wood",
++        "need_ratio",
+     )
+ )
+ 
+@@ -105,7 +109,29 @@ def value_as_an_explorer(u):
+     air = 1 if u.airground_type == "air" else 0
+     # Combat flyers beat air transports of the same speed; transports still beat ground.
+     not_air_ferry = 0 if air and getattr(u, "transport_capacity", 0) > 0 else 1
+-    return ((air, not_air_ferry, u.speed, u.hp), u.id)
++    # A unit the rules mark as a scout (``can_auto_explore``) is the unit the
++    # game intends to explore with: the AoE2 scout line (scout_cavalry,
++    # light_cavalry, hussar, eagle_scout, mongol_scout, …) and the res knight.
++    # It must outrank every other candidate.
++    #
++    # This matters because *the scout is a soldier*: it outranks a farmer on
++    # speed/hp (AoE2 scout_cavalry hp 45 speed 1.2 vs peasant hp 25 speed
++    # 0.8).  Ranking soldiers below civilians therefore demoted the very unit
++    # meant to explore, and a *farmer* was sent to explore instead: it stopped
++    # gathering and the 500-food feudal click slipped past the 12-minute
++    # limit (jl1).  The mirror bug is the other way round: a combat unit that
++    # explores is excluded from ``_idle_fighters`` and therefore never joins
++    # the attack (jl3: 3 intermediate AIs silent for 30+ minutes).
++    scout = 1 if getattr(u, "can_auto_explore", False) else 0
++    # A *ground* combat unit is the last resort: it must fight, not wander.
++    # Without this the dark-age militia (speed 0.9) outranked the peasant
++    # (speed 0.8) on speed and was sent to explore instead of to the enemy,
++    # so the army never attacked (jl3: 3 intermediate AIs silent for 30+
++    # minutes).  Air units keep their old rank — an air transport is a scout
++    # in its own right (it carries the vision across the map).
++    ground_civilian = 0 if (isinstance(u, Soldier) and not air) else 1
++    # ``best_explorers`` sorts with ``reverse=True``, so a *higher* key wins.
++    return ((scout, air, not_air_ferry, ground_civilian, u.speed, u.hp), u.id)
+ 
+ 
+ def is_ground_worker(unit):
+@@ -436,6 +462,15 @@ class Computer(Player):
+                         if self._defer_plan_get_token(
+                             name, saving_for_feudal=saving_for_feudal
+                         ):
++                            # While the age-up food is being banked, the
++                            # get-line *maker* (AoE2 barracks, 175 wood) must
++                            # not be placed: that wood is what buys the next
++                            # farm (60) and the mill (100), i.e. the food
++                            # that pays for the age-up itself.  Placing the
++                            # barracks early left the AI with 40 wood and one
++                            # farm, and the food engine died before the
++                            # 500-food click (jl1/jl3: the feudal click
++                            # slipped past the 12-minute limit).
+                             if not saving_for_feudal:
+                                 self._ensure_plan_production_building(name)
+                             done = False
+@@ -1078,10 +1113,36 @@ class Computer(Player):
+         reserve = self._plan_expensive_wood_reserve(ignore_age_defer=True)
+         if not reserve:
+             return False
+-        if wood >= reserve:
+-            return True
++        # The reserve is wood we must KEEP for the next get-line production
++        # building (AoE2 barracks 175). Spending is allowed as long as the
++        # reserve survives the spend: ``wood - wood_cost >= reserve``.
++        #
++        # The old order checked ``wood >= reserve`` FIRST and returned True
++        # (blocked). That made the check below unreachable dead code, and it
++        # inverted the meaning: the MORE wood the AI had, the more firmly it
++        # refused to build a drop-off. On jl3 the AI started with 400 wood and
++        # therefore never built a mill; farm requires mill, so no farm, so no
++        # food economy, so the 500-food feudal click never happened and the
++        # AI never attacked (jl3: 3 intermediate AIs silent for 30+ minutes).
++        #
++        # A food drop-off (mill) is not a luxury: it is the prerequisite of
++        # every farm, i.e. of the food that pays for the age-up. While the
++        # first expensive food age is still unpaid, the food engine must not
++        # be blocked by a military wood reserve at all.
+         if wood - wood_cost >= reserve:
+             return False
++        # A *wood* drop-off (lumbermill) is the income that pays for the very
++        # building the reserve protects: without it the lumberjacks walk 12-24
++        # tiles to the forest and back with every 10 wood, so the reserve never
++        # fills up in the first place.  A lumbermill is therefore an
++        # investment in the reserve, never a threat to it — it must be
++        # allowed even before the barracks exists.
++        #
++        # This is the jl3 wood deadlock: the reserve stayed at 175 while the
++        # actual wood stock never left 0-80, because the AI refused to spend
++        # 100 wood on the drop-off that would have produced it.
++        if stores and "resource2" in stores:
++            return False
+         if not self._owns_get_line_production_building():
+             return True
+         # After barracks: a lumber drop-off is an income investment unless we
+@@ -1564,6 +1625,30 @@ class Computer(Player):
+             return False
+         return "resource3" in self._age_up_missing_resource_types()
+ 
++    def _dark_age_food_outranks_wood(self):
++        """True when food must outrank wood while saving for the first age.
++
++        The dark-age save is the one moment where the AI must put every free
++        hand on food: the age-up costs 500 food and nothing else on the plan
++        produces it faster. Wood keeps a small reserve for the barracks, but
++        it must not win the gathering priority — that is what froze jl3
++        (every farm sat at 175/175, the 500-food click never happened).
++
++        The one exception is the *food engine itself*: when the AI cannot
++        even buy its next farm (AoE2 farm = 60 wood) the food engine is
++        dead, and food gathered from berries cannot replace it.  Wood has
++        to win there (jl3: wood frozen at 40 for 15 minutes).
++        """
++        if not self._saving_food_for_age():
++            return False
++        # A farm that is empty and waiting for its recultivate does need wood.
++        if self._cultivate_missing_wood():
++            return False
++        # The farm engine cannot buy its next farm: wood wins over food.
++        if self._need_farm_engine_wood():
++            return False
++        return True
++
+     def _spend_would_block_age_up(self, cost):
+         """True if this spend would leave too little for the next plan age-up.
+ 
+@@ -1635,11 +1720,32 @@ class Computer(Player):
+             self._saving_food_for_age_compute,
+         )
+ 
++    def _saving_phase_name(self):
++        """The phase whose food the plan is currently banking (None if none).
++
++        The current get line does not always name a phase-bearing unit: the
++        AoE2 dark-age line is "get 8 peasant", and a peasant has no age
++        requirement.  The 500-food feudal click is nevertheless *behind* that
++        line (the next line is "get 4 militia 8 aoe_archer", and aoe_archer
++        needs feudal).  So the phase being saved for has to be looked up in
++        the lookahead — which also contains the current line, so a single
++        lookahead call covers both.
++
++        Without this fallback the dark-age save was invisible: the AI trained
++        extra peasants every turn (50 food each), the food bank never reached
++        500 and the feudal click -- and with it the whole attack wave --
++        never happened (jl3: 3 intermediate AIs silent for 30+ minutes).
++        """
++        phases = self._plan_unmet_phase_names(lookahead=True)
++        for name in phases:
++            if self._phase_saves_food(name):
++                return name
++        return None
++
+     def _saving_food_for_age_compute(self):
+-        phases = self._plan_unmet_phase_names()
+-        if not phases or not self._phase_saves_food(phases[0]):
++        current = self._saving_phase_name()
++        if not current:
+             return False
+-        current = phases[0]
+         upgrades = getattr(self, "upgrades", None) or ()
+         for name in rules.classnames():
+             if name == current:
+@@ -1741,6 +1847,26 @@ class Computer(Player):
+             for name in (getattr(self, "upgrades", None) or ())
+         )
+ 
++    def _saving_for_first_expensive_age(self):
++        """True while the get line is blocked on the FIRST expensive-food age.
++
++        AoE2: the plan is "get 8 peasant" / "get 6 militia 4 scout_cavalry".
++        ``scout_cavalry`` requires ``feudal_age`` (500 food), so the whole
++        wave — and the ``attack`` line behind it — waits for that age-up.
++        While we are banking it, the AI must run a full food economy: too few
++        farms means the 500 food never arrives and the AI never attacks
++        (jl3: 3 intermediate AIs were silent for 30+ minutes).
++        """
++        if not self._ruleset_has_expensive_food_age():
++            return False
++        if not self._saving_food_for_age():
++            return False
++        first = self._first_expensive_food_phase_name()
++        if not first:
++            return False
++        phases = self._plan_unmet_phase_names(lookahead=True)
++        return bool(phases) and phases[0] == first
++
+     def _watchdog_should_wait(self):
+         """True if the stuck-line timer must not skip the current plan row."""
+         if self._before_first_expensive_food_age():
+@@ -1905,6 +2031,59 @@ class Computer(Player):
+                     return True
+         return False
+ 
++    def _token_startable_in_current_age(self, type_name):
++        """True if this get-line token can be produced right now.
++
++        A token is startable when it needs no unmet age of its own and one of
++        its maker buildings can be placed in the current age (its own
++        ``requirements`` are satisfied). AoE2 dark age: ``militia`` (no age
++        requirement) and ``barracks`` (``requirements town_center``) qualify,
++        while ``aoe_archer`` (``requirements feudal_age``) does not.
++        """
++        return self._play_memo_get(
++            ("token_startable", type_name),
++            lambda: self._token_startable_in_current_age_compute(type_name),
++        )
++
++    def _token_startable_in_current_age_compute(self, type_name):
++        from .worldrequirements import requirements_satisfied
++
++        if self._unmet_phase_names_for_type(type_name, include_makers=False):
++            return False
++        # Already owned (or being built) maker: nothing left to unlock.
++        nb = getattr(self, "nb", None)
++        future_nb = getattr(self, "future_nb", None)
++        for maker in rules.get_makers(type_name) or ():
++            mc = rules.unit_class(maker)
++            if mc is None:
++                continue
++            try:
++                if issubclass(mc, Worker):
++                    continue
++            except TypeError:
++                continue
++            if callable(nb) and nb(maker) > 0:
++                return True
++            if callable(future_nb) and future_nb(maker) > 0:
++                return True
++        # No maker at all: a summon-only unit cannot be trained by get().
++        if not rules.get_makers(type_name):
++            return False
++        for maker in rules.get_makers(type_name) or ():
++            mc = rules.unit_class(maker)
++            if mc is None:
++                continue
++            try:
++                if issubclass(mc, Worker):
++                    continue
++            except TypeError:
++                continue
++            if not getattr(mc, "is_a_building", False):
++                continue
++            if requirements_satisfied(self, getattr(mc, "requirements", ()) or ()):
++                return True
++        return False
++
+     def _defer_plan_get_token(self, type_name, saving_for_feudal=False):
+         """Skip a get-line token this turn (unmet age on the unit, or save food)."""
+         return self._play_memo_get(
+@@ -1926,16 +2105,64 @@ class Computer(Player):
+         if self._unmet_phase_names_for_type(type_name, include_makers=False):
+             return True
+         if saving_for_feudal and not self._is_worker_type_name(type_name):
+-            return True
++            # Saving food for the age must not freeze a unit that is already
++            # legal in the current age. AoE2: ``militia`` has no age
++            # requirement and ``barracks`` only needs a town center, so both
++            # are placeable in dark age. Deferring them here meant the AI
++            # never built a barracks and never trained a soldier, so it could
++            # not attack at all (jl3: no military building for 20+ minutes).
++            if not self._token_startable_in_current_age(type_name):
++                return True
++            # ... but training it must not eat the age-up food either. The
++            # maker (barracks) is still placed by ``_follow_plan``; only the
++            # food-cost training waits for the 500 food to be banked.
++            # Only the FIRST expensive age counts: after feudal the castle
++            # save must not freeze the army forever.
++            if self._before_first_expensive_food_age():
++                uc = rules.unit_class(type_name)
++                cost = getattr(uc, "cost", None) or ()
++                token_food = cost[2] if len(cost) > 2 else 0
++                if token_food > 0:
++                    phases = self._plan_unmet_phase_names()
++                    res = getattr(self, "resources", None) or ()
++                    have = res[2] if len(res) > 2 else 0
++                    for phase in phases or ():
++                        pc = rules.unit_class(phase)
++                        pcost = getattr(pc, "cost", None) or ()
++                        need = pcost[2] if len(pcost) > 2 else 0
++                        if need and have < need:
++                            return True
+         if self._is_worker_type_name(type_name):
+             n = len(getattr(self, "_workers", ()) or ())
+             if n >= 6 and self._saving_food_for_age():
+-                phases = self._plan_unmet_phase_names()
+-                if phases and getattr(self, "resources", None) is not None:
+-                    pc = rules.unit_class(phases[0])
++                # The phase being saved for must come from the *lookahead*:
++                # the dark-age line is "get 8 peasant" and a peasant has no
++                # age requirement, so the current line alone names no phase
++                # and the 500-food feudal click was invisible here.
++                #
++                # jl3: without the lookahead the AI trained extra peasants
++                # every turn (50 food each), the food bank never reached 500
++                # and the feudal click -- and with it the whole attack wave --
++                # never happened.
++                #
++                # But the hold must be *conditional*: a villager costs 50 food
++                # and produces food, so holding it unconditionally deadlocks
++                # the economy (6 villagers -> no growth -> no food -> no
++                # age-up).  Only hold when the next villager would actually
++                # eat the savings (see ``_villager_would_eat_the_savings``).
++                saving = self._saving_phase_name()
++                if saving and getattr(self, "resources", None) is not None:
++                    pc = rules.unit_class(saving)
+                     cost = getattr(pc, "cost", None) if pc is not None else None
+                     if cost and self.missing_resources(cost):
+-                        return True
++                        need = cost[2] if len(cost) > 2 else 0
++                        res = getattr(self, "resources", None) or ()
++                        have = res[2] if len(res) > 2 else 0
++                        food_cost = self._villager_food_cost(type_name)
++                        if self._villager_would_eat_the_savings(
++                            need, have, food_cost
++                        ):
++                            return True
+             if n >= 8:
+                 later = self._plan_unmet_phase_names(lookahead=False)
+                 if (
+@@ -2068,9 +2295,50 @@ class Computer(Player):
+             # while imperial food is still unpaid).
+             names = list(self._iter_current_get_line_types())
+             names.extend(self._iter_startable_later_get_line_types())
++            # The dark-age line is workers-only ("get 8 peasant"), so the
++            # barracks of the *next* wave is invisible here. Without it the
++            # AI reserves no wood at all, staffs no lumberjack and cannot
++            # replant the 60-wood farms: the food engine dies and the plan
++            # never reaches the militia line (jl3, 1.3.8.1-style 5-6 min
++            # attack became 30+ min of silence).
++            names.extend(self._iter_dark_age_next_wave_makers())
+             return tuple(names)
+         return tuple(self._iter_lookahead_get_line_types(extra_gets=2))
+ 
++    def _iter_dark_age_next_wave_makers(self):
++        """Get-line units of the next wave whose maker is placeable right now.
++
++        Only used while the first expensive food age is still unpaid. The
++        names are returned so the pending-maker scan sees the barracks (175
++        wood) and can place it. A unit whose maker needs a *later* age (AoE2
++        archery range needs feudal) is skipped: the AI must not spend that
++        wood on a building it cannot use yet.
++
++        NOTE: these names feed the *placement* logic only. They must not
++        become a **wood reserve** for the farms: a farm costs 60 wood and
++        the first expensive age (500 food) is paid for by farms, so holding
++        175 wood back for a barracks that is not on the current get line
++        starves the age-up (jl1: feudal at 15-17 min instead of 11-13).
++        The reserve is therefore limited to the current line — see
++        ``_plan_expensive_wood_reserve_compute``.
++        """
++        if not self._before_first_expensive_food_age():
++            return ()
++        seen = set(self._iter_current_get_line_types())
++        out = []
++        for name in self._iter_lookahead_get_line_types(extra_gets=1):
++            if name in seen:
++                continue
++            seen.add(name)
++            if self._is_worker_type_name(name):
++                continue
++            if self._unmet_phase_names_for_type(name, include_makers=False):
++                continue
++            if not self._token_startable_in_current_age(name):
++                continue
++            out.append(name)
++        return tuple(out)
++
+     def _iter_startable_later_get_line_types(self):
+         """Later get-line units unlocked by a completed post-feudal expensive age.
+ 
+@@ -2221,7 +2489,7 @@ class Computer(Player):
+             # First unbuilt production building only (barracks before range).
+             return
+ 
+-    def _pending_production_makers(self, ignore_age_defer=False):
++    def _pending_production_makers(self, ignore_age_defer=False, reserve_only=False):
+         """Tuple of pending maker classes; shared by wood/next/startable checks."""
+         return self._play_memo_get(
+             (
+@@ -2287,8 +2555,6 @@ class Computer(Player):
+             ignore_age_defer=ignore_age_defer
+         )
+         trainer_w = self._owned_trainer_wood_need()
+-        if trainer_w > pw:
+-            pw = trainer_w
+         spend_cost = spend_cost or ()
+         sg = spend_cost[0] if len(spend_cost) > 0 else 0
+         sw = spend_cost[1] if len(spend_cost) > 1 else 0
+@@ -2299,7 +2565,7 @@ class Computer(Player):
+             return False
+         if unlock_w and sw < unlock_w and unlock_w > pw:
+             pw = unlock_w
+-        if not pg and not pw:
++        if not pg and not pw and not trainer_w:
+             return False
+         if (
+             ignore_age_defer
+@@ -2312,8 +2578,70 @@ class Computer(Player):
+         res = getattr(self, "resources", None) or ()
+         gold = res[0] if len(res) > 0 else 0
+         wood = res[1] if len(res) > 1 else 0
++        # The **food engine** may break the *military* reserve (the pending
++        # get-line producer, AoE2 barracks 175) while the first expensive age
++        # is still unpaid.
++        #
++        # jl3 deadlock: the barracks of the next wave (175 wood) was reserved
++        # from minute 2 on.  ``_idle_resource_buildings_produce`` then refused
++        # every 60-wood recultivation (215 - 60 = 155 < 175) and set
++        # ``current_production_mode = None``, which *killed* the farm instead
++        # of just deferring it.  All farms died together, the food bank froze
++        # at ~480 food, the 500-food feudal click never happened, the barracks
++        # was never built, no soldier was ever trained and the three
++        # intermediate AIs were silent for 30+ minutes.
++        #
++        # The reserves that must survive a farm spend are:
++        #   * ``unlock_w`` — the building that unlocks the age-up itself
++        #     (AoE2 blacksmith 150), and
++        #   * ``trainer_w`` — the wood an *already owned* trainer still needs
++        #     (AoE2 workshop 160 for the ram).
++        # Both are checked below, separately from the pending-maker reserve.
++        food_engine_spend = (
++            ignore_age_defer
++            and sw
++            and not sg
++            and self._saving_food_for_age()
++            and self._farm_engine_spend_is_allowed(sw)
++        )
++        if food_engine_spend:
++            if unlock_w and wood - sw < unlock_w:
++                return True
++            if trainer_w and wood - sw < trainer_w:
++                return True
++            # The pending get-line producer may wait: it is paid for right
++            # after the age-up, with the wood the (now working) farms freed.
++            if pg and gold - sg < pg:
++                return True
++            return False
++        if trainer_w > pw:
++            pw = trainer_w
++        if not pg and not pw:
++            return False
+         return gold - sg < pg or wood - sw < pw
+ 
++    def _farm_engine_spend_is_allowed(self, wood_spend):
++        """True if a food-engine wood spend may break the military reserve.
++
++        The food engine (AoE2: the 60-wood farm / recultivation) is what
++        produces the food that pays for the first expensive age-up.  While
++        that age-up is still unpaid the farm therefore outranks the military
++        wood reserve (AoE2 barracks 175).
++
++        jl3: with the reserve winning, every farm was cancelled at once
++        (``current_production_mode = None``), the food bank froze below 500
++        and the AI never attacked.  With the farm winning, the food arrives
++        on time and the barracks is paid for right after the age-up.
++
++        NOTE: this says the spend may break the *reserve*; whether the wood
++        is actually there is a separate question (the caller checks it with
++        ``_can_afford_production_cost``).  A farm that cannot be paid for
++        right now must be *deferred*, never killed — dropping
++        ``current_production_mode`` would stop the engine's auto-restart
++        and the farm would stay empty forever.
++        """
++        return bool(wood_spend)
++
+     def _plan_expensive_wood_reserve(self, ignore_age_defer=False):
+         """Wood to keep for a costly production building (AoE2 175), else 0."""
+         return self._play_memo_get(
+@@ -2326,6 +2654,22 @@ class Computer(Player):
+         )
+ 
+     def _plan_expensive_wood_reserve_compute(self, ignore_age_defer=False):
++        # While the FIRST expensive-food age is still unpaid, the food engine
++        # is what pays for that age-up, so a military wood reserve (AoE2
++        # barracks 175) must not block it.
++        #
++        # jl3 deadlock: the reserve was 175 from minute 2 on, so
++        # ``_would_spend_past_plan_building`` rejected every 60-wood farm
++        # (215 - 60 = 155 < 175) *and* cancelled every recultivation.  The
++        # food engine died, the 500-food feudal click slipped past 15 minutes
++        # (only 5 of 12 AIs even clicked it in 20 minutes), the archery range
++        # stayed deferred and no barracks was ever built — so the AI never
++        # attacked at all.
++        #
++        # The reserve is still *computed* here (the age-up unlock building and
++        # an owned trainer still need it), but the farms get a veto: a farm
++        # spend is only refused when it would also break a reserve that the
++        # age-up itself needs.
+         cost = self._plan_wood_building_cost(ignore_age_defer=ignore_age_defer)
+         later = self._later_age_startable_production_wood()
+         if later > cost:
+@@ -2340,6 +2684,34 @@ class Computer(Player):
+             return cost
+         return 0
+ 
++    def _food_engine_wood_is_short(self):
++        """True when the food engine's next wood spend would break the reserve.
++
++        The farm (AoE2: 60 wood) is what produces the food that pays for the
++        first expensive-food age-up.  It can only be paid for if
++        ``wood - 60 >= reserve``, where the reserve is the military wood
++        stash (AoE2 barracks 175).
++
++        jl3 britons sat at 215 wood with ``farm = 0`` for the whole game:
++        the bare farm cost (60) looked affordable, but 215 - 60 = 155 < 175
++        meant the farm could never be planted, and the reserve also cancelled
++        every recultivation.  The food engine died, the 500-food feudal click
++        never arrived, the archery range stayed deferred, no barracks was
++        ever built and the AI was silent for 30+ minutes.
++
++        So the question is not "can I afford a farm" but "would paying for a
++        farm break the stash I am saving".
++        """
++        need = self._farm_engine_wood_need()
++        if not need:
++            return False
++        res = getattr(self, "resources", None) or ()
++        wood = res[1] if len(res) > 1 else 0
++        if wood < need:
++            return True
++        reserve = self._plan_expensive_wood_reserve(ignore_age_defer=True)
++        return wood - need < reserve
++
+     def _wood_below_pending_building(self):
+         """True if wood is still short of the next get-line production building."""
+         return self._play_memo_get(
+@@ -2417,14 +2789,152 @@ class Computer(Player):
+         wood = res[1] if len(res) > 1 else 0
+         return wood < need
+ 
++    def _farm_engine_wood_need(self):
++        """Wood the food engine needs soon: a new farm or a recultivation.
++
++        AoE2 farm: ``cost 0 60 0 0`` and ``production_cost 0 60 0 0``.  The
++        60 wood buys either a *new* farm (more food capacity) or the
++        *recultivation* of a depleted one.  Both are food-engine spends, and
++        without them the food engine dies.
++
++        This is deliberately narrower than ``_age_up_farm_wood_reserve``:
++        that one is about *reserving* wood for an age-up that is already
++        reachable, while this one asks "what does the farm engine itself
++        need next?" — the question that was left unanswered on jl3.
++
++        Returns the wood amount needed (0 when the farm engine is fine).
++        """
++        return self._play_memo_get(
++            ("farm_engine_wood", getattr(self, "_line_nb", 0)),
++            self._farm_engine_wood_need_compute,
++        )
++
++    def _farm_engine_wood_need_compute(self):
++        # 1. An idle, empty farm that is waiting to be recultivated.
++        cultivate = self._cultivate_missing_wood()
++        if cultivate:
++            return cultivate
++
++        # 2. A new farm while the farm base is below its target.
++        target = self._target_resource_building_count(2)
++        if target <= 0:
++            return 0
++        farm_types = self._resource_building_types("resource3")
++        if not farm_types:
++            return 0
++        owned = 0
++        for type_name in farm_types:
++            owned += self.future_nb([type_name])
++        if owned >= target:
++            return 0
++        for type_name in farm_types:
++            t = rules.unit_class(type_name)
++            if t is None:
++                continue
++            cost = getattr(t, "cost", None) or ()
++            wood = cost[1] if len(cost) > 1 else 0
++            if wood:
++                return wood
++        return 0
++
++    def _farm_engine_total_recultivate_need(self):
++        """Wood needed to recultivate **every** empty farm at once.
++
++        The farms empty together (they all run the same 175-food cycle), so
++        the wood for the whole base is needed in one go — not 60 wood for one
++        farm.  The dark-age wood trickle (2 lumberjacks ≈ +10 wood/min) can
++        never afford 4 × 60 = 240 wood, so the base stayed dead and the
++        food bank froze below 500 (jl3: no attack for 30+ minutes).
++        """
++        need = 0
++        for u in getattr(self, "units", ()) or ():
++            if not getattr(u, "auto_cultivate", 0):
++                continue
++            if getattr(u, "is_producing", False) or u.orders:
++                continue
++            if getattr(u, "resource_qty", 0) > 0:
++                continue
++            prod = getattr(u, "production_cost", None)
++            if prod is None:
++                prod = getattr(getattr(u, "type", None), "production_cost", None)
++            prod = prod or ()
++            wood = prod[1] if len(prod) > 1 else 0
++            need += wood
++        return need
++
++    def _need_farm_engine_wood(self):
++        """True when the food engine is wood-starved and the wood is short.
++
++        This is the jl3 deadlock, in one predicate.  On jl3 the intermediate
++        franks AI sat at **40 wood with 1 farm** for fifteen minutes: a farm
++        costs 60 wood, so no second farm could be planted, and the 500-food
++        feudal click slipped from ~10 minutes to 17m30s (finished 19m30s).
++        With no soldiers trained, the AI never attacked at all.
++
++        Every "is wood needed?" gate said *no*:
++        ``_wood_below_pending_building`` (no barracks pending), the age-up
++        farm reserve (0 during the dark-age save) and the expensive-wood
++        reserve (0 once the barracks was paid).  The one farm was still full,
++        so ``_cultivate_missing_wood`` was 0 too and no recultivation was
++        pending.  Wood was therefore never *wanted*, while food was
++        (-1.0 against wood's 1.0), and every worker went to berries.
++
++        The farm engine is the thing that pays for the age-up, so when it
++        cannot even buy its next farm, wood has to win over food.
++
++        The farm's 60 wood **competes** with the military wood reserve
++        (AoE2 barracks 175): the farm can only be paid for if
++        ``wood - 60 >= reserve``.  jl3 britons sat at 215 wood with
++        ``farm = 0`` for the whole game: 215 >= 60 looked like "no wood
++        needed", but 215 - 60 = 155 < 175 meant the farm could never be
++        planted.  So "wood needed" must ask whether the farm spend would
++        *break* the reserve, not merely whether the bare farm cost is
++        affordable.
++
++        NOTE: this predicate only asks "is the farm affordable *now*".  The
++        question "may the farm spend break the military reserve?" is decided
++        in ``_would_spend_past_plan_building``.
++        """
++        need = self._farm_engine_wood_need()
++        if not need:
++            return False
++        res = getattr(self, "resources", None) or ()
++        wood = res[1] if len(res) > 1 else 0
++        return wood < need
++
++    def _farm_engine_needs_wood(self):
++        """True when the food engine wants wood at all (new farm or recultivation).
++
++        Unlike ``_need_farm_engine_wood`` this ignores the current wood
++        balance: it only asks whether the food engine has a pending wood
++        purchase.  It is the signal used to decide whether a farm may be
++        planted even though the get-line building is still unpaid — the age-up
++        is the binding constraint in the dark age, so the farm wins.
++        """
++        return bool(self._farm_engine_wood_need())
++
+     def _keep_lumberjacks(self):
+         """True when lumberjacks must not be pulled onto farms or gold.
+ 
+         Dark age still banks feudal food, but ``gather(feudal)`` used to reassign
+         the two wood villagers onto berries every AI turn, so a 75-wood pile
+         next to the town center barely moved (jl3 barracks at 20:00).
++
++        NOTE: this predicate only means "do not take the lumberjacks *away*".
++        It must not be used to decide whether a worker is *put* on wood: the
++        dark-age cap is 2 wood workers (the classic AoE2 opening) and they
++        are what pays for the mill (100) and the first farms (60 each).
++        jl3: the AI sat at 215 wood with the 175-wood barracks reserve unpaid
++        and ``wood < reserve`` was False, so this predicate said "no" — and
++        because the wood-cap branch in ``_idle_workers_gather`` is gated on
++        it, **not a single villager was ever left on wood**.  The wood stock
++        never grew, the farms were permanently blocked by the reserve, the
++        food engine died and the AI never attacked (30+ minutes of silence).
+         """
+-        if self._wood_below_pending_building() or self._need_wood_for_age_up_farms():
++        if (
++            self._wood_below_pending_building()
++            or self._need_wood_for_age_up_farms()
++        ):
+             return True
+         reserve = self._plan_expensive_wood_reserve(ignore_age_defer=True)
+         if not reserve:
+@@ -2685,16 +3195,61 @@ class Computer(Player):
+             return False
+         return True
+ 
++    def _villager_food_cost(self, worker_type):
++        """Food a villager of this type costs (AoE2 peasant: 50)."""
++        wt = rules.unit_class(worker_type) if worker_type else None
++        wcost = getattr(wt, "cost", None) or ()
++        return wcost[2] if len(wcost) > 2 else 0
++
++    def _villager_would_eat_the_savings(self, need, have, food_cost):
++        """True if training one more villager would eat the food being banked.
++
++        Only two cases make a villager harmful:
++
++        * it costs more than half of the food bank (we would eat the
++          savings), or
++        * the goal is within one villager's worth of food, so training would
++          delay the click.
++
++        Anything else: a villager costs 50 food and *produces* food, so
++        holding it back only makes the goal later.  Holding unconditionally
++        while the goal is unpaid is what froze the jl3 intermediate AIs at
++        8-12 villagers: no villagers -> no farms -> no food -> no age-up ->
++        the AI never attacks (jl3: 3 intermediate AIs silent for 30+ min).
++        """
++        if food_cost <= 0:
++            return False
++        if have < food_cost:
++            return True
++        if need and have < need and (need - have) <= food_cost:
++            return True
++        return food_cost * 2 > have
++
+     def _should_hold_extra_workers(self, n_workers, worker_type):
+         """Stop extra villagers only when they spend the stockpile we are saving."""
+         if n_workers < 6:
+             return False
+-        phases = self._plan_unmet_phase_names()
+-        if self._saving_food_for_age() and phases:
+-            pc = rules.unit_class(phases[0])
++        saving_phase = self._saving_phase_name()
++        if self._saving_food_for_age() and saving_phase:
++            pc = rules.unit_class(saving_phase)
+             cost = getattr(pc, "cost", None) if pc is not None else None
+             if cost and self.missing_resources(cost):
+-                return True
++                # Hold the villagers only when the *next* villager would eat
++                # the age-up food.  A villager costs 50 food (AoE2 peasant)
++                # but *produces* food, so holding it unconditionally while
++                # the 500-food feudal click is unpaid is a deadlock: no
++                # villagers -> no farms -> no food -> no age-up (jl3: the 3
++                # intermediate AIs sat at 6 villagers and never attacked for
++                # 30+ minutes; HEAD let them grow to 7-8 and reached feudal
++                # in 15 minutes).
++                need = cost[2] if len(cost) > 2 else 0
++                have = 0
++                res = getattr(self, "resources", None) or ()
++                if len(res) > 2:
++                    have = res[2]
++                food_cost = self._villager_food_cost(worker_type)
++                if self._villager_would_eat_the_savings(need, have, food_cost):
++                    return True
+         later = self._plan_unmet_phase_names(lookahead=True)
+         if n_workers >= 8 and later and self._phase_saves_food(later[0]):
+             pc = rules.unit_class(later[0])
+@@ -2736,6 +3291,32 @@ class Computer(Player):
+         """How many workers to put on wood. Cap of 2 is only while saving food."""
+         n_w = max(1, int(n_workers or 0))
+         if self._before_first_expensive_food_age():
++            # The dark-age cap is 2: two lumberjacks are the classic AoE2
++            # opening and they are enough to pay for the mill (100) and the
++            # first farms (60 each).
++            #
++            # The cap only rises above 2 when the *food engine* is really
++            # running (it already owns a farm) AND is really wood-starved:
++            # a farm costs 60 wood and a depleted farm needs 60 more to
++            # recultivate.  Without that extra wood the food engine dies and
++            # the 500-food feudal click never happens (jl3: the intermediate
++            # franks AI sat at 40 wood with 1 farm for fifteen minutes).
++            #
++            # The "owns a farm" condition matters: a town that has not built
++            # its first farm yet is *not* wood-starved, it is simply early,
++            # and taking a third lumberjack away from the mill would only
++            # delay the farm itself (jl1: the feudal click slipped past the
++            # 12-minute limit).
++            if self._farm_engine_running() and self._need_farm_engine_wood():
++                # The whole farm base recultivates at once (they empty
++                # together), so the wood need is 60 per empty farm and not
++                # 60 for one of them.  jl3: with 4 farms the base needed 240
++                # wood, the 2-lumberjack trickle brought +10/min and the food
++                # engine never came back — the AI never attacked.
++                need = self._farm_engine_total_recultivate_need()
++                if need > to_int("60"):
++                    return max(4, (n_w * 2) // 3)
++                return max(3, n_w // 3)
+             return 2
+         if self._plan_expensive_wood_reserve(ignore_age_defer=True):
+             return max(5, (n_w * 3) // 4)
+@@ -2743,6 +3324,20 @@ class Computer(Player):
+             return max(5, (n_w * 2) // 3)
+         return max(3, n_w // 2)
+ 
++    def _farm_engine_running(self):
++        """True when this player owns at least one food-producing farm.
++
++        AoE2 farm: ``auto_cultivate`` + ``production_type resource3``.  The
++        AoE4-style ``pasture`` and the civ variants (``teuton_farm``,
++        ``slav_farm``, …) match the same attributes, so no name is hardcoded.
++        """
++        for u in getattr(self, "units", ()) or ():
++            if getattr(u, "auto_cultivate", 0) and (
++                getattr(u, "production_type", None) == "resource3"
++            ):
++                return True
++        return False
++
+     def _owned_trainer_food_need(self):
+         """Food to train one still-wanted get-line soldier from an owned building."""
+         return self._play_memo_get(
+@@ -3037,9 +3632,12 @@ class Computer(Player):
+         # while a later expensive age-up is also missing food.
+         if resource_index == 1 and self._keep_lumberjacks():
+             if not (
+-                self._age_up_needs_food()
+-                and self._has_harvestable_food_buildings()
+-                and not self._need_wood_for_age_up_farms()
++                self._dark_age_food_outranks_wood()
++                or (
++                    self._age_up_needs_food()
++                    and self._has_harvestable_food_buildings()
++                    and not self._need_wood_for_age_up_farms()
++                )
+             ):
+                 return -3.0
+         if resource_index == 0 and pg and have < pg:
+@@ -3228,6 +3826,15 @@ class Computer(Player):
+                     need = self._phase_food_cost(phases[0])
+                     if need:
+                         return need
++            if self._saving_for_first_expensive_age():
++                # The first expensive age IS the food target while we bank it:
++                # the 150 fallback let the AI consider 150 food "enough" and
++                # stop building farms, so the 500 never arrived (jl3).
++                phases = self._plan_unmet_phase_names(lookahead=True)
++                if phases:
++                    need = self._phase_food_cost(phases[0])
++                    if need:
++                        return need
+             if self._ruleset_has_expensive_food_age():
+                 return to_int("150")
+         return to_int("40")
+@@ -3246,7 +3853,29 @@ class Computer(Player):
+                 dedicated.append(name)
+             else:
+                 multi.append(name)
+-        return (dedicated or multi)[0]
++        candidates = dedicated or multi
++        if not candidates:
++            return None
++        # Deterministic pick. ``_worker_buildable_type_names`` is a frozenset,
++        # so its iteration order changes between runs: the food drop-off was
++        # sometimes the mill (land) and sometimes the shipyard (water). On a
++        # land map the shipyard can never be placed, so the food engine
++        # silently vanished for that run.
++        def _rank(name):
++            uc = rules.unit_class(name)
++            if uc is None:
++                return (9, 9, name)
++            water = (
++                bool(getattr(uc, "is_buildable_near_water_only", False))
++                or bool(getattr(uc, "is_buildable_on_water_only", False))
++                or getattr(uc, "airground_type", None) == "water"
++            )
++            cost = getattr(uc, "cost", None) or ()
++            wood = cost[1] if len(cost) > 1 else 0
++            # Land first, then cheapest, then name (stable tie-break).
++            return (1 if water else 0, wood, name)
++
++        return sorted(candidates, key=_rank)[0]
+ 
+     def _has_storage_for_resource(self, resource_index):
+         """True if any building (incl. sites) can store this resource type."""
+@@ -3261,15 +3890,48 @@ class Computer(Player):
+                 return True
+         return False
+ 
++    def _has_dedicated_storage_for_resource(self, resource_index):
++        """True if a *dedicated* drop-off for this resource exists (not the town hall).
++
++        The town center stores every resource, so ``_has_storage_for_resource``
++        is always true once the base is up.  That made the AI never build a
++        lumbermill (or a mill): the generic check was satisfied by the base.
++
++        The dedicated drop-off is what turns a long trip into a short one —
++        a lumbermill next to the forest, a mill next to the farms.  Without
++        it the villagers walk 12-24 tiles per 10 resources and the whole
++        economy runs at a fraction of its rate (jl3: the 175-wood barracks
++        was never reached because the lumberjacks spent all their time
++        walking).
++        """
++        resource_type = f"resource{resource_index + 1}"
++        main = set(self._main_base_type_names())
++        for u in self.units:
++            if getattr(u, "type_name", None) in main:
++                continue
++            if resource_type in getattr(u, "storable_resource_types", ()):
++                return True
++            site_type = getattr(u, "type", None)
++            if site_type is not None and resource_type in getattr(
++                site_type, "storable_resource_types", ()
++            ):
++                return True
++        return False
++
+     def _ensure_deposit_supply(self, resource_index):
+         storage = self._storage_type_for_resource(resource_index)
+-        # Townhall already stores wood: demanding lumbermill while wood is missing
+-        # recurses (lumbermill costs wood → gather → ensure lumbermill → …).
++        # The town hall already stores wood, so demanding a lumbermill while
++        # wood is missing recurses (lumbermill costs wood → gather → ensure
++        # lumbermill → …).  The dedicated drop-off is still worth having: it
++        # is what keeps the wood income from being eaten by walking, so the
++        # check is "do we have a *dedicated* drop-off", not "do we have any
++        # storage at all" (jl3: no lumbermill was ever built and the 175-wood
++        # barracks never arrived).
+         if (
+             storage
+             and self.nb(storage) == 0
+             and self.future_nb(storage) == 0
+-            and not self._has_storage_for_resource(resource_index)
++            and not self._has_dedicated_storage_for_resource(resource_index)
+         ):
+             sc = rules.unit_class(storage)
+             cost = getattr(sc, "cost", None) or () if sc is not None else ()
+@@ -3384,6 +4046,14 @@ class Computer(Player):
+             # still dies if recultivate wood is spent elsewhere.
+             if self._age_up_needs_food() and not self._wood_below_pending_building():
+                 n = max(n, max(6, workers // 2))
++            elif self._saving_for_first_expensive_age():
++                # Feudal is 500 food and the dark-age farm rate is 0.32/s per
++                # worker: one farm (~175 food per cycle) feeds the whole town
++                # far too slowly, and the age-up never becomes reachable
++                # (jl3: 3 intermediate AIs never attacked for 30+ minutes).
++                # While banking the first expensive age the AI must keep a
++                # full farm base running.
++                n = max(n, max(4, workers // 2))
+             return n
+         if resource_index == 0:
+             return max(1, workers // 8)
+@@ -3435,6 +4105,49 @@ class Computer(Player):
+                 self.build_or_train_or_upgradeto_or_summon(t)
+                 return
+ 
++    def _dark_age_food_still_short(self):
++        """True while the first expensive age still needs more food than we hold.
++
++        During the dark-age food save the pending military building (AoE2
++        barracks, 175 wood) otherwise blocks every farm recultivation, so the
++        food engine dies and the age-up never becomes reachable. Farms must
++        keep running while food is the binding constraint.
++        """
++        if not self._before_first_expensive_food_age():
++            return False
++        phases = self._plan_unmet_phase_names(lookahead=True)
++        if not phases:
++            return False
++        pc = rules.unit_class(phases[0])
++        if pc is None:
++            return False
++        cost = getattr(pc, "cost", None) or ()
++        need = cost[2] if len(cost) > 2 else 0
++        if not need:
++            return False
++        res = getattr(self, "resources", None) or ()
++        have = res[2] if len(res) > 2 else 0
++        return have < need
++
++    def _recultivate_keeps_wood_reserve(self, spend_cost):
++        """True if paying ``spend_cost`` still leaves the get-line wood reserve.
++
++        Recultivating a farm costs 60 wood. During the dark-age food save the
++        pending barracks (175 wood) must survive that spend: if the farm
++        recultivation would drop the wood below the reserve, the barracks
++        (and therefore the whole attack wave) never gets built. But when the
++        reserve survives the spend, the recultivation is free and MUST go
++        through — blocking it starves the 500-food feudal click.
++        """
++        reserve = self._plan_expensive_wood_reserve(ignore_age_defer=True)
++        if not reserve:
++            return True
++        spend_cost = spend_cost or ()
++        sw = spend_cost[1] if len(spend_cost) > 1 else 0
++        res = getattr(self, "resources", None) or ()
++        wood = res[1] if len(res) > 1 else 0
++        return wood - sw >= reserve
++
+     def _idle_resource_buildings_produce(self):
+         keep_farms = self._should_keep_farms_producing()
+         for u in self.units:
+@@ -3451,14 +4164,38 @@ class Computer(Player):
+                     # The engine restarts depleted farms between AI turns while
+                     # current_production_mode is still "auto"; that 60 wood
+                     # never lets archery reach 175.
+-                    if getattr(u, "current_production_mode", None) == "auto":
+-                        u.current_production_mode = None
++                    #
++                    # BUT a farm that is only *deferred* must keep its "auto"
++                    # mode: dropping it stops the engine's auto-restart, so
++                    # the farm stays empty forever.
++                    #
++                    # jl3: the whole farm base was killed at once by the
++                    # 175-wood barracks reserve (215 - 60 = 155 < 175), the
++                    # food bank froze below 500 and the AI never attacked.
++                    # The reserve is now handled inside
++                    # ``_would_spend_past_plan_building`` (the food engine
++                    # may break the military reserve), so ``steal_wood`` is
++                    # only True for a spend that really must not happen.
++                    if not keep_farms:
++                        if getattr(u, "current_production_mode", None) == "auto":
++                            u.current_production_mode = None
+                     continue
+                 if getattr(u, "is_producing", False) or u.orders:
+                     continue
+                 if getattr(u, "resource_qty", 0) > 0:
+                     continue
+                 if not self._can_afford_production_cost(u):
++                    # Cannot pay the 60 wood right now.  The farm must NOT be
++                    # killed: dropping ``current_production_mode`` stops the
++                    # auto-restart, so the farm stays empty forever.
++                    #
++                    # jl3: the wood trickle (2 lumberjacks ≈ +10 wood/min) was
++                    # always a few wood short of the 60 needed for the
++                    # recultivation, every farm died at once and the food
++                    # bank froze below 500 — the AI never attacked.
++                    #
++                    # The farm keeps its "auto" mode and the engine restarts
++                    # it as soon as the wood has been gathered.
+                     continue
+                 u.take_order(["start_automatic_cultivate"])
+             elif getattr(u, "auto_production", 0):
+@@ -4258,6 +4995,86 @@ class Computer(Player):
+             u.take_order(["pickup", target.id])
+             need -= 1
+ 
++    def _is_owned_farm(self, target):
++        """True if *target* is one of this player's food-engine farms.
++
++        An AoE2 farm is the building that *produces* food: it holds 175 food
++        and has to be recultivated with 60 wood once it runs dry.  The wild
++        orchard is an unlimited fallback, but a town that only farms berries
++        cannot afford the 500-food feudal click in time.
++
++        The test is data-driven (``auto_cultivate`` + ``production_type``),
++        so it also covers the AoE4-style ``pasture`` and the civ variants
++        (``teuton_farm``, ``slav_farm``, …) without hardcoding a name.
++        """
++        if target is None:
++            return False
++        if not getattr(target, "is_a_building", False):
++            return False
++        if not getattr(target, "auto_cultivate", 0):
++            return False
++        if getattr(target, "production_type", None) != "resource3":
++            return False
++        # Only *owned* farms count: an enemy farm is not a food source.
++        player = getattr(self, "player", None)
++        owner = getattr(target, "player", None)
++        if player is not None and owner is not None and owner is not player:
++            return False
++        return True
++
++    def _is_food_engine_building(self, building_type):
++        """True if *building_type* is a food-engine producer (AoE2 farm).
++
++        The test is data-driven (``auto_cultivate`` + ``production_type
++        resource3``), so it also covers the AoE4-style ``pasture`` and the
++        civ variants (``teuton_farm``, ``slav_farm``, …).
++        """
++        if building_type is None:
++            return False
++        if not getattr(building_type, "auto_cultivate", 0):
++            return False
++        return getattr(building_type, "production_type", None) == "resource3"
++
++    def _food_dropoff_place(self):
++        """Square of the food drop-off (mill / town center) of this player.
++
++        The food engine's economics depend on it: a farmer carries 10 food
++        at 0.32/s (31 s of gathering) and every second of the walk to the
++        drop-off is a second of not gathering.  AoE2 jl3 (measured): farms
++        anchored 3.1 squares from the drop-off gave 4.8 food/min per farmer,
++        farms one square away gave 9.8.
++
++        The *dedicated* mill is preferred over the town center because it is
++        the building the farm requirement names (``requirements mill``); the
++        town center is the fallback (it stores food as well).
++        """
++        best = None
++        best_key = None
++        origin = self._builders_place() or self._worker_origin_for_gather()
++        for u in getattr(self, "units", ()) or ():
++            if not getattr(u, "is_a_building", False):
++                continue
++            if "resource3" not in (getattr(u, "storable_resource_types", ()) or ()):
++                continue
++            place = getattr(u, "place", None)
++            if place is None:
++                continue
++            # Prefer the dedicated mill over the town center.
++            dedicated = 0 if "mill" in (getattr(u, "type_name", "") or "") else 1
++            dist = 0
++            if origin is not None:
++                try:
++                    dist = origin.shortest_path_distance_to(place, self, avoid=True)
++                except Exception:
++                    dist = None
++                if dist is None or dist == float("inf"):
++                    dist = 0
++            key = (dedicated, dist)
++            if best_key is None or key < best_key:
++                best_key = key
++                best = place
++        return best
++
+     def _choose_gather_target(self, worker, resource_indices=None):
+         """Pick a gather target, preferring the most needed resource type.
+ 
+@@ -4308,17 +5125,31 @@ class Computer(Player):
+             candidates.sort(
+                 key=lambda t: (
+                     self._resource_need_ratio(self._target_resource_index(t)),
++                    # An owned farm is the *food engine*: it is the food the
++                    # age-up is paid with, and (unlike the wild orchard) it
++                    # has to be recultivated with wood first.  The orchard is
++                    # an infinite fallback, so when the AI has a farm it must
++                    # work that farm instead of the closer berry bush.
++                    #
++                    # Without this the AI gathered the orchard (distance
++                    # decided the tie, both being food at ratio -1.0), so the
++                    # farm stayed at 175/175 and the 500-food feudal click
++                    # took 17m30s on jl3 (jl3: 3 intermediate AIs never
++                    # attacked for 30+ minutes).
++                    0 if self._is_owned_farm(t) else 1,
+                     square_of_distance(origin.x, origin.y, t.place.x, t.place.y),
+                 )
+             )
+             best_ratio = self._resource_need_ratio(
+                 self._target_resource_index(candidates[0])
+             )
++            best_farm = self._is_owned_farm(candidates[0])
+             preferred = [
+                 t
+                 for t in candidates
+                 if self._resource_need_ratio(self._target_resource_index(t))
+                 <= best_ratio + 1e-9
++                and self._is_owned_farm(t) == best_farm
+             ]
+             avoid = True
+ 
+@@ -4543,6 +5374,148 @@ class Computer(Player):
+         worker.take_order(["go", dest.id])
+         return True
+ 
++    def _dispatch_workers_to_farm_engine_wood(self):
++        """Pull a couple of workers onto wood when the food engine is wood-starved.
++
++        The jl3 deadlock, in one place.  On jl3 the intermediate franks AI
++        sat at **40 wood with 1 farm** for fifteen minutes: a farm costs 60
++        wood, so no second farm could be planted, and the 500-food feudal
++        click slipped to 17m30s (finished 19m30s).  With no soldiers trained
++        the AI never attacked.
++
++        Why the generic gather logic did not fix it: every "is wood needed?"
++        gate said *no*.  ``_wood_below_pending_building`` was False (no
++        barracks pending), the age-up farm reserve was 0 (the dark-age save
++        holds no wood back) and the expensive-wood reserve was 0 (the
++        barracks was already paid).  The one farm was still full, so
++        ``_cultivate_missing_wood`` was 0 too — no recultivation pending
++        either.  Food was at -1.0 and wood at 1.0, so *every* worker went to
++        berries and the wood never moved.
++
++        The fix is deliberately narrow: **one or two** workers, never more.
++        The food engine is what pays for the age-up, so starving it of
++        hands is as bad as starving it of wood.  Two lumberjacks bring in
++        60 wood in well under a minute of AoE2 gathering, which is enough
++        for the next farm; the rest of the town keeps farming.
++        """
++        if not self._need_farm_engine_wood():
++            return False
++
++        n_w = max(1, len(getattr(self, "_workers", ()) or ()))
++        # One lumberjack is enough to pay for a farm (60 wood); the second
++        # one keeps the trickle going while the first walks back.
++        #
++        # The whole farm base recultivates at once though, so the wood need
++        # is 60 *per empty farm*: 4 farms need 240 wood, and a 2-lumberjack
++        # trickle of +10/min would need 24 minutes.  jl3: the food engine was
++        # dead for the whole game and the AI never attacked.
++        wanted = 2 if n_w >= 4 else 1
++        total_need = self._farm_engine_total_recultivate_need()
++        if total_need > to_int("60"):
++            wanted = max(wanted, min(5, (n_w * 2) // 3))
++        on_wood = self._count_gatherers_for_resource(1)
++        if on_wood >= wanted:
++            return False
++
++        sent = 0
++        for u in getattr(self, "_workers", ()) or ():
++            if sent >= wanted - on_wood:
++                break
++            if getattr(u, "is_inside", False):
++                continue
++            orders = getattr(u, "orders", None) or ()
++            if not orders:
++                # An idle worker is free to go chop.
++                pass
++            else:
++                kw = getattr(orders[0], "keyword", None)
++                if kw in ("build", "repair"):
++                    continue
++                if kw == "gather":
++                    current_idx = self._target_resource_index(orders[0].target)
++                    if current_idx == 1:
++                        continue
++                elif kw in ("attack", "auto_attack"):
++                    continue
++            target = self._choose_gather_target(u, resource_indices=[1])
++            if target is None:
++                if self._send_worker_toward_known_wood(u):
++                    sent += 1
++                continue
++            if orders and getattr(orders[0], "keyword", None) in (
++                "auto_explore",
++                "auto_attack",
++                "gather",
++            ):
++                u.take_order(["stop"])
++            u.take_order(["gather", target.id])
++            try:
++                self._gathered_deposits[target] += 1
++            except Exception:
++                self._gathered_deposits[target] = 1
++            sent += 1
++        return sent > 0
++
++    def _resolve_resource_conflict(self, indices):
++        """Drop a resource request that would undo the previous one.
++
++        The dark-age get line asks for *both* 500 food (the feudal click) and
++        175 wood (the next wave's barracks).  ``gather()`` sends one request
++        per missing resource, and each request re-assigns workers from the
++        *front* of the worker list.  So on every AI turn the wood pass took
++        the first two villagers onto wood, and the food pass (which runs
++        right after, in the same turn) took those same two villagers back
++        onto the farms — because the "this worker already collects X" guard
++        only knows about the resource this pass is asking for.
++
++        On jl3 that ping-pong happened ~60 times per minute (770 gather
++        re-issues in 13 minutes).  Every re-issue resets the continuous
++        gather progress (``_cont_accum`` / ``_cont_last_t``), so *neither*
++        wood nor food ever actually accumulated: the 500-food feudal click
++        slipped past 24 minutes and the AI never attacked.
++
++        The fix is to make the two requests *cooperate* instead of fight: a
++        request must not take a worker away from a resource that is still
++        short and that already has its full share of workers.
++
++        Returns the resource indices this pass should actually act on.
++        """
++        # Only the food/wood pair fights: they are the two resources a
++        # dark-age AoE2 AI needs at the same time (feudal food + barracks
++        # wood).  Gold/stone requests never conflict with them.
++        if 2 not in indices or 1 in indices:
++            return indices
++
++        n_w = max(1, len(getattr(self, "_workers", ()) or ()))
++        wood_cap = self._wood_gather_worker_cap(n_w)
++        wood_now = 0
++        for u in getattr(self, "_workers", ()) or ():
++            orders = getattr(u, "orders", None) or ()
++            o = orders[0] if orders else None
++            if getattr(o, "keyword", None) != "gather":
++                continue
++            if self._target_resource_index(getattr(o, "target", None)) == 1:
++                wood_now += 1
++        if wood_now < wood_cap:
++            # There is still a free lumberjack slot: this pass may take one.
++            return indices
++
++        # The wood cap is already filled.  Wood is the scarcer resource during
++        # the dark age (the farm engine needs 60 wood per farm and the
++        # barracks needs 175), so the food request yields to it.
++        res = getattr(self, "resources", None) or ()
++        wood = res[1] if len(res) > 1 else 0
++        farm_need = self._farm_engine_wood_need()
++        wood_short = bool(farm_need) and wood < farm_need
++        if not wood_short:
++            # Wood is not wanted right now (the farm engine is fine and no
++            # production building is pending): food wins and may take the
++            # lumberjack.
++            return indices
++        # Wood is short and the food engine needs wood to keep growing, so
++        # keep the lumberjacks on wood.
++        return [i for i in indices if i != 2]
++
+     def _send_workers_toward_resources(self, resource_indices, max_workers=None):
+         """Reassign a few workers to gather specifically needed resources (e.g. farm food)."""
+         if not resource_indices:
+@@ -4555,12 +5528,27 @@ class Computer(Player):
+             if cap is None:
+                 if resource_index == 1:
+                     cap = self._wood_gather_worker_cap(n_w)
+-                elif (
+-                    resource_index == 2
+-                    and self._age_up_needs_food()
+-                    and not self._keep_lumberjacks()
++                elif resource_index == 2 and (
++                    self._dark_age_food_outranks_wood()
++                    or (
++                        self._age_up_needs_food()
++                        and not self._keep_lumberjacks()
++                    )
+                 ):
+-                    cap = max(2, n_w // 2)
++                    # The dark-age save for the 500-food feudal click is the
++                    # one moment where food must win: the age-up costs 500
++                    # food and nothing else on the plan produces it faster.
++                    #
++                    # ``_age_up_needs_food()`` is False *while* that save is
++                    # running (``_age_up_needs_food_compute`` returns False
++                    # when ``_saving_food_for_age()`` is True), so the old
++                    # branch fell through to ``cap = 2``: only two villagers
++                    # harvested, throttling the food rate to ~20-30 food/min
++                    # and pushing the 500-food click past 25 minutes (jl3).
++                    #
++                    # The food cap is now "everyone who is not a lumberjack",
++                    # so the dark-age economy actually banks the age-up food.
++                    cap = max(3, n_w - self._wood_gather_worker_cap(n_w))
+                 elif (
+                     resource_index == 0
+                     and "resource1" in self._age_up_missing_resource_types()
+@@ -4570,18 +5558,83 @@ class Computer(Player):
+                 else:
+                     cap = 2
+             caps[resource_index] = cap
+-
+         def _gather_resource_index(u):
+             if u.orders and u.orders[0].keyword == "gather":
+                 return self._target_resource_index(u.orders[0].target)
+             return None
+ 
++        def _is_already_gathering(u, target):
++            """True if *u* already has a live gather order for *target*.
++
++            Re-issuing a gather order for the *same* target is pure waste:
++            it cancels the running ``GatherOrder`` and installs a fresh one,
++            which resets the continuous-gather accumulator (``_cont_accum`` /
++            ``_cont_last_t``) and throws away the cargo in transit.
++
++            jl3: the food request and the age-click request ran back to back
++            every AI turn and re-issued the *same* farm order to the same
++            farmer 300+ times in 8 minutes.  Each re-issue reset the gather
++            progress, so the farmer spent its whole cycle walking and only
++            ever collected a fraction of a load -- the food rate was ~1/4 of
++            the rules rate and the 500-food click took 25 minutes instead of
++            12.
++            """
++            orders = getattr(u, "orders", None) or ()
++            for o in orders:
++                if getattr(o, "keyword", None) != "gather":
++                    continue
++                if getattr(o, "target", None) is target:
++                    return True
++            return False
++
+         counts = {i: 0 for i in indices}
+         for u in getattr(self, "_workers", ()) or ():
+             idx = _gather_resource_index(u)
+             if idx in counts:
+                 counts[idx] += 1
+ 
++        # Worker caps for *every* resource, not only the ones this pass asks
++        # for.  The "this worker already collects X" guard below needs to
++        # know the wood cap even when this pass is asking for food: the
++        # dark-age plan requests food (500) and wood (175) in the same turn,
++        # and without the full picture the food pass took the lumberjacks the
++        # wood pass had just assigned, every single turn (jl3: 770 gather
++        # re-issues in 13 minutes, each one resetting the continuous-gather
++        # progress, so neither wood nor food ever accumulated).
++        all_caps = dict(caps)
++        if 1 not in all_caps:
++            all_caps[1] = self._wood_gather_worker_cap(n_w)
++        if 2 not in all_caps:
++            # The food cap must match the one the food pass uses, otherwise
++            # another pass sees "too few food workers" and steals them back
++            # onto the farms (or off them).  During the dark-age save the
++            # food cap is "everyone who is not a lumberjack".
++            if self._dark_age_food_outranks_wood() or (
++                self._age_up_needs_food() and not self._keep_lumberjacks()
++            ):
++                all_caps[2] = max(3, n_w - self._wood_gather_worker_cap(n_w))
++            else:
++                all_caps[2] = max(2, n_w // 2)
++
++        # The guard below compares the *current* worker count of a resource
++        # against that resource's cap, so the counts must cover every
++        # resource too -- otherwise a wood worker looks like "no workers on
++        # wood" during the food pass and gets stolen.
++        #
++        # The first counting loop above only counted the resources this pass
++        # asked for.  Counting the same workers a second time here would
++        # double every count, so a resource that was already at its cap looked
++        # like it had twice as many workers as it did: the guard then let the
++        # food pass steal the lumberjacks (and vice versa), and the beginner
++        # AI on jl1 never got past its first line
++        # (``test_res_jl1_beginner_reaches_feudal_or_barracks``).
++        all_counts = {i: 0 for i in all_caps}
++        for u in getattr(self, "_workers", ()) or ():
++            idx = _gather_resource_index(u)
++            if idx is not None and idx in all_counts:
++                all_counts[idx] += 1
++        counts = all_counts
++
+         for resource_index in indices:
+             cap = caps[resource_index]
+             sent = 0
+@@ -4638,16 +5691,40 @@ class Computer(Player):
+                     # Feudal needs gold AND wood: sequential passes used to
+                     # stop miners then lumberjacks every AI turn, so trips
+                     # never finished (jl1 beginner idle).
++                    #
++                    # The cap table must cover *every* resource, not only the
++                    # ones this pass asks for.  The dark-age get line asks for
++                    # food (500) and wood (175) in the same turn, and the two
++                    # passes ran back to back: the wood pass put two
++                    # villagers on the trees, and the food pass -- whose
++                    # ``caps`` only knew about food -- walked the same worker
++                    # list, saw them on wood, and took them back onto the
++                    # farms.  The next turn repeated the whole dance, so the
++                    # same villagers were re-issued a fresh ``gather`` order
++                    # ~60 times per minute.  Each re-issue resets the
++                    # continuous-gather progress (``_cont_accum`` /
++                    # ``_cont_last_t``), so neither wood nor food ever
++                    # actually accumulated: the 500-food feudal click slipped
++                    # past 24 minutes and the AI never attacked (jl3).
+                     if (
+-                        current_idx in caps
+-                        and counts.get(current_idx, 0) <= caps[current_idx]
++                        current_idx in all_caps
++                        and counts.get(current_idx, 0) <= all_caps[current_idx]
+                     ):
+                         continue
+                     # Keep lumberjacks on wood while a production building is unpaid.
++                    # The same holds while the *food engine* itself is
++                    # wood-starved: it cannot buy its next farm (60 wood) and
++                    # the 500-food age-up never arrives.  Without this the
++                    # plan's own ``gather(feudal)`` pulled the lumberjacks back
++                    # to the farms every three seconds, so the wood never
++                    # moved and the age-up slipped past 20 minutes (jl3).
+                     if (
+                         resource_index != 1
+                         and current_idx == 1
+-                        and self._keep_lumberjacks()
++                        and (
++                            self._keep_lumberjacks()
++                            or self._need_farm_engine_wood()
++                        )
+                     ):
+                         continue
+                     # Keep miners on gold while a later expensive age still needs it.
+@@ -4706,6 +5783,15 @@ class Computer(Player):
+                         counts[resource_index] += 1
+                     sent += 1
+                     continue
++                if _is_already_gathering(u, target):
++                    # Same target: keep the running gather order (and the
++                    # cargo in transit) instead of resetting it.
++                    if old_idx in counts:
++                        counts[old_idx] = max(0, counts[old_idx] - 1)
++                    if resource_index in counts:
++                        counts[resource_index] += 1
++                    sent += 1
++                    continue
+                 u.take_order(["gather", target.id])
+                 try:
+                     self._gathered_deposits[target] += 1
+@@ -4841,9 +5927,21 @@ class Computer(Player):
+                     and self._keep_lumberjacks()
+                     and not (
+                         idx == 2
+-                        and self._age_up_needs_food()
+-                        and self._has_harvestable_food_buildings()
+-                        and not self._need_wood_for_age_up_farms()
++                        and (
++                            # The farm engine cannot buy its next farm and the
++                            # wood is short: wood wins over food, otherwise the
++                            # food engine dies and the age-up never arrives
++                            # (jl3: 15 minutes of frozen wood).
++                            not self._need_farm_engine_wood()
++                            and (
++                                self._dark_age_food_outranks_wood()
++                                or (
++                                    self._age_up_needs_food()
++                                    and self._has_harvestable_food_buildings()
++                                    and not self._need_wood_for_age_up_farms()
++                                )
++                            )
++                        )
+                     )
+                 ):
+                     wood_t = self._choose_gather_target(u, resource_indices=[1])
+@@ -5392,6 +6490,10 @@ class Computer(Player):
+         self._maintain_resource_buildings()
+         self._idle_resource_buildings_produce()
+         self._maintain_owned_livestock()
++        # The food engine needs wood before it can produce more food: pull a
++        # couple of workers onto the trees *before* the generic gather logic
++        # hands them all to the farms (jl3: wood frozen at 40 for 15 minutes).
++        self._dispatch_workers_to_farm_engine_wood()
+         self._idle_workers_gather()
+         self._force_wood_dropoff_if_plan_building_ready()
+         self._maintain_resource_pickups()
+@@ -6486,6 +7588,23 @@ class Computer(Player):
+                     t.storable_resource_types[0] if t.storable_resource_types else None
+                 )
+                 starting = self._builders_place()
++                if self._is_food_engine_building(t):
++                    # A farm is only worth its 60 wood if the farmer's round
++                    # trip is short: 10 food at 0.32/s costs 31 s of gathering,
++                    # and every second of walking is a second of not gathering.
++                    #
++                    # jl3 (measured): the farms anchored to *worker clusters*
++                    # (1,4) / (1,5), 2.4-3.1 squares from the drop-off, so a
++                    # farmer spent 47 s walking each way and delivered only
++                    # 4.8 food/min instead of 9.8.  With 6 farmers that is
++                    # ~30 food/min, and the 500-food feudal click slipped past
++                    # 22 minutes -- the three intermediate AIs then had no
++                    # time left to train an army and never attacked.
++                    #
++                    # Anchoring the farm to the *food drop-off* (mill / town
++                    # center) instead keeps the round trip at one square
++                    # (15 s each way) and doubles the food rate.
++                    starting = self._food_dropoff_place() or starting
+                 if getattr(t, "is_buildable_near_water_only", False):
+                     target = choose_near_water_build_target(
+                         self, t, starting_place=starting

@@ -1,0 +1,50 @@
+; coding: utf-8
+; Attila manrơ — TTS 9600-9699
+9600 Attila manrơ
+9601 Liệu một vị vua có thể thống nhất thảo nguyên và phá vỡ thế giới La Mã? Attila vươn lên từ các thị tộc tranh giành để dẫn người Hung chống lại các đế quốc từng phục vụ.
+9602 Một sử giả triều đình La Mã kể về sự trỗi dậy của Attila, vị vua mà cả đồng minh lẫn kẻ thù đều gọi là Tai Ương của Chúa.
+9603 Ông không bao giờ chiếm được Roma, nhưng tên ông sống lâu hơn đế quốc từng sợ ông. Đây là câu chuyện của vị vua Hung đã bắt các hoàng đế phải trả tiền để có hòa bình.
+9610 Tai Ương của Chúa
+9611 Cuộc hành quân vĩ đại
+9612 Tường thành Constantinopolis
+9613 Đám cưới man rợ
+9614 Cánh đồng Catalaunum
+9615 Sự sụp đổ của Roma
+9620 Thảo nguyên, 434. Một vị vua phải thu phục các thị tộc Hung tranh giành trước khi thách thức các vương quốc ngoài đồng cỏ.
+9621 Balkan, 441. Tiến về phía đông qua lãnh thổ La Mã, chiếm các pháo đài và buộc triều đình phải trả lời bằng vàng hoặc thép.
+9622 Thrace, 447. Tường Theodosius đã đẩy lui mọi đội quân. Hãy tìm cách khác để phá vỡ lòng kiêu hãnh của Constantinopolis.
+9623 Ravenna, 450. Em gái hoàng đế đề xuất một thỏa thuận kỳ lạ: hôn nhân, kho báu và một ngai vàng cho vua người Hung.
+9624 Gallia, 451. Aetius đã tập hợp người La Mã phương Tây và các đồng minh Goth. Đối mặt với họ tại Cánh đồng Catalaunum và quyết định ai sẽ cai trị Gallia.
+9625 Ý, 452. Với việc các đội quân dã chiến phương Tây đã biến mất, Attila đứng trước cổng Roma và trật tự cũ đứng sau đó.
+9630 Đánh bại các lãnh chúa Frank và Goth tranh giành.
+9631 Tiêu diệt khu định cư độc lập cuối cùng của người Hung.
+9632 Đánh bại quân La Mã tại Balkan.
+9633 Đưa Attila đến biên giới phía đông.
+9634 Phá hủy Tường Theodosius.
+9635 Chiếm pháo đài hoàng gia.
+9636 Hộ tống sứ giả Hung đến triều đình hoàng gia.
+9637 Phá vỡ lễ đính hôn bằng cách đánh bại đội cận vệ của Honoria.
+9638 Đánh bại Aetius và vua Goth.
+9639 Tiêu diệt đội quân dã chiến La Mã.
+9640 Bắt giữ hoàng đế La Mã phương Tây.
+9641 Phá hủy lâu đài hoàng gia cuối cùng.
+9650 Thảo nguyên
+9651 Balkan
+9652 Constantinopolis
+9653 Ravenna
+9654 Gallia
+9655 Roma
+9660 Attila: Một vị vua đáng giá hơn mười thủ lĩnh hay cãi vã.
+9661 Sứ giả: Tôi đã thấy tường của họ. Cao là cao, nhưng các vị vua thì yếu.
+9662 Honoria: Ta thà cưới một vị vua còn hơn bị bán cho một nghị sĩ.
+9663 Aetius: Chúng ta ít hơn. Vậy thì phải giỏi hơn.
+9664 Theodoric: Người Goth không quỳ trước một người Hung, dù sống hay chết.
+9665 Người kể chuyện: Attila phi ngựa đến tận cổng Roma rồi quay lại. Thành phố sống sót; đế quốc thì không.
+9666 Attila: Ta không cần Roma. Ta chỉ muốn thế giới biết rằng Roma không thể từ chối ta.
+9667 Sử giả triều đình: Tên ông trở thành lời nguyền trong mọi nhà từ Britannia đến Euphrates.
+9690 Attila
+9691 Priscus
+9692 Honoria
+9693 Aetius
+9694 Theodoric
+9695 Romulus Augustulus

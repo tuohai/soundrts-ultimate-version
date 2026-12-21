@@ -1,0 +1,9 @@
+; coding: utf-8
+; AoE2 DE "Montezuma" campaign metadata.
+title 9700
+synopsis 9701
+default_faction aztecs
+intro 9702 9703
+coop_campaign 1
+coop_intro 0
+coop_missions 1 2 3 4 5 6

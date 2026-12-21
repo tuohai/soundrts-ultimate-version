@@ -1,0 +1,57 @@
+PATH: C:\Users\Administrator\Desktop\soundrts1.3.8.1项目\soundrts-1.4.5.1\soundrts\tests\test_gridview_display_fastpath.py
+===== OLD =====
+    gv.display_objects()
+    assert painted == ["unit"]
+    assert kinds == []
+===== NEW =====
+    gv.display_objects()
+    assert painted == ["unit"]
+    assert kinds == []
+
+
+def test_visible_cell_range_matches_rect_overlap():
+    from soundrts.clientgamegridview import visible_cell_range
+
+    ox, oy, ymax, cw, ch = 0, 0, 400, 100, 100
+    sw, sh, margin, cols, rows = 200, 200, 24, 6, 4
+    c0, c1, r0, r1 = visible_cell_range(
+        ox, oy, ymax, cw, ch, sw, sh, margin, cols, rows
+    )
+    for xc in range(cols):
+        for yc in range(rows):
+            left = ox + xc * cw
+            top = oy + ymax - (yc + 1) * ch
+            right = left + cw
+            bottom = top + ch
+            overlap = not (
+                right <= -margin
+                or left >= sw + margin
+                or bottom <= -margin
+                or top >= sh + margin
+            )
+            inside = c0 <= xc < c1 and r0 <= yc < r1
+            assert inside == overlap, (xc, yc, inside, overlap)
+
+
+def test_amphibious_skips_when_no_transport():
+    from soundrts.worldplayercomputer import Computer
+
+    comp = Computer.__new__(Computer)
+    comp.units = [SimpleNamespace(transport_capacity=0)]
+    called = []
+    comp._try_unload_idle_loaded_transports = lambda: called.append("u")
+    comp._try_transport_assaults = lambda: called.append("a")
+    comp._try_amphibious_landings()
+    assert called == []
+
+
+def test_amphibious_runs_when_transport_exists():
+    from soundrts.worldplayercomputer import Computer
+
+    comp = Computer.__new__(Computer)
+    comp.units = [SimpleNamespace(transport_capacity=8)]
+    called = []
+    comp._try_unload_idle_loaded_transports = lambda: called.append("u")
+    comp._try_transport_assaults = lambda: called.append("a")
+    comp._try_amphibious_landings()
+    assert called == ["u", "a"]

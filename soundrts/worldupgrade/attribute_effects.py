@@ -420,8 +420,167 @@ class AttributeEffectsMixin:
                 continue
 
             # 处理普通数值属性
+            if cls._special_rule_stat(stat):
+                i = cls._handle_special_rule_bonus(unit, stat, bonus_args, i)
+                continue
             cls._handle_general_attribute_bonus(unit, stat, value)
             i += 2
+
+    # ------------------------------------------------------------------
+    # Rules-driven gameplay knobs (5 DLC civs)
+    # ------------------------------------------------------------------
+    # These branches run BEFORE the generic numeric handler so that values
+    # land on the right carrier (player dict, unit list, percent field …)
+    # instead of being treated as a plain additive stat.
+    _SPECIAL_RULE_STATS = frozenset(
+        {
+            "reflect_percent",
+            "friendly_fire_damage_taken_pct",
+            "hp_regen_in_combat_only",
+            "melee_upgrade_multiplier",
+            "repair_cost_free",
+            "food_deposit_no_decay",
+        "aura_hp_bonus",
+        "aura_hp_radius",
+        "death_explosion_damage",
+            "death_explosion_radius",
+            "rdg_explosion_damage",
+            "flame_damage_vs",
+            "flame_damage_duration",
+            "poison_damage_vs",
+            "poison_damage_duration",
+            "passive_production_rates",
+            "on_build_reward_resource",
+            "on_research_grant_unit",
+        }
+    )
+
+    @staticmethod
+    def _special_rule_stat(stat):
+        """Return the base keyword of a special stat (``flame_damage_vs`` …)."""
+        s = str(stat)
+        return s if s in AttributeEffectsMixin._SPECIAL_RULE_STATS else None
+
+    @classmethod
+    def _handle_special_rule_bonus(cls, unit, stat, bonus_args, i):
+        """Apply one rules-driven knob; return the next arg index."""
+        from ..lib.log import warning
+
+        st = str(stat)
+        player = getattr(unit, "player", None)
+        try:
+            if st in ("reflect_percent", "friendly_fire_damage_taken_pct",
+                      "hp_regen_in_combat_only", "melee_upgrade_multiplier",
+                      "repair_cost_free", "food_deposit_no_decay",
+                      "death_explosion_damage", "death_explosion_radius",
+                      "rdg_explosion_damage", "flame_damage_duration",
+                      "poison_damage_duration"):
+                value = bonus_args[i + 1]
+                num = cls._to_plain_number(value)
+                # Percentage-style and flag fields keep the raw value.
+                setattr(unit, st, num)
+                if player is not None and st in (
+                    "melee_upgrade_multiplier", "food_deposit_no_decay"
+                ):
+                    setattr(player, st, num)
+                return i + 2
+
+            if st == "aura_hp_bonus":
+                num = cls._to_plain_number(bonus_args[i + 1])
+                setattr(unit, "aura_hp_bonus", num)
+                return i + 2
+
+            if st == "aura_hp_radius":
+                num = cls._to_plain_number(bonus_args[i + 1])
+                setattr(unit, "aura_hp_radius", num)
+                return i + 2
+
+            if st in ("flame_damage_vs", "poison_damage_vs"):
+                # <stat> <type>… <duration>
+                j = i + 1
+                types = []
+                while j < len(bonus_args) and not cls._is_number_token(bonus_args[j]):
+                    types.append(str(bonus_args[j]))
+                    j += 1
+                if j >= len(bonus_args):
+                    return len(bonus_args)
+                duration = cls._to_plain_number(bonus_args[j])
+                cur = dict(getattr(unit, st, None) or {})
+                for t in types:
+                    cur[t] = duration
+                setattr(unit, st, cur)
+                return j + 1
+
+            if st == "passive_production_rates":
+                # passive_production_rates <slot> <rate> [<slot> <rate> …]
+                rates = list(getattr(unit, "passive_production_rates", None) or ())
+                j = i + 1
+                while j + 1 < len(bonus_args) and cls._is_number_token(bonus_args[j]):
+                    slot = int(float(bonus_args[j]))
+                    rate = cls._to_plain_number(bonus_args[j + 1])
+                    while len(rates) <= slot:
+                        rates.append(0)
+                    rates[slot] += rate
+                    j += 2
+                unit.passive_production_rates = rates
+                return j
+
+            if st == "on_build_reward_resource":
+                # on_build_reward_resource <resource> <amount> [<resource> <amount> …]
+                if player is None:
+                    return len(bonus_args)
+                table = dict(getattr(player, "on_build_reward_resource", None) or {})
+                j = i + 1
+                while j + 1 < len(bonus_args) and cls._is_number_token(bonus_args[j + 1]):
+                    key = str(bonus_args[j])
+                    table[key] = int(table.get(key, 0)) + int(float(bonus_args[j + 1]))
+                    j += 2
+                player.on_build_reward_resource = table
+                return j
+
+            if st == "on_research_grant_unit":
+                # on_research_grant_unit <unit> <count> [<tech>…]
+                # The optional tech list restricts the grant to those
+                # researches (魏：经济科技免费村民).  No list = every tech.
+                if player is None:
+                    return len(bonus_args)
+                name = str(bonus_args[i + 1])
+                count = int(float(bonus_args[i + 2])) if i + 2 < len(bonus_args) else 1
+                j = i + 3
+                techs = []
+                while j < len(bonus_args) and not cls._is_number_token(bonus_args[j]):
+                    techs.append(str(bonus_args[j]))
+                    j += 1
+                entries = list(getattr(player, "on_research_grant_unit", None) or ())
+                entries.append((name, count, tuple(techs)))
+                player.on_research_grant_unit = entries
+                return j
+        except (TypeError, ValueError, IndexError) as e:
+            warning("Error in bonus %s: %s", st, e)
+            return i + 2
+        return i + 1
+
+    @staticmethod
+    def _to_plain_number(value):
+        """Rules value → plain int/float (never PRECISION-scaled)."""
+        if isinstance(value, (int, float)):
+            return value
+        s = str(value).strip()
+        if s.endswith("%"):
+            return float(s.rstrip("%"))
+        f = float(s)
+        return int(f) if f.is_integer() else f
+
+    @staticmethod
+    def _is_number_token(tok):
+        t = str(tok)
+        if t.endswith("%"):
+            t = t[:-1]
+        try:
+            float(t)
+            return True
+        except (TypeError, ValueError):
+            return False
 
     @classmethod
     def effect_unit_line_upgrade(cls, unit, start_level, *args):

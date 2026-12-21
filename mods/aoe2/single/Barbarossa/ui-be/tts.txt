@@ -1,0 +1,72 @@
+; ---------------------------------------------------------------------------
+; Barbarossa campaign — TTS block 9500-9599
+;   9500 campaign title / 9501 synopsis / 9502-9503 intro
+;   9510-9515 chapter titles
+;   9520-9525 chapter intros
+;   9530-9555 objectives
+;   9560-9565 places
+;   9570-9577 cutscenes
+;   9590-9595 named characters
+; ---------------------------------------------------------------------------
+9500 Barbarossa
+9501 Can the will of one man forge an empire? Frederick Barbarossa attempts to force the squabbling German fiefdoms into his Holy Roman Empire, and then expand it into Poland and Italy.
+9502 Frederick Barbarossa is crowned Holy Roman Emperor, and a tavern patron begins the tale of the red-bearded king who tried to make one empire out of many.
+9503 Only the force of his will held the empire together. That is the measure of Barbarossa, whatever his enemies said afterward.
+9510 Holy Roman Emperor
+9511 Henry the Lion
+9512 Pope and Antipope
+9513 The Lombard League
+9514 Barbarossa's March
+9515 The Emperor Sleeping
+9520 Germany, 1152. Frederick takes the imperial crown and must defeat the princes who challenge his authority.
+9521 Saxony and Bavaria, 1167. Henry the Lion grows too powerful. Force the rebellious duke to answer to the Emperor.
+9522 Italy, 1159. Two popes claim the throne of Rome. Decide which church the empire will recognize.
+9523 Lombardy, 1176. The Italian cities have formed a league. Break their alliance before they break the empire.
+9524 Anatolia and Syria, 1189. Lead the crusader army across hostile lands toward Jerusalem.
+9525 Syria, 1190. The Emperor is dead, but his army must carry his will to the walls of Jerusalem.
+9530 Defeat the Bohemian and Hungarian invaders.
+9531 Protect the imperial crown.
+9532 Capture the rebel duke's castle.
+9533 Defeat Henry the Lion.
+9534 Defeat the anti-pope's army.
+9535 Capture Rome.
+9536 Destroy the Lombard League army.
+9537 Capture the Lombard capital.
+9538 Defeat the Turkish raiders.
+9539 Lead the crusader army to the Holy Land.
+9540 Capture the first crusader fortress.
+9541 Defeat the Saracen field army.
+9542 Protect the Emperor's body.
+9543 Bring Barbarossa's remains to Jerusalem.
+9544 Destroy the enemy castle.
+9545 Defeat the final coalition.
+9546 Capture the imperial city.
+9547 Destroy the papal army.
+9548 Defeat the Italian city militia.
+9549 Hold the city for 20 minutes.
+9550 Rescue the imperial envoy.
+9551 Destroy the Hungarian camp.
+9552 Defeat the German rebels.
+9553 Capture the Duke's treasure.
+9554 Protect the crusader camp.
+9555 Win the siege of Jerusalem.
+9560 Germany
+9561 Saxony
+9562 Rome
+9563 Lombardy
+9564 Anatolia
+9565 Jerusalem
+9570 Barbarossa: A king who does not punish treason soon has no kingdom left.
+9571 Henry the Lion: They say his rule failed. But it took the will of one man to hold all of these duchies together.
+9572 Barbarossa: The road to Rome is paved with arguments. I will answer them with steel.
+9573 The anti-pope: Rome has two shepherds now. Let the sword decide which one she follows.
+9574 The Lombard League: The cities will never bow to an emperor beyond the Alps.
+9575 The narrator: The old Emperor drowned in a river, far from the throne he had spent his life defending.
+9576 Barbarossa's son: My father's body goes forward in a barrel. The army carries the man it could not save.
+9577 Henry the Lion: The empire outlived Barbarossa. So did the quarrels he had kept buried.
+9590 Frederick Barbarossa
+9591 Henry the Lion
+9592 The Anti-Pope
+9593 The Lombard Envoy
+9594 The Emperor's Son
+9595 The Tavern Keeper

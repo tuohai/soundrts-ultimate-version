@@ -1,0 +1,391 @@
+[
+  {
+    "ai_type": "beginner",
+    "multi_queue_disabled": false,
+    "ticks": 400,
+    "game_minutes": 2.0,
+    "production_hosts_seen": 0,
+    "mq_calls": 240,
+    "mq_rounds": 0,
+    "mq_orders": 0,
+    "mq_hosts_used": 0,
+    "mq_per_host": [],
+    "mq_wanted": [
+      [
+        [
+          "militia",
+          4
+        ],
+        216
+      ],
+      [
+        [
+          "aoe_archer",
+          8
+        ],
+        216
+      ]
+    ],
+    "mq_plan_lines": [
+      "get 4 militia 8 aoe_archer"
+    ],
+    "mq_stages": {
+      "calls": 240,
+      "no_tier": 240,
+      "one_host": 0,
+      "no_idle": 0,
+      "no_wanted": 0,
+      "no_budget": 0,
+      "no_capable_host": 0,
+      "no_cls": 0,
+      "no_resources": 0,
+      "food_protected": 0,
+      "reached_train": 0,
+      "host_counts": {
+        "max": 0,
+        "avg": 0,
+        "n": 0
+      },
+      "idle_counts": {
+        "max": 0,
+        "avg": 0,
+        "n": 0
+      },
+      "budget_counts": {
+        "max": 0,
+        "avg": 0,
+        "n": 0
+      },
+      "capable": {
+        "max": 0,
+        "avg": 0,
+        "n": 0
+      }
+    },
+    "gather_workers": 60,
+    "gather_distinct_targets": 13,
+    "gather_max_share": 0.233,
+    "gather_top_targets": [
+      [
+        "654",
+        14
+      ],
+      [
+        "670",
+        12
+      ],
+      [
+        "578",
+        10
+      ],
+      [
+        "648",
+        10
+      ],
+      [
+        "738",
+        2
+      ]
+    ],
+    "final_bases": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "max_bases": 1,
+    "bases_over_time": [
+      [
+        0.01,
+        1,
+        1
+      ],
+      [
+        1.0,
+        1,
+        1
+      ]
+    ],
+    "final_armies": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_army": 0,
+    "total_army": 0,
+    "army_over_time": [
+      [
+        0.01,
+        180,
+        30
+      ],
+      [
+        1.0,
+        0,
+        0
+      ]
+    ],
+    "get_calls": 4560,
+    "busy_hosts_histogram": {
+      "0": 4560
+    },
+    "exp_calls": 240,
+    "exp_reasons": {
+      "auto_target_0": 240
+    },
+    "exp_pressure_sample": [
+      [
+        135,
+        10,
+        0,
+        [
+          690000,
+          500000,
+          0
+        ]
+      ],
+      [
+        135,
+        10,
+        0,
+        [
+          575000,
+          500000,
+          0
+        ]
+      ],
+      [
+        135,
+        10,
+        0,
+        [
+          575000,
+          500000,
+          0
+        ]
+      ],
+      [
+        135,
+        10,
+        0,
+        [
+          575000,
+          500000,
+          0
+        ]
+      ],
+      [
+        135,
+        10,
+        0,
+        [
+          575000,
+          500000,
+          0
+        ]
+      ],
+      [
+        135,
+        10,
+        0,
+        [
+          570000,
+          560000,
+          0
+        ]
+      ]
+    ]
+  },
+  {
+    "ai_type": "expert",
+    "multi_queue_disabled": false,
+    "ticks": 400,
+    "game_minutes": 2.0,
+    "production_hosts_seen": 30,
+    "mq_calls": 240,
+    "mq_rounds": 0,
+    "mq_orders": 0,
+    "mq_hosts_used": 0,
+    "mq_per_host": [],
+    "mq_wanted": [],
+    "mq_plan_lines": [],
+    "mq_stages": {
+      "calls": 240,
+      "no_tier": 0,
+      "one_host": 0,
+      "no_idle": 0,
+      "no_wanted": 240,
+      "no_budget": 0,
+      "no_capable_host": 0,
+      "no_cls": 0,
+      "no_resources": 0,
+      "food_protected": 0,
+      "reached_train": 0,
+      "host_counts": {
+        "max": 5,
+        "avg": 4.6,
+        "n": 240
+      },
+      "idle_counts": {
+        "max": 5,
+        "avg": 4.25,
+        "n": 240
+      },
+      "budget_counts": {
+        "max": 0,
+        "avg": 0,
+        "n": 0
+      },
+      "capable": {
+        "max": 0,
+        "avg": 0,
+        "n": 0
+      }
+    },
+    "gather_workers": 63,
+    "gather_distinct_targets": 34,
+    "gather_max_share": 0.079,
+    "gather_top_targets": [
+      [
+        "670",
+        5
+      ],
+      [
+        "9690",
+        3
+      ],
+      [
+        "648",
+        3
+      ],
+      [
+        "9674",
+        3
+      ],
+      [
+        "9682",
+        3
+      ]
+    ],
+    "final_bases": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "max_bases": 2,
+    "bases_over_time": [
+      [
+        0.01,
+        5,
+        1
+      ],
+      [
+        1.0,
+        2,
+        2
+      ]
+    ],
+    "final_armies": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_army": 0,
+    "total_army": 0,
+    "army_over_time": [
+      [
+        0.01,
+        180,
+        30
+      ],
+      [
+        1.0,
+        0,
+        0
+      ]
+    ],
+    "get_calls": 3031,
+    "busy_hosts_histogram": {
+      "0": 2436,
+      "2": 595
+    },
+    "exp_calls": 240,
+    "exp_reasons": {
+      "auto_target_0": 36,
+      "already_enough": 204
+    },
+    "exp_pressure_sample": [
+      [
+        135,
+        11,
+        0,
+        [
+          700000,
+          525000,
+          0
+        ]
+      ],
+      [
+        135,
+        11,
+        0,
+        [
+          700000,
+          525000,
+          0
+        ]
+      ],
+      [
+        135,
+        11,
+        0,
+        [
+          700000,
+          525000,
+          0
+        ]
+      ],
+      [
+        135,
+        11,
+        0,
+        [
+          700000,
+          525000,
+          0
+        ]
+      ],
+      [
+        135,
+        11,
+        0,
+        [
+          700000,
+          525000,
+          0
+        ]
+      ],
+      [
+        135,
+        11,
+        0,
+        [
+          700000,
+          525000,
+          0
+        ]
+      ]
+    ]
+  }
+]

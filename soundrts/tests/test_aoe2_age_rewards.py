@@ -159,6 +159,49 @@ def test_phase_bonus_hp_raises_current_on_age():
     assert u.hp == base // 2 + 150 * PRECISION
 
 
+def test_dravidians_age_up_grants_wood():
+    from pathlib import Path
+
+    from soundrts.definitions import rules as global_rules
+
+    root = Path(__file__).resolve().parents[2]
+    r = Rules()
+    r.load(
+        (root / "res" / "rules.txt").read_text(encoding="utf-8"),
+        (root / "mods" / "aoe2" / "rules.txt").read_text(encoding="utf-8"),
+    )
+
+    class StatsStub:
+        def __init__(self):
+            self.gathered = {}
+
+        def add(self, key, index, amount):
+            self.gathered[(key, index)] = self.gathered.get((key, index), 0) + amount
+
+    class P:
+        faction = "dravidians"
+        units = []
+        resources = [0, 0, 0, 0]
+        stats = StatsStub()
+
+    saved_dict = global_rules._dict
+    saved_classes = getattr(global_rules, "classes", None)
+    global_rules._dict = r._dict
+    global_rules.classes = r.classes
+    try:
+        p = P()
+        apply_faction_on_phase_effects(p, "feudal_age")
+        assert p.resources[1] == 200
+        apply_faction_on_phase_effects(p, "castle_age")
+        assert p.resources[1] == 400
+        apply_faction_on_phase_effects(p, "imperial_age")
+        assert p.resources[1] == 600
+    finally:
+        global_rules._dict = saved_dict
+        if saved_classes is not None:
+            global_rules.classes = saved_classes
+
+
 def test_bridge_terrain_providers_tolerates_string_hp():
     from soundrts.world_build_rules import _bridge_terrain_providers
 

@@ -1,0 +1,42 @@
+{
+  "label": "jitian-5p-aoe2-m2-40min",
+  "host": "49.235.166.102",
+  "port": 2500,
+  "room_id": "595",
+  "duration_seconds": 2400,
+  "players": [
+    "soak5a",
+    "soak5b",
+    "soak5c",
+    "soak5d",
+    "soak5e"
+  ],
+  "final_digests": {
+    "soak5a": "1d85f31821ccd1b8b30a1919be121d14",
+    "soak5b": "1d85f31821ccd1b8b30a1919be121d14",
+    "soak5c": "1d85f31821ccd1b8b30a1919be121d14",
+    "soak5d": "1d85f31821ccd1b8b30a1919be121d14",
+    "soak5e": "1d85f31821ccd1b8b30a1919be121d14"
+  },
+  "final_world_times": {
+    "soak5a": 2397900,
+    "soak5b": 2397900,
+    "soak5c": 2397900,
+    "soak5d": 2397900,
+    "soak5e": 2397900
+  },
+  "synchronized": true,
+  "sync_errors": 0,
+  "digest_checks": 0,
+  "digest_disagreements": 0,
+  "world_updates": 39965,
+  "order_packets_sent": 38180,
+  "scripted_command_lines": 47994,
+  "all_orders_received": {
+    "soak5a": 7636,
+    "soak5b": 7636,
+    "soak5c": 7636,
+    "soak5d": 7636,
+    "soak5e": 7636
+  }
+}

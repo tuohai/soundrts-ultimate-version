@@ -1,0 +1,85 @@
+civ	de_name	rule_id	de_hosts	de_age	rule_requirements
+armenians	Cilician Fleet	cilician_fleet	Castle	castle_age	aoe_castle,castle_age
+armenians	Fereters	fereters	Castle	imperial_age	aoe_castle,imperial_age
+aztecs	Atlatl	atlatl	Castle	castle_age	aoe_castle,castle_age
+aztecs	Garland Wars	garland_wars	Castle	imperial_age	aoe_castle,imperial_age
+berbers	Kasbah	kasbah	Castle	castle_age	aoe_castle,castle_age
+berbers	Maghrebi Camels	maghrebi_camels	Castle	imperial_age	aoe_castle,imperial_age
+bohemians	Wagenburg Tactics	wagenburg_tactics	Castle	castle_age	aoe_castle,castle_age
+bohemians	Hussite Reforms	hussite_reforms	Castle	imperial_age	aoe_castle,imperial_age
+britons	Yeomen	yeomen	Castle	castle_age	aoe_castle,castle_age
+britons	Warwolf	warwolf	Castle	imperial_age	aoe_castle,imperial_age
+bulgarians	Stirrups	stirrups	Castle	castle_age	aoe_castle,castle_age
+bulgarians	Bagains	bagains	Castle	imperial_age	aoe_castle,imperial_age
+burgundians	Burgundian Vineyards	burgundian_vineyards	Castle	castle_age	aoe_castle,castle_age
+burgundians	Flemish Revolution	flemish_revolution	Castle	imperial_age	aoe_castle,imperial_age
+burmese	Manipur Cavalry	manipur_cavalry	Castle	castle_age	aoe_castle,castle_age
+burmese	Howdah	howdah	Castle	imperial_age	aoe_castle,imperial_age
+byzantines	Greek Fire	greek_fire	Castle	castle_age	aoe_castle,castle_age
+byzantines	Logistica	logistica	Castle	imperial_age	aoe_castle,imperial_age
+celts	Stronghold	stronghold	Castle	castle_age	aoe_castle,castle_age
+celts	Furor Celtica	furor_celtica	Castle	imperial_age	aoe_castle,imperial_age
+chinese	Great Wall	great_wall	Castle	castle_age	aoe_castle,castle_age
+chinese	Rocketry	rocketry	Castle	imperial_age	aoe_castle,imperial_age
+cumans	Steppe Husbandry	steppe_husbandry	Castle	castle_age	aoe_castle,castle_age
+cumans	Cuman Mercenaries	cuman_mercenaries	Castle	imperial_age	aoe_castle,imperial_age
+ethiopians	Royal Heirs	royal_heirs	Castle	castle_age	aoe_castle,castle_age
+ethiopians	Torsion Engines	torsion_engines	Castle	imperial_age	aoe_castle,imperial_age
+franks	Ordonnance Companies	ordonnance_companies	Castle	castle_age	aoe_castle,castle_age
+franks	Chivalry	chivalry	Castle	imperial_age	aoe_castle,imperial_age
+georgians	Svan Towers	svan_towers	Castle	castle_age	aoe_castle,castle_age
+georgians	Aznauri Cavalry	aznauri_cavalry	Castle	imperial_age	aoe_castle,imperial_age
+goths	Anarchy	anarchy	Castle	castle_age	aoe_castle,castle_age
+goths	Perfusion	perfusion	Castle	imperial_age	aoe_castle,imperial_age
+hindustanis	Grand Trunk Road	grand_trunk_road	Castle	castle_age	aoe_castle,castle_age
+hindustanis	Shatagni	shatagni	Castle	imperial_age	aoe_castle,imperial_age
+huns	Marauders	marauders	Castle	castle_age	aoe_castle,castle_age
+huns	Atheism	atheism	Castle	imperial_age	aoe_castle,imperial_age
+inca	Andean Sling	andean_sling	Castle	castle_age	aoe_castle,castle_age
+inca	Fabric Shields	fabric_shields	Castle	imperial_age	aoe_castle,imperial_age
+italians	Silk Road	silk_road	Castle	castle_age	aoe_castle,castle_age
+italians	Pirotechnia	pirotechnia	Castle	imperial_age	aoe_castle,imperial_age
+japanese	Yasama	yasama	Castle	castle_age	aoe_castle,castle_age
+japanese	Kataparuto	kataparuto	Castle	imperial_age	aoe_castle,imperial_age
+khmer	Tusk Swords	tusk_swords	Castle	castle_age	aoe_castle,castle_age
+khmer	Double Crossbow	double_crossbow	Castle	imperial_age	aoe_castle,imperial_age
+koreans	Eupseong	eupseong	Castle	castle_age	aoe_castle,castle_age
+koreans	Shinkichon	shinkichon	Castle	imperial_age	aoe_castle,imperial_age
+lithuanians	Hill Forts	hill_forts	Castle	castle_age	aoe_castle,castle_age
+lithuanians	Tower Shields	tower_shields	Castle	imperial_age	aoe_castle,imperial_age
+magyars	Corvinian Army	corvinian_army	Castle	castle_age	aoe_castle,castle_age
+magyars	Recurve Bow	recurve_bow	Castle	imperial_age	aoe_castle,imperial_age
+malay	Thalassocracy	thalassocracy	Castle	castle_age	aoe_castle,castle_age
+malay	Forced Levy	forced_levy	Castle	imperial_age	aoe_castle,imperial_age
+malians	Tigui	tigui	Castle	castle_age	aoe_castle,castle_age
+malians	Farimba	farimba	Castle	imperial_age	aoe_castle,imperial_age
+maya	Hul'che Javelineers	hulche_javelineers	Castle	castle_age	aoe_castle,castle_age
+maya	Holcans	holcans	Castle	imperial_age	aoe_castle,imperial_age
+mongols	Nomads	nomads	Castle	castle_age	aoe_castle,castle_age
+mongols	Drill	drill	Castle	imperial_age	aoe_castle,imperial_age
+persians	Kamandaran	kamandaran	Castle	castle_age	aoe_castle,castle_age
+persians	Citadels	citadels	Castle	imperial_age	aoe_castle,imperial_age
+poles	Szlachta Privileges	szlachta_privileges	Castle	castle_age	aoe_castle,castle_age
+poles	Lechitic Legacy	lechitic_legacy	Castle	imperial_age	aoe_castle,imperial_age
+portuguese	Circumnavigation	circumnavigation	Castle	castle_age	aoe_castle,castle_age
+portuguese	Arquebus	arquebus	Castle	imperial_age	aoe_castle,imperial_age
+romans	Ballistas	ballistas	Castle	castle_age	aoe_castle,castle_age
+romans	Comitatenses	comitatenses	Castle	imperial_age	aoe_castle,imperial_age
+saracens	Bimaristan	bimaristan	Castle	castle_age	aoe_castle,castle_age
+saracens	Counterweights	counterweights	Castle	imperial_age	aoe_castle,imperial_age
+sicilians	First Crusade	first_crusade	Castle	castle_age	aoe_castle,castle_age
+sicilians	Hauberk	hauberk	Castle	imperial_age	aoe_castle,imperial_age
+slavs	Detinets	detinets	Castle	castle_age	aoe_castle,castle_age
+slavs	Druzhina	druzhina	Castle	imperial_age	aoe_castle,imperial_age
+spanish	Inquisition	inquisition	Castle	castle_age	aoe_castle,castle_age
+spanish	Supremacy	supremacy	Castle	imperial_age	aoe_castle,imperial_age
+tatars	Silk Armor	silk_armor	Castle	castle_age	aoe_castle,castle_age
+tatars	Timurid Siegecraft	timurid_siegecraft	Castle	imperial_age	aoe_castle,imperial_age
+teutons	Ironclad	ironclad	Castle	castle_age	aoe_castle,castle_age
+teutons	Crenellations	crenellations	Castle	imperial_age	aoe_castle,imperial_age
+turks	Sipahi	sipahi	Castle	castle_age	aoe_castle,castle_age
+turks	Artillery	artillery	Castle	imperial_age	aoe_castle,imperial_age
+vietnamese	Chatras	chatras	Castle	castle_age	aoe_castle,castle_age
+vietnamese	Paper Money	paper_money	Castle	imperial_age	aoe_castle,imperial_age
+vikings	Chieftains	chieftains	Castle	castle_age	aoe_castle,castle_age
+vikings	Bogsveigar	bogsveigar	Castle	imperial_age	aoe_castle,imperial_age

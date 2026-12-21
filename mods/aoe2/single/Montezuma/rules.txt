@@ -1,0 +1,104 @@
+; coding: utf-8
+; Campaign-local story units for Montezuma.
+def npc_montezuma
+is_a jaguar_warrior
+decay 0
+cost 0 0 0 0
+time_cost 0
+can_upgrade_to
+hp_max 300
+speed 1.1
+sight_range 6
+mdg 18
+mdg_cd 1.5
+mdg_range 1
+mdf 10
+rdf 6
+rdg 0
+agro_on_sight 0
+counterattack_enabled 0
+
+def npc_tribute_caravan
+is_a trade_cart
+decay 0
+cost 0 0 0 0
+time_cost 0
+can_upgrade_to
+hp_max 180
+speed 0.9
+sight_range 4
+mdg 0
+mdf 4
+rdf 4
+rdg 0
+agro_on_sight 0
+counterattack_enabled 0
+
+def npc_high_priest
+is_a monk
+decay 0
+cost 0 0 0 0
+time_cost 0
+can_upgrade_to
+hp_max 160
+sight_range 5
+mdg 0
+mdf 3
+rdf 4
+rdg 0
+agro_on_sight 0
+counterattack_enabled 0
+
+def npc_lord_of_chapultepec
+is_a eagle_warrior
+decay 0
+cost 0 0 0 0
+time_cost 0
+can_upgrade_to
+hp_max 240
+speed 1.25
+sight_range 6
+mdg 14
+mdg_cd 1.6
+mdg_range 1
+mdf 5
+rdf 4
+rdg 0
+agro_on_sight 0
+counterattack_enabled 0
+
+def npc_cortes
+is_a conquistador
+decay 0
+cost 0 0 0 0
+time_cost 0
+can_upgrade_to
+hp_max 280
+speed 1.25
+sight_range 6
+mdg 16
+mdg_cd 1.6
+mdg_range 1
+mdf 6
+rdf 5
+rdg 0
+agro_on_sight 0
+counterattack_enabled 0
+
+def npc_cuauhtemoc
+is_a eagle_warrior
+decay 0
+cost 0 0 0 0
+time_cost 0
+can_upgrade_to
+hp_max 260
+speed 1.2
+sight_range 6
+mdg 15
+mdg_cd 1.6
+mdg_range 1
+mdf 5
+rdf 4
+rdg 0
+agro_on_sight 0
+counterattack_enabled 0

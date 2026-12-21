@@ -1,0 +1,1167 @@
+# locale ui-it
+
+## ENGLISH canonical (source of truth)
+
+--8520
+  Unique unit Longbowman.
+  Unique techs Yeomen and Warwolf.
+  Shepherds work twenty-five percent faster.
+  Town Centers cost half wood from Castle Age.
+  Foot archers plus one range in Castle Age and plus one more in Imperial Age.
+  Trebuchets deal blast damage and are more accurate.
+  Team bonus: Archery Ranges work faster.
+--8521
+  Unique unit Throwing Axeman.
+  Unique techs Chivalry and Bearded Axe.
+  Foragers work faster.
+  Mill technologies are free.
+  Cavalry plus twenty percent hit points from Feudal Age.
+  Castles cost less stone from Castle Age.
+  Team bonus: Knights plus two line of sight.
+--8522
+  Unique unit Chu Ko Nu.
+  Unique techs Rocketry and Great Wall.
+  Start with three extra villagers, minus fifty wood and two hundred food.
+  Technologies cost five, ten, and fifteen percent less in Feudal, Castle, and Imperial Age.
+  Town Centers plus seven line of sight and provide fifteen population space.
+  Fire Lancers and Fire Ships move faster from Castle Age.
+  Team bonus: Farms contain ten percent more food.
+--8523
+  Unique unit Mangudai.
+  Unique techs Drill and Nomads.
+  Hunters work faster.
+  Cavalry archers fire faster.
+  Scout cavalry line and Steppe Lancers plus twenty then thirty percent hit points in Castle and Imperial Age.
+  Siege Workshop units move much faster.
+  Team bonus: Scout cavalry line plus two line of sight.
+--8524
+  Unique unit Cataphract.
+  Unique techs Logistica and Greek Fire.
+  Buildings gain extra hit points each age.
+  Camels, skirmishers, and spearmen cost less.
+  Town Watch and Town Patrol are free.
+  Imperial Age costs thirty-three percent less.
+  Fire ships and Dromons attack faster.
+  Team bonus: Monks heal faster.
+--8525
+  Unique unit Samurai.
+  Unique techs Kataparuto and Yasama.
+  Infantry attack faster from the Feudal Age.
+  Cavalry archers plus two attack against ranged soldiers.
+  Fishing ships work faster and have extra hit points.
+  Mills and camps cost less.
+  Team bonus: Galleys plus four line of sight.
+--8526
+  Unique unit Teutonic Knight.
+  Unique techs Crenellations and Ironclad.
+  Farms cost less wood.
+  Barracks and stable units gain melee armor in Castle and Imperial Age.
+  Town Centers and towers gain garrison capacity.
+  Monks heal from farther away.
+  Murder Holes and Herbal Medicine are free.
+  Team bonus: units resist conversion.
+--8527
+  Unique unit Berserk.
+  Unique techs Bogsveigar and Chieftains.
+  Infantry hit points plus twenty percent from Feudal Age.
+  Wheelbarrow and Hand Cart are free.
+  Warships cost less.
+  Team bonus: Docks cost less.
+--8528
+  Unique unit Rattan Archer.
+  Unique techs Paper Money and Chatras.
+  Reveal enemy Town Centers at the start.
+  Archery Range units plus twenty percent hit points.
+  Conscription is free.
+  Economic technologies cost no wood and research faster.
+  Team bonus: Imperial Skirmisher upgrade is available.
+--8529
+  Unique unit Organ Gun.
+  Unique techs Arquebus and Circumnavigation.
+  Ships gain extra hit points in each age.
+  All units cost twenty percent less gold.
+  Foragers also gather wood.
+  Can build a Feitoria.
+  Gunpowder units fire more accurately at moving targets.
+  Team bonus: technologies research faster.
+--8530
+  Unique unit Jaguar Warrior.
+  Unique techs Garland Wars and Atlatl.
+  Start with fifty extra gold.
+  Villagers carry three more.
+  Military trains faster.
+  Monks gain five hit points per monastery technology.
+  Team bonus: relics generate extra gold.
+--8531
+  Unique unit Woad Raider.
+  Unique techs Furor Celtica and Stronghold.
+  Infantry speed plus five percent each age from Dark Age.
+  Lumberjacks work faster.
+  Siege weapons fire faster.
+  Can steal enemy flock even if a unit stands next to it.
+  Team bonus: Siege Workshops work faster.
+--8532
+  Unique unit Gbeto.
+  Unique techs Farimba and Tigui.
+  Buildings cost fifteen percent less wood except farms.
+  Barracks units gain pierce armor by age.
+  Villagers drop off ten percent more gold.
+  Town Centers fire arrows without garrison.
+  Team bonus: Universities work faster.
+--8533
+  Unique unit Mameluke.
+  Unique techs Counterweights and Bimaristan.
+  Market trading fee only five percent.
+  Camel units plus twenty-five percent hit points.
+  Galley line attacks faster.
+  Transport ships have double hit points and carry more.
+  Team bonus: Foot archers and skirmishers plus two attack versus buildings.
+--8540
+  Unique unit Huskarl.
+  Unique techs Perfusion and Anarchy.
+  Loom is researched instantly.
+  Hunters carry more and hunted animals last longer.
+  Infantry costs less.
+  Infantry gain attack against buildings in Feudal, Castle, and Imperial Age.
+  Team bonus: Barracks work faster.
+--8541
+  Unique unit War Elephant.
+  Unique techs Citadels and Kamandaran.
+  Start with fifty extra food and wood.
+  Town Centers and Docks gain hit points and work faster each age.
+  Parthian Tactics available in Castle Age.
+  Can build a Caravanserai in Imperial Age.
+  Team bonus: Knight line plus two attack versus ranged soldiers.
+--8542
+  Unique unit Boyar.
+  Unique techs Druzhina and Detinets.
+  Farmers work faster.
+  Arson and Gambesons are free.
+  Siege Workshop units cost less.
+  Monks move faster.
+  Team bonus: Military buildings provide plus five population space.
+--8543
+  Unique unit Kipchak.
+  Unique techs Cuman Mercenaries and Steppe Husbandry.
+  Can build a second Town Center in Feudal Age.
+  Mounted units move faster in each age.
+  Archery Ranges and Stables cost less wood.
+  Siege Workshop and Battering Ram available in Feudal Age.
+  Team bonus: Palisade Walls gain hit points.
+--8544
+  Unique unit Tarkan.
+  Unique techs Atheism and Marauders.
+  Do not need houses, but start with less wood.
+  Cavalry archers cost less in Castle and Imperial Age.
+  Trebuchets are more accurate against units and small targets.
+  On Nomadic maps the first Town Center spawns a scouting horse.
+  Team bonus: Stables work faster.
+--8545
+  Unique unit War Wagon.
+  Unique techs Shinkichon and Eupseong.
+  Stone miners work faster.
+  Ranged soldiers and infantry cost half wood.
+  Archer armor and tower upgrades are free.
+  Warships cost less wood.
+  Team bonus: Villagers plus three line of sight.
+--8546
+  Unique unit Plumed Archer.
+  Unique techs Holcans and Hul'che Javelineers.
+  Start with one extra villager, but less food.
+  Resources last longer on the map.
+  Foot archers cost less food in each age.
+  Team bonus: walls cost half.
+--8547
+  Unique unit Ghulam.
+  Unique techs Shatagni and Grand Trunk Road.
+  Villagers cost less in each age.
+  Camel Riders attack faster.
+  Gunpowder units gain melee and pierce armor.
+  Can build a Caravanserai in Imperial Age.
+  Team bonus: Scout cavalry line and Camel units plus two attack versus buildings.
+--8548
+  Unique unit Conquistador.
+  Unique techs Supremacy and Inquisition.
+  Builders work faster.
+  Receive gold for each technology researched.
+  Blacksmith upgrades cost no gold.
+  Gunpowder units attack faster.
+  Cannon Galleons are more accurate against moving targets.
+  Team bonus: Trade units generate extra gold.
+--8549
+  Unique unit Magyar Huszar.
+  Unique techs Recurve Bow and Corvinian Army.
+  Villagers defeat wolves with one strike.
+  Scout cavalry line costs less.
+  Melee attack upgrades are free.
+  Mounted archers gain attack and range.
+  Team bonus: Mounted archers train faster.
+--8550
+  Unique unit Obuch.
+  Unique techs Lechitic Legacy and Szlachta Privileges.
+  Folwark replaces the Mill.
+  Villagers regenerate hit points in each age.
+  Stone miners also generate gold.
+  Bloodlines and Scout cavalry line upgrades cost half food.
+  Team bonus: Scout cavalry line plus one attack versus ranged soldiers.
+--8551
+  Unique unit Genoese Crossbowman.
+  Unique techs Silk Road and Pavise.
+  Advancing to the next Age costs less.
+  Foot archers and Condottieri gain melee and pierce armor.
+  Dock and University technologies cost less.
+  Gunpowder units cost less.
+  Fishing Ships cost less.
+  Trade units cost half.
+  Team bonus: Condottiero available at the Barracks in Imperial Age.
+--8552
+  Unique unit Hussite Wagon.
+  Unique techs Hussite Reforms and Wagenburg Tactics.
+  Mining Camp technologies are free.
+  Blacksmiths and Universities cost less wood.
+  Spearman line deals extra bonus damage.
+  Fervor and Sanctity affect Villagers.
+  Chemistry and Hand Cannoneer available in Castle Age.
+  Team bonus: Markets work faster.
+--8553
+  Unique unit Janissary.
+  Unique techs Artillery and Sipahi.
+  Gold miners work faster.
+  Scout cavalry line gains pierce armor and its upgrades are free.
+  Chemistry is free and gunpowder technologies cost less.
+  Gunpowder units plus twenty-five percent hit points.
+  Bombard Towers and Cannons gain range.
+  Team bonus: Gunpowder units train faster.
+--8554
+  Unique unit Konnik.
+  Unique techs Bagains and Stirrups.
+  Militia line upgrades are free.
+  Blacksmith and Siege Workshop technologies cost half food.
+  Town Centers cost half stone.
+  Can build a Krepost in Castle Age.
+  Cavalry attacks faster.
+  Team bonus: Blacksmiths work faster.
+--8555
+  Unique unit Leitis.
+  Unique techs Tower Shields and Hill Forts.
+  Each Town Center provides extra food.
+  Spearman line and skirmishers move faster.
+  Each garrisoned relic gives the Knight line and Leitis extra attack.
+  Town Centers gain range.
+  Spearman line and skirmishers gain pierce armor.
+  Team bonus: Monasteries work faster.
+--8556
+  Unique unit Keshik.
+  Unique techs Timurid Siegecraft and Silk Armor.
+  Livestock animals last longer.
+  Units deal extra damage when fighting from higher elevation.
+  New Town Centers spawn two Sheep from Castle Age.
+  Thumb Ring and Parthian Tactics are free.
+  Trebuchets gain range.
+  Team bonus: Mounted archers plus two line of sight.
+--8557
+  Unique unit Camel Archer.
+  Unique techs Maghrebi Camels and Kasbah.
+  Villagers move faster, and faster still from Feudal Age.
+  Stable units cost less in Castle and Imperial Age.
+  Ships move faster.
+  Camel units regenerate hit points.
+  Team bonus: Genitour available at the Archery Range from Castle Age.
+--8558
+  Unique unit Shotel Warrior.
+  Unique techs Royal Heirs and Torsion Engines.
+  Receive extra gold and food when advancing to the next Age.
+  Foot archers attack faster.
+  Pikeman upgrade is free.
+  Siege Workshop units have a larger blast radius.
+  Team bonus: Outposts gain line of sight and cost no stone.
+--8559
+  Unique unit Ballista Elephant.
+  Unique techs Double Crossbow and Tusk Swords.
+  No buildings required to advance to the next Age.
+  Farmers do not need Mills or Town Centers to drop off food.
+  Villagers can garrison in Houses.
+  Battle Elephants move faster.
+  Battle Elephants gain attack.
+  Team bonus: Scorpions gain range.
+--8560
+  Unique unit Karambit Warrior.
+  Unique techs Forced Levy and Thalassocracy.
+  Advancing to the next Age is much faster.
+  Infantry armor upgrades are free.
+  Battle Elephants cost less food in Castle and Imperial Age.
+  Fish Traps cost less and provide more food.
+  Docks are upgraded to Harbors.
+  Team bonus: Docks plus six line of sight.
+--8561
+  Unique unit Arambai.
+  Unique techs Manipur Cavalry and Howdah.
+  Lumber Camp technologies are free.
+  Infantry gain attack in Feudal, Castle, and Imperial Age.
+  Battle Elephants gain melee and pierce armor.
+  Monastery technologies cost half.
+  Team bonus: relics are visible on the map from the start.
+--8562
+  Unique unit Coustillier.
+  Unique techs Flemish Revolution and Burgundian Vineyards.
+  Economic upgrades available one age earlier and cost less food.
+  Stable technologies cost half.
+  Cavalier upgrade available in Castle Age.
+  Gunpowder units plus twenty-five percent attack.
+  Farmers slowly generate gold in addition to food.
+  Team bonus: relics generate food in addition to gold.
+--8563
+  Unique unit Serjeant.
+  Unique techs Hauberk and First Crusade.
+  Start with extra stone.
+  Farm upgrades provide extra food.
+  Soldiers receive less bonus damage.
+  Can build a Donjon in Dark Age.
+  Fortifications are built faster.
+  Knight line gains melee and pierce armor.
+  Team bonus: Transport Ships gain line of sight and cost half.
+--8564
+  Unique unit Composite Bowman.
+  Unique techs Fereters and Cilician Fleet.
+  Mule Carts cost less.
+  Mule Cart technology effects are stronger.
+  Spearman and militia line upgrades available one age earlier.
+  First Fortified Church receives a free Relic.
+  Galley line and Dromons fire an additional projectile.
+  Team bonus: Infantry plus two line of sight.
+--8565
+  Unique unit Monaspa.
+  Unique techs Aznauri Cavalry and Svan Towers.
+  Start with a Mule Cart.
+  Units and buildings take less damage on higher elevation.
+  Mounted units regenerate hit points in each age.
+  Fortified Churches speed up nearby Villagers.
+  Team bonus: Building repairs cost less.
+--8566
+  Unique unit Kamayuk.
+  Unique techs Fabric Shields and Andean Sling.
+  Houses and Settlements provide extra population space.
+  Buildings cost less stone.
+  Military units cost less food in each age.
+  Villagers gain Infantry Blacksmith upgrades from Castle Age.
+  Team bonus: start with a free Llama.
+--8567
+  Unique unit Centurion.
+  Unique techs Comitatenses and Ballistas.
+  Villagers gather, build, and repair faster.
+  Infantry armor upgrade effects are doubled.
+  Scorpions cost half gold.
+  Galley line and Dromons gain melee and pierce armor.
+  Team bonus: Scorpions minimum range reduced.
+
+## CHINESE reference
+
+--8520
+  独特单位：长弓兵。
+  独特科技：英皇侍卫，战狼号。
+  牧羊更快。
+  城堡时代起城镇中心木材减半。
+  城堡与帝王时代步弓手射程各加一，不含掷矛手。
+  巨型投石机造成溅射伤害且更精准。
+  组队：靶场工作更快。
+--8521
+  独特单位：掷斧兵。
+  独特科技：骑士精神，髭须斧。
+  采集食物更快。
+  磨坊科技免费。
+  封建时代起骑兵生命加两成。
+  城堡时代起城堡石料更便宜。
+  组队：骑士系视野加二。
+--8522
+  独特单位：诸葛连弩。
+  独特科技：火箭科技，长城。
+  开局多三村民，少五十木材与二百食物。
+  封建、城堡、帝王时代科技分别便宜百分之五、十、十五。
+  城镇中心视野加七，提供十五人口上限。
+  城堡时代起火枪骑兵与火船移动更快。
+  组队：农田产出多百分之十。
+--8523
+  独特单位：曼古岱。
+  独特科技：钻探，游牧。
+  狩猎更快。
+  骑射手攻击更快。
+  城堡与帝王时代斥候骑兵线与草原枪骑兵生命分别加两成、三成。
+  攻城武器厂单位移动更快。
+  组队：斥候骑兵线视野加二。
+--8524
+  独特单位：甲胄骑兵。
+  独特科技： logistic 战术，希腊火。
+  建筑每时代获得额外生命。
+  骆驼、掷矛手与长矛兵更便宜。
+  城镇警戒与城镇巡逻免费。
+  进入帝王时代花费减少三成三。
+  火船与德龙号攻击更快。
+  组队：僧侣治疗更快。
+--8525
+  独特单位：武士。
+  独特科技：矢石方，矢别。
+  封建时代起步兵攻击更快。
+  骑射手对远程单位攻击加二。
+  渔船工作更快且生命更多。
+  磨坊与资源营地更便宜。
+  组队：帆船系视野加四。
+--8526
+  独特单位：条顿骑士。
+  独特科技：雉堞，铁甲。
+  农田木材花费减少。
+  城堡与帝王时代兵营与马厩单位获得近战护甲。
+  城镇中心与箭塔可驻守更多单位。
+  僧侣治疗范围更远。
+  城垛与草药学免费。
+  组队：单位更难被转化。
+--8527
+  独特单位：狂战士。
+  独特科技：巨林狼，首领。
+  封建时代起步兵生命加两成。
+  独轮车与手推车免费。
+  战船更便宜。
+  组队：码头更便宜。
+--8528
+  独特单位：藤弓手。
+  独特科技：纸钞，札甲。
+  开局即可看见敌方城镇中心。
+  靶场单位生命加两成。
+  征兵免费。
+  经济科技不耗木材且研究更快。
+  组队：可研究帝国掷矛手升级。
+--8529
+  独特单位： Organ Gun。
+  独特科技：火枪，环球航行。
+  船只各时代获得额外生命。
+  所有单位黄金花费减少两成。
+  采集食物时也获得木材。
+  可建造飞地。
+  火药单位对移动目标更精准。
+  组队：科技研究更快。
+--8530
+  独特单位：美洲豹战士。
+  独特科技：花之战，回旋镖。
+  开局多五十黄金。
+  村民多携带三份资源。
+  军事单位训练更快。
+  僧侣每项修道院科技增加五生命。
+  组队：圣物产生额外黄金。
+--8531
+  独特单位：荞麦武士。
+  独特科技：凯尔特之怒，要塞。
+  黑暗时代起步兵每时代移速加百分之五。
+  伐木更快。
+  攻城武器攻击更快。
+  即使旁边有敌方单位也能抢走敌方牲畜。
+  组队：攻城武器厂工作更快。
+--8532
+  独特单位：加贝托。
+  独特科技：法拉宾巴，提古伊。
+  建筑木材花费减少百分之十五，农田除外。
+  兵营单位随时代获得穿刺护甲。
+  村民多交付百分之十黄金。
+  城镇中心无需驻军即可射击。
+  组队：大学工作更快。
+--8533
+  独特单位：马穆鲁克。
+  独特科技：配重，毕马林。
+  市场交易费仅百分之五。
+  骆驼单位生命加两成五。
+  帆船线攻击更快。
+  运输船生命翻倍且载员更多。
+  组队：步弓手与掷矛手对建筑攻击加二。
+--8540
+  独特单位：赫斯卡尔。
+  独特科技：灌注，无政府。
+  织布机瞬间研究完成。
+  猎人携带更多，猎物存活更久。
+  步兵更便宜。
+  封建、城堡、帝王时代步兵对建筑获得额外攻击。
+  组队：兵营工作更快。
+--8541
+  独特单位：战象。
+  独特科技：堡垒，卡曼达兰。
+  开局多五十食物与五十木材。
+  城镇中心与码头各时代获得生命并工作更快。
+  城堡时代即可研究帕提亚战术。
+  帝王时代可建造商队驿站。
+  组队：骑士系对远程单位攻击加二。
+--8542
+  独特单位：贵族骑兵。
+  独特科技：德鲁日纳，德廷内茨。
+  农民工作更快。
+  纵火与夹克免费。
+  攻城武器厂单位更便宜。
+  僧侣移动更快。
+  组队：军事建筑提供额外人口上限。
+--8543
+  独特单位：钦察骑射。
+  独特科技：库曼佣兵，草原养育。
+  封建时代可建第二座城镇中心。
+  骑乘单位各时代移速更快。
+  靶场与马厩木材花费减少。
+  封建时代即可建造攻城武器厂与撞锤。
+  组队：栅栏墙生命增加。
+--8544
+  独特单位：鞑靼骑兵。
+  独特科技：无神论，劫掠。
+  无需房屋，但开局少木材。
+  城堡与帝王时代骑射手更便宜。
+  巨型投石机对小目标更精准。
+  游牧地图上第一座城镇中心附带一匹侦察马。
+  组队：马厩工作更快。
+--8545
+  独特单位：战车。
+  独特科技：新机村，邑城。
+  采石更快。
+  远程单位与步兵木材花费减半。
+  弓兵护甲与箭塔升级免费。
+  战船木材花费减少。
+  组队：村民视野加三。
+--8546
+  独特单位：羽饰弓手。
+  独特科技：霍尔坎人，玛雅长矛兵。
+  开局多一村民，但少五十食物。
+  地图资源维持更久。
+  步弓手各时代食物花费更少。
+  组队：城墙花费减半。
+--8547
+  独特单位：古拉姆。
+  独特科技：沙塔格尼，大干道。
+  村民各时代花费更少。
+  骆驼骑兵攻击更快。
+  火药单位获得近战与穿刺护甲。
+  帝王时代可建造商队驿站。
+  组队：斥候骑兵线与骆驼单位对建筑攻击加二。
+--8548
+  独特单位：征服者。
+  独特科技：至上，宗教裁判。
+  建造速度快。
+  每研究一项科技获得黄金。
+  锻造厂升级不耗黄金。
+  火药单位攻击更快。
+  炮舰对移动目标更精准。
+  组队：贸易单位产生额外黄金。
+--8549
+  独特单位：马扎尔骠骑。
+  独特科技：反曲弓，科尔文军。
+  村民一击即可杀死狼。
+  斥候骑兵线花费减少。
+  近战攻击升级免费。
+  骑射手获得攻击与射程加成。
+  组队：骑射手训练更快。
+--8550
+  独特单位：奥布什。
+  独特科技：列赫提克遗产，贵族特权。
+  Folwark 取代磨坊。
+  村民各时代恢复生命。
+  采石工人同时产出黄金。
+  血统与斥候骑兵线升级食物花费减半。
+  组队：斥候骑兵线对远程单位攻击加一。
+--8551
+  独特单位：热那亚弩手。
+  独特科技：丝绸之路，帕维塞。
+  进入下一时代花费减少。
+  步弓手与佣兵获得近战与穿刺护甲。
+  码头与大学科技花费减少。
+  火药单位花费减少。
+  渔船花费减少。
+  贸易单位花费减半。
+  组队：帝王时代可在兵营训练佣兵。
+--8552
+  独特单位：胡斯派战车。
+  独特科技：胡斯派改革，瓦根堡战术。
+  采矿营地科技免费。
+  锻造厂与大学木材花费减少。
+  长矛兵系获得额外加成伤害。
+  狂热与神圣也影响村民。
+  城堡时代即可获得化学与手炮。
+  组队：市场工作更快。
+--8553
+  独特单位：禁卫军。
+  独特科技：炮兵，西帕希。
+  采金更快。
+  斥候骑兵线获得穿刺护甲且升级免费。
+  化学免费，火药科技花费减少。
+  火药单位生命加两成五。
+  炮塔与火炮获得射程加成。
+  组队：火药单位训练更快。
+--8554
+  独特单位：康尼克。
+  独特科技：巴甘斯，马镫。
+  民兵系升级免费。
+  锻造厂与攻城武器厂科技食物花费减半。
+  城镇中心石料花费减半。
+  城堡时代可建造克雷波斯特。
+  骑兵攻击更快。
+  组队：锻造厂工作更快。
+--8555
+  独特单位：莱提斯。
+  独特科技：塔盾，山地堡垒。
+  每座城镇中心提供额外食物。
+  长矛兵系与掷矛手系移动更快。
+  每驻守一件圣物，骑士系与莱提斯获得额外攻击。
+  城镇中心获得射程加成。
+  长矛兵系与掷矛手获得穿刺护甲。
+  组队：修道院工作更快。
+--8556
+  独特单位：突骑。
+  独特科技：帖木儿攻城术，丝甲。
+  牲畜存活更久。
+  在高地作战时单位造成额外伤害。
+  城堡时代起新城镇中心附带两只羊。
+  扳指与帕提亚战术免费。
+  巨型投石机获得射程加成。
+  组队：骑射手视野加二。
+--8557
+  独特单位：骆驼弓手。
+  独特科技：马格里布骆驼，卡萨巴。
+  村民移动更快，封建时代起更快。
+  城堡与帝王时代马厩单位花费减少。
+  船只移动更快。
+  骆驼单位自动恢复生命。
+  组队：城堡时代起可在靶场训练标枪骑兵。
+--8558
+  独特单位：绍特尔战士。
+  独特科技：皇家继承者，扭力机。
+  进入下一时代时获得额外黄金与食物。
+  步弓手攻击更快。
+  长矛手升级免费。
+  攻城武器厂单位溅射半径更大。
+  组队：哨所视野增加且不耗石料。
+--8559
+  独特单位：投石象。
+  独特科技：双弩，獠牙剑。
+  进入下一时代无需建筑。
+  农民无需磨坊或城镇中心即可交付食物。
+  村民可驻扎在房屋中。
+  战象移动更快。
+  战象获得额外攻击。
+  组队：蝎子获得射程加成。
+--8560
+  独特单位：克力士战士。
+  独特科技：强制征兵，海上霸权。
+  进入下一时代快得多。
+  步兵护甲升级免费。
+  城堡与帝王时代战象食物花费减少。
+  渔场花费减少且产出更多食物。
+  码头升级为港口。
+  组队：码头视野加六。
+--8561
+  独特单位：阿拉姆拜。
+  独特科技：曼尼浦骑兵，象舆。
+  伐木营地科技免费。
+  封建、城堡、帝王时代步兵获得额外攻击。
+  战象获得近战与穿刺护甲。
+  修道院科技花费减半。
+  组队：开局即可在地图上看到圣物。
+--8562
+  独特单位：重骑兵。
+  独特科技：佛兰德革命，勃艮第葡萄园。
+  经济科技提前一个时代可用且食物花费减少。
+  马厩科技花费减半。
+  城堡时代即可研究骑兵升级。
+  火药单位攻击加两成五。
+  农民在采集食物时慢慢产出黄金。
+  组队：圣物在产生黄金的同时产生食物。
+--8563
+  独特单位：中世纪步兵。
+  独特科技：锁甲，首次十字军东征。
+  开局多石料。
+  农田升级提供额外食物。
+  士兵受到的加成伤害减少。
+  黑暗时代可建造多边形要塞。
+  城防建筑建造更快。
+  骑士系获得近战与穿刺护甲。
+  组队：运输船视野增加且花费减半。
+--8564
+  独特单位：复合弓兵。
+  独特科技：费雷特斯，奇利西亚舰队。
+  骡车更便宜。
+  骡车科技效果更强。
+  长矛兵系与民兵系升级提前一个时代可用。
+  首座加固教堂获得免费圣物。
+  帆船线与德龙号多发射一发投射物。
+  组队：步兵视野加二。
+--8565
+  独特单位：莫纳斯帕。
+  独特科技：阿斯瑙里骑兵，斯万 towers。
+  开局附带一辆骡车。
+  在高地的单位与建筑受到的伤害减少。
+  骑乘单位各时代自动恢复生命。
+  加固教堂加快附近村民工作效率。
+  组队：建筑维修花费减少。
+--8566
+  独特单位：卡玛由克。
+  独特科技：织物盾牌，安第斯投石索。
+  房屋与聚落提供额外人口上限。
+  建筑石料花费减少。
+  军事单位各时代食物花费减少。
+  城堡时代起村民受步兵锻造厂升级影响。
+  组队：开局附带一只羊驼。
+--8567
+  独特单位：百夫长。
+  独特科技：军团，弩炮。
+  村民采集、建造与维修更快。
+  步兵护甲升级效果加倍。
+  蝎子黄金花费减半。
+  帆船线与德龙号获得近战与穿刺护甲。
+  组队：蝎子最小射程减少。
+
+## EXISTING translations in this locale
+
+--8520
+  Unità unica: arciere con arco lungo.
+  Tecnologie uniche: Yeomen e Warwolf.
+  Arcieri a piedi più uno di gittata nell'età dei castelli e più uno in età imperiale, tranne i frombolieri.
+  I pastori lavorano più in fretta.
+  I centri cittadini costano metà legno dall'età dei castelli.
+  Bonus di squadra: i campi di tiro lavorano più in fretta.
+  Niente Stirpe, niente Anello da pollice.
+--8521
+  Unità unica: lanciatore d'ascia.
+  Tecnologie uniche: ascia barbuta e cavalleria.
+  Cavalleria più venti per cento di punti ferita dall'età feudale.
+  I raccoglitori lavorano più in fretta.
+  I potenziamenti della fattoria sono gratuiti.
+  I castelli costano meno pietra.
+  Bonus di squadra: cavalieri più due di visuale.
+  Niente Anello da pollice, Bracciale, Cotta da arciere o Stirpe.
+--8522
+  Unità unica: Chu Ko Nu.
+  Tecnologie uniche: razzi e Grande Muraglia.
+  Inizio con tre villici extra, meno cinquanta legno e duecento cibo.
+  Le tecnologie costano il cinque, dieci e quindici per cento in meno in feudale, castelli e imperiale.
+  I centri cittadini danno quindici di popolazione e più sette di visuale.
+  Le navi incendiarie si muovono più in fretta in età dei castelli e imperiale.
+  Bonus di squadra: le fattorie contengono il dieci per cento di cibo in più.
+--8523
+  Unità unica: Mangudai.
+  Tecnologie uniche: Drill e Nomadi.
+  I cacciatori lavorano più in fretta.
+  Linea esploratori più venti poi trenta per cento di punti ferita in castelli e imperiale.
+  Gli arcieri a cavallo sparano più in fretta.
+  Pascoli al posto delle fattorie; niente mulino.
+  Bonus di squadra: linea esploratori più due di visuale.
+--8524
+  Unità unica: catafratto.
+  Tecnologie uniche: Logistica e Fuoco greco.
+  Gli edifici guadagnano punti ferita extra a ogni età.
+  L'età imperiale costa il trentatré per cento in meno.
+  Cammelli, frombolieri e lancieri costano meno.
+  Le navi incendiarie attaccano più in fretta.
+  Guardia urbana e Pattuglia urbana sono gratuite.
+  Bonus di squadra: i monaci curano più in fretta.
+--8525
+  Unità unica: samurai.
+  Tecnologie uniche: Yasama e Kataparuto.
+  La fanteria attacca più in fretta dall'età feudale.
+  Le barche da pesca hanno più punti ferita e lavorano più in fretta.
+  Mulini e accampamenti costano meno.
+  Bonus di squadra: galee più quattro di visuale.
+--8526
+  Unità unica: cavaliere teutonico.
+  Tecnologie uniche: Corazza e Merlature.
+  Unità di caserma e scuderia più armatura da mischia in castelli e imperiale.
+  Le fattorie costano meno legno.
+  Feritoie e Medicina erboristica sono gratuite.
+  Bonus di squadra: resistono alla conversione.
+--8527
+  Unità unica: berserker.
+  Tecnologie uniche: Capi tribù e Bogsveigar.
+  Fanteria più venti per cento di punti ferita dall'età feudale.
+  Carriola e Carretto a mano sono gratuiti.
+  Le navi da guerra costano meno.
+  I moli possono addestrare drakkar.
+  Bonus di squadra: i moli costano meno.
+--8528
+  Unità unica: arciere di rattan.
+  Tecnologie uniche: Chatras e Carta moneta.
+  Unità del campo di tiro più venti per cento di punti ferita.
+  Rivela i centri cittadini nemici all'inizio.
+  Coscrizione è gratuita.
+  Le tecnologie economiche non costano legno e si ricercano più in fretta.
+  Bonus di squadra: il fromboliere imperiale è disponibile.
+--8529
+  Unità unica: organo da guerra.
+  Tecnologie uniche: Circumnavigazione e Archibugio.
+  Navi più dieci per cento di punti ferita.
+  Tutte le unità costano il venti per cento di oro in meno.
+  I raccoglitori raccolgono anche legno.
+  Possono costruire una Feitoria.
+  Bonus di squadra: le tecnologie si ricercano più in fretta.
+--8530
+  Unità unica: guerriero giaguaro.
+  Tecnologie uniche: Atlatl e Guerra dei fiori.
+  Inizio con cinquanta oro extra.
+  I villici trasportano tre in più.
+  L'esercito si addestra più in fretta.
+  I monaci guadagnano cinque punti ferita per tecnologia del monastero.
+  Bonus di squadra: le reliquie producono oro extra.
+  Niente scuderie né cavalleria.
+--8531
+  Unità unica: razziatore woad.
+  Tecnologie uniche: Fortezza e Furore celtico.
+  Fanteria più cinque per cento di velocità a ogni età dall'età oscura.
+  I boscaioli lavorano più in fretta.
+  Le armi d'assedio sparano più in fretta.
+  Possono rubare le mandrie nemiche anche se un'unità è accanto.
+  Bonus di squadra: le officine d'assedio lavorano più in fretta.
+--8532
+  Unità unica: Gbeto.
+  Tecnologie uniche: Tigui e Farimba.
+  Gli edifici costano il quindici per cento in meno di legno, tranne le fattorie.
+  Le unità della caserma guadagnano armatura perforante per età.
+  Gli abitanti depositano il dieci per cento di oro in più.
+  Squadra: le università lavorano più velocemente.
+--8533
+  Unità unica: Mamelucco.
+  Tecnologie uniche: Madrasa e Zelo.
+  Le stalle costano meno cinquanta/sessanta oro nelle ere delle tenebre/dei castelli.
+  Le navi da trasporto hanno il doppio dei punti vita e trasportano più due.
+  Le navi infliggono più sei/più sette danni agli edifici nelle ere dei castelli/imperiale.
+  Bonus di squadra: gli arcieri a piedi ricevono più uno di attacco contro edifici dall'era dei castelli.
+--8540
+  Unique unit Huskarl.
+  Unique techs Anarchy and Perfusion.
+  Infantry costs less.
+  Huskarls and Eagle Warriors are cheaper and tougher.
+  Infantry return some food when killing units.
+  Team bonus: Huskarls have more line of sight.
+--8541
+  Unique unit War Elephant.
+  Unique techs Kamandaran and Silos.
+  Start with fifty extra food and wood.
+  Town Centers work faster.
+  Team bonus: trade gains more gold.
+--8542
+  Unique unit Boyar.
+  Unique techs Druzhina and Orthodoxy.
+  Barracks and Archery Range units cost less.
+  Villagers have more hit points.
+  Team bonus: Militia line moves faster.
+--8543
+  Unique unit Kipchak.
+  Unique techs Cuman Mercenaries and Steppe Husbandry.
+  Can build a second Town Center in Feudal Age.
+  Steppe Lancers cost less.
+  Cavalry archers train faster.
+  Team bonus: Barracks and Archery Range units train faster.
+--8544
+  Unique unit Tarkan.
+  Unique techs Atheism and Marauders.
+  Start with one extra Scout Cavalry, no houses required.
+  Cavalry archers train faster.
+  Earn gold for killing villagers and monks.
+  Team bonus: Tarkans do bonus damage to buildings.
+--8545
+  Unique unit War Wagon.
+  Unique techs Panokseon and Shinkichon.
+  Towers and Castles gain line of sight each age.
+  Woodcutters work faster.
+  Mangonels and Trebuchets are more accurate.
+  Ships and Cannon Galleons are tougher.
+  Team bonus: Siege Workshops can build War Wagons.
+--8546
+  Unique unit Plumed Archer.
+  Unique techs El Dorado and Maya Architecture.
+  Start with one extra villager.
+  Resources last longer on the map.
+  Eagle line is tougher and stronger against archers.
+  Walls cost less.
+  Team bonus: walls cost less.
+--8547
+  Unique unit Armored Elephant.
+  Unique techs Grand Trunk Road and Shatagni.
+  Buildings except farms cost less wood.
+  Camels and Heavy Camels cost less.
+  Town Centers and Outposts have more range and line of sight.
+  Team bonus: Hand Cannoneers have extra range.
+--8548
+  Unique unit Conquistador.
+  Unique techs Supremacy and Inquisition.
+  Builders work faster.
+  Hand Cannoneers are more powerful.
+  Gunpowder units fire faster.
+  Trade generates more gold.
+  Team bonus: Hand Cannoneers are more accurate.
+--8549
+  Unique unit Magyar Huszar.
+  Unique techs Mercenaries and Magyar Huszardom.
+  Scout line gains line of sight each age.
+  Trade Carts carry more.
+  Hussars train faster.
+  Team bonus: trade gains more gold.
+--8550
+  Unique unit Winged Hussar.
+  Unique techs Stone Mining bonus.
+  Knights attack harder.
+  Stone mines have more resources.
+  Team bonus: Scout line gains line of sight.
+--8551
+  Unique unit Genoese Crossbowman.
+  Unique techs Pavise and Silk Road.
+  Gunpowder units cost less gold.
+  Dock buildings are tougher.
+  Trade generates more gold.
+  Technologies cost less.
+  Team bonus: trade gains more gold.
+--8552
+  Unique unit Hussite Wagon.
+  Unique techs Sappers.
+  Universities cost less.
+  Mines yield more stone.
+  Wagons and Siege Workshop units cost less.
+  Team bonus: mines yield extra stone.
+--8553
+  Unique unit Janissary.
+  Unique techs Sipahi and Artillery.
+  Mines yield more gold.
+  Gunpowder units train faster.
+  Hand Cannoneers are more accurate.
+  Monks heal faster.
+  Team bonus: Chemistry is free.
+--8554
+  Unique unit Konnik.
+  See English intro for full description.
+--8555
+  Unique unit Leitis.
+  See English intro for full description.
+--8556
+  Unique unit Steppe Lancer.
+  See English intro for full description.
+--8557
+  Unique unit Camel Rider.
+  See English intro for full description.
+--8558
+  Unique unit Shotel Warrior.
+  See English intro for full description.
+--8559
+  Unique unit Ballista Elephant.
+  See English intro for full description.
+--8560
+  Unique unit Karambit Warrior.
+  See English intro for full description.
+--8561
+  Unique unit Arambai.
+  See English intro for full description.
+--8562
+  Unique unit Coustillier.
+  See English intro for full description.
+--8563
+  Unique unit Serjeant.
+  See English intro for full description.
+--8564
+  Unique unit Tarkan.
+  See English intro for full description.
+--8565
+  Unique unit Monaspa.
+  See English intro for full description.
+--8566
+  Unique unit Slinger.
+  See English intro for full description.
+--8567
+  Unique unit Legionary.
+  See English intro for full description.
+
+## Terminology (EN id | EN => locale)
+
+8060 | Yeomen => Yeoman
+8061 | Bearded Axe => Ascia lunga
+8062 | Chivalry => Cavalleria
+8063 | Rocketry => Missilistica
+8064 | Drill => Esercitazioni
+8065 | Logistica => Logistica
+8066 | Warwolf => Warwolf
+8067 | Great Wall => Grande Muraglia
+8068 | Nomads => Nomadi
+8069 | Greek Fire => Fuoco Greco
+8070 | samurai => Samurai
+8071 | elite samurai => Samurai d'élite
+8072 | teutonic knight => Cavaliere teutonico
+8073 | elite teutonic knight => Cavaliere teutonico d'élite
+8074 | berserk => Berserker
+8075 | elite berserk => Berserker d'élite
+8076 | rattan archer => Arciere con rattan
+8077 | elite rattan archer => Arciere con rattan d'élite
+8078 | organ gun => Organo
+8079 | elite organ gun => Organo d'élite
+8080 | Yasama => Yasama
+8081 | Kataparuto => Kataparuto
+8082 | Ironclad => Rivestimento di ferro
+8083 | Crenellations => Merli
+8084 | Chieftains => Capitani
+8085 | Bogsveigar => Bogsveigar
+8086 | Chatras => Chatras
+8087 | Paper Money => Banconota
+8088 | Circumnavigation => Circumnavigazione
+8089 | Arquebus => Arcibugio
+8090 | jaguar warrior => Guerriero giaguaro
+8091 | elite jaguar warrior => Guerriero giaguaro d'élite
+8092 | Atlatl => Atlatl
+8093 | Garland Wars => Guerre fiorite
+8094 | woad raider => Predone celtico
+8095 | elite woad raider => Predone celtico d'élite
+8096 | Stronghold => Fortezza
+8097 | Furor Celtica => Furor Celtica
+8098 | gbeto => Gbeto
+8099 | elite gbeto => Gbeto d'élite
+8100 | food => Cibo
+8101 | wood => Legno
+8102 | gold => Oro
+8103 | stone => Pietra
+8104 | Tigui => Tigui
+8105 | Farimba => Farimba
+8110 | archery range => Area di tiro con l'arco
+8111 | university => Università
+8112 | monastery => Monastero
+8113 | castle => Castello
+8114 | monk => Monaco
+8115 | missionary => Missionario
+8120 | militia => Milizia
+8121 | man-at-arms => Fanteria scelta
+8122 | long swordsman => Guerriero con spada lunga
+8123 | two-handed swordsman => Guerriero con spad. 2 mani
+8124 | champion => Campione
+8125 | spearman => Lanciere
+8126 | pikeman => Picchiere
+8127 | halberdier => Alabardiere
+8130 | archer => Arciere
+8131 | crossbowman => Balestriere
+8132 | arbalester => Balestriere scelto
+8133 | skirmisher => Fanteria leggera
+8134 | elite skirmisher => Fanteria leggera d'élite
+8135 | cavalry archer => Arciere a cavallo
+8136 | heavy cavalry archer => Arciere corazzato a cavallo
+8137 | imperial skirmisher => Fanteria leggera imperiale
+8140 | scout cavalry => Esploratori a cavallo
+8141 | light cavalry => Cavalleria leggera
+8142 | hussar => Ussaro
+8143 | knight => Cavaliere
+8144 | cavalier => Cavaliere scelto
+8145 | paladin => Paladino
+8146 | camel rider => Cammelliere
+8147 | heavy camel rider => Cammelliere corazzato
+8148 | imperial camel rider => Cammelliere imperiale
+8150 | battering ram => Ariete
+8151 | mangonel => Mangano
+8152 | onager => Onagro
+8153 | scorpion => Scorpione
+8154 | trebuchet => Trabucco
+8155 | capped ram => Ariete coperto
+8156 | siege ram => Ariete da assedio
+8157 | siege onager => Onagro da assedio
+8158 | heavy scorpion => Scorpione pesante
+8159 | villager => Abitante del villaggio
+8160 | battle elephant => Elefante da combattimento
+8161 | elite battle elephant => Elefante da combattimento d'élite
+8162 | steppe lancer => Lanciere della steppa
+8163 | elite steppe lancer => Lanciere della steppa d'élite
+8170 | bombard cannon => Bombarda
+8171 | petard => Petardo
+8172 | siege tower => Torre d'assedio
+8173 | hand cannoneer => Cannoniere
+8174 | eagle scout => Esploratore Aquila
+8175 | eagle warrior => Guerriero Aquila
+8176 | elite eagle warrior => Guerriero aquila d'élite
+8177 | war elephant => Elefante da guerra
+8178 | elite war elephant => Elefante da guerra d'élite
+8179 | armored elephant => Elefante corazzato
+8180 | elite armored elephant => Elefante corazzato élite
+8181 | elephant archer => Arciere su elefante
+8182 | elite elephant archer => Arciere su elefante d'élite
+8183 | condottiero => Condottiero
+9014 | Huskarl => Huskarl
+9016 | Boyar => Boiaro
+9017 | Kipchak => Kipchak
+9018 | Tarkan => Tarkan
+9019 | War Wagon => Carro da guerra
+9020 | Plumed Archer => Arciere piumato
+9022 | Conquistador => Conquistador
+9023 | Magyar Huszar => Usaro magiaro
+9024 | Winged Hussar => Usaro alato
+9025 | Genoese Crossbowman => Balestriere genovese
+9026 | Hussite Wagon => Carro ussita
+9027 | Janissary => Giannizzero
+9029 | Konnik => Konnik
+9030 | Leitis => Leitis
+9031 | Shotel Warrior => Shotel Warrior
+9032 | Ballista Elephant => Ballista Elephant
+9033 | Karambit Warrior => Karambit Warrior
+9034 | Arambai => Arambai
+9035 | Coustillier => Coustillier
+9036 | Serjeant => Serjeant
+9037 | Monaspa => Monaspa
+9038 | Legionary => Legionary
+9039 | Slinger => Slinger
+9040 | Kamayuk => Kamayuk
+9042 | Anarchy => Anarchia
+9043 | Perfusion => Perfusione
+9044 | Kamandaran => Kamandaran
+9045 | Druzhina => Druzhina
+9047 | Steppe Husbandry => Allevamento steppico
+9048 | Cuman Mercenaries => Mercenari cumani
+9049 | Marauders => Marauder
+9050 | Atheism => Ateismo
+9052 | Shinkichon => Shinkichon
+9055 | Grand Trunk Road => Grande Strada
+9056 | Shatagni => Shatagni
+9057 | Centurion => Centurione
+9058 | Elite Centurion => Centurione Elite
+9059 | Ballistas => Baliste
+9060 | Comitatenses => Comitatenses
+9061 | Ghulam => Ghulam
+9062 | Elite Ghulam => Ghulam Elite
+9063 | Counterweights => Contrappesi
+9064 | Bimaristan => Bimaristan
+9065 | Citadels => Cittadelle
+9066 | Detinets => Detinets
+9067 | Eupseong => Eupseong
+9068 | Holcans => Holcan
+9069 | Hul'che Javelineers => Lancieri hul'che
+9070 | Supremacy => Supremazia
+9071 | Inquisition => Inquisizione
+9072 | Recurve Bow => Arco ricurvo
+9073 | Corvinian Army => Esercito corviniano
+9074 | Lechitic Legacy => Eredità lechitica
+9075 | Szlachta Privileges => Privilegi della szlachta
+9076 | Silk Road => Via della Seta
+9077 | Pavise => Pavese
+9078 | Hussite Reforms => Riforme hussite
+9079 | Wagenburg Tactics => Tattica del Wagenburg
+9080 | Artillery => Artiglieria
+9081 | Sipahi => Sipahi
+9082 | Bagains => Bagains
+9083 | Stirrups => Staffe
+9084 | Tower Shields => Scudi torre
+9085 | Hill Forts => Fortificazioni collinari
+9086 | Timurid Siegecraft => Arte d'assedio timuride
+9087 | Silk Armor => Armatura di seta
+9088 | Maghrebi Camels => Cammelli maghrebini
+9089 | Kasbah => Kasbah
+9090 | Royal Heirs => Eredi reali
+9091 | Torsion Engines => Macchine a torsione
+9092 | Double Crossbow => Balestra doppia
+9093 | Tusk Swords => Spade di zanna
+9094 | Forced Levy => Coscrizione forzata
+9095 | Thalassocracy => Talassocrazia
+9096 | Manipur Cavalry => Cavalleria di Manipur
+9097 | Howdah => Howdah
+9098 | Flemish Revolution => Rivoluzione fiamminga
+9099 | Burgundian Vineyards => Vigneti borgognoni
+9100 | Hauberk => Hauberk
+9101 | First Crusade => Prima crociata
+9102 | Fereters => Fereter
+9103 | Cilician Fleet => Flotta cilicia
+9104 | Aznauri Cavalry => Cavalleria aznau
+9105 | Svan Towers => Torri svan
+9106 | Fabric Shields => Scudi di tessuto
+9107 | Andean Sling => Fionda andina
+9108 | Mameluke => Mamelucco
+9109 | Keshik => Keshik
+9110 | Camel Archer => Arciere di cammello
+9111 | Obuch => Obuch
+9112 | Composite Bowman => Arciere composito
+9113 | Genitour => Genitour
+9114 | Missionary => Missionario
+9115 | Houfnice => Houfnice

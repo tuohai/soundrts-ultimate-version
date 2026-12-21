@@ -1,0 +1,72 @@
+; ---------------------------------------------------------------------------
+; Genghis Khan campaign — TTS block 9400-9499
+;   9400 campaign title / 9401 synopsis / 9402-9403 intro
+;   9410-9415 chapter titles
+;   9420-9425 chapter intros
+;   9430-9455 objectives
+;   9460-9465 places
+;   9470-9477 cutscenes
+;   9490-9495 named characters
+; ---------------------------------------------------------------------------
+9400 Genghis Khan
+9401 The nomadic tribes of the Mongolian steppes spent centuries entangled in their own petty feuds. Now Genghis Khan aspires to unite them into a disciplined army and begin a campaign of world conquest.
+9402 The secret history of the Mongols begins with a boy named Temujin, abandoned by his tribe and forced to survive on the steppe.
+9403 The Great Khan calls himself the punishment of God. Men smile like hungry wolves. It is the dawn of the Mongolian Empire.
+9410 Crucible
+9411 A Life of Revenge
+9412 Into China
+9413 The Horde Rides West
+9414 The Promise
+9415 Pax Mongolica
+9420 Mongolia, 1206. Unite the quarrelling Mongol tribes under Temujin and earn the title Genghis Khan.
+9421 The steppe, 1180s. Betrayed and hunted, Temujin must survive and rebuild his strength among the tribes.
+9422 China, 1211. The Jin dynasty bars the road east. Break their lines and seize their cities.
+9423 Persia, 1220. The Khwarazmian empire has insulted the Khan. Punish it and bring the western trade roads under Mongol control.
+9424 Russia, 1237. The western princes refuse the Khan's envoys. Show them the price of arrogance.
+9425 Europe, 1241. The horde stands at the gates of the West. Win a peace the world will remember.
+9430 Defeat Jamukha and unite the Mongol tribes.
+9431 Gather 200 food, 200 wood, and 200 gold.
+9432 Destroy the Tayichi'ud camp.
+9433 Capture or kill Jamukha.
+9434 Protect Temujin.
+9435 Find and marry Borte.
+9436 Rescue Borte from the Merkit.
+9437 Destroy the Jin army.
+9438 Capture the Jin capital.
+9439 Defeat the Jin siege army.
+9440 Destroy the Khwarazmian army.
+9441 Capture the Shah's treasure city.
+9442 Defeat the Georgian relief force.
+9443 Destroy the Russian army.
+9444 Capture the city of Kiev.
+9445 Defeat the Hungarian army.
+9446 Defeat the Polish army.
+9447 Destroy the German crusader army.
+9448 Capture the western capital.
+9449 Destroy all enemy castles.
+9450 Protect Ogedei.
+9451 Bring the relic to the Mongol camp.
+9452 Hold the steppe for 20 minutes.
+9453 Destroy the enemy town center.
+9454 Defeat the final European coalition.
+9455 Escort the Khan to the trading city.
+9460 Mongolia
+9461 Steppe
+9462 China
+9463 Persia
+9464 Russia
+9465 Europe
+9470 Temujin: A single arrow breaks. A bundle of five arrows does not. The tribes must learn this.
+9471 The narrator: The boy who would become Genghis Khan learned mercy from a mother who never abandoned him.
+9472 Jamukha: He was my brother once. Now he wears the title that should have been mine.
+9473 Temujin: The Jin think their walls protect them. Walls only tell an army where to knock.
+9474 The Shah: How can a handful of horsemen take my cities? They cannot even read our letters.
+9475 Ogedei: My father chose the road, but his sons must walk it.
+9476 The narrator: The dead Khan's descendants carried his laws from the Pacific to the Carpathians.
+9477 Borte: The steppe remembers every promise. It also remembers every betrayal.
+9490 Genghis Khan
+9491 Jamukha
+9492 Borte
+9493 Ogedei Khan
+9494 The Shah
+9495 The Secret Historian

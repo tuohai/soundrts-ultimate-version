@@ -337,6 +337,10 @@ class CreatureAttributes(Entity):
         # AoE2 DE Georgians team bonus: "Building repairs cost -25%".
         # The bonus is a team-wide percentage; it applies to every allied
         # player's buildings, so it is read from the owner of the unit.
+        # 规则驱动 ``repair_cost_free 1``（吴 Careening / Dry Dock 免费修理）：
+        # 直接返回零成本。
+        if int(getattr(self, "repair_cost_free", 0) or 0):
+            return (0 for c in self.cost)
         pct = 0
         try:
             from ..world_civ_bonuses import team_repair_cost_pct
@@ -389,6 +393,8 @@ class CreatureAttributes(Entity):
             # "armor_vs",
             "mdg_vs",
             "rdg_vs",
+            "mdg_vs_pct",
+            "rdg_vs_pct",
             "mdf_vs",
             "rdf_vs",
             "mdg_cd_vs",

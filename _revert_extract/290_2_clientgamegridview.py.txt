@@ -1,0 +1,18 @@
+PATH: C:\Users\Administrator\Desktop\soundrts1.3.8.1项目\soundrts-1.4.5.1\soundrts\clientgamegridview.py
+===== OLD =====
+            place = getattr(model, "place", None)
+            if place is None or not hasattr(place, "col"):
+                continue
+            if place not in obs and place not in before:
+                continue
+            px = left + place.col * cell + cell // 2
+            py = top + (rows - 1 - place.row) * cell + cell // 2
+===== NEW =====
+            place = getattr(model, "place", None)
+            col = getattr(place, "col", None) if place is not None else None
+            if col is None:
+                continue
+            if place not in obs and place not in before:
+                continue
+            px = left + col * cell + cell // 2
+            py = top + (rows - 1 - place.row) * cell + cell // 2

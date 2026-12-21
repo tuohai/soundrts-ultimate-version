@@ -1,0 +1,57 @@
+==============================================================================
+AI FEATURES HEADLESS VERIFICATION
+==============================================================================
+
+### AI = beginner   (2.0 game-minutes, 400 ticks)
+  MULTI-QUEUE (多线补兵)
+    production hosts seen       : 0
+    extra-queue orders placed   : 0
+    distinct hosts used         : 0
+    orders per host             : []
+    bail-out counters           : calls=240, no_tier=240, one_host=0, no_idle=0, no_wanted=0, no_budget=0, no_capable_host=0, no_cls=0, no_resources=0, food_protected=0, reached_train=0
+  ECONOMIC SCHEDULING (经济调度)
+    workers that picked a target: 60
+    distinct gather targets     : 13
+    biggest target share        : 0.233
+    top targets                 : [('654', 14), ('670', 12), ('578', 10), ('648', 10), ('738', 2)]
+  BASE MANAGEMENT (TC 数量管理)
+    final bases per AI          : [1, 1, 1, 1, 1, 1]
+    max bases                   : 1
+    expansion calls             : 240
+    expansion bail-outs         : {'auto_target_0': 240}
+    pop pressure sample (pop,cap,target): [(135, 10, 0, (690000, 500000, 0)), (135, 10, 0, (575000, 500000, 0)), (135, 10, 0, (575000, 500000, 0)), (135, 10, 0, (575000, 500000, 0)), (135, 10, 0, (575000, 500000, 0)), (135, 10, 0, (570000, 560000, 0))]
+  ARMY
+    final armies per AI         : [0, 0, 0, 0, 0, 0]
+    max army / total army       : 0 / 0
+    army over time (min,sum,max): [(0.01, 180, 30), (1.0, 0, 0)]
+    bases over time (min,max)   : [(0.01, 1, 1), (1.0, 1, 1)]
+  PARALLELISM OF THE REGULAR PATH
+    _get() calls                : 4560
+    busy hosts histogram        : {0: 4560}
+
+### AI = expert   (2.0 game-minutes, 400 ticks)
+  MULTI-QUEUE (多线补兵)
+    production hosts seen       : 30
+    extra-queue orders placed   : 0
+    distinct hosts used         : 0
+    orders per host             : []
+    bail-out counters           : calls=240, no_tier=0, one_host=0, no_idle=0, no_wanted=240, no_budget=0, no_capable_host=0, no_cls=0, no_resources=0, food_protected=0, reached_train=0
+  ECONOMIC SCHEDULING (经济调度)
+    workers that picked a target: 63
+    distinct gather targets     : 34
+    biggest target share        : 0.079
+    top targets                 : [('670', 5), ('9690', 3), ('648', 3), ('9674', 3), ('9682', 3)]
+  BASE MANAGEMENT (TC 数量管理)
+    final bases per AI          : [2, 2, 2, 2, 2, 2]
+    max bases                   : 2
+    expansion calls             : 240
+    expansion bail-outs         : {'auto_target_0': 36, 'already_enough': 204}
+    pop pressure sample (pop,cap,target): [(135, 11, 0, (700000, 525000, 0)), (135, 11, 0, (700000, 525000, 0)), (135, 11, 0, (700000, 525000, 0)), (135, 11, 0, (700000, 525000, 0)), (135, 11, 0, (700000, 525000, 0)), (135, 11, 0, (700000, 525000, 0))]
+  ARMY
+    final armies per AI         : [0, 0, 0, 0, 0, 0]
+    max army / total army       : 0 / 0
+    army over time (min,sum,max): [(0.01, 180, 30), (1.0, 0, 0)]
+    bases over time (min,max)   : [(0.01, 5, 1), (1.0, 2, 2)]
+  PARALLELISM OF THE REGULAR PATH
+    _get() calls                : 3031
+    busy hosts histogram        : {0: 2436, 2: 595}

@@ -1,0 +1,96 @@
+         5452929509 function calls (5443536909 primitive calls) in 1691.402 seconds
+
+   Ordered by: internal time, cumulative time
+   List reduced from 1131 to 40 due to restriction <40>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+533099224/530633250  401.455    0.000  676.076    0.000 base.py:1199(check_type)
+1419876470/1413393192  165.262    0.000  182.029    0.000 {built-in method builtins.getattr}
+1924027704  129.095    0.000  129.096    0.000 {built-in method builtins.isinstance}
+  7303804  100.232    0.000  755.312    0.000 worldplayercomputer.py:4191(nb)
+530717936   90.351    0.000  124.948    0.000 inspect.py:292(isclass)
+   110953   39.403    0.000  127.571    0.001 worldroom.py:576(_ground_astar_exits_only)
+  6131825   34.977    0.000  289.237    0.000 world_status_update.py:555(update)
+    22305   34.354    0.002   92.746    0.004 perception.py:448(_update_perception)
+  2255751   33.512    0.000   49.801    0.000 worldplayercomputer.py:4205(_nb_in_production)
+    89250   30.802    0.000   36.675    0.000 perception.py:1294(_update_memory)
+    22305   28.139    0.001   30.646    0.001 perception.py:1683(_refresh_combat_snapshot)
+  6024781   22.196    0.000   82.194    0.000 world_ai_decision.py:327(decide)
+ 37240148   20.664    0.000   69.271    0.000 worldroom.py:605(_blocked)
+  8899388   18.769    0.000   22.351    0.000 perception.py:78(known_enemies)
+  1038056   13.941    0.000   20.354    0.000 worldroom.py:736(used_square_space)
+ 11349044   12.813    0.000   46.031    0.000 worldexit.py:49(is_blocked)
+109686446   12.629    0.000   12.629    0.000 {method 'get' of 'dict' objects}
+    35281   12.198    0.000   12.362    0.000 base.py:518(get_object_by_id)
+    22305   11.170    0.001   15.033    0.001 world_ecs.py:203(batch_see_enemies)
+    89250   10.586    0.000   14.824    0.000 resources.py:47(_update_actual_speed)
+ 10102544   10.167    0.000   15.101    0.000 world_movement.py:132(_can_go)
+   331723    9.726    0.000  585.624    0.002 worldplayercomputer.py:1168(_first_startable_unpaid_maker_cost)
+    89250    7.670    0.000  180.021    0.002 perception.py:1431(_update_perception_and_memory)
+ 33962905    7.646    0.000    7.646    0.000 worldexit.py:43(other_side)
+  1448491    7.177    0.000   25.491    0.000 world_transport.py:339(get_observed_squares)
+  5011824    7.033    0.000   26.773    0.000 worldplayercomputer.py:841(_iter_types_on_get_line)
+  8862436    7.019    0.000    8.676    0.000 definitions.py:748(get)
+    89250    6.724    0.000    9.766    0.000 world_game.py:51(_incremental_player_buckets)
+     5950    6.546    0.001 1691.328    0.284 world_game.py:241(update)
+ 14966135    6.333    0.000    8.709    0.000 <frozen importlib._bootstrap>:405(parent)
+   207137    6.203    0.000   15.844    0.000 {method 'sort' of 'list' objects}
+ 72705356    6.162    0.000    6.162    0.000 {method 'add' of 'set' objects}
+     3270    5.754    0.002   26.895    0.008 worldplayercomputer.py:4158(<listcomp>)
+   139128    5.705    0.000    7.874    0.000 perception.py:1142(_expand_unseen_exit_pairs)
+33313264/33310717    5.676    0.000    5.690    0.000 {built-in method builtins.hasattr}
+ 12372498    5.627    0.000    8.701    0.000 world_siege_pack.py:23(_raw_attr)
+  6186249    5.291    0.000   20.211    0.000 world_siege_pack.py:71(is_packable)
+4228163/4219238    4.794    0.000    4.802    0.000 base.py:345(__setattr__)
+  1259066    4.564    0.000    4.564    0.000 base.py:505(has)
+  8646079    4.500    0.000   12.337    0.000 __init__.py:163(match)
+
+
+         5452929509 function calls (5443536909 primitive calls) in 1691.402 seconds
+
+   Ordered by: cumulative time
+   List reduced from 1131 to 40 due to restriction <40>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     5950    0.058    0.000 1691.392    0.284 bench_headless.py:203(_one_tick)
+     5950    6.546    0.001 1691.328    0.284 world_game.py:241(update)
+    89250    1.616    0.000 1354.348    0.015 __init__.py:42(update)
+    89250    0.113    0.000 1116.388    0.013 worldplayercomputer.py:3798(play)
+     8925    0.388    0.000 1115.252    0.125 worldplayercomputer.py:3809(_play_body)
+   109208    2.165    0.000  792.998    0.007 worldplayercomputer.py:1416(_iter_pending_production_makers)
+  7303804  100.232    0.000  755.312    0.000 worldplayercomputer.py:4191(nb)
+   544486    3.045    0.000  725.417    0.001 worldplayercomputer.py:1219(_defer_plan_get_token)
+533099224/530633250  401.455    0.000  676.076    0.000 base.py:1199(check_type)
+   331723    9.726    0.000  585.624    0.002 worldplayercomputer.py:1168(_first_startable_unpaid_maker_cost)
+    38091    0.096    0.000  557.453    0.015 worldplayercomputer.py:1540(_plan_expensive_wood_reserve)
+    38091    0.114    0.000  525.970    0.014 worldplayercomputer.py:1484(_plan_wood_building_cost)
+2899823/2498251    1.268    0.000  313.617    0.000 worldplayercomputer.py:359(_play_memo_get)
+  6131825   34.977    0.000  289.237    0.000 world_status_update.py:555(update)
+  2255751    1.723    0.000  282.530    0.000 worldplayercomputer.py:4229(future_nb)
+     8925    0.118    0.000  215.889    0.024 worldplayercomputer.py:3261(_idle_workers_gather)
+1419876470/1413393192  165.262    0.000  182.029    0.000 {built-in method builtins.getattr}
+    89250    7.670    0.000  180.021    0.002 perception.py:1431(_update_perception_and_memory)
+     8925    0.062    0.000  164.607    0.018 worldplayercomputer.py:2320(_maintain_resource_buildings)
+    28965    0.061    0.000  155.857    0.005 worldplayercomputer.py:2148(_resource_low_threshold)
+   140627    0.079    0.000  154.394    0.001 worldplayercomputer.py:986(_age_up_needs_food)
+     8925    0.017    0.000  154.244    0.017 worldplayercomputer.py:990(_age_up_needs_food_compute)
+    28965    0.035    0.000  153.216    0.005 worldplayercomputer.py:949(_should_click_plan_phase)
+    11115    0.022    0.000  153.210    0.014 worldplayercomputer.py:972(_age_up_missing_resource_types)
+     8925    0.044    0.000  153.142    0.017 worldplayercomputer.py:956(_should_click_plan_phase_compute)
+     8925    0.037    0.000  151.864    0.017 worldplayercomputer.py:1754(_wood_gather_worker_cap)
+     8925    0.081    0.000  151.741    0.017 worldplayercomputer.py:828(_build_a_warehouse_if_useful)
+    76018    0.370    0.000  151.171    0.002 worldplayercomputer.py:722(_build_a_warehouse_for)
+     8925    0.015    0.000  147.142    0.016 worldplayercomputer.py:1666(_has_startable_plan_production_building)
+     8925    0.043    0.000  147.105    0.016 worldplayercomputer.py:1673(_has_startable_plan_production_building_compute)
+     8925    0.039    0.000  136.777    0.015 worldplayercomputer.py:1719(_should_hold_extra_workers)
+   743523    0.818    0.000  133.523    0.000 worldroom.py:64(decorated_f)
+   133437    2.467    0.000  132.485    0.001 worldroom.py:380(_shortest_path_to)
+     8925    0.187    0.000  131.936    0.015 worldplayercomputer.py:2366(_idle_resource_buildings_produce)
+     8925    0.059    0.000  131.500    0.015 worldplayercomputer.py:1625(_should_keep_farms_producing)
+1924027704  129.095    0.000  129.096    0.000 {built-in method builtins.isinstance}
+   701447    0.329    0.000  127.918    0.000 worldroom.py:377(shortest_path_distance_to)
+   110953   39.403    0.000  127.571    0.001 worldroom.py:576(_ground_astar_exits_only)
+530717936   90.351    0.000  124.948    0.000 inspect.py:292(isclass)
+    19551    3.059    0.000  123.253    0.006 base.py:1262(nearest_warehouse)
+
+

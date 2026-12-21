@@ -1,0 +1,58 @@
+; ---------------------------------------------------------------------------
+; Attila the Hun campaign — TTS block 9600-9699
+;   9600 campaign title / 9601 synopsis / 9602-9603 intro
+;   9610-9615 chapter titles
+;   9620-9625 chapter intros
+;   9630-9641 objectives
+;   9650-9655 places
+;   9660-9667 cutscenes
+;   9690-9695 named characters
+; ---------------------------------------------------------------------------
+9600 Attila the Hun
+9601 Can a ruler unite the steppe and break the Roman world? Attila rises from rival clans to lead the Huns against the empires he once served.
+9602 A Roman court historian recounts the rise of Attila, the ruler whom both allies and enemies called the Scourge of God.
+9603 He never took Rome, yet his name outlived the empire that feared him. This is the story of the Hun who made emperors pay for peace.
+9610 The Scourge of God
+9611 The Great Ride
+9612 The Walls of Constantinople
+9613 A Barbarian Betrothal
+9614 The Catalaunian Fields
+9615 The Fall of Rome
+9620 The steppe, 434. Rival Hun clans must answer to one ruler before they can challenge the settled kingdoms beyond the grassland.
+9621 The Balkans, 441. Ride east through Roman territory, taking forts and forcing the imperial court to answer with gold or steel.
+9622 Thrace, 447. The Theodosian Walls have turned back every army. Find another way to break the pride of Constantinople.
+9623 Ravenna, 450. The Emperor's sister offers a strange bargain: marriage, treasure, and a throne for the king of the Huns.
+9624 Gaul, 451. Aetius has rallied the Western Romans and their Gothic allies. Meet them on the Catalaunian Fields and decide who rules Gaul.
+9625 Italy, 452. With the western field armies gone, Attila stands before the gates of Rome and the old order stands behind them.
+9630 Defeat the rival Frankish and Gothic lords.
+9631 Destroy the last independent Hun settlement.
+9632 Break the Roman army in the Balkans.
+9633 Bring Attila to the eastern frontier.
+9634 Destroy the Theodosian Walls.
+9635 Capture the imperial stronghold.
+9636 Escort the Hun envoy to the imperial court.
+9637 Break the betrothal by defeating Honoria's guard.
+9638 Defeat Aetius and the Gothic king.
+9639 Destroy the Roman field army.
+9640 Capture the Western Roman emperor.
+9641 Destroy the last imperial castle.
+9650 The Steppe
+9651 The Balkans
+9652 Constantinople
+9653 Ravenna
+9654 Gaul
+9655 Rome
+9660 Attila: A single ruler is worth ten quarrelling chiefs.
+9661 The envoy: I have seen their walls. They are high, but their rulers are weak.
+9662 Honoria: I would rather marry a king than be sold to a senator.
+9663 Aetius: We are outnumbered. Then we shall have to be better.
+9664 Theodoric: The Goths do not kneel to a Hun, living or dead.
+9665 The narrator: Attila rode to the gates of Rome and turned away. The city survived; the empire did not.
+9666 Attila: I do not want Rome. I want the world to know that Rome cannot refuse me.
+9667 The court historian: His name became a curse in every house from Britain to the Euphrates.
+9690 Attila
+9691 Priscus
+9692 Honoria
+9693 Aetius
+9694 Theodoric
+9695 Romulus Augustulus

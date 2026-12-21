@@ -279,6 +279,36 @@ def test_ordonnance_companies_is_a_frank_unique_tech(aoe2_rules):
 #   burgundians    Y    N     N           Y         N           Y        N           Y
 #   sicilians      Y    Y     Y           Y         Y           Y        N           N
 DE_ARCHERY_MATRIX = {
+    "dane": {
+        "mounted_crossbowman": "Y",
+        "heavy_mounted_crossbowman": "Y",
+        "cranequins": "Y",
+        "crossbowman": "Y",
+        "arbalester": "N",
+        "elite_skirmisher": "Y",
+        "thumb_ring": "Y",
+        "hand_cannoneer": "N",
+    },
+    "saxon": {
+        "mounted_crossbowman": "Y",
+        "heavy_mounted_crossbowman": "Y",
+        "cranequins": "Y",
+        "crossbowman": "Y",
+        "arbalester": "Y",
+        "elite_skirmisher": "Y",
+        "thumb_ring": "Y",
+        "hand_cannoneer": "N",
+    },
+    "varangian": {
+        "mounted_crossbowman": "Y",
+        "heavy_mounted_crossbowman": "Y",
+        "cranequins": "Y",
+        "crossbowman": "Y",
+        "arbalester": "N",
+        "elite_skirmisher": "Y",
+        "thumb_ring": "N",
+        "hand_cannoneer": "N",
+    },
     "briton": {
         "mounted_crossbowman": "Y",
         "heavy_mounted_crossbowman": "Y",
@@ -414,14 +444,28 @@ _RESEARCHED = {
 
 
 def test_the_de_matrix_covers_the_twelve_european_civs():
-    assert len(DE_ARCHERY_MATRIX) == 12
+    # twelve European civs plus the three Viking Sagas civilisations
+    # (Danes, Saxons, Varangians - see _gen14.py)
+    assert len(DE_ARCHERY_MATRIX) == 15
+
+
+def _archery_name(rules, civ_prefix):
+    """The Archery Range id of a civ.
+
+    The older civs call it ``<prefix>_archery``; the 14 DLC civs (see
+    ``_gen14.py``) use the slot name ``<prefix>_archery_range``.
+    """
+    name = "%s_archery" % civ_prefix
+    if rules.unit_class(name) is None:
+        name = "%s_archery_range" % civ_prefix
+    return name
 
 
 @pytest.mark.parametrize("civ_prefix", sorted(DE_ARCHERY_MATRIX))
 def test_archery_range_matches_the_de_matrix(aoe2_rules, civ_prefix):
     """Every European civ's Archery Range must match the DE building-87 data."""
     matrix = DE_ARCHERY_MATRIX[civ_prefix]
-    archery = "%s_archery" % civ_prefix
+    archery = _archery_name(aoe2_rules, civ_prefix)
     assert aoe2_rules.unit_class(archery) is not None, archery
 
     can_train = set(_attr(aoe2_rules, archery, "can_train"))
@@ -441,7 +485,7 @@ def test_archery_range_matches_the_de_matrix(aoe2_rules, civ_prefix):
 @pytest.mark.parametrize("civ_prefix", sorted(DE_ARCHERY_MATRIX))
 def test_no_european_civ_trains_the_cavalry_archer(aoe2_rules, civ_prefix):
     """DE: the Cavalry Archer line is not available at the European ranges."""
-    archery = "%s_archery" % civ_prefix
+    archery = _archery_name(aoe2_rules, civ_prefix)
     can_train = set(_attr(aoe2_rules, archery, "can_train"))
     assert "cavalry_archer" not in can_train, archery
     can_research = set(_attr(aoe2_rules, archery, "can_research"))
@@ -452,7 +496,7 @@ def test_every_european_civ_trains_the_mounted_crossbowman(aoe2_rules):
     """DE: all twelve European civs get the Mounted Crossbowman (Castle Age)."""
     missing = []
     for civ_prefix in sorted(DE_ARCHERY_MATRIX):
-        archery = "%s_archery" % civ_prefix
+        archery = _archery_name(aoe2_rules, civ_prefix)
         can_train = set(_attr(aoe2_rules, archery, "can_train"))
         if "mounted_crossbowman" not in can_train:
             missing.append(archery)
@@ -460,7 +504,11 @@ def test_every_european_civ_trains_the_mounted_crossbowman(aoe2_rules):
 
 
 def test_the_heavy_mounted_crossbowman_is_for_seven_civs(aoe2_rules):
-    """DE: Britons, Celts, Franks, Poles, Sicilians, Spanish, Teutons."""
+    """DE: Britons, Celts, Franks, Poles, Sicilians, Spanish, Teutons.
+
+    Plus the three Viking Sagas civs (Danes, Saxons, Varangians), whose
+    official trees also list it.
+    """
     expected = {
         "briton_archery",
         "celtic_archery",
@@ -469,21 +517,26 @@ def test_the_heavy_mounted_crossbowman_is_for_seven_civs(aoe2_rules):
         "sicilian_archery",
         "spanish_archery",
         "teuton_archery",
+        "dane_archery_range",
+        "saxon_archery_range",
+        "varangian_archery_range",
     }
     actual = set()
     for civ_prefix in sorted(DE_ARCHERY_MATRIX):
-        archery = "%s_archery" % civ_prefix
+        archery = _archery_name(aoe2_rules, civ_prefix)
         if "heavy_mounted_crossbowman" in set(_attr(aoe2_rules, archery, "can_research")):
             actual.add(archery)
     assert actual == expected, sorted(actual ^ expected)
 
 
 def test_cranequins_is_for_three_civs(aoe2_rules):
-    """DE: Britons, Franks, Sicilians."""
-    expected = {"briton_archery", "frank_archery", "sicilian_archery"}
+    """DE: Britons, Franks, Sicilians (plus Danes, Saxons, Varangians)."""
+    expected = {"briton_archery", "frank_archery", "sicilian_archery",
+                "dane_archery_range", "saxon_archery_range",
+                "varangian_archery_range"}
     actual = set()
     for civ_prefix in sorted(DE_ARCHERY_MATRIX):
-        archery = "%s_archery" % civ_prefix
+        archery = _archery_name(aoe2_rules, civ_prefix)
         if "cranequins" in set(_attr(aoe2_rules, archery, "can_research")):
             actual.add(archery)
     assert actual == expected, sorted(actual ^ expected)
@@ -501,10 +554,12 @@ def test_the_mounted_crossbowman_line_is_not_offered_outside_the_european_civs(a
                     offenders.append((civ, building))
     # The twelve European civs are expected; anything else is a bug.
     european = {
-        "%s_archery" % p for p in DE_ARCHERY_MATRIX
+        _archery_name(aoe2_rules, p) for p in DE_ARCHERY_MATRIX
     }
     unexpected = [o for o in offenders if o[1] not in european]
     assert not unexpected, unexpected
     assert {o[1] for o in offenders} == european, sorted(
         european ^ {o[1] for o in offenders}
     )
+
+

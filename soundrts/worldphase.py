@@ -65,6 +65,25 @@ WEAPON_CLEARED_STATS = frozenset({
     "mdg_bonus", "rdg_bonus",
     "mdg_crit_bonus", "rdg_crit_bonus",
     "mdg_piercing_bonus", "rdg_piercing_bonus",
+    "mdg_vs", "rdg_vs", "mdg_crit_vs", "rdg_crit_vs",
+    "mdg_crit_rate_vs", "rdg_crit_rate_vs",
+    "mdg_piercing_vs", "rdg_piercing_vs",
+    "mdg_piercing_rate_vs", "rdg_piercing_rate_vs",
+    "mdg_cd_vs", "rdg_cd_vs",
+    "mdg_range_vs", "rdg_range_vs",
+    "mdg_minimal_range_vs", "rdg_minimal_range_vs",
+    "mdg_ready_vs", "rdg_ready_vs",
+    "mdg_hit_rate_vs", "rdg_hit_rate_vs",
+    "mdg_dodge_rate_vs", "rdg_dodge_rate_vs",
+    "mdg_splash_vs", "rdg_splash_vs",
+    "mdg_splash_decay_min_vs", "rdg_splash_decay_min_vs",
+    "mdg_radius_vs", "rdg_radius_vs",
+    "charge_mdg_vs", "charge_rdg_vs",
+    "charge_mdg_splash_vs", "charge_rdg_splash_vs",
+    "charge_mdg_radius_vs", "charge_rdg_radius_vs",
+    "charge_mdg_splash_decay_min_vs", "charge_rdg_splash_decay_min_vs",
+    "op_charge_mdg_vs", "op_charge_rdg_vs",
+    "speed_vs", "menace_vs", "menace_mult_vs",
 })
 
 ARMOR_CLEARED_STATS = frozenset({
@@ -74,6 +93,8 @@ ARMOR_CLEARED_STATS = frozenset({
     "mdf_bonus", "rdf_bonus",
     "mdf_crit_rate_bonus", "rdf_crit_rate_bonus",
     "mdf_piercing_bonus", "rdf_piercing_bonus",
+    "mdf_vs", "rdf_vs", "mdf_crit_rate_vs", "rdf_crit_rate_vs",
+    "mdf_piercing_vs", "rdf_piercing_vs",
 })
 
 # Prefer later ages when several match ``research_cost_discount`` /
@@ -194,6 +215,7 @@ _PHASE_COST_TARGET_WARNED = set()
 
 def apply_parsed_on_phase_bonus(player, bonus_args, unit_types, phase_name, faction):
     """Push one on_phase/team_on_phase bonus onto ``player`` (pool + live units)."""
+    from .definitions import rules, MAX_NB_OF_RESOURCE_TYPES
     from .world_civ_bonuses import apply_player_level_bonus_args
     from .worldupgrade import Upgrade
 
@@ -201,7 +223,6 @@ def apply_parsed_on_phase_bonus(player, bonus_args, unit_types, phase_name, fact
         return
     bonus_args = list(bonus_args)
     unit_types = list(unit_types or ())
-    # Strip player-level ``research_time`` (Portuguese team: all techs faster).
     leftover = []
     i = 0
     while i < len(bonus_args):
@@ -209,6 +230,39 @@ def apply_parsed_on_phase_bonus(player, bonus_args, unit_types, phase_name, fact
         if st in ("research_time", "research_time_percent") and i + 1 < len(bonus_args):
             apply_player_level_bonus_args(player, [st, bonus_args[i + 1]])
             i += 2
+            continue
+        if st == "grant_resources":
+            j = i + 1
+            while (
+                j + 1 < len(bonus_args)
+                and not str(bonus_args[j]).startswith("grant_resources")
+                and rules.parse_resource_type(str(bonus_args[j])) is not None
+            ):
+                index = rules.parse_resource_type(str(bonus_args[j]))
+                try:
+                    amount = int(float(bonus_args[j + 1]))
+                except (TypeError, ValueError):
+                    warning(
+                        "on_phase %s grant_resources: bad amount %s for %s",
+                        phase_name,
+                        bonus_args[j + 1],
+                        faction,
+                    )
+                    j += 2
+                    continue
+                if (
+                    index is not None
+                    and index < MAX_NB_OF_RESOURCE_TYPES
+                    and amount > 0
+                    and index < len(getattr(player, "resources", ()) or ())
+                ):
+                    player.resources[index] += amount
+                    try:
+                        player.stats.add("gathered", index, amount)
+                    except Exception:
+                        pass
+                j += 2
+            i = j
             continue
         leftover.append(bonus_args[i])
         i += 1

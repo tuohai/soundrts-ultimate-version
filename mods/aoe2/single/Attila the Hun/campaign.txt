@@ -1,0 +1,9 @@
+; coding: utf-8
+; AoE2 DE "Attila the Hun" campaign metadata.
+title 9600
+synopsis 9601
+default_faction huns
+intro 9602 9603
+coop_campaign 1
+coop_intro 0
+coop_missions 1 2 3 4 5 6

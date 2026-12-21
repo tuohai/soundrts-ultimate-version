@@ -25,6 +25,7 @@ from ..definitions import VIRTUAL_TIME_INTERVAL
 from ..lib import chronometer as chrono
 from ..lib.bindings import Bindings
 from ..lib.log import exception, warning
+from ..lib.msgs import literal_text_msg
 from ..lib.nofloat import PRECISION
 from ..lib.sound import distance
 from ..version import IS_DEV_VERSION
@@ -346,10 +347,10 @@ class GameInterface(AttributesInterface):
         psounds.play_stereo(sounds.get_sound(ids[0]))
 
     def srv_spectator_joined(self, login, *unused):
-        voice.info([login] + mp.SPECTATOR_JOINED)
+        voice.info(literal_text_msg(login) + mp.SPECTATOR_JOINED)
 
     def srv_spectator_left(self, login, *unused):
-        voice.info([login] + mp.SPECTATOR_LEFT)
+        voice.info(literal_text_msg(login) + mp.SPECTATOR_LEFT)
 
     def srv_voila(
         self,

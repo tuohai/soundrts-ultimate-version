@@ -1,0 +1,86 @@
+
+==============================================================================
+SEED 45
+==============================================================================
+
+[ 0m01.8s] line=  1 'watchdog 600 '
+            tok: 
+            res=[10000, 5000, 0] pop=1/80  w=1 soldiers={} menace=0 bldg=['townhall']
+            seen_enemies=6 const_att=0 ratio=180
+[ 1m00.0s] line= 19 'get 9 peasant 15 archer 1 new_flyingmachine 5 knight 5 priest'
+            tok: peasant:1/9(+1)need7  archer:0/15(+0)need15  new_flyingmachine:0/1(+0)need1  knight:0/5(+0)need5  priest:0/5(+0)need5
+            res=[10000, 5000, 0] pop=1/80  w=1 soldiers={} menace=0 bldg=['townhall']
+            seen_enemies=11 const_att=1 ratio=180
+[ 2m00.0s] line= 19 'get 9 peasant 15 archer 1 new_flyingmachine 5 knight 5 priest'
+            tok: peasant:1/9(+1)need7  archer:0/15(+0)need15  new_flyingmachine:0/1(+0)need1  knight:0/5(+0)need5  priest:0/5(+0)need5
+            res=[10000, 5000, 0] pop=1/80  w=1 soldiers={} menace=0 bldg=['townhall']
+            seen_enemies=11 const_att=1 ratio=180
+[ 3m00.0s] line= 19 'get 9 peasant 15 archer 1 new_flyingmachine 5 knight 5 priest'
+            tok: peasant:6/9(+6)need-3  archer:0/15(+0)need15  new_flyingmachine:0/1(+0)need1  knight:0/5(+0)need5  priest:0/5(+0)need5
+            res=[2000, 7000, 0] pop=6/80  w=6 soldiers={} menace=0 bldg=['townhall']
+            seen_enemies=21 const_att=1 ratio=180
+[ 4m00.0s] line= 19 'get 9 peasant 15 archer 1 new_flyingmachine 5 knight 5 priest'
+            tok: peasant:8/9(+8)need-7  archer:0/15(+0)need15  new_flyingmachine:0/1(+0)need1  knight:0/5(+0)need5  priest:0/5(+0)need5
+            res=[2000, 17000, 0] pop=8/80  w=8 soldiers={} menace=0 bldg=['townhall']
+            seen_enemies=29 const_att=1 ratio=180
+[ 5m00.0s] line= 19 'get 9 peasant 15 archer 1 new_flyingmachine 5 knight 5 priest'
+            tok: peasant:9/9(+9)OK  archer:0/15(+0)need15  new_flyingmachine:0/1(+0)need1  knight:0/5(+0)need5  priest:0/5(+0)need5
+            res=[3000, 18000, 0] pop=9/80  w=9 soldiers={} menace=0 bldg=['townhall', 'buildingsite']
+            seen_enemies=24 const_att=1 ratio=180
+[ 6m00.0s] line= 19 'get 9 peasant 15 archer 1 new_flyingmachine 5 knight 5 priest'
+            tok: peasant:9/9(+9)OK  archer:0/15(+0)need15  new_flyingmachine:0/1(+0)need1  knight:0/5(+0)need5  priest:0/5(+0)need5
+            res=[5000, 19000, 0] pop=9/80  w=9 soldiers={} menace=0 bldg=['townhall', 'farm', 'buildingsite']
+            seen_enemies=30 const_att=1 ratio=180
+[ 7m00.0s] line= 19 'get 9 peasant 15 archer 1 new_flyingmachine 5 knight 5 priest'
+            tok: peasant:12/9(+12)OK  archer:0/15(+0)need15  new_flyingmachine:0/1(+0)need1  knight:0/5(+0)need5  priest:0/5(+0)need5
+            res=[7000, 27000, 0] pop=12/80  w=12 soldiers={} menace=0 bldg=['townhall', 'farm']
+            seen_enemies=40 const_att=1 ratio=180
+[ 8m00.0s] line= 19 'get 9 peasant 15 archer 1 new_flyingmachine 5 knight 5 priest'
+            tok: peasant:12/9(+12)OK  archer:0/15(+0)need15  new_flyingmachine:0/1(+0)need1  knight:0/5(+0)need5  priest:0/5(+0)need5
+            res=[4000, 15000, 0] pop=12/80  w=12 soldiers={} menace=0 bldg=['townhall', 'farm', 'buildingsite', 'buildingsite']
+            seen_enemies=36 const_att=1 ratio=180
+[ 9m00.0s] line= 19 'get 9 peasant 15 archer 1 new_flyingmachine 5 knight 5 priest'
+            tok: peasant:12/9(+12)OK  archer:1/15(+2)need12  new_flyingmachine:0/1(+0)need1  knight:0/5(+0)need5  priest:0/5(+0)need5
+            res=[3000, 18000, 0] pop=14/80  w=12 soldiers={'archer': 1} menace=957 bldg=['townhall', 'farm', 'barracks', 'farm', 'farm']
+            seen_enemies=33 const_att=1 ratio=180
+[10m00.0s] line= 19 'get 9 peasant 15 archer 1 new_flyingmachine 5 knight 5 priest'
+            tok: peasant:12/9(+12)OK  archer:5/15(+5)need5  new_flyingmachine:0/1(+0)need1  knight:0/5(+0)need5  priest:0/5(+0)need5
+            res=[5000, 31000, 0] pop=17/80  w=12 soldiers={'archer': 5} menace=4785 bldg=['townhall', 'farm', 'barracks', 'farm', 'farm']
+            seen_enemies=48 const_att=1 ratio=180
+[11m00.0s] line= 19 'get 9 peasant 15 archer 1 new_flyingmachine 5 knight 5 priest'
+            tok: peasant:12/9(+12)OK  archer:7/15(+7)need1  new_flyingmachine:0/1(+0)need1  knight:0/5(+0)need5  priest:0/5(+0)need5
+            res=[4000, 34000, 0] pop=19/80  w=12 soldiers={'archer': 7} menace=6699 bldg=['townhall', 'farm', 'barracks', 'farm', 'farm']
+            seen_enemies=50 const_att=1 ratio=180
+[12m00.0s] line= 19 'get 9 peasant 15 archer 1 new_flyingmachine 5 knight 5 priest'
+            tok: peasant:12/9(+12)OK  archer:11/15(+11)need-7  new_flyingmachine:0/1(+0)need1  knight:0/5(+0)need5  priest:0/5(+0)need5
+            res=[8000, 41551, 0] pop=23/80  w=12 soldiers={'archer': 11} menace=10527 bldg=['townhall', 'farm', 'barracks', 'farm', 'farm']
+            seen_enemies=51 const_att=1 ratio=180
+[13m00.0s] line= 19 'get 9 peasant 15 archer 1 new_flyingmachine 5 knight 5 priest'
+            tok: peasant:12/9(+12)OK  archer:15/15(+15)OK  new_flyingmachine:0/1(+0)need1  knight:0/5(+0)need5  priest:0/5(+0)need5
+            res=[10000, 32551, 0] pop=27/80  w=12 soldiers={'archer': 15} menace=14355 bldg=['townhall', 'farm', 'barracks', 'farm', 'farm']
+            seen_enemies=61 const_att=1 ratio=180
+[14m00.0s] line= 19 'get 9 peasant 15 archer 1 new_flyingmachine 5 knight 5 priest'
+            tok: peasant:12/9(+12)OK  archer:15/15(+15)OK  new_flyingmachine:0/1(+0)need1  knight:0/5(+0)need5  priest:0/5(+0)need5
+            res=[11000, 2551, 0] pop=27/80  w=12 soldiers={'archer': 15} menace=14355 bldg=['townhall', 'farm', 'barracks', 'farm', 'farm']
+            seen_enemies=59 const_att=1 ratio=180
+[15m00.0s] line= 19 'get 9 peasant 15 archer 1 new_flyingmachine 5 knight 5 priest'
+            tok: peasant:12/9(+12)OK  archer:15/15(+15)OK  new_flyingmachine:0/1(+0)need1  knight:0/5(+0)need5  priest:0/5(+0)need5
+            res=[12000, 5551, 0] pop=27/80  w=12 soldiers={'archer': 15} menace=14355 bldg=['townhall', 'farm', 'barracks', 'farm', 'farm', 'buildingsite']
+            seen_enemies=53 const_att=1 ratio=180
+[16m00.0s] line= 19 'get 9 peasant 15 archer 1 new_flyingmachine 5 knight 5 priest'
+            tok: peasant:12/9(+12)OK  archer:15/15(+15)OK  new_flyingmachine:0/1(+0)need1  knight:0/5(+0)need5  priest:0/5(+0)need5
+            res=[18000, 35551, 0] pop=27/80  w=12 soldiers={'archer': 15} menace=14355 bldg=['townhall', 'farm', 'barracks', 'farm', 'farm', 'lumbermill']
+            seen_enemies=56 const_att=1 ratio=180
+[17m00.0s] line= 19 'get 9 peasant 15 archer 1 new_flyingmachine 5 knight 5 priest'
+            tok: peasant:12/9(+12)OK  archer:15/15(+15)OK  new_flyingmachine:0/1(+0)need1  knight:0/5(+0)need5  priest:0/5(+0)need5
+            res=[4000, 11551, 0] pop=27/80  w=12 soldiers={'archer': 15} menace=25920.0 bldg=['townhall', 'farm', 'barracks', 'farm', 'farm', 'lumbermill', 'buildingsite', 'buildingsite']
+            seen_enemies=64 const_att=1 ratio=180
+*** HUMAN DEFEATED at 17m54.3s
+plan line transitions:
+   0m03.3s  line 1 -> 2
+   0m06.3s  line 2 -> 3
+   0m09.3s  line 3 -> 4
+   0m12.3s  line 4 -> 5
+   0m15.3s  line 5 -> 6
+   0m18.3s  line 6 -> 18
+   0m21.3s  line 18 -> 19

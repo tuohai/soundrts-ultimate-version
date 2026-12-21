@@ -443,7 +443,7 @@ def test_details_open_as_a_browsable_menu(monkeypatch):
     fields = {"name": "kof", "status": "lobby", "medals": "3"}
     clientservermenu.detail_menu(fields)
     assert captured["ran"]
-    assert captured["title"] == mp.PLAYER_DETAILS + ["kof"]
+    assert captured["title"] == mp.PLAYER_DETAILS + ["文本: kof"]
     assert len(captured["labels"]) == len(clientservermenu.player_detail_msgs(fields)) + 1
 
 

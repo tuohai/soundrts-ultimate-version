@@ -1,0 +1,9 @@
+﻿  pos2: U+6769 '杩'
+  pos3: U+621D '戝'
+  pos4: U+76A0 '皠'
+  pos5: U+701B '瀛'
+  pos6: U+003F '?'
+  pos20: U+2014 '—'
+  pos21: U+003F '?'
+
+Full line: '; 杩戝皠瀛?Murder Holes —?remove tower/castle minimum range\n'

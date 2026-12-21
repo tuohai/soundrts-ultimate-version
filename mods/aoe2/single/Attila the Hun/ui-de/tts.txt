@@ -1,0 +1,50 @@
+; coding: utf-8
+; Attila der Hunnenkönig — TTS 9600-9699
+9600 Attila der Hunnenkönig
+9601 Kann ein Herrscher die Steppe einen und die römische Welt zerbrechen? Attila steigt aus verfeindeten Stämmen auf und führt die Hunnen gegen die Reiche, denen er einst diente.
+9602 Ein römischer Hofhistoriker erzählt vom Aufstieg Attilas, den Freunde und Feinde gleichermaßen die Geißel Gottes nannten.
+9603 Er nahm Rom nie ein, doch sein Name überlebte das Reich, das ihn fürchtete. Dies ist die Geschichte des Hunnen, der Kaiser für Frieden zahlen ließ.
+9610 Die Geißel Gottes
+9611 Der große Ritt
+9612 Die Mauern von Konstantinopel
+9613 Eine barbarische Verlobung
+9614 Die Katalaunischen Felder
+9615 Der Fall Roms
+9620 Die Steppe, 434. Ein Herrscher muss die verfeindeten Hunnenstämme einen, bevor er die Königreiche jenseits des Graslandes herausfordern kann.
+9621 Der Balkan, 441. Reitet ostwärts durch römisches Gebiet, nehmt Festungen ein und zwingt den Kaiserhof, mit Gold oder Stahl zu antworten.
+9622 Thrakien, 447. Die Theodosianischen Mauern haben jedes Heer abgewiesen. Findet einen anderen Weg, den Stolz Konstantinopels zu brechen.
+9623 Ravenna, 450. Die Schwester des Kaisers schlägt einen seltsamen Handel vor: Hochzeit, Schätze und einen Thron für den König der Hunnen.
+9624 Gallien, 451. Aetius hat die weströmischen Truppen und ihre gotischen Verbündeten gesammelt. Begegnet ihnen auf den Katalaunischen Feldern und entscheidet, wer Gallien beherrscht.
+9625 Italien, 452. Die Feldheere des Westens sind verschwunden, und Attila steht vor den Toren Roms, hinter denen die alte Ordnung steht.
+9630 Besiegt die verfeindeten frankischen und gotischen Anführer.
+9631 Zerstört die letzte unabhängige Hunnensiedlung.
+9632 Schlagt das römische Heer auf dem Balkan.
+9633 Bringt Attila an die östliche Grenze.
+9634 Zerstört die Theodosianischen Mauern.
+9635 Nehmt die kaiserliche Festung ein.
+9636 Begleitet den hunnischen Gesandten zum Kaiserhof.
+9637 Brecht die Verlobung, indem ihr Honorias Wache besiegt.
+9638 Besiegt Aetius und den Gotenkönig.
+9639 Zerstört das römische Feldheer.
+9640 Nehmt den weströmischen Kaiser gefangen.
+9641 Zerstört die letzte kaiserliche Burg.
+9650 Die Steppe
+9651 Der Balkan
+9652 Konstantinopel
+9653 Ravenna
+9654 Gallien
+9655 Rom
+9660 Attila: Ein Herrscher ist mehr wert als zehn streitende Anführer.
+9661 Der Gesandte: Ich habe ihre Mauern gesehen. Sie sind hoch, aber ihre Herrscher sind schwach.
+9662 Honoria: Ich heirate lieber einen König, als an einen Senator verkauft zu werden.
+9663 Aetius: Wir sind in der Minderheit. Dann müssen wir besser sein.
+9664 Theodorich: Die Goten knien nicht vor einem Hunnen, tot oder lebendig.
+9665 Der Erzähler: Attila ritt bis zu den Toren Roms und wandte sich ab. Die Stadt überlebte; das Reich nicht.
+9666 Attila: Ich will nicht Rom. Ich will, dass die Welt weiß, dass Rom mir nichts verweigern kann.
+9667 Der Hofhistoriker: Sein Name wurde in jedem Haus von Britannien bis zum Euphrat zum Fluch.
+9690 Attila
+9691 Priscus
+9692 Honoria
+9693 Aetius
+9694 Theodorich
+9695 Romulus Augustulus

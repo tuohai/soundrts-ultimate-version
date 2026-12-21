@@ -1,0 +1,349 @@
+==============================================================================
+getattr callees report (warmup=50 wall=120.0s ticks=~1134)
+==============================================================================
+
+   Ordered by: internal time
+   List reduced from 1269 to 50 due to restriction <50>
+
+Function                                                    called...
+                                                                ncalls  tottime  cumtime
+{built-in method builtins.getattr}                          ->    5100    0.002    0.002  base.py:403(is_playing)
+                                                                   152    0.000    0.000  base.py:495(allied_victory)
+                                                                 14909    0.008    0.009  world_attributes.py:204(menace)
+                                                                127947    0.026    0.026  world_core.py:214(turn)
+                                                               1039662    0.312    0.418  worldaction.py:97(target)
+                                                                   486    0.001    0.001  worldcreature.py:1138(have_inventory_space)
+                                                                  1588    0.007    0.175  worldcreature.py:1731(can_build)
+                                                                   460    0.001    0.021  worldcreature.py:1990(can_train)
+                                                                 13954    0.004    0.006  worldentity.py:147(is_memory)
+                                                                493716    0.071    0.071  worldentity.py:315(is_inside)
+                                                                  7931    0.001    0.001  worldentity.py:323(radius)
+                                                                655391    0.186    0.186  worldexit.py:43(other_side)
+                                                                186072    0.023    0.023  worldplayercomputer.py:293(get_line_nb)
+                                                                   843    0.001    0.002  worldworker.py:67(basic_skills)
+world_ai_decision.py:341(decide)                            ->  321768    0.147    0.147  combat.py:166(enemy_menace)
+                                                                  4406    0.043    0.081  combat.py:215(balance)
+                                                                638171    1.346   12.132  targeting.py:113(_choose_enemy)
+                                                                 13735    0.011    0.037  world_ai_decision.py:80(_is_approach_only_target)
+                                                               1099434    0.321    0.409  world_ai_decision.py:104(_has_pursue_attacker)
+                                                               1099434    0.389    0.482  world_ai_decision.py:145(_flee_on_hit_enabled)
+                                                               1099434    0.413    1.137  world_ai_decision.py:207(_wildlife_wander)
+                                                                     6    0.000    0.000  world_ai_decision.py:522(<listcomp>)
+                                                                   837    0.003    0.030  world_ai_decision.py:887(can_attack)
+                                                                160887    0.065    0.090  world_movement.py:222(_must_hold)
+                                                                     6    0.000    0.000  world_order.py:18(take_order)
+                                                                  2261    0.001    0.001  worldaction.py:97(target)
+                                                                 53239    0.093    0.155  worldcreature.py:667(is_an_enemy)
+                                                               1099434    0.215    0.215  worldentity.py:315(is_inside)
+                                                                     6    0.000    0.000  worldentity.py:336(notify)
+                                                                    12    0.000    0.000  worldexit.py:43(other_side)
+                                                               4741153    0.671    1.097  {built-in method builtins.getattr}
+                                                                  2261    0.001    0.002  {built-in method builtins.hasattr}
+                                                                     6    0.000    0.000  {built-in method builtins.min}
+                                                               1099434    0.091    0.091  {method 'get' of 'dict' objects}
+world_status_update.py:539(update)                          ->  650601    3.081   17.253  world_ai_decision.py:341(decide)
+                                                               1411208    0.404    0.404  world_status_update.py:633(has_imperative_orders)
+                                                                437425    0.321    7.098  world_status_update.py:635(_execute_orders)
+                                                               1381848    0.403    0.544  world_status_update.py:644(_is_attacking)
+                                                                 17010    0.049    1.454  world_status_update.py:1011(heal_nearby_units)
+                                                                954815    0.090    0.090  worldaction.py:122(update)
+                                                                366054    0.641   20.719  worldaction.py:127(update)
+                                                                 17479    0.043    1.136  worldaction.py:163(update)
+                                                                 14863    0.072    2.254  worldaction.py:178(update)
+                                                                287611    0.202    1.998  worldcreature.py:2057(decide)
+                                                                    67    0.000    0.000  worldroom.py:1230(update)
+                                                                161222    0.285    2.421  worldworker.py:91(decide)
+perception.py:176(known_enemies)                            ->  144570    0.338    0.338  base.py:361(__setattr__)
+                                                                 17010    0.006    0.006  open_container.py:38(index_inside_units_visible_from_places)
+                                                                  4245    0.017    0.070  perception.py:211(<listcomp>)
+                                                                218175    0.019    0.019  {built-in method builtins.getattr}
+                                                                235185    0.026    0.026  {built-in method builtins.id}
+                                                                127008    0.095    0.095  {method 'extend' of 'list' objects}
+                                                               3062170    0.249    0.249  {method 'get' of 'dict' objects}
+perception.py:535(_update_perception)                       ->   58176    0.063    0.063  base.py:361(__setattr__)
+                                                                  6141    0.003    0.003  base.py:499(allied_vision)
+                                                                  4246    1.668    1.668  perception.py:81(collect_partial_static_cap)
+                                                                  4246    0.005    0.030  perception.py:529(_team_has_lost)
+                                                                  4743    0.003    0.003  perception.py:805(<setcomp>)
+                                                                  4245    0.021    0.035  perception.py:847(<listcomp>)
+                                                                  4246    0.405    0.410  perception.py:920(_bulk_visibility_check)
+                                                                 12738    0.041    1.395  perception.py:1228(_memorize_unseen_exit_pairs)
+                                                                  4246    0.478    1.829  perception.py:1246(_ensure_static_fog_memory)
+                                                                393426    0.212    0.349  world_attributes.py:73(height)
+                                                                  4246    0.012    0.114  world_ecs.py:41(ecs_enabled)
+                                                                  4246    2.713    3.796  world_ecs.py:203(batch_see_enemies)
+                                                                 28908    0.089    0.592  world_transport.py:445(get_observed_squares_optimized)
+                                                                393426    0.076    0.076  worldentity.py:315(is_inside)
+                                                                 17616    0.003    0.003  {built-in method builtins.getattr}
+                                                                  4878    0.002    0.002  {built-in method builtins.hasattr}
+                                                                   642    0.000    0.000  {built-in method builtins.len}
+                                                                  4245    0.011    0.018  {built-in method builtins.sorted}
+                                                               2451556    0.169    0.169  {method 'add' of 'set' objects}
+                                                                393426    0.026    0.026  {method 'append' of 'list' objects}
+                                                                  1264    0.002    0.002  {method 'copy' of 'set' objects}
+                                                                 31703    0.026    0.026  {method 'extend' of 'list' objects}
+                                                                101341    0.011    0.011  {method 'get' of 'dict' objects}
+                                                                  5375    0.001    0.001  {method 'items' of 'dict' objects}
+                                                                  4743    0.000    0.000  {method 'keys' of 'dict' objects}
+                                                                 66692    0.128    0.132  {method 'update' of 'set' objects}
+world_ecs.py:203(batch_see_enemies)                         ->    4246    0.002    0.002  base.py:499(allied_vision)
+                                                                  4246    0.110    0.150  world_ecs.py:255(<dictcomp>)
+                                                                 40057    0.062    0.080  world_ecs.py:304(<listcomp>)
+                                                                219140    0.197    0.266  world_transport.py:445(get_observed_squares_optimized)
+                                                               2697478    0.383    0.383  {built-in method builtins.getattr}
+                                                                 22892    0.002    0.002  {built-in method builtins.id}
+                                                                723197    0.037    0.037  {built-in method builtins.isinstance}
+                                                                 22892    0.003    0.003  {method 'add' of 'set' objects}
+                                                               1290197    0.080    0.080  {method 'append' of 'list' objects}
+                                                                722684    0.057    0.057  {method 'get' of 'dict' objects}
+                                                                  4246    0.001    0.001  {method 'insert' of 'list' objects}
+                                                                 31987    0.014    0.014  {method 'items' of 'dict' objects}
+                                                                 29050    0.005    0.005  {method 'pop' of 'dict' objects}
+                                                                  4246    0.002    0.002  {method 'remove' of 'list' objects}
+perception.py:1368(_update_memory)                          ->   20252    0.055    0.055  base.py:361(__setattr__)
+                                                                   989    0.016    0.093  perception.py:425(_is_seeing)
+                                                                  5377    0.040    0.138  perception.py:1179(_bulk_memorize)
+                                                                 16838    0.009    0.009  perception.py:1469(<setcomp>)
+                                                                  5673    0.070    0.070  perception.py:1483(<setcomp>)
+                                                                  5673    0.031    0.031  perception.py:1488(<setcomp>)
+                                                                 16838    0.236    0.614  perception.py:1644(_forget_memories_on_observed_squares)
+                                                                 43527    0.051    0.126  perception.py:2131(_forget)
+                                                                 16838    0.003    0.003  {built-in method builtins.getattr}
+                                                                 31970    0.005    0.005  {built-in method builtins.len}
+                                                                 15132    0.004    0.004  {built-in method builtins.min}
+                                                                 16838    0.005    0.005  {method 'union' of 'set' objects}
+                                                                 16838    0.022    0.022  {method 'update' of 'set' objects}
+resources.py:64(_update_actual_speed)                       ->   68040    0.027    0.037  <frozen importlib._bootstrap>:405(parent)
+                                                                 14913    0.040    0.057  damage_calculation.py:462(_get_speed_vs)
+                                                               1411275    0.142    0.142  square_terrain_rules.py:123(terrain_list_value)
+                                                                812648    0.233    0.919  world_attributes.py:44(actual_speed)
+                                                               2223923    0.436    0.436  world_attributes.py:48(actual_speed)
+                                                                 29826    0.010    0.014  worldaction.py:97(target)
+                                                               1411275    0.118    0.118  {built-in method builtins.isinstance}
+                                                                812648    0.102    0.102  {built-in method builtins.max}
+                                                                 17010    0.004    0.004  {method 'values' of 'dict' objects}
+{method 'get' of 'dict' objects}                            -> 
+perception.py:81(collect_partial_static_cap)                -> 
+world_movement.py:284(_try)                                 ->  429855    0.232    0.307  world_core.py:266(get_place_from_xy)
+                                                                429855    0.476    1.185  world_movement.py:114(_future_coords)
+                                                                429855    0.151    0.181  world_movement.py:135(_can_go)
+                                                                  2423    0.002    0.002  world_movement.py:219(_mark_the_dead_end)
+                                                                429855    0.150    0.415  world_movement.py:233(_must_not_go_to)
+                                                                385517    0.444    8.247  worldcreature.py:266(move_to)
+                                                                429855    0.204    2.110  worldentity.py:350(would_collide_if)
+                                                                385517    0.078    0.078  worldentity.py:365(unblock)
+                                                                429855    1.413    4.511  worldroom.py:188(is_passable_for)
+                                                                  7935    0.004    0.005  worldroom.py:811(have_enough_square_space)
+                                                                385517    0.040    0.040  {built-in method builtins.abs}
+                                                                  7935    0.001    0.001  {built-in method builtins.getattr}
+                                                                429855    0.080    0.080  {built-in method builtins.hasattr}
+perception.py:1508(_update_perception_and_memory)           ->   78176    0.072    0.072  base.py:361(__setattr__)
+                                                                    75    0.002    0.003  perception.py:474(_clear_vision_cache)
+                                                                  4246    2.877   13.630  perception.py:535(_update_perception)
+                                                                 16838    0.238    0.280  perception.py:900(_record_new_enemy_units)
+                                                                 16838    2.517    3.692  perception.py:1368(_update_memory)
+                                                                   172    0.094    0.096  perception.py:1618(_unseen_hostile_on_owned_squares)
+                                                                   172    0.000    0.004  perception.py:1690(_lightweight_memory_update)
+                                                                  2115    0.047    0.055  perception.py:1774(_refresh_combat_snapshot)
+                                                                 12592    0.974    4.141  perception.py:1962(_incremental_perception_update)
+                                                               1411275    0.119    0.119  {built-in method builtins.hash}
+                                                                 29414    0.003    0.003  {built-in method builtins.len}
+                                                                 12592    0.002    0.002  {built-in method builtins.max}
+                                                                 12592    0.003    0.003  {built-in method builtins.min}
+                                                                  6354    0.065    0.104  {built-in method builtins.sorted}
+                                                                653625    0.049    0.049  {method 'append' of 'list' objects}
+                                                                 16838    0.197    0.197  {method 'copy' of 'set' objects}
+                                                               1411275    0.138    0.138  {method 'get' of 'dict' objects}
+worldroom.py:188(is_passable_for)                           ->  441355    0.206    0.297  <frozen importlib._bootstrap>:405(parent)
+                                                                441355    0.191    1.970  square_terrain_rules.py:824(terrain_has_passable_units)
+                                                                441355    0.183    0.301  worldroom.py:170(type_name_at)
+                                                                401873    0.155    0.254  worldroom.py:179(is_water_at)
+                                                                401873    0.137    0.223  worldroom.py:182(is_ground_at)
+                                                                 39482    0.017    0.031  worldroom.py:185(is_air_at)
+                                                                441355    0.050    0.050  {built-in method builtins.getattr}
+                                                                441355    0.056    0.056  {built-in method builtins.hasattr}
+world_game.py:52(_incremental_player_buckets)               ->   17010    0.010    0.010  base.py:361(__setattr__)
+                                                                   135    0.005    0.009  world_game.py:32(_rebuild_player_buckets)
+                                                                 16875    0.226    0.303  world_game.py:67(<setcomp>)
+                                                                 51030    0.014    0.014  {built-in method builtins.getattr}
+                                                               1400130    0.082    0.082  {built-in method builtins.id}
+                                                                 17010    0.002    0.002  {built-in method builtins.isinstance}
+                                                                 32351    0.003    0.003  {method 'add' of 'set' objects}
+                                                                 13498    0.002    0.002  {method 'append' of 'list' objects}
+                                                               1432481    0.214    0.214  {method 'get' of 'dict' objects}
+                                                                 16875    0.002    0.002  {method 'keys' of 'dict' objects}
+                                                                  2909    0.001    0.001  {method 'pop' of 'dict' objects}
+                                                                 16011    0.006    0.006  {method 'remove' of 'list' objects}
+targeting.py:113(_choose_enemy)                             ->    2261    0.014    0.090  attack_action.py:1247(_attack)
+                                                               2839783    4.185    4.988  perception.py:176(known_enemies)
+                                                                  2261    0.001    0.001  targeting.py:57(_is_capture_on_contact)
+                                                                638171    0.158    5.648  targeting.py:136(<listcomp>)
+                                                                  2261    0.000    0.000  worldplayercomputer.py:248(smart_units)
+                                                                  4522    0.001    0.001  {built-in method builtins.getattr}
+                                                                  2261    0.000    0.000  {built-in method builtins.max}
+                                                                  2261    0.000    0.000  {built-in method builtins.min}
+                                                                  2261    0.004    0.056  {method 'sort' of 'list' objects}
+world_game.py:242(update)                                   ->    1360    0.001    0.001  <frozen importlib._bootstrap>:405(parent)
+                                                                  5100    0.006    0.027  __init__.py:27(slow_update)
+                                                                 17010    0.237   49.293  __init__.py:42(update)
+                                                                 17010    0.004    0.006  base.py:651(is_local_human)
+                                                                   340    0.000    0.000  building_victory.py:149(update_victory_timers)
+                                                                  1134    0.001    0.001  chronometer.py:12(start)
+                                                                  1134    0.002    0.003  chronometer.py:16(stop)
+                                                                   416    0.006    0.080  damage_effects.py:768(do_hit)
+                                                                   340    0.084    0.251  world_build_rules.py:837(tick_build_fields)
+                                                                   340    0.072    0.450  world_build_rules.py:2156(tick_unit_spawns)
+                                                                  1474    0.010    0.235  world_core.py:243(_active_objects_snapshot)
+                                                                  1134    0.004    0.089  world_core.py:298(_record_sync_debug_info)
+                                                                  1134    0.002    0.588  world_core.py:323(match_participating_players)
+                                                                  1134    0.066    3.646  world_game.py:120(_update_buckets)
+                                                                  1134    0.465    0.465  world_game.py:156(_update_cloaking)
+                                                                  1134    0.274    0.284  world_game.py:178(_update_detection)
+                                                                  1134    0.035    1.213  world_game.py:223(_update_terrain)
+                                                                   340    0.001    0.004  world_inventory_victory.py:112(update_inventory_victory)
+                                                                421971    0.346    0.576  world_status_update.py:123(slow_update)
+                                                               1411208    4.509   59.880  world_status_update.py:539(update)
+                                                                  1156    0.001    0.003  worldcreature.py:1896(slow_update)
+                                                                163371    0.009    0.009  worldresource.py:86(update)
+                                                                 48982    0.023    0.047  worldresource.py:89(slow_update)
+                                                                 27077    0.003    0.003  worldresource.py:171(update)
+                                                                  8101    0.006    0.010  worldresource.py:174(slow_update)
+                                                                  1134    0.000    0.000  {built-in method builtins.hasattr}
+                                                                  2268    0.000    0.000  {built-in method builtins.len}
+                                                                  2268    0.001    0.001  {built-in method builtins.max}
+                                                                  2268    0.000    0.000  {built-in method builtins.min}
+                                                                  1541    0.008    0.012  {built-in method builtins.sorted}
+                                                                  1084    0.000    0.000  {method 'append' of 'list' objects}
+                                                                   362    0.000    0.000  {method 'remove' of 'set' objects}
+collision.py:107(remove)                                    -> 
+{built-in method builtins.isinstance}                       ->      74    0.000    0.000  <frozen abc>:117(__instancecheck__)
+perception.py:1774(_refresh_combat_snapshot)                ->   11490    0.006    0.006  base.py:361(__setattr__)
+                                                                  2550    0.003    0.004  perception.py:1338(_ensure_memory_by_place)
+                                                                  2130    0.009    0.036  perception.py:1797(<listcomp>)
+                                                                  2130    0.002    0.002  perception.py:1800(<setcomp>)
+                                                                  2130    0.001    0.001  perception.py:1801(<setcomp>)
+                                                                 85207    0.026    0.036  world_attributes.py:204(menace)
+                                                               1357345    0.076    0.076  {method 'add' of 'set' objects}
+                                                                 15522    0.001    0.001  {method 'append' of 'list' objects}
+                                                                  2970    0.001    0.001  {method 'get' of 'dict' objects}
+worldentity.py:239(move_to)                                 ->  386410    0.100    0.171  worldentity.py:147(is_memory)
+                                                                  8034    0.017    0.083  worldentity.py:287(_move_to_new_place)
+                                                                386251    0.135    1.121  worldentity.py:299(occupy_space)
+                                                                386251    0.139    1.145  worldentity.py:303(free_space)
+                                                                   114    0.000    0.000  worldroom.py:811(have_enough_square_space)
+                                                                386048    0.591    4.191  worldroom.py:877(find_free_space_for)
+                                                                   114    0.000    0.000  {built-in method builtins.getattr}
+collision.py:99(add)                                        -> 
+perception.py:1191(_expand_unseen_exit_pairs)               -> 1572168    0.346    0.346  worldexit.py:43(other_side)
+                                                                  3523    0.001    0.001  {built-in method builtins.isinstance}
+                                                                 11551    0.001    0.001  {method 'append' of 'list' objects}
+                                                                  2321    0.001    0.001  {method 'update' of 'set' objects}
+perception.py:1962(_incremental_perception_update)          ->   12213    0.022    0.022  base.py:361(__setattr__)
+                                                                153010    0.047    0.073  combat.py:297(is_an_enemy)
+                                                                  1578    0.010    0.038  perception.py:425(_is_seeing)
+                                                                  3034    0.057    0.391  perception.py:1179(_bulk_memorize)
+                                                                  4071    0.004    0.023  perception.py:1228(_memorize_unseen_exit_pairs)
+                                                                335256    0.644    2.118  world_transport.py:445(get_observed_squares_optimized)
+                                                                489007    0.078    0.078  worldentity.py:315(is_inside)
+                                                               1015060    0.190    0.233  {built-in method builtins.getattr}
+                                                                 12592    0.051    0.083  {built-in method builtins.sorted}
+                                                                407410    0.039    0.039  {method 'add' of 'set' objects}
+                                                                 49211    0.003    0.003  {method 'append' of 'list' objects}
+                                                                 36250    0.003    0.003  {method 'discard' of 'set' objects}
+                                                                  7392    0.002    0.002  {method 'get' of 'dict' objects}
+                                                                  2798    0.001    0.001  {method 'remove' of 'set' objects}
+                                                                678654    0.059    0.059  {method 'update' of 'set' objects}
+world_transport.py:445(get_observed_squares_optimized)      ->   33676    0.024    0.024  base.py:361(__setattr__)
+                                                                386890    0.215    0.395  world_attributes.py:73(height)
+                                                                 80254    0.442    1.465  world_transport.py:408(get_observed_squares)
+                                                                583304    0.085    0.085  worldentity.py:315(is_inside)
+                                                                386890    0.034    0.034  {built-in method builtins.getattr}
+                                                                386890    0.043    0.043  {method 'get' of 'dict' objects}
+square_terrain_rules.py:810(terrain_passable_units)         ->  441355    0.159    0.224  <frozen importlib._bootstrap>:405(parent)
+                                                                441355    0.368    0.470  definitions.py:783(get)
+                                                                441355    0.149    0.194  square_terrain_rules.py:55(is_terrain_def)
+worldexit.py:43(other_side)                                 -> 
+world_attributes.py:18(_speed_with_formation_cap)           -> 2763442    0.406    0.406  {built-in method builtins.getattr}
+worldplayercomputer.py:3763(_compute)                       -> 6494684    1.223    1.223  {built-in method builtins.getattr}
+                                                                  1588    0.175    0.175  {method 'union' of 'set' objects}
+<frozen importlib._bootstrap>:405(parent)                   -> 2043738    0.338    0.338  {method 'rpartition' of 'str' objects}
+base.py:361(__setattr__)                                    ->    1602    0.001    0.002  worldplayercomputer.py:296(set_line_nb)
+definitions.py:783(get)                                     ->       5    0.000    0.000  definitions.py:770(_val)
+                                                               1109569    0.106    0.106  {built-in method builtins.hasattr}
+                                                               1109564    0.104    0.104  {built-in method builtins.isinstance}
+{built-in method builtins.hasattr}                          ->     484    0.004    0.006  base.py:550(population_cost)
+                                                                    14    0.000    0.000  production.py:1374(population_cost)
+                                                                    29    0.000    0.000  world_attributes.py:44(actual_speed)
+                                                                  2261    0.001    0.001  worldaction.py:97(target)
+                                                                  1380    0.002    0.063  worldcreature.py:1990(can_train)
+                                                                  5246    0.001    0.001  worldexit.py:43(other_side)
+damage_calculation.py:51(_plus_formation_counter)           ->  454326    0.180    0.248  <frozen importlib._bootstrap>:405(parent)
+                                                                454326    0.058    0.058  world_formation.py:560(formation_counter_vs_bonus)
+worldentity.py:315(is_inside)                               -> 
+world_build_rules.py:1155(_raw_class_attr)                  ->  371749    0.030    0.030  {built-in method builtins.getattr}
+                                                                439508    0.029    0.029  {built-in method builtins.isinstance}
+collision.py:94(would_collide)                              -> 
+world_objects.py:39(get_objects2)                           ->  255150    0.335    0.505  perception.py:303(_potential_neighbors)
+                                                                 93846    0.054    0.103  world_status_update.py:1075(<lambda>)
+                                                                255150    0.021    0.021  {method 'extend' of 'list' objects}
+world_movement.py:135(_can_go)                              ->   68519    0.029    0.040  <frozen importlib._bootstrap>:405(parent)
+                                                                 68519    0.021    0.027  world_build_rules.py:1572(square_has_construction_scaffold)
+                                                                485098    0.105    0.105  worldexit.py:43(other_side)
+                                                                 42807    0.029    0.053  worldexit.py:49(is_blocked)
+                                                                453166    0.078    0.078  {method 'get' of 'dict' objects}
+square_terrain_rules.py:726(object_affects_square_terrain)  -> 1542802    0.571    1.162  square_terrain_rules.py:722(type_affects_square_terrain)
+                                                               1542802    0.134    0.134  {built-in method builtins.getattr}
+worldaction.py:127(update)                                  ->   55399    0.138    3.455  world_movement.py:470(action_reach_and_stop)
+                                                                310575    0.538   16.125  world_movement.py:548(go_to_xy)
+                                                                366054    0.112    0.169  worldaction.py:97(target)
+                                                                    80    0.000    0.000  worldaction.py:118(complete)
+                                                                549976    0.093    0.093  worldexit.py:43(other_side)
+                                                                457120    0.124    0.227  {built-in method builtins.getattr}
+                                                                 71174    0.010    0.010  {built-in method builtins.hasattr}
+world_movement.py:311(_reach)                               ->     104    0.000    0.000  world_movement.py:219(_mark_the_dead_end)
+                                                                429855    1.626   18.788  world_movement.py:284(_try)
+                                                                385510    0.068    0.068  world_movement.py:319(<listcomp>)
+                                                                 17395    0.057    0.601  world_movement.py:324(<listcomp>)
+                                                                   104    0.001    0.001  worldentity.py:336(notify)
+                                                                 18317    0.002    0.002  {built-in method builtins.len}
+                                                                 18317    0.005    0.005  {built-in method builtins.min}
+                                                                 45332    0.011    0.011  {method 'pop' of 'list' objects}
+                                                                 17395    0.014    0.014  {method 'sort' of 'list' objects}
+worldaction.py:97(target)                                   -> 2001796    0.221    0.221  {method 'get' of 'dict' objects}
+worldroom.py:877(find_free_space_for)                       ->  386048    0.155    1.208  worldentity.py:299(occupy_space)
+                                                                386048    0.165    1.349  worldentity.py:303(free_space)
+                                                                386048    0.165    0.212  worldroom.py:811(have_enough_square_space)
+                                                                386048    0.319    0.831  worldroom.py:853(find_free_space)
+world_movement.py:114(_future_coords)                       ->  569015    0.282    0.863  world_attributes.py:44(actual_speed)
+square_terrain_rules.py:722(type_affects_square_terrain)    -> 1542802    0.462    0.592  square_terrain_rules.py:697(square_terrain_entries_for_type)
+world_movement.py:548(go_to_xy)                             ->  328008    0.499   16.531  world_movement.py:311(_reach)
+                                                                328054    0.099    0.099  worldentity.py:323(radius)
+worldroom.py:897(remove)                                    ->  771237    0.621    0.621  collision.py:107(remove)
+                                                                771237    0.336    1.012  square_terrain_rules.py:726(object_affects_square_terrain)
+worldroom.py:387(_shortest_path_to)                         ->  241788    0.146    0.347  combat.py:172(is_very_dangerous)
+                                                                  6115    0.003    0.003  worldexit.py:43(other_side)
+                                                                 79977    0.061    0.152  worldexit.py:49(is_blocked)
+                                                                128478    0.044    0.044  worldroom.py:469(<lambda>)
+                                                                  1483    0.448    1.221  worldroom.py:583(_ground_astar_exits_only)
+                                                                  4436    0.006    0.009  worldroom.py:1027(_region_path_to)
+                                                                103134    0.024    0.024  {built-in method _heapq.heappop}
+                                                                128478    0.019    0.019  {built-in method _heapq.heappush}
+                                                                  6814    0.001    0.003  {built-in method builtins.hasattr}
+                                                                 95343    0.010    0.010  {method 'add' of 'set' objects}
+                                                                  6030    0.000    0.000  {method 'append' of 'list' objects}
+                                                                548201    0.048    0.048  {method 'get' of 'dict' objects}
+                                                                 94962    0.007    0.007  {method 'items' of 'dict' objects}
+world_ai_decision.py:887(can_attack)                        ->    7798    0.008    0.044  damage_calculation.py:115(_get_melee_damage_vs)
+                                                                  2725    0.003    0.020  damage_calculation.py:177(_get_ranged_damage_vs)
+                                                                176896    0.512    4.261  targeting.py:359(can_attack_if_in_range)
+                                                                176896    0.120    0.451  world_ai_decision.py:80(_is_approach_only_target)
+                                                                  6314    0.027    0.167  world_movement.py:362(_near_enough_to_aim)
+                                                                176896    0.235    0.383  worldcreature.py:667(is_an_enemy)
+                                                                277182    0.046    0.046  worldentity.py:323(radius)
+                                                                364315    0.032    0.032  {built-in method builtins.getattr}
+base.py:521(has)                                            ->   32111    0.020    0.025  <frozen importlib._bootstrap>:405(parent)
+                                                                 32111    0.021    0.027  <frozen importlib._bootstrap>:1207(_handle_fromlist)
+                                                                 55594    0.010    0.010  definitions.py:1980(unit_class)
+                                                                111188    0.010    0.010  {built-in method builtins.getattr}
+
+

@@ -1,0 +1,29 @@
+========================================================================
+bench_ctrl_d_cw1 - 经典 Ctrl+D 全图选农民
+========================================================================
+
+配置: cw1, 目标 10 peasant, speed=1000, 经典热键
+暖机: 120 tick, 选农民重复: 40 次
+单帧预算 (1.0x): 300 ms
+
+------------------------------------------------------------------------
+场景: 1 人类 + 14 初级电脑 (easy)
+  人类 peasant 数:        10
+  allied_control_units:   74
+  Ctrl+D 选中农民数:      10
+  世界 update (暖机):     avg=52.6ms  p95=86.4ms  max=156.6ms
+  cmd_select_units (静音): avg=0.36ms  p95=0.46ms  cached_avg=0.34ms
+  cmd_select_units (语音开): avg=2.58ms  p95=22.32ms  cached_avg=0.35ms
+  模拟按 Ctrl+D 后速度:   x1.00
+  估算稳态+按键有效速度:  x1.00
+
+------------------------------------------------------------------------
+场景: 1 人类 + 1 初级电脑 (easy)
+  人类 peasant 数:        10
+  allied_control_units:   74
+  Ctrl+D 选中农民数:      10
+  世界 update (暖机):     avg=3.1ms  p95=6.3ms  max=8.3ms
+  cmd_select_units (静音): avg=0.36ms  p95=0.47ms  cached_avg=0.35ms
+  cmd_select_units (语音开): avg=0.36ms  p95=0.50ms  cached_avg=0.34ms
+  模拟按 Ctrl+D 后速度:   x1.00
+  估算稳态+按键有效速度:  x1.00

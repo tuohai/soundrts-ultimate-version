@@ -1,0 +1,47 @@
+PATH: C:\Users\Administrator\Desktop\soundrts1.3.8.1项目\soundrts-1.4.5.1\soundrts\worldplayercomputer.py
+===== OLD =====
+        targets = self._enemy_land_assault_targets()
+        for transport in self.units:
+            if getattr(transport, "transport_capacity", 0) <= 0:
+                continue
+            if transport.speed <= 0 or getattr(transport, "is_inside", False):
+                continue
+            inside = getattr(transport, "inside", None)
+            if inside is None or not inside.objects:
+                continue
+            if not any(
+                getattr(o, "airground_type", None) == "ground" for o in inside.objects
+            ):
+                continue
+            if transport.orders:
+                keywords = {o.keyword for o in transport.orders}
+                if keywords & {"load", "load_all", "unload", "unload_all"}:
+                    continue
+                if not self._is_idle_for_ai_orders(transport):
+                    continue
+            unload_land = self._choose_unload_land_for_transport(transport, targets)
+===== NEW =====
+        loaded = []
+        for transport in self.units:
+            if getattr(transport, "transport_capacity", 0) <= 0:
+                continue
+            if transport.speed <= 0 or getattr(transport, "is_inside", False):
+                continue
+            inside = getattr(transport, "inside", None)
+            if inside is None or not inside.objects:
+                continue
+            if not any(
+                getattr(o, "airground_type", None) == "ground" for o in inside.objects
+            ):
+                continue
+            if transport.orders:
+                keywords = {o.keyword for o in transport.orders}
+                if keywords & {"load", "load_all", "unload", "unload_all"}:
+                    continue
+                if not self._is_idle_for_ai_orders(transport):
+                    continue
+            loaded.append(transport)
+        if not loaded:
+            return
+        targets = self._enemy_land_assault_targets()
+        for transport in loaded:

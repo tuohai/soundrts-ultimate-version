@@ -1,0 +1,122 @@
+==============================================================================
+bench_headless - 无头 World.update 紧循环报告
+==============================================================================
+
+说明: 不打开游戏窗口；不按实时倍速等待。墙钟 ≈ CPU 仿真成本。
+
+配置:
+  地图:           res\multi\cw1.txt
+  AI:             15 x beginner (all-ai, no idle human)
+  seed:           42
+  game-minutes:   30.0
+  ticks limit:    (none)
+  wall-seconds:   (none)
+  warmup-ticks:   50
+  profile:        True
+
+实测:
+  停止原因:       game-minutes
+  测量 tick:      5950
+  游戏时间:       1800.0 s (1800000 ms)
+  实时耗时:       824.8 s
+  实测倍速:       2.18x  (游戏时间/墙钟)
+  玩家/单位:      15 / 950
+  每 tick 游戏时: 300 ms
+
+------------------------------------------------------------------------------
+单 tick 墙钟时长 (ms)
+------------------------------------------------------------------------------
+  count=5950  min=56.530  avg=137.657
+  p50=117.956  p95=291.275  p99=395.109  max=825.076
+
+------------------------------------------------------------------------------
+cProfile 摘要 (全文另见 world_profile_headless.txt)
+------------------------------------------------------------------------------
+         1616078596 function calls (1608600124 primitive calls) in 822.608 seconds
+
+   Ordered by: internal time, cumulative time
+   List reduced from 1142 to 40 due to restriction <40>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+382075185/375591907   74.860    0.000   91.207    0.000 {built-in method builtins.getattr}
+   110953   38.789    0.000  124.555    0.001 worldroom.py:576(_ground_astar_exits_only)
+  6131825   34.809    0.000  286.197    0.000 world_status_update.py:555(update)
+    22305   34.687    0.002   93.994    0.004 perception.py:448(_update_perception)
+    89250   30.563    0.000   36.425    0.000 perception.py:1294(_update_memory)
+    22305   29.409    0.001   31.915    0.001 perception.py:1683(_refresh_combat_snapshot)
+  6024781   22.331    0.000   82.195    0.000 world_ai_decision.py:327(decide)
+ 37240148   20.621    0.000   67.112    0.000 worldroom.py:605(_blocked)
+  8899388   18.828    0.000   22.365    0.000 perception.py:78(known_enemies)
+240031269   17.248    0.000   17.249    0.000 {built-in method builtins.isinstance}
+  1038056   13.820    0.000   19.965    0.000 worldroom.py:736(used_square_space)
+ 11349026   13.210    0.000   43.944    0.000 worldexit.py:49(is_blocked)
+112641934   12.617    0.000   12.617    0.000 {method 'get' of 'dict' objects}
+    22305   12.043    0.001   15.507    0.001 world_ecs.py:203(batch_see_enemies)
+    35281   11.806    0.000   11.967    0.000 base.py:517(get_object_by_id)
+    89250   10.821    0.000   15.762    0.000 resources.py:47(_update_actual_speed)
+ 10102392   10.087    0.000   14.988    0.000 world_movement.py:132(_can_go)
+26377308/26234112    8.877    0.000   13.452    0.000 base.py:1198(check_type)
+    89250    7.509    0.000  180.718    0.002 perception.py:1431(_update_perception_and_memory)
+ 33962698    7.501    0.000    7.501    0.000 worldexit.py:43(other_side)
+  1448480    7.124    0.000   25.338    0.000 world_transport.py:339(get_observed_squares)
+    89250    6.671    0.000    9.687    0.000 world_game.py:51(_incremental_player_buckets)
+     5950    6.320    0.001  822.530    0.138 world_game.py:241(update)
+   187158    6.145    0.000   14.190    0.000 {method 'sort' of 'list' objects}
+ 73321780    6.127    0.000    6.127    0.000 {method 'add' of 'set' objects}
+ 14445051    5.716    0.000    7.878    0.000 <frozen importlib._bootstrap>:405(parent)
+ 12372498    5.640    0.000    8.627    0.000 world_siege_pack.py:23(_raw_attr)
+   139127    5.528    0.000    7.675    0.000 perception.py:1142(_expand_unseen_exit_pairs)
+     3270    5.371    0.002   19.029    0.006 worldplayercomputer.py:4203(<listcomp>)
+  6186249    5.240    0.000   19.950    0.000 world_siege_pack.py:71(is_packable)
+4228162/4219237    4.667    0.000    4.673    0.000 base.py:344(__setattr__)
+29883325/29880778    4.634    0.000    4.648    0.000 {built-in method builtins.hasattr}
+  2031215    4.350    0.000   38.015    0.000 targeting.py:113(_choose_enemy)
+  1068529    4.349    0.000   72.777    0.000 world_movement.py:267(_try)
+  1839593    4.110    0.000    6.912    0.000 world_status_update.py:122(slow_update)
+ 11350684    3.908    0.000    3.908    0.000 worldroom.py:590(<lambda>)
+    66945    3.885    0.000   33.952    0.001 perception.py:1851(_incremental_perception_update)
+  5432555    3.871    0.000    4.834    0.000 definitions.py:748(get)
+   837903    3.860    0.000    3.860    0.000 base.py:504(has)
+  1091124    3.706    0.000   12.161    0.000 worldroom.py:181(is_passable_for)
+
+
+         1616078596 function calls (1608600124 primitive calls) in 822.608 seconds
+
+   Ordered by: cumulative time
+   List reduced from 1142 to 40 due to restriction <40>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     5950    0.061    0.000  822.597    0.138 bench_headless.py:203(_one_tick)
+     5950    6.320    0.001  822.530    0.138 world_game.py:241(update)
+    89250    1.574    0.000  489.142    0.005 __init__.py:42(update)
+  6131825   34.809    0.000  286.197    0.000 world_status_update.py:555(update)
+    89250    0.108    0.000  248.726    0.003 worldplayercomputer.py:3843(play)
+     8925    0.287    0.000  247.612    0.028 worldplayercomputer.py:3854(_play_body)
+    89250    7.509    0.000  180.718    0.002 perception.py:1431(_update_perception_and_memory)
+   743523    0.779    0.000  130.406    0.000 worldroom.py:64(decorated_f)
+   133436    2.414    0.000  129.414    0.001 worldroom.py:380(_shortest_path_to)
+   701447    0.315    0.000  125.205    0.000 worldroom.py:377(shortest_path_distance_to)
+   110953   38.789    0.000  124.555    0.001 worldroom.py:576(_ground_astar_exits_only)
+     8925    0.069    0.000  120.054    0.013 worldplayercomputer.py:846(_build_a_warehouse_if_useful)
+    76018    0.334    0.000  119.474    0.002 worldplayercomputer.py:740(_build_a_warehouse_for)
+    19551    2.309    0.000  119.217    0.006 base.py:1266(nearest_warehouse)
+    68869    0.099    0.000  114.852    0.002 base.py:1330(_dist_between_places)
+    22305   34.687    0.002   93.994    0.004 perception.py:448(_update_perception)
+382075185/375591907   74.860    0.000   91.207    0.000 {built-in method builtins.getattr}
+  6024781   22.331    0.000   82.195    0.000 world_ai_decision.py:327(decide)
+   978477    1.913    0.000   78.528    0.000 worldaction.py:78(update)
+  1015400    1.745    0.000   75.476    0.000 world_movement.py:294(_reach)
+  1068529    4.349    0.000   72.777    0.000 world_movement.py:267(_try)
+ 37240148   20.621    0.000   67.112    0.000 worldroom.py:605(_blocked)
+     8925    0.106    0.000   59.228    0.007 worldplayercomputer.py:3306(_idle_workers_gather)
+   783020    1.278    0.000   57.225    0.000 world_movement.py:497(go_to_xy)
+  1012395    1.692    0.000   45.128    0.000 worldcreature.py:266(move_to)
+ 11349026   13.210    0.000   43.944    0.000 worldexit.py:49(is_blocked)
+  ... (16 more lines in world_profile_headless.txt)
+
+如何缩短等待:
+  --wall-seconds 30     最多跑 30 秒墙钟就出报告
+  --ticks 300           只测固定 tick 数
+  --game-minutes 0.5    游戏内 30 秒就停
+  --no-profile          关掉 cProfile 略快
+  完整 20 分钟游戏内负载仍需执行约 4000 tick，无法「凭空缩短」。

@@ -60,7 +60,12 @@ class Deposit(Entity):
 
         规则里写的是秒，这里换算成毫秒。0 = 永不消失。
         时间从矿床**生成的那一刻**算起（狩猎尸体就是从动物死亡那一刻算）。
+
+        规则驱动例外：``no_decay`` 为真时（狩猎尸体且击杀者玩家拥有
+        ``food_deposit_no_decay 1``，女真），不设置时限。
         """
+        if getattr(self, "no_decay", False):
+            return
         decay = getattr(type(self), "deposit_decay", 0) or 0
         if decay <= 0:
             return

@@ -46,8 +46,8 @@
 ; Wrap safety: west_east_paths must stay in columns a..k and
 ; south_north_paths in rows 1..7 (see Joan of Arc/6.txt).
 
-title 9165
-intro 9175
+title 9865
+intro 9875
 
 ; The last chapter is played as the Spanish again.
 player_faction spanish
@@ -57,26 +57,26 @@ nb_columns 12
 nb_lines 8
 
 nb_players_min 1
-nb_players_max 1
+nb_players_max 2
 random_starts 0
 
 ; starting_squares MUST list every spawn slot, otherwise the AI's
 ; auto_explore has no target square at all and the enemies never
 ; even look for Valencia (see mapmaking.rst, "Defence mission:
 ; making the attackers actually attack").
-starting_squares h4 g4 d7 f7 b1 d1 g1 j1 l2
+starting_squares h4 i4 g4 d7 f7 b1 d1 g1 j1 l2
 
 ; Place names (square_name ids in tts.txt).
-;   9244 = Valencia                (h4 -- the player's city)
-;   9245 = the castle of Valencia (g4)
-;   9246 = Black Guard Army        (d7 -- Berenguer in the north)
-;   9247 = Black Guard Navy        (b1 -- the fleet in the south-west)
-;   9248 = Yusuf's fortress        (l2 -- Yusuf across the sea)
-square_name 9244 8,4
-square_name 9245 7,4
-square_name 9246 4,7
-square_name 9247 2,1
-square_name 9248 12,2
+;   9944 = Valencia                (h4 -- the player's city)
+;   9945 = the castle of Valencia (g4)
+;   9946 = Black Guard Army        (d7 -- Berenguer in the north)
+;   9947 = Black Guard Navy        (b1 -- the fleet in the south-west)
+;   9948 = Yusuf's fortress        (l2 -- Yusuf across the sea)
+square_name 9944 8,4
+square_name 9945 7,4
+square_name 9946 4,7
+square_name 9947 2,1
+square_name 9948 12,2
 
 ; Land-grid paths.  Row 1 is the Mediterranean: it is water, so it
 ; is NOT in any west_east_path line.  The naval squares are reachable
@@ -138,7 +138,7 @@ additional_meadows a8 b8 c8 d8 e8 f8 g8 h8 i8 j8 k8 l8
 ; It is a key unit: losing it loses the chapter, exactly as in the DE
 ; original (the garrison loses heart when it learns the Cid is dead).
 ;
-; The body must have a ``title`` in ui/style.txt (9270-9286 block) or
+; The body must have a ``title`` in ui/style.txt (9970-9986 block) or
 ; ``EntityView.short_title`` would be empty and the unit could neither
 ; be Tab-selected nor targeted.
 ;
@@ -148,6 +148,12 @@ additional_meadows a8 b8 c8 d8 e8 f8 g8 h8 i8 j8 k8 l8
 ; player.upgrades (not via the phase chain).
 ; ---------------------------------------------------------------------------
 player 600 500 500 400 h4 town_center monastery barracks archery_range blacksmith stables 2 house 8 peasant 4 militia 6 aoe_archer 2 aoe_knight 1 npc_cid_body 1 npc_ximena dark_age feudal_age castle_age
+; co-op partner (AoE2 DE style): second allied camp beside Valencia.
+; The story units (El Cid's body, Ximena) stay with player1; the partner
+; is a support slot with the same resources and civilisation.  i4 is a
+; path-connected square on the northern bank.  Every spawn slot needs at
+; least one unit (soundrts/world/world_map.py: empty slot -> MapError).
+player 600 500 500 400 i4 town_center monastery barracks archery_range blacksmith stables 2 house 8 peasant 4 militia 6 aoe_archer 2 aoe_knight dark_age feudal_age castle_age
 
 ; The castle of Valencia, in front of which the body is set.
 computer_only 0 0 0 0 neutral faction spanish g4 npc_castillo_valencia
@@ -215,6 +221,7 @@ computer_only 500 500 600 400 non_neutral faction berbers l2 town_center 2 house
 timer_coefficient 40
 
 trigger player1 (timer 0) (alliance 1)
+trigger player2 (timer 0) (alliance 1)   ; co-op partner (AoE2 DE style)
 trigger computer1 (timer 0) (alliance 1)   ; the castle of Valencia
 trigger computer2 (timer 0) (alliance 2)   ; Black Guard Army, west
 trigger computer3 (timer 0) (alliance 2)   ; Black Guard Army, east
@@ -281,9 +288,9 @@ trigger player1 (difficulty extreme) (add_units h2 2 battering_ram)
 ; is done.
 ; ---------------------------------------------------------------------------
 trigger player1 (timer 0) (register_objective 1 2 3)
-trigger player1 (timer 0) (add_objective 1 9203)
-trigger player1 (timer 0) (add_objective 2 9204)
-trigger player1 (timer 0) (add_objective 3 9205)
+trigger player1 (timer 0) (add_objective 1 9903)
+trigger player1 (timer 0) (add_objective 2 9904)
+trigger player1 (timer 0) (add_objective 3 9905)
 
 ; Objective 1: the Black Guard Army -- both of Berenguer's bases must
 ; fall.  As in ch. 4, the two one-shot triggers count the fallen
@@ -293,14 +300,14 @@ trigger player1 (timer 0) (add_objective 3 9205)
 ; the FIRST base fell.
 trigger player1 (enemy_building_destroyed d7 aoe_castle) (add_var army 1)
 trigger player1 (enemy_building_destroyed f7 town_center) (add_var army 1)
-trigger player1 repeat (var army >= 2) (do (objective_complete 1) (cut_scene 9268))
+trigger player1 repeat (var army >= 2) (do (objective_complete 1) (cut_scene 9968))
 
 ; Objective 2: all four Black Guard docks are destroyed.
 trigger player1 (enemy_building_destroyed b1 shipyard) (add_var docks 1)
 trigger player1 (enemy_building_destroyed d1 shipyard) (add_var docks 1)
 trigger player1 (enemy_building_destroyed g1 shipyard) (add_var docks 1)
 trigger player1 (enemy_building_destroyed j1 shipyard) (add_var docks 1)
-trigger player1 repeat (var docks >= 4) (do (objective_complete 2) (cut_scene 9269))
+trigger player1 repeat (var docks >= 4) (do (objective_complete 2) (cut_scene 9969))
 
 ; Objective 3: Yusuf's fortress in Africa falls.
 ;
@@ -310,7 +317,7 @@ trigger player1 repeat (var docks >= 4) (do (objective_complete 2) (cut_scene 92
 ; slot whose ``broadcasts_defeat_and_quit`` is False, so
 ; ``no_enemy_player_left`` is already True on the very first tick --
 ; the chapter would end instantly.
-trigger player1 (enemy_building_destroyed l2 aoe_castle) (do (objective_complete 3) (cut_scene 9270) (victory))
+trigger player1 (enemy_building_destroyed l2 aoe_castle) (do (objective_complete 3) (cut_scene 9970) (victory))
 
 ; ---------------------------------------------------------------------------
 ; DEFEAT

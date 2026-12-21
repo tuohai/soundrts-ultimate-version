@@ -46,8 +46,8 @@
 ; Wrap safety: west_east_paths must stay in columns a..i and
 ; south_north_paths in rows 1..7 (see Joan of Arc/4.txt).
 
-title 9162
-intro 9172
+title 9862
+intro 9872
 
 ; CHAPTER 3 PLAYS AS THE SARACENS -- the first civilization switch of
 ; the campaign (El Cid is in exile and serves Motamid of Zaragoza).
@@ -71,14 +71,14 @@ random_starts 0
 ; lines appear.
 starting_squares a1 c1 c6 d2 a3 a4 a5 f4 f2 h6 i2 h4
 
-square_name 9223 1,1      ; the exile's gate
-square_name 9224 3,1      ; Babieca's stable
-square_name 9225 3,6      ; the windmill
-square_name 9226 6,4      ; Alfonso's castle
-square_name 9227 6,2      ; the GATA camp
-square_name 9228 8,6      ; Zaragoza
-square_name 9229 8,4      ; Berenguer's siege workshop
-square_name 9230 9,2      ; Berenguer's fortress
+square_name 9923 1,1      ; the exile's gate
+square_name 9924 3,1      ; Babieca's stable
+square_name 9925 3,6      ; the windmill
+square_name 9926 6,4      ; Alfonso's castle
+square_name 9927 6,2      ; the GATA camp
+square_name 9928 8,6      ; Zaragoza
+square_name 9929 8,4      ; Berenguer's siege workshop
+square_name 9930 9,2      ; Berenguer's fortress
 
 west_east_paths a1 b1 c1 d1 e1 f1 g1 h1 i1
 west_east_paths a2 b2 c2 d2 e2 f2 g2 h2 i2
@@ -143,7 +143,7 @@ player 600 500 400 400 a1 1 npc_cid dark_age feudal_age castle_age
 ;
 ; NOTE: there is no separate "Babieca" unit in this game.  Babieca is
 ; El Cid's horse, and the horse is part of the mounted hero unit
-; itself: ``npc_cid_mounted`` (style title 9281, "El Cid Campeador")
+; itself: ``npc_cid_mounted`` (style title 9981, "El Cid Campeador")
 ; IS "El Cid on Babieca".  So the unit standing in the stable reads
 ; "El Cid Campeador", not "Babieca" -- and "mounting Babieca" is
 ; scripted as taking over that unit (see the c1 trigger below).
@@ -274,19 +274,19 @@ trigger player1 (difficulty story) (add_units f2 trebuchet)
 ; primary number 2 and made the list read "optional objective 5",
 ; while the primary list jumped from "objective 1" to "objective 3".
 ;
-; The TTS ids are independent of the objective numbers: 9187 = mount
-; up, 9189 = Zaragoza, 9190 = the siege workshop, 9191 = Berenguer,
-; 9188 = Alfonso's Castle (the optional one).
+; The TTS ids are independent of the objective numbers: 9887 = mount
+; up, 9889 = Zaragoza, 9890 = the siege workshop, 9891 = Berenguer,
+; 9888 = Alfonso's Castle (the optional one).
 trigger player1 (timer 0) (register_objective 1 2 3 4)
-trigger player1 (timer 0) (add_objective 1 9187)
-trigger player1 (timer 0) (add_objective 2 9189)
-trigger player1 (timer 0) (add_objective 3 9190)
-trigger player1 (timer 0) (add_objective 4 9191)
-trigger player1 (timer 0) (add_secondary_objective 1 9188)
+trigger player1 (timer 0) (add_objective 1 9887)
+trigger player1 (timer 0) (add_objective 2 9889)
+trigger player1 (timer 0) (add_objective 3 9890)
+trigger player1 (timer 0) (add_objective 4 9891)
+trigger player1 (timer 0) (add_secondary_objective 1 9888)
 
 ; Objective 1 has TWO halves: El Cid must MOUNT Babieca at the stable
 ; (c1) AND take the four Camel Riders (d2).  The objective text
-; (tts 9187, "Mount Babieca and take the camel riders") promises both,
+; (tts 9887, "Mount Babieca and take the camel riders") promises both,
 ; so it may only be completed once BOTH are done.  Each of the two
 ; triggers below therefore checks whether the other half is already
 ; fulfilled -- whichever of the two the player does LAST completes
@@ -307,11 +307,11 @@ trigger player1 (timer 0) (add_secondary_objective 1 9188)
 ; by exact type name or by its ``is_a`` chain, and ``npc_cid_mounted``
 ; is ``is_a knight`` -- so a trigger naming only ``npc_cid`` would
 ; never fire again once the hero is mounted.
-trigger player1 (has_entered c1 npc_cid) (do (cut_scene 9254) (transfer_units computer1 player1 c1 1 npc_cid_mounted) (remove_ground_item c1 npc_cid) (if (has 4 camel_rider) (do (objective_complete 1))))
+trigger player1 (has_entered c1 npc_cid) (do (cut_scene 9954) (transfer_units computer1 player1 c1 1 npc_cid_mounted) (remove_ground_item c1 npc_cid) (if (has 4 camel_rider) (do (objective_complete 1))))
 
 ; The four Camel Riders join the player when El Cid reaches them; if
 ; he is already mounted, this completes objective 1.
-trigger player1 (has_entered d2 npc_cid npc_cid_mounted) (do (transfer_units computer3 player1) (cut_scene 9255) (if (has 1 npc_cid_mounted) (do (objective_complete 1))))
+trigger player1 (has_entered d2 npc_cid npc_cid_mounted) (do (transfer_units computer3 player1) (cut_scene 9955) (if (has 1 npc_cid_mounted) (do (objective_complete 1))))
 
 ; The windmill garrison (c6): 2 knights and 6 pikemen who change sides.
 ;
@@ -328,7 +328,7 @@ trigger player1 (has_entered c6 npc_cid npc_cid_mounted) (do (transfer_units com
 ; Optional objective 1 (SECONDARY, as in the DE original): Alfonso's
 ; Castle falls.  It is optional -- the road to Zaragoza is opened by
 ; the GATA camp's siege workshop, so the player may go around it.
-trigger player1 (enemy_building_destroyed f4 aoe_castle) (do (secondary_objective_complete 1) (cut_scene 9256) (alliance 1 computer7))
+trigger player1 (enemy_building_destroyed f4 aoe_castle) (do (secondary_objective_complete 1) (cut_scene 9956) (alliance 1 computer7))
 
 ; The GATA camp (f2): the player takes the Gaia base -- the Town Center,
 ; the Siege Workshop, the villagers and the siege train -- plus the
@@ -350,7 +350,7 @@ trigger player1 (has_entered f2 npc_cid npc_cid_mounted) (do (transfer_units com
 ; Zaragoza is the base the player builds his army in.  ``aoe_castle``
 ; is not a warehouse (``storable_resource_types`` is empty), so it
 ; gives no economy -- the Town Center from the GATA camp does that.
-trigger player1 (has_entered h6 npc_cid npc_cid_mounted) (do (objective_complete 2) (cut_scene 9257) (transfer_units computer9 player1))
+trigger player1 (has_entered h6 npc_cid npc_cid_mounted) (do (objective_complete 2) (cut_scene 9957) (transfer_units computer9 player1))
 
 ; Objective 3: Berenguer's Siege Workshop is destroyed, which is what
 ; opens the road to his fortress.

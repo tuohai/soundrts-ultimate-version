@@ -26,9 +26,11 @@ class CreatureStatusUpdate(Entity):
         '在每帧更新时检查并应用持续伤害'
         super().update()
         now = self.world.time
-        if now < self.mdg_dot_end_time and self.mdg_dot_damage > 0:
+        if now < self.mdg_dot_end_time and self.mdg_dot_damage > 0 and now >= self.mdg_dot_next_time:
+            self.mdg_dot_next_time = now + 1000
             self.receive_hit(self.mdg_dot_damage, None, notify=False)
-        if now < self.rdg_dot_end_time and self.rdg_dot_damage > 0:
+        if now < self.rdg_dot_end_time and self.rdg_dot_damage > 0 and now >= self.rdg_dot_next_time:
+            self.rdg_dot_next_time = now + 1000
             self.receive_hit(self.rdg_dot_damage, None, notify=False)
 
     def _update_cooldowns(self):
@@ -42,6 +44,15 @@ class CreatureStatusUpdate(Entity):
         current_time = self.world.time
         self._regenerate_shield(current_time)
         if self.hp_regen and self.hp < self.hp_max:
+            # 规则驱动 ``hp_regen_in_combat_only 1``（契丹 Ordo Cavalry）：
+            # 只有在战斗中（最近 10 秒内攻击过或被打过）才回血。
+            if int(getattr(self, "hp_regen_in_combat_only", 0) or 0):
+                last = max(
+                    int(getattr(self, "last_combat_time", 0) or 0),
+                    int(getattr(self, "last_attack_time", 0) or 0),
+                )
+                if current_time - last > 10000:
+                    return
             if current_time >= self.hp_regen_next_time:
                 hp_regen_ready = getattr(self, 'hp_regen_ready', 0)
                 if hp_regen_ready > 0:
@@ -124,6 +135,7 @@ class CreatureStatusUpdate(Entity):
 
     def slow_update(self):
         self.regenerate()
+        self._apply_passive_production()
         # Burning structures (StarCraft): a building below its burn
         # threshold loses HP over time until it explodes.
         try:
@@ -146,6 +158,20 @@ class CreatureStatusUpdate(Entity):
             from ..world_aura import apply_building_aura
 
             apply_building_aura(self)
+        except Exception:
+            pass
+        # 邻近 +HP 光环（蜀 Coiled Serpent Array）：单位靠近提供者时获得 HP。
+        try:
+            from ..world_aura import apply_hp_aura
+
+            apply_hp_aura(self)
+        except Exception:
+            pass
+        # 邻近 +HP 光环（蜀 Coiled Serpent Array）：单位靠近提供者时获得 HP。
+        try:
+            from ..world_aura import apply_hp_aura
+
+            apply_hp_aura(self)
         except Exception:
             pass
         if hasattr(self, 'resource_type') and self.resource_type and hasattr(self, 'resource_regen') and self.resource_regen and hasattr(self, 'resource_qty') and hasattr(self, 'resource_volume_max'):
@@ -206,6 +232,51 @@ class CreatureStatusUpdate(Entity):
                 pass
         if self.time_limit is not None and self.place.world.time >= self.time_limit:
             self.on_disappear()
+
+    def _apply_passive_production(self):
+        """规则驱动 ``passive_production_rates``：单位每秒产出的资源。
+
+        魏 Tuntian：士兵持续产粮。规则写成
+        ``effect bonus passive_production_rates 2 0.02``（资源槽 2 = 食物，
+        每秒 0.02）。累计到 ``_passive_accum`` 后整点入库。
+        """
+        rates = getattr(self, "passive_production_rates", None)
+        if not rates:
+            return
+        player = getattr(self, "player", None)
+        if player is None or getattr(self, "hp", 0) <= 0:
+            return
+        acc = getattr(self, "_passive_accum", None)
+        if not isinstance(acc, list) or len(acc) < len(rates):
+            acc = [float(x or 0) for x in (acc or [])] + [0.0] * (len(rates) - len(acc or []))
+        changed = False
+        for slot, rate in enumerate(rates):
+            try:
+                rate_f = float(rate or 0)
+            except (TypeError, ValueError):
+                continue
+            if rate_f <= 0:
+                continue
+            acc[slot] += rate_f
+            whole = int(acc[slot])
+            if whole >= 1:
+                try:
+                    from ..worldmarket import canonical_resource_name
+
+                    res_name = canonical_resource_name(
+                        "resource%d" % (slot + 1)
+                    ) or ("resource%d" % (slot + 1))
+                    player.store(res_name, whole * PRECISION)
+                except Exception:
+                    pass
+                acc[slot] -= whole
+                changed = True
+        self._passive_accum = acc
+        if changed:
+            try:
+                self.notify("resources_update")
+            except Exception:
+                pass
 
     def update_production(self):
         """更新资源生产进度"""
@@ -401,9 +472,11 @@ class CreatureStatusUpdate(Entity):
         if is_melee and self.mdg_status_duration > 0:
             self.mdg_dot_end_time = now + int(self.mdg_status_duration * 1000)
             self.mdg_dot_damage = base_damage // 4
+            self.mdg_dot_next_time = now
         elif not is_melee and self.rdg_status_duration > 0:
             self.rdg_dot_end_time = now + int(self.rdg_status_duration * 1000)
             self.rdg_dot_damage = base_damage // 4
+            self.rdg_dot_next_time = now
 
     def update(self):
         if self.player is None:

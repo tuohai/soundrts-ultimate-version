@@ -1,0 +1,75 @@
+PATH: E:\代码\修复14\soundrts\clientgamegridview.py
+===== OLD =====
+        screen = get_screen()
+        cols = self.interface.xcmax + 1
+        rows = self.interface.ycmax + 1
+        map_w = self.square_view_width * cols
+        map_h = self.square_view_height * rows
+
+        # 未探索底色
+        draw_rect((18, 18, 22), (self._map_origin[0], self._map_origin[1], map_w, map_h))
+
+        # backgrounds
+        squares_to_view = []
+        player = self.interface.player
+        for xc in range(0, cols):
+            for yc in range(0, rows):
+                sq = player.world.grid[(xc, yc)]
+                if sq in player.observed_squares or sq in player.observed_before_squares:
+                    color = square_color(sq)
+                    if sq not in player.observed_squares:
+                        from .clientgame.game_visual_fx import fog_edge_strength, soft_fog_color
+
+                        color = soft_fog_color(color, fog_edge_strength(sq, player))
+                    rect = self._get_rect_from_map_coords(xc, yc)
+                    draw_rect(color, rect)
+                    squares_to_view.append((sq, rect))
+===== NEW =====
+        screen = get_screen()
+        cols = self.interface.xcmax + 1
+        rows = self.interface.ycmax + 1
+        map_w = self.square_view_width * cols
+        map_h = self.square_view_height * rows
+        sw = sh = 0
+        if screen is not None:
+            sw, sh = screen.get_width(), screen.get_height()
+        margin = self._vis_margin or 0
+        if sw and sh:
+            c0, c1, r0, r1 = visible_cell_range(
+                self._map_origin[0],
+                self._map_origin[1],
+                self.ymax,
+                self.square_view_width,
+                self.square_view_height,
+                sw,
+                sh,
+                margin,
+                cols,
+                rows,
+            )
+        else:
+            c0, c1, r0, r1 = 0, cols, 0, rows
+
+        # 未探索底色
+        draw_rect((18, 18, 22), (self._map_origin[0], self._map_origin[1], map_w, map_h))
+
+        # backgrounds
+        squares_to_view = []
+        player = self.interface.player
+        grid = player.world.grid
+        obs = player.observed_squares
+        before = player.observed_before_squares
+        for xc in range(c0, c1):
+            for yc in range(r0, r1):
+                sq = grid.get((xc, yc))
+                if sq is None:
+                    continue
+                if sq in obs or sq in before:
+                    color = square_color(sq)
+                    if sq not in obs:
+                        from .clientgame.game_visual_fx import fog_edge_strength, soft_fog_color
+
+                        color = soft_fog_color(color, fog_edge_strength(sq, player))
+                    rect = self._get_rect_from_map_coords(xc, yc)
+                    draw_rect(color, rect)
+                    squares_to_view.append((sq, rect))

@@ -1,0 +1,309 @@
+civ	type	name	de_host	status	reach
+armenians	RegionalUnit	Dromon	Dock	OK	train:armenian_shipyard
+armenians	UniqueUnit	Composite Bowman	Castle	OK	train:armenian_castle
+armenians	UniqueUnit	Elite Composite Bowman	Castle	OK	research:armenian_castle
+armenians	UniqueTech	Cilician Fleet	Castle	OK	research:armenian_castle
+armenians	UniqueTech	Fereters	Castle	OK	research:armenian_castle
+armenians	UniqueUnit	Warrior Priest	Fortified Church	UNREACHABLE	
+aztecs	RegionalUnit	Eagle Scout	Barracks	UNREACHABLE	
+aztecs	RegionalUnit	Eagle Warrior	Barracks	OK	research:aztec_barracks
+aztecs	RegionalUnit	Elite Eagle Warrior	Barracks	OK	research:aztec_barracks
+aztecs	RegionalUnit	Catapult Galleon	Dock	MISSING DEF	
+aztecs	UniqueUnit	Jaguar Warrior	Castle	OK	train:aztec_castle
+aztecs	UniqueUnit	Elite Jaguar Warrior	Castle	OK	research:aztec_castle
+aztecs	UniqueTech	Atlatl	Castle	OK	research:aztec_castle
+aztecs	UniqueTech	Garland Wars	Castle	OK	research:aztec_castle
+berbers	UniqueUnit	Genitour	Archery Range	OK	train:berber_castle
+berbers	UniqueUnit	Elite Genitour	Archery Range	UNREACHABLE	
+berbers	RegionalUnit	Camel Rider	Stable	OK	train:berber_stable
+berbers	RegionalUnit	Heavy Camel Rider	Stable	UNREACHABLE	
+berbers	UniqueUnit	Camel Archer	Castle	OK	train:berber_castle
+berbers	UniqueUnit	Elite Camel Archer	Castle	OK	research:berber_castle
+berbers	UniqueTech	Kasbah	Castle	OK	research:berber_castle
+berbers	UniqueTech	Maghrebi Camels	Castle	OK	research:berber_castle
+bohemians	RegionalUnit	Mounted Crossbowman	Archery Range	MISSING DEF	
+bohemians	RegionalUnit	Heavy Mounted Crossbowman	Archery Range	MISSING DEF	
+bohemians	RegionalTech	Cranequins	Archery Range	MISSING DEF	
+bohemians	UniqueUnit	Houfnice	Siege Workshop	OK	train:bohemian_workshop
+bohemians	UniqueUnit	Hussite Wagon	Castle	OK	train:bohemian_castle
+bohemians	UniqueUnit	Elite Hussite Wagon	Castle	OK	research:bohemian_castle
+bohemians	UniqueTech	Wagenburg Tactics	Castle	OK	research:bohemian_castle
+bohemians	UniqueTech	Hussite Reforms	Castle	OK	research:bohemian_castle
+britons	RegionalUnit	Mounted Crossbowman	Archery Range	MISSING DEF	
+britons	RegionalUnit	Heavy Mounted Crossbowman	Archery Range	MISSING DEF	
+britons	RegionalTech	Cranequins	Archery Range	MISSING DEF	
+britons	UniqueUnit	Longbowman	Castle	OK	train:briton_castle
+britons	UniqueUnit	Elite Longbowman	Castle	OK	research:briton_castle
+britons	UniqueTech	Yeomen	Castle	OK	research:briton_castle
+britons	UniqueTech	Warwolf	Castle	OK	research:briton_castle
+bulgarians	UniqueUnit	Konnik	Castle	OK	train:bulgarian_castle
+bulgarians	UniqueUnit	Elite Konnik	Castle	OK	research:bulgarian_castle
+bulgarians	UniqueTech	Stirrups	Castle	OK	research:bulgarian_castle
+bulgarians	UniqueTech	Bagains	Castle	OK	research:bulgarian_castle
+bulgarians	UniqueUnit	Konnik	Krepost	OK	train:bulgarian_castle
+bulgarians	UniqueUnit	Elite Konnik	Krepost	OK	research:bulgarian_castle
+burgundians	RegionalUnit	Mounted Crossbowman	Archery Range	MISSING DEF	
+burgundians	RegionalUnit	Heavy Mounted Crossbowman	Archery Range	MISSING DEF	
+burgundians	RegionalTech	Cranequins	Archery Range	MISSING DEF	
+burgundians	UniqueUnit	Flemish Militia	Barracks	UNREACHABLE	
+burgundians	UniqueUnit	Coustillier	Castle	OK	train:burgundian_castle
+burgundians	UniqueUnit	Elite Coustillier	Castle	OK	research:burgundian_castle
+burgundians	UniqueTech	Burgundian Vineyards	Castle	OK	research:burgundian_castle
+burgundians	UniqueTech	Flemish Revolution	Castle	OK	research:burgundian_castle
+burmese	RegionalUnit	Battle Elephant	Stable	OK	train:burmese_stable
+burmese	RegionalUnit	Elite Battle Elephant	Stable	OK	train:burmese_stable
+burmese	UniqueUnit	Arambai	Castle	OK	train:burmese_castle
+burmese	UniqueUnit	Elite Arambai	Castle	OK	research:burmese_castle
+burmese	UniqueTech	Manipur Cavalry	Castle	OK	research:burmese_castle
+burmese	UniqueTech	Howdah	Castle	OK	research:burmese_castle
+byzantines	RegionalUnit	Varangian Guard	Barracks	MISSING DEF	
+byzantines	RegionalUnit	Elite Varangian Guard	Barracks	MISSING DEF	
+byzantines	RegionalUnit	Camel Rider	Stable	OK	train:byzantine_stable
+byzantines	RegionalUnit	Heavy Camel Rider	Stable	OK	research:byzantine_stable
+byzantines	RegionalUnit	Dromon	Dock	OK	train:byzantine_shipyard
+byzantines	UniqueUnit	Cataphract	Castle	OK	train:byzantine_castle
+byzantines	UniqueUnit	Elite Cataphract	Castle	OK	research:byzantine_castle
+byzantines	UniqueTech	Greek Fire	Castle	OK	research:byzantine_castle
+byzantines	UniqueTech	Logistica	Castle	OK	research:byzantine_castle
+celts	RegionalUnit	Mounted Crossbowman	Archery Range	MISSING DEF	
+celts	RegionalUnit	Heavy Mounted Crossbowman	Archery Range	MISSING DEF	
+celts	RegionalTech	Cranequins	Archery Range	MISSING DEF	
+celts	UniqueUnit	Woad Raider	Castle	OK	train:celtic_castle
+celts	UniqueUnit	Elite Woad Raider	Castle	OK	research:celtic_castle
+celts	UniqueTech	Stronghold	Castle	OK	research:celtic_castle
+celts	UniqueTech	Furor Celtica	Castle	OK	research:celtic_castle
+chinese	RegionalUnit	Fire Lancer	Barracks	MISSING DEF	
+chinese	RegionalUnit	Elite Fire Lancer	Barracks	MISSING DEF	
+chinese	RegionalUnit	Rocket Cart	Siege Workshop	MISSING DEF	
+chinese	RegionalUnit	Heavy Rocket Cart	Siege Workshop	MISSING DEF	
+chinese	UniqueUnit	Dragon Ship	Dock	UNREACHABLE	
+chinese	RegionalUnit	Lou Chuan	Dock	MISSING DEF	
+chinese	UniqueUnit	Chu Ko Nu	Castle	OK	train:chinese_castle
+chinese	UniqueUnit	Elite Chu Ko Nu	Castle	OK	research:chinese_castle
+chinese	UniqueTech	Great Wall	Castle	OK	research:chinese_castle
+chinese	UniqueTech	Rocketry	Castle	OK	research:chinese_castle
+cumans	RegionalUnit	Camel Rider	Stable	UNREACHABLE	
+cumans	RegionalUnit	Heavy Camel Rider	Stable	UNREACHABLE	
+cumans	RegionalUnit	Steppe Lancer	Stable	OK	train:cuman_stable
+cumans	RegionalUnit	Elite Steppe Lancer	Stable	UNREACHABLE	
+cumans	RegionalUnit	Catapult Galleon	Dock	MISSING DEF	
+cumans	UniqueUnit	Kipchak	Castle	OK	train:cuman_castle
+cumans	UniqueUnit	Elite Kipchak	Castle	OK	research:cuman_castle
+cumans	UniqueTech	Steppe Husbandry	Castle	OK	research:cuman_castle
+cumans	UniqueTech	Cuman Mercenaries	Castle	OK	research:cuman_castle
+cumans	UniqueUnit	Elite Kipchak	Castle	OK	research:cuman_castle
+ethiopians	RegionalUnit	Camel Rider	Stable	UNREACHABLE	
+ethiopians	RegionalUnit	Heavy Camel Rider	Stable	UNREACHABLE	
+ethiopians	UniqueUnit	Shotel Warrior	Castle	OK	train:ethiopian_castle
+ethiopians	UniqueUnit	Elite Shotel Warrior	Castle	OK	research:ethiopian_castle
+ethiopians	UniqueTech	Royal Heirs	Castle	OK	research:ethiopian_castle
+ethiopians	UniqueTech	Torsion Engines	Castle	OK	research:ethiopian_castle
+franks	RegionalUnit	Mounted Crossbowman	Archery Range	MISSING DEF	
+franks	RegionalUnit	Heavy Mounted Crossbowman	Archery Range	MISSING DEF	
+franks	RegionalTech	Cranequins	Archery Range	MISSING DEF	
+franks	UniqueUnit	Throwing Axeman	Castle	OK	train:frank_castle
+franks	UniqueUnit	Elite Throwing Axeman	Castle	OK	research:frank_castle
+franks	UniqueTech	Ordonnance Companies	Castle	UNREACHABLE	
+franks	UniqueTech	Chivalry	Castle	OK	research:frank_castle
+georgians	UniqueUnit	Monaspa	Castle	OK	train:georgian_castle
+georgians	UniqueUnit	Elite Monaspa	Castle	OK	research:georgian_castle
+georgians	UniqueTech	Svan Towers	Castle	OK	research:georgian_castle
+georgians	UniqueTech	Aznauri Cavalry	Castle	OK	research:georgian_castle
+goths	UniqueUnit	Huskarl	Barracks	OK	train:goth_castle
+goths	UniqueUnit	Elite Huskarl	Barracks	OK	research:goth_castle
+goths	RegionalUnit	Dromon	Dock	OK	train:goth_shipyard
+goths	UniqueUnit	Huskarl	Castle	OK	train:goth_castle
+goths	UniqueUnit	Elite Huskarl	Castle	OK	research:goth_castle
+goths	UniqueTech	Anarchy	Castle	OK	research:goth_castle
+goths	UniqueTech	Perfusion	Castle	OK	research:goth_castle
+hindustanis	RegionalUnit	Camel Rider	Stable	OK	train:hindustani_stable
+hindustanis	RegionalUnit	Heavy Camel Rider	Stable	OK	research:hindustani_stable
+hindustanis	UniqueUnit	Imperial Camel Rider	Stable	OK	research:hindustani_stable
+hindustanis	RegionalUnit	Armored Elephant	Siege Workshop	OK	train:hindustani_castle
+hindustanis	RegionalUnit	Siege Elephant	Siege Workshop	MISSING DEF	
+hindustanis	UniqueUnit	Ghulam	Castle	OK	train:hindustani_castle
+hindustanis	UniqueUnit	Elite Ghulam	Castle	OK	research:hindustani_castle
+hindustanis	UniqueTech	Grand Trunk Road	Castle	OK	research:hindustani_castle
+hindustanis	UniqueTech	Shatagni	Castle	OK	research:hindustani_castle
+huns	UniqueUnit	Tarkan	Stable	OK	train:hun_castle
+huns	UniqueUnit	Elite Tarkan	Stable	OK	research:hun_castle
+huns	RegionalUnit	Dromon	Dock	OK	train:hun_shipyard
+huns	UniqueUnit	Tarkan	Castle	OK	train:hun_castle
+huns	UniqueUnit	Elite Tarkan	Castle	OK	research:hun_castle
+huns	UniqueTech	Marauders	Castle	OK	research:hun_castle
+huns	UniqueTech	Atheism	Castle	OK	research:hun_castle
+inca	RegionalUnit	Slinger	Archery Range	OK	train:incan_archery
+inca	RegionalUnit	Champi Scout	Barracks	MISSING DEF	
+inca	RegionalUnit	Champi Runner	Barracks	MISSING DEF	
+inca	RegionalUnit	Champi Warrior	Barracks	MISSING DEF	
+inca	RegionalUnit	Elite Champi Warrior	Barracks	MISSING DEF	
+inca	RegionalUnit	Catapult Galleon	Dock	MISSING DEF	
+inca	UniqueUnit	Kamayuk	Castle	OK	train:incan_castle
+inca	UniqueUnit	Elite Kamayuk	Castle	OK	research:incan_castle
+inca	UniqueTech	Andean Sling	Castle	OK	research:incan_castle
+inca	UniqueTech	Fabric Shields	Castle	OK	research:incan_castle
+italians	RegionalUnit	Mounted Crossbowman	Archery Range	MISSING DEF	
+italians	RegionalUnit	Heavy Mounted Crossbowman	Archery Range	MISSING DEF	
+italians	RegionalTech	Cranequins	Archery Range	MISSING DEF	
+italians	UniqueUnit	Condottiero	Barracks	OK	train:italian_barracks
+italians	UniqueUnit	Genoese Crossbowman	Castle	OK	train:italian_castle
+italians	UniqueUnit	Elite Genoese Crossbowman	Castle	OK	research:italian_castle
+italians	UniqueTech	Silk Road	Castle	OK	research:italian_castle
+italians	UniqueTech	Pirotechnia	Castle	UNREACHABLE	
+japanese	UniqueUnit	Samurai	Castle	OK	train:japanese_castle
+japanese	UniqueUnit	Elite Samurai	Castle	OK	research:japanese_castle
+japanese	UniqueTech	Yasama	Castle	OK	research:japanese_castle
+japanese	UniqueTech	Kataparuto	Castle	OK	research:japanese_castle
+khmer	RegionalUnit	Battle Elephant	Stable	OK	train:khmer_stable
+khmer	RegionalUnit	Elite Battle Elephant	Stable	OK	train:khmer_stable
+khmer	UniqueUnit	Ballista Elephant	Castle	OK	train:khmer_castle
+khmer	UniqueUnit	Elite Ballista Elephant	Castle	OK	research:khmer_castle
+khmer	UniqueTech	Tusk Swords	Castle	OK	research:khmer_castle
+khmer	UniqueTech	Double Crossbow	Castle	OK	research:khmer_castle
+koreans	RegionalUnit	Fire Lancer	Barracks	MISSING DEF	
+koreans	RegionalUnit	Elite Fire Lancer	Barracks	MISSING DEF	
+koreans	RegionalUnit	Rocket Cart	Siege Workshop	MISSING DEF	
+koreans	RegionalUnit	Heavy Rocket Cart	Siege Workshop	MISSING DEF	
+koreans	UniqueUnit	Turtle Ship	Dock	OK	train:korean_shipyard
+koreans	UniqueUnit	Elite Turtle Ship	Dock	OK	research:korean_shipyard
+koreans	UniqueUnit	War Wagon	Castle	OK	train:korean_castle
+koreans	UniqueUnit	Elite War Wagon	Castle	OK	research:korean_castle
+koreans	UniqueTech	Eupseong	Castle	OK	research:korean_castle
+koreans	UniqueTech	Shinkichon	Castle	OK	research:korean_castle
+lithuanians	UniqueUnit	Winged Hussar	Stable	UNREACHABLE	
+lithuanians	UniqueUnit	Leitis	Castle	OK	train:lithuanian_castle
+lithuanians	UniqueUnit	Elite Leitis	Castle	OK	research:lithuanian_castle
+lithuanians	UniqueTech	Hill Forts	Castle	OK	research:lithuanian_castle
+lithuanians	UniqueTech	Tower Shields	Castle	OK	research:lithuanian_castle
+magyars	UniqueUnit	Magyar Huszar	Castle	OK	train:magyar_castle
+magyars	UniqueUnit	Elite Magyar Huszar	Castle	OK	research:magyar_castle
+magyars	UniqueTech	Corvinian Army	Castle	OK	research:magyar_castle
+magyars	UniqueTech	Recurve Bow	Castle	OK	research:magyar_castle
+malay	RegionalUnit	Battle Elephant	Stable	UNREACHABLE	
+malay	RegionalUnit	Elite Battle Elephant	Stable	UNREACHABLE	
+malay	UniqueUnit	Karambit Warrior	Castle	UNREACHABLE	
+malay	UniqueUnit	Elite Karambit Warrior	Castle	UNREACHABLE	
+malay	UniqueTech	Thalassocracy	Castle	UNREACHABLE	
+malay	UniqueTech	Forced Levy	Castle	UNREACHABLE	
+malians	RegionalUnit	Camel Rider	Stable	OK	train:malian_stable
+malians	RegionalUnit	Heavy Camel Rider	Stable	OK	research:malian_stable
+malians	UniqueUnit	Gbeto	Castle	OK	train:malian_castle
+malians	UniqueUnit	Elite Gbeto	Castle	OK	research:malian_castle
+malians	UniqueTech	Tigui	Castle	OK	research:malian_castle
+malians	UniqueTech	Farimba	Castle	OK	research:malian_castle
+maya	RegionalUnit	Eagle Scout	Barracks	OK	train:mayan_barracks
+maya	RegionalUnit	Eagle Warrior	Barracks	OK	research:mayan_barracks
+maya	RegionalUnit	Elite Eagle Warrior	Barracks	OK	research:mayan_barracks
+maya	RegionalUnit	Catapult Galleon	Dock	MISSING DEF	
+maya	UniqueUnit	Plumed Archer	Castle	OK	train:mayan_castle
+maya	UniqueUnit	Elite Plumed Archer	Castle	OK	research:mayan_castle
+maya	UniqueTech	Hul'che Javelineers	Castle	OK	research:mayan_castle
+maya	UniqueTech	Holcans	Castle	OK	research:mayan_castle
+mongols	RegionalUnit	Camel Rider	Stable	UNREACHABLE	
+mongols	RegionalUnit	Heavy Camel Rider	Stable	UNREACHABLE	
+mongols	RegionalUnit	Steppe Lancer	Stable	UNREACHABLE	
+mongols	RegionalUnit	Elite Steppe Lancer	Stable	UNREACHABLE	
+mongols	UniqueUnit	Mangudai	Castle	OK	train:mongol_castle
+mongols	UniqueUnit	Elite Mangudai	Castle	OK	research:mongol_castle
+mongols	UniqueTech	Nomads	Castle	OK	research:mongol_castle
+mongols	UniqueTech	Drill	Castle	OK	research:mongol_castle
+persians	UniqueUnit	Savar	Stable	UNREACHABLE	
+persians	RegionalUnit	Camel Rider	Stable	UNREACHABLE	
+persians	RegionalUnit	Heavy Camel Rider	Stable	UNREACHABLE	
+persians	UniqueUnit	War Elephant	Castle	OK	train:persian_castle
+persians	UniqueUnit	Elite War Elephant	Castle	OK	research:persian_castle
+persians	UniqueTech	Kamandaran	Castle	OK	research:persian_castle
+persians	UniqueTech	Citadels	Castle	OK	research:persian_castle
+poles	RegionalUnit	Mounted Crossbowman	Archery Range	MISSING DEF	
+poles	RegionalUnit	Heavy Mounted Crossbowman	Archery Range	MISSING DEF	
+poles	RegionalTech	Cranequins	Archery Range	MISSING DEF	
+poles	UniqueUnit	Winged Hussar	Stable	OK	train:polish_castle
+poles	UniqueUnit	Obuch	Castle	OK	train:polish_castle
+poles	UniqueUnit	Elite Obuch	Castle	OK	research:polish_castle
+poles	UniqueTech	Szlachta Privileges	Castle	OK	research:polish_castle
+poles	UniqueTech	Lechitic Legacy	Castle	OK	research:polish_castle
+portuguese	RegionalUnit	Mounted Crossbowman	Archery Range	MISSING DEF	
+portuguese	RegionalUnit	Heavy Mounted Crossbowman	Archery Range	MISSING DEF	
+portuguese	RegionalTech	Cranequins	Archery Range	MISSING DEF	
+portuguese	UniqueUnit	Caravel	Dock	OK	train:portuguese_shipyard
+portuguese	UniqueUnit	Elite Caravel	Dock	OK	research:portuguese_shipyard
+portuguese	UniqueUnit	Organ Gun	Castle	OK	train:portuguese_castle
+portuguese	UniqueUnit	Elite Organ Gun	Castle	OK	research:portuguese_castle
+portuguese	UniqueTech	Circumnavigation	Castle	OK	research:portuguese_castle
+portuguese	UniqueTech	Arquebus	Castle	OK	research:portuguese_castle
+romans	UniqueUnit	Legionary	Barracks	OK	research:roman_barracks
+romans	RegionalUnit	Dromon	Dock	OK	train:roman_shipyard
+romans	UniqueUnit	Centurion	Castle	OK	train:roman_castle
+romans	UniqueUnit	Elite Centurion	Castle	OK	research:roman_castle
+romans	UniqueTech	Ballistas	Castle	OK	research:roman_castle
+romans	UniqueTech	Comitatenses	Castle	OK	research:roman_castle
+saracens	RegionalUnit	Camel Rider	Stable	OK	train:stables
+saracens	RegionalUnit	Heavy Camel Rider	Stable	OK	research:stables
+saracens	UniqueUnit	Mameluke	Castle	OK	train:saracen_castle
+saracens	UniqueUnit	Elite Mameluke	Castle	OK	train:saracen_castle,research:saracen_castle
+saracens	UniqueTech	Bimaristan	Castle	OK	research:saracen_castle
+saracens	UniqueTech	Counterweights	Castle	OK	research:saracen_castle
+sicilians	RegionalUnit	Mounted Crossbowman	Archery Range	MISSING DEF	
+sicilians	RegionalUnit	Heavy Mounted Crossbowman	Archery Range	MISSING DEF	
+sicilians	RegionalTech	Cranequins	Archery Range	MISSING DEF	
+sicilians	UniqueUnit	Serjeant	Castle	OK	train:sicilian_castle
+sicilians	UniqueUnit	Elite Serjeant	Castle	OK	research:sicilian_castle
+sicilians	UniqueTech	First Crusade	Castle	OK	research:sicilian_castle
+sicilians	UniqueTech	Hauberk	Castle	OK	research:sicilian_castle
+sicilians	UniqueUnit	Serjeant	Donjon	OK	train:sicilian_castle
+sicilians	UniqueUnit	Elite Serjeant	Donjon	OK	research:sicilian_castle
+slavs	UniqueUnit	Boyar	Castle	OK	train:slav_castle
+slavs	UniqueUnit	Elite Boyar	Castle	OK	research:slav_castle
+slavs	UniqueTech	Detinets	Castle	OK	research:slav_castle
+slavs	UniqueTech	Druzhina	Castle	OK	research:slav_castle
+spanish	RegionalUnit	Mounted Crossbowman	Archery Range	MISSING DEF	
+spanish	RegionalUnit	Heavy Mounted Crossbowman	Archery Range	MISSING DEF	
+spanish	RegionalTech	Cranequins	Archery Range	MISSING DEF	
+spanish	UniqueUnit	Conquistador	Castle	OK	train:spanish_castle
+spanish	UniqueUnit	Elite Conquistador	Castle	OK	research:spanish_castle
+spanish	UniqueTech	Inquisition	Castle	OK	research:spanish_castle
+spanish	UniqueTech	Supremacy	Castle	OK	research:spanish_castle
+spanish	UniqueUnit	Missionary	Monastery	UNREACHABLE	
+tatars	RegionalUnit	Camel Rider	Stable	UNREACHABLE	
+tatars	RegionalUnit	Heavy Camel Rider	Stable	UNREACHABLE	
+tatars	RegionalUnit	Steppe Lancer	Stable	OK	train:tartar_stable
+tatars	RegionalUnit	Elite Steppe Lancer	Stable	OK	train:tartar_stable
+tatars	UniqueUnit	Flaming Camel	Siege Workshop	UNREACHABLE	
+tatars	UniqueUnit	Keshik	Castle	OK	train:tartar_castle
+tatars	UniqueUnit	Elite Keshik	Castle	OK	research:tartar_castle
+tatars	UniqueTech	Silk Armor	Castle	OK	research:tartar_castle
+tatars	UniqueTech	Timurid Siegecraft	Castle	OK	research:tartar_castle
+teutons	RegionalUnit	Mounted Crossbowman	Archery Range	MISSING DEF	
+teutons	RegionalUnit	Heavy Mounted Crossbowman	Archery Range	MISSING DEF	
+teutons	RegionalTech	Cranequins	Archery Range	MISSING DEF	
+teutons	UniqueUnit	Teutonic Knight	Castle	OK	train:teuton_castle
+teutons	UniqueUnit	Elite Teutonic Knight	Castle	OK	research:teuton_castle
+teutons	UniqueTech	Ironclad	Castle	OK	research:teuton_castle
+teutons	UniqueTech	Crenellations	Castle	OK	research:teuton_castle
+turks	RegionalUnit	Camel Rider	Stable	UNREACHABLE	
+turks	RegionalUnit	Heavy Camel Rider	Stable	UNREACHABLE	
+turks	UniqueUnit	Janissary	Castle	OK	train:turk_castle
+turks	UniqueUnit	Elite Janissary	Castle	OK	research:turk_castle
+turks	UniqueTech	Sipahi	Castle	OK	research:turk_castle
+turks	UniqueTech	Artillery	Castle	OK	research:turk_castle
+vietnamese	UniqueUnit	Imperial Skirmisher	Archery Range	OK	research:vietnamese_archery
+vietnamese	RegionalUnit	Fire Lancer	Barracks	MISSING DEF	
+vietnamese	RegionalUnit	Elite Fire Lancer	Barracks	MISSING DEF	
+vietnamese	RegionalUnit	Battle Elephant	Stable	OK	train:vietnamese_stable
+vietnamese	RegionalUnit	Elite Battle Elephant	Stable	OK	research:vietnamese_stable
+vietnamese	UniqueUnit	Rattan Archer	Castle	OK	train:vietnamese_castle
+vietnamese	UniqueUnit	Elite Rattan Archer	Castle	OK	research:vietnamese_castle
+vietnamese	UniqueTech	Chatras	Castle	OK	research:vietnamese_castle
+vietnamese	UniqueTech	Paper Money	Castle	OK	research:vietnamese_castle
+vikings	RegionalUnit	Mounted Crossbowman	Archery Range	MISSING DEF	
+vikings	RegionalUnit	Heavy Mounted Crossbowman	Archery Range	MISSING DEF	
+vikings	RegionalTech	Cranequins	Archery Range	MISSING DEF	
+vikings	RegionalUnit	Varangian Guard	Barracks	MISSING DEF	
+vikings	RegionalUnit	Elite Varangian Guard	Barracks	MISSING DEF	
+vikings	RegionalUnit	Catapult Galleon	Dock	MISSING DEF	
+vikings	RegionalUnit	Longship	Dock	MISSING DEF	
+vikings	RegionalUnit	Elite Longship	Dock	MISSING DEF	
+vikings	UniqueUnit	Berserk	Castle	OK	train:viking_castle
+vikings	UniqueUnit	Elite Berserk	Castle	OK	research:viking_castle
+vikings	UniqueTech	Chieftains	Castle	OK	research:viking_castle
+vikings	UniqueTech	Bogsveigar	Castle	OK	research:viking_castle

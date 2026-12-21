@@ -2673,12 +2673,17 @@ class TriggersMixin:
         return None
 
     def lang_campaign_flag(self, args):
-        """检查战役进度标记是否已设置。"""
+        """检查战役进度标记是否已设置。
+
+        合作战役里 ``world.campaign`` 为 None（不能读各客户端的本地存档，
+        否则多人不同步）。此时退回本局共享的世界内标记（``map_flag``），
+        让关卡内的剧情分支在合作模式下仍然有效且确定性一致。
+        """
         if not args:
             return False
         campaign = self._get_campaign()
         if campaign is None:
-            return False
+            return args[0] in getattr(self.world, "_map_flags", set())
         return campaign.has_flag(args[0])
 
     def lang_set_campaign_flag(self, args):
@@ -2687,7 +2692,7 @@ class TriggersMixin:
             return
         campaign = self._get_campaign()
         if campaign is None:
-            warning("set_campaign_flag: no active campaign")
+            self.lang_set_map_flag(args)
             return
         campaign.set_flag(args[0])
 
@@ -2697,6 +2702,9 @@ class TriggersMixin:
             return
         campaign = self._get_campaign()
         if campaign is None:
+            flags = getattr(self.world, "_map_flags", None)
+            if flags is not None:
+                flags.discard(args[0])
             return
         if hasattr(campaign, "clear_flag"):
             campaign.clear_flag(args[0])

@@ -1,0 +1,8 @@
+==========================================================================
+jl1 中级电脑：侦察 vs 进攻时间（真人 vs intermediate）
+==========================================================================
+  seed   42: enemy_seen=9.03 min   first_attack=9.05 min
+  seed   43: enemy_seen=9.06 min   first_attack=9.1 min
+  seed   44: enemy_seen=9.12 min   first_attack=9.15 min
+  enemy_seen  : min=9.03 max=9.12 spread=0.09 min
+  first_attack: min=9.05 max=9.15 spread=0.1 min

@@ -3,6 +3,32 @@ Note di rilascio
 
 .. contents::
 
+1.5.3.1
+-------
+
+**Corretto: unità ed edifici AoE2 hanno ora effetti sonori di combattimento**
+
+- **Problema**: molte unità ed edifici AoE2 non avevano suoni di sparo e impatto. Il caso più evidente era il castello, che sparava e colpiva senza audio; anche diverse unità DLC, fortificazioni ed elefanti da guerra avevano lo stesso problema. Le voci vuote ``mdg_hit`` / ``rdg_hit`` agivano come valori terminali e bloccavano l'ereditarietà di suoni validi.
+- **Soluzione**: sono stati aggiunti effetti generici alle radici condivise e suoni espliciti per castelli, torri, torri cannoniere, unità da castello, unità DLC ed elefanti. Sono stati aggiunti venti effetti brevi e i suoni di caduta. Tutte le 381 unità e gli edifici armati AoE2 risolvono ora suoni di sparo, impatto e morte.
+- **Ambito**: ``mods/aoe2/ui/style.txt``, ``mods/aoe2/ui/sounds/``, ``soundrts/tests/test_aoe2_combat_sfx.py``.
+
+**Corretto: i nomi di accesso numerici non vengono più sostituiti dal testo TTS**
+
+- **Problema**: un nome di accesso uguale al nome di un file audio o a una voce numerica di ``tts.txt`` (ad esempio ``4228``) veniva sostituito sul server dal testo corrispondente.
+- **Soluzione**: i nomi di accesso non passano più dalla risoluzione numerica audio/TTS; il testo inserito viene conservato.
+- **Ambito**: gestione del nome di accesso e relative prove di regressione.
+
+**Corretto: gli obiettivi di Barbarossa non si completano più all'inizio**
+
+- **Problema**: il capitolo 1 usava ``(has npc_barbarossa)`` per proteggere la corona; l'eroe inizia nell'esercito del giocatore, quindi l'obiettivo si completava subito. Il capitolo 6 aveva lo stesso problema con ``(has npc_emperor_body)``.
+- **Soluzione**: entrambe le condizioni iniziali non valide sono state rimosse; gli obiettivi ora avanzano con i corretti trigger di vittoria e sconfitta, con prove di regressione.
+- **Ambito**: ``mods/aoe2/single/Barbarossa/1.txt``, ``mods/aoe2/single/Barbarossa/6.txt``, ``soundrts/tests/test_barbarossa_campaign.py``.
+
+**Modifica: inclusi anche dati, campagne, traduzioni e correzioni del motore AoE2**
+
+- **Modifica**: questa build include il lavoro accumulato su civiltà, tecnologie, campagne, localizzazione e nomi delle mappe AoE2, insieme alle correzioni del motore, dell'interfaccia e dei test già presenti nell'albero sorgente.
+- **Validazione**: l'intera suite di test passa; vengono saltati solo i previsti test di localizzazione in inglese.
+
 1.5.3.0
 -------
 

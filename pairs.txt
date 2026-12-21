@@ -1,0 +1,5 @@
+=== Garbled CJK + English identifier pairs ===
+  L1121: '甯岃厞涔嬬伀'                       | Greek Fire
+  L1280: '鑺辩幆鎴樹簤'                       | Garland Wars
+  L2299: '鎴樿薄灏勬墜'                       | Elephant Archer
+  L2761: '鎴樿埌'                          | War Galley

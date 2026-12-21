@@ -1,0 +1,31 @@
+========================================================================
+bench_cython_effect — Cython vs pure Python (fresh subprocesses)
+========================================================================
+
+Backends (must differ if .pyd is active):
+  Cython   square_of_distance -> soundrts.lib.nofloat_fast
+  Python   square_of_distance -> soundrts.lib.nofloat
+  Cython   combat_fast_imported=True
+  Python   combat_fast_imported=False
+
+Micro (200000 iters), ns/call:
+  op                           python       cython    speedup
+  square_of_distance            129.9        113.8      1.14x
+  int_distance                  343.5        117.1      2.93x
+  int_cos_1000                  107.5         79.5      1.35x
+  resolve_vs_lookup             233.1        149.5      1.56x
+  range_check                   136.2         91.6      1.49x
+
+Headless World.update (~20.0s wall, 6 AI, map=cw1.txt):
+  metric                       python       cython    speedup
+  tick_ms_mean                 17.771       17.448      1.02x
+  tick_ms_median               15.055       14.264      1.06x
+  speed_x                      17.331       17.643      1.02x
+  ticks                      1126.000     1147.000      1.02x
+  game_s                      346.800      353.100      1.02x
+
+  units@end python=593  cython=593
+
+Interpretation:
+  speedup > 1.0 means Cython path is faster for that metric.
+  If backends show the same module for both runs, .pyd was not used.

@@ -358,6 +358,7 @@ class Game:
             self._fill_coop_ai_partners()
             for p in self.players:
                 p.alliance = 1
+            self._apply_coop_map_faction()
 
         # 固化开局玩家名册（含此刻的 alliance/faction）。旁观者必须用这份原始名册
         # 重建世界，而不是 self.players（玩家中途退出会从中移除），否则重放的历史
@@ -650,6 +651,28 @@ class Game:
 
     # 合作战役 AI 队友默认等级（积极型 AI：会主动用该位的起始部队作战）
     coop_partner_level = "aggressive"
+
+    def _apply_coop_map_faction(self):
+        """合作战役：用地图 ``player_faction`` 固定每个玩家位的文明。
+
+        单人战役在 ``MissionGame._faction_for_chapter`` 里读 ``player_faction``，
+        但合作战役走多人服务器路径，英雄和 AI 队友的 ``faction`` 会停在
+        ``random_faction``（``_Computer`` 的默认值 / 新加入客户端的默认值），
+        每个人于是被随机成不同文明，还可能和关卡里的 NPC 阵营撞车。
+        帝国时代决定版的合作战役里同一阵营的所有玩家使用同一文明，
+        所以这里把地图声明的文明统一写进所有人类与合作 AI 队友。
+        """
+        try:
+            faction = getattr(self.scenario, "player_faction", None)
+        except Exception:
+            faction = None
+        if not faction:
+            return
+        for p in self.players:
+            try:
+                p.faction = faction
+            except Exception:
+                pass
 
     def _player_at_alliance(self, alliance):
         for p in self.players:

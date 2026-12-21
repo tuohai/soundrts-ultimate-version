@@ -156,6 +156,21 @@ _VIL = {
     "roman_villager",
     "sicilian_villager",
     "tartar_villager",
+    # the 14 DLC civilisations (see _gen14.py)
+    "bengali_villager",
+    "dravidian_villager",
+    "gurjara_villager",
+    "jurchen_villager",
+    "khitan_villager",
+    "shu_villager",
+    "wei_villager",
+    "wu_villager",
+    "mapuche_villager",
+    "muisca_villager",
+    "tupi_villager",
+    "dane_villager",
+    "saxon_villager",
+    "varangian_villager",
 }
 
 

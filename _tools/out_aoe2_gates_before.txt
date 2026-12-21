@@ -1,0 +1,96 @@
+﻿pygame-ce 2.5.8 (SDL 2.32.10, Python 3.12.8)
+watching britons line=0
+phase feudal_age: cost=[0, 0, 500000, 0] req=['dark_age']
+phase castle_age: cost=[200000, 0, 800000, 0] req=['feudal_age', 'any_buildings', '2', 'feudal_age_buildings']
+phase dark_age: cost=[0, 0, 0, 0] req=()
+barracks: cost=[0, 175000, 0, 0] req=['town_center'] prod=(0, 0) stores=()
+archery_range: cost=[0, 175000, 0, 0] req=['feudal_age'] prod=(0, 0) stores=()
+mill: cost=[0, 100000, 0, 0] req=['town_center'] prod=(0, 0) stores=['resource3']
+lumbermill: cost=[0, 100000, 0, 0] req=['town_center'] prod=(0, 0) stores=['resource2']
+mining_camp: cost=[0, 100000, 0, 0] req=['town_center'] prod=(0, 0) stores=['resource1', 'resource4']
+blacksmith: cost=[0, 150000, 0, 0] req=['feudal_age'] prod=(0, 0) stores=()
+farm: cost=[0, 60000, 0, 0] req=['mill'] prod=[0, 60000, 0, 0] stores=()
+militia: cost=[20000, 0, 50000, 0] req=() prod=None stores=()
+aoe_archer: cost=[45000, 25000, 0, 0] req=['feudal_age'] prod=None stores=()
+scout_cavalry: cost=[0, 0, 80000, 0] req=['feudal_age'] prod=None stores=()
+house: cost=[0, 25000, 0, 0] req=['town_center'] prod=(0, 0) stores=()
+t=  60s line=7 res(g,w,f)=[200, 215, 100] w=4{'gather': 3, 'build': 1} farms=[] bld=['house', 'mill', 'town_center']
+      age_missing=['resource3'] saving_food=False age_up_needs_food=True farm_engine_need=60000 food_engine_short=True need_farm_engine_wood=False keep_lumberjacks=False
+      reserve=175 unlock_w=0 farm_blocked=True target_farms=6 cultivate_need=0 lm=0 mc=0 wood_cap=2
+      ratios g=5.00 w=5.38 f=-1.00
+t= 120s line=7 res(g,w,f)=[200, 215, 0] w=6{'gather': 6} farms=[(175, None, False)] bld=['farm', 'house', 'mill', 'town_center']
+      age_missing=['resource3'] saving_food=False age_up_needs_food=True farm_engine_need=60000 food_engine_short=True need_farm_engine_wood=False keep_lumberjacks=False
+      reserve=175 unlock_w=0 farm_blocked=True target_farms=6 cultivate_need=0 lm=0 mc=0 wood_cap=2
+      ratios g=5.00 w=5.38 f=-1.00
+t= 180s line=7 res(g,w,f)=[200, 215, 51] w=7{'gather': 6, 'auto_explore': 1} farms=[(175, None, False)] bld=['farm', 'house', 'mill', 'town_center']
+      age_missing=['resource3'] saving_food=False age_up_needs_food=True farm_engine_need=60000 food_engine_short=True need_farm_engine_wood=False keep_lumberjacks=False
+      reserve=175 unlock_w=0 farm_blocked=True target_farms=6 cultivate_need=0 lm=0 mc=0 wood_cap=2
+      ratios g=5.00 w=5.38 f=-1.00
+t= 240s line=7 res(g,w,f)=[200, 215, 11] w=6{'gather': 3, 'idle': 1, 'go': 1, 'auto_explore': 1} farms=[(173, None, False)] bld=['farm', 'house', 'mill', 'town_center']
+      age_missing=['resource3'] saving_food=False age_up_needs_food=True farm_engine_need=60000 food_engine_short=True need_farm_engine_wood=False keep_lumberjacks=False
+      reserve=175 unlock_w=0 farm_blocked=True target_farms=6 cultivate_need=0 lm=0 mc=0 wood_cap=2
+      ratios g=5.00 w=5.38 f=-1.00
+t= 300s line=7 res(g,w,f)=[200, 215, 31] w=4{'gather': 3, 'auto_explore': 1} farms=[(169, None, False)] bld=['farm', 'house', 'mill', 'town_center']
+      age_missing=['resource3'] saving_food=False age_up_needs_food=True farm_engine_need=60000 food_engine_short=True need_farm_engine_wood=False keep_lumberjacks=False
+      reserve=175 unlock_w=0 farm_blocked=True target_farms=6 cultivate_need=0 lm=0 mc=0 wood_cap=2
+      ratios g=5.00 w=5.38 f=-1.00
+t= 360s line=7 res(g,w,f)=[200, 215, 4] w=4{'gather': 3, 'auto_explore': 1} farms=[(169, None, False)] bld=['farm', 'house', 'mill', 'town_center']
+      age_missing=['resource3'] saving_food=False age_up_needs_food=True farm_engine_need=60000 food_engine_short=True need_farm_engine_wood=False keep_lumberjacks=False
+      reserve=175 unlock_w=0 farm_blocked=True target_farms=6 cultivate_need=0 lm=0 mc=0 wood_cap=2
+      ratios g=5.00 w=5.38 f=-1.00
+t= 420s line=7 res(g,w,f)=[200, 215, 14] w=5{'gather': 3, 'idle': 1, 'auto_explore': 1} farms=[(159, None, False)] bld=['farm', 'house', 'mill', 'town_center']
+      age_missing=['resource3'] saving_food=False age_up_needs_food=True farm_engine_need=60000 food_engine_short=True need_farm_engine_wood=False keep_lumberjacks=False
+      reserve=175 unlock_w=0 farm_blocked=True target_farms=6 cultivate_need=0 lm=0 mc=0 wood_cap=2
+      ratios g=5.00 w=5.38 f=-1.00
+t= 480s line=7 res(g,w,f)=[200, 215, 39] w=5{'gather': 4, 'auto_explore': 1} farms=[(159, None, False)] bld=['farm', 'house', 'mill', 'town_center']
+      age_missing=['resource3'] saving_food=False age_up_needs_food=True farm_engine_need=60000 food_engine_short=True need_farm_engine_wood=False keep_lumberjacks=False
+      reserve=175 unlock_w=0 farm_blocked=True target_farms=6 cultivate_need=0 lm=0 mc=0 wood_cap=2
+      ratios g=5.00 w=5.38 f=-1.00
+t= 540s line=7 res(g,w,f)=[200, 215, 39] w=5{'gather': 4, 'auto_explore': 1} farms=[(139, None, False)] bld=['farm', 'house', 'mill', 'town_center']
+      age_missing=['resource3'] saving_food=False age_up_needs_food=True farm_engine_need=60000 food_engine_short=True need_farm_engine_wood=False keep_lumberjacks=False
+      reserve=175 unlock_w=0 farm_blocked=True target_farms=6 cultivate_need=0 lm=0 mc=0 wood_cap=2
+      ratios g=5.00 w=5.38 f=-1.00
+t= 600s line=7 res(g,w,f)=[200, 215, 19] w=5{'gather': 4, 'auto_explore': 1} farms=[(139, None, False)] bld=['farm', 'house', 'mill', 'town_center']
+      age_missing=['resource3'] saving_food=False age_up_needs_food=True farm_engine_need=60000 food_engine_short=True need_farm_engine_wood=False keep_lumberjacks=False
+      reserve=175 unlock_w=0 farm_blocked=True target_farms=6 cultivate_need=0 lm=0 mc=0 wood_cap=2
+      ratios g=5.00 w=5.38 f=-1.00
+t= 660s line=7 res(g,w,f)=[200, 215, 19] w=6{'gather': 5, 'auto_explore': 1} farms=[(104, None, False)] bld=['farm', 'house', 'mill', 'town_center']
+      age_missing=['resource3'] saving_food=False age_up_needs_food=True farm_engine_need=60000 food_engine_short=True need_farm_engine_wood=False keep_lumberjacks=False
+      reserve=175 unlock_w=0 farm_blocked=True target_farms=6 cultivate_need=0 lm=0 mc=0 wood_cap=2
+      ratios g=5.00 w=5.38 f=-1.00
+t= 720s line=7 res(g,w,f)=[200, 215, 49] w=6{'gather': 4, 'auto_explore': 1, 'attack': 1} farms=[(98, None, False)] bld=['farm', 'house', 'mill', 'town_center']
+      age_missing=['resource3'] saving_food=False age_up_needs_food=True farm_engine_need=60000 food_engine_short=True need_farm_engine_wood=False keep_lumberjacks=False
+      reserve=175 unlock_w=0 farm_blocked=True target_farms=6 cultivate_need=0 lm=0 mc=0 wood_cap=2
+      ratios g=5.00 w=5.38 f=-1.00
+t= 780s line=7 res(g,w,f)=[200, 115, 13] w=6{'gather': 5, 'build_phase_two': 1} farms=[(74, None, False)] bld=['buildingsite', 'farm', 'house', 'mill', 'town_center']
+      age_missing=['resource3'] saving_food=False age_up_needs_food=True farm_engine_need=60000 food_engine_short=True need_farm_engine_wood=False keep_lumberjacks=True
+      reserve=175 unlock_w=0 farm_blocked=True target_farms=6 cultivate_need=0 lm=0 mc=0 wood_cap=2
+      ratios g=5.00 w=2.88 f=-1.00
+t= 840s line=7 res(g,w,f)=[200, 116, 33] w=7{'gather': 6, 'auto_explore': 1} farms=[(57, None, False)] bld=['farm', 'house', 'lumbermill', 'mill', 'town_center']
+      age_missing=['resource3'] saving_food=False age_up_needs_food=True farm_engine_need=60000 food_engine_short=True need_farm_engine_wood=False keep_lumberjacks=True
+      reserve=175 unlock_w=0 farm_blocked=True target_farms=6 cultivate_need=0 lm=1 mc=0 wood_cap=2
+      ratios g=5.00 w=2.90 f=-1.00
+t= 900s line=7 res(g,w,f)=[200, 147, 3] w=7{'gather': 6, 'auto_explore': 1} farms=[(44, None, False)] bld=['farm', 'house', 'lumbermill', 'mill', 'town_center']
+      age_missing=['resource3'] saving_food=False age_up_needs_food=True farm_engine_need=60000 food_engine_short=True need_farm_engine_wood=False keep_lumberjacks=True
+      reserve=175 unlock_w=0 farm_blocked=True target_farms=6 cultivate_need=0 lm=1 mc=0 wood_cap=2
+      ratios g=5.00 w=3.67 f=-1.00
+t= 960s line=8 res(g,w,f)=[150, 167, 13] w=8{'gather': 8} farms=[(23, None, False)] bld=['farm', 'house', 'lumbermill', 'mill', 'town_center']
+      age_missing=['resource3'] saving_food=True age_up_needs_food=False farm_engine_need=60000 food_engine_short=True need_farm_engine_wood=False keep_lumberjacks=True
+      reserve=175 unlock_w=0 farm_blocked=True target_farms=4 cultivate_need=0 lm=1 mc=0 wood_cap=2
+      ratios g=3.75 w=4.18 f=-1.00
+t=1020s line=8 res(g,w,f)=[150, 176, 34] w=8{'gather': 8} farms=[(13, None, False)] bld=['farm', 'house', 'lumbermill', 'mill', 'town_center']
+      age_missing=['resource3'] saving_food=True age_up_needs_food=False farm_engine_need=60000 food_engine_short=True need_farm_engine_wood=False keep_lumberjacks=False
+      reserve=175 unlock_w=0 farm_blocked=True target_farms=4 cultivate_need=0 lm=1 mc=0 wood_cap=2
+      ratios g=3.75 w=4.41 f=-1.00
+t=1080s line=8 res(g,w,f)=[150, 187, 44] w=8{'gather': 7, 'auto_explore': 1} farms=[(0, None, False)] bld=['farm', 'house', 'mill', 'town_center']
+      age_missing=['resource3'] saving_food=True age_up_needs_food=False farm_engine_need=60000 food_engine_short=True need_farm_engine_wood=False keep_lumberjacks=False
+      reserve=175 unlock_w=0 farm_blocked=True target_farms=4 cultivate_need=60 lm=0 mc=0 wood_cap=2
+      ratios g=3.75 w=4.68 f=-1.00
+t=1140s line=8 res(g,w,f)=[150, 198, 97] w=8{'gather': 7, 'auto_explore': 1} farms=[(0, None, False)] bld=['farm', 'house', 'mill', 'town_center']
+      age_missing=['resource3'] saving_food=True age_up_needs_food=False farm_engine_need=60000 food_engine_short=True need_farm_engine_wood=False keep_lumberjacks=False
+      reserve=175 unlock_w=0 farm_blocked=True target_farms=4 cultivate_need=60 lm=0 mc=0 wood_cap=2
+      ratios g=3.75 w=4.95 f=-1.00
+t=1200s line=8 res(g,w,f)=[150, 219, 148] w=8{'gather': 7, 'auto_explore': 1} farms=[(0, None, False)] bld=['farm', 'house', 'mill', 'town_center']
+      age_missing=['resource3'] saving_food=True age_up_needs_food=False farm_engine_need=60000 food_engine_short=True need_farm_engine_wood=False keep_lumberjacks=False
+      reserve=175 unlock_w=0 farm_blocked=True target_farms=4 cultivate_need=60 lm=0 mc=0 wood_cap=2
+      ratios g=3.75 w=5.46 f=-1.00

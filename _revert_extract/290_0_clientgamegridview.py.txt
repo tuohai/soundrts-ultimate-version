@@ -1,0 +1,45 @@
+PATH: C:\Users\Administrator\Desktop\soundrts1.3.8.1项目\soundrts-1.4.5.1\soundrts\clientgamegridview.py
+===== OLD =====
+        # 细格线（可读分区，不抢出口）
+        if self.square_view_width >= 8:
+            grid_c = (0, 0, 0)
+            for xc in range(c0, c1 + 1):
+                x = self._map_origin[0] + xc * self.square_view_width
+                pygame.draw.line(
+                    screen,
+                    grid_c,
+                    (x, self._map_origin[1] + r0 * self.square_view_height),
+                    (x, self._map_origin[1] + r1 * self.square_view_height),
+                    1,
+                )
+            for yc in range(r0, r1 + 1):
+                y = self._map_origin[1] + yc * self.square_view_height
+                pygame.draw.line(
+                    screen,
+                    grid_c,
+                    (self._map_origin[0] + c0 * self.square_view_width),
+                    (self._map_origin[0] + c1 * self.square_view_width),
+                    1,
+                )
+===== NEW =====
+        # 细格线（可读分区，不抢出口）
+        if self.square_view_width >= 8:
+            grid_c = (0, 0, 0)
+            for xc in range(cols + 1):
+                x = self._map_origin[0] + xc * self.square_view_width
+                pygame.draw.line(
+                    screen,
+                    grid_c,
+                    (x, self._map_origin[1]),
+                    (x, self._map_origin[1] + map_h),
+                    1,
+                )
+            for yc in range(rows + 1):
+                y = self._map_origin[1] + yc * self.square_view_height
+                pygame.draw.line(
+                    screen,
+                    grid_c,
+                    (self._map_origin[0], y),
+                    (self._map_origin[0] + map_w, y),
+                    1,
+                )

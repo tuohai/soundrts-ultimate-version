@@ -1,0 +1,395 @@
+{
+ "8520": [
+  "Einheit: Langbogenschütze.",
+  "Unique Techs: Yeomen und Warwolf.",
+  "Hirten arbeiten fünfundzwanzig Prozent schneller.",
+  "Gemeindezentren kosten ab der Ritterzeit die Hälfte Holz.",
+  "Fußschützen plus eine Reichweite in der Ritterzeit und plus eine in der Imperialzeit.",
+  "Triboks verursachen Flächenschaden und sind genauer.",
+  "Team: Schießanlagen arbeiten schneller."
+ ],
+ "8521": [
+  "Einheit: Axtwerfer.",
+  "Unique Techs: Rittertum und Bartaxt.",
+  "Sammler arbeiten schneller.",
+  "Mühlentechnologien sind kostenlos.",
+  "Kavallerie plus zwanzig Prozent Trefferpunkte ab der Feudalzeit.",
+  "Burgen kosten ab der Ritterzeit weniger Stein.",
+  "Team: Ritter plus zwei Sichtweite."
+ ],
+ "8522": [
+  "Einheit: Chu Ko Nu.",
+  "Unique Techs: Raketentechnik und Große Mauer.",
+  "Start mit drei extra Dorfbewohnern, minus fünfzig Holz und zweihundert Nahrung.",
+  "Technologien kosten fünf, zehn und fünfzehn Prozent weniger in Feudal-, Ritter- und Imperialzeit.",
+  "Gemeindezentren plus sieben Sichtweite und bieten fünfzehn Bevölkerung.",
+  "Feuerspähreiter und Feuerschiffe bewegen sich ab der Ritterzeit schneller.",
+  "Team: Bauernhöfe enthalten zehn Prozent mehr Nahrung."
+ ],
+ "8523": [
+  "Einheit: Mangudai.",
+  "Unique Techs: Drill und Nomaden.",
+  "Jäger arbeiten schneller.",
+  "Berittene Bogenschützen schießen schneller.",
+  "Kundschafterlinie und Steppenreiter plus zwanzig dann dreißig Prozent Trefferpunkte in Ritter- und Imperialzeit.",
+  "Einheiten der Belagerungswerkstätten bewegen sich wesentlich schneller.",
+  "Team: Kundschafterlinie plus zwei Sichtweite."
+ ],
+ "8524": [
+  "Einheit: Kataphrakt.",
+  "Unique Techs: Logistik und Griechisches Feuer.",
+  "Gebäude erhalten extra Trefferpunkte je Zeitalter.",
+  "Kamele, Speerwerfer und Speerkämpfer sind billiger.",
+  "Stadtwache und Stadtpatrouille sind kostenlos.",
+  "Die Imperialzeit kostet dreiunddreißig Prozent weniger.",
+  "Feuerschiffe und Dromons greifen schneller an.",
+  "Team: Mönche heilen schneller."
+ ],
+ "8525": [
+  "Einheit: Samurai.",
+  "Unique Techs: Kataparuto und Yasama.",
+  "Infanterie greift ab der Feudalzeit schneller an.",
+  "Berittene Bogenschützen plus zwei Angriff gegen Fernkampfsoldaten.",
+  "Fischerboote arbeiten schneller und haben extra Trefferpunkte.",
+  "Mühlen und Lager kosten weniger.",
+  "Team: Galeeren plus vier Sichtweite."
+ ],
+ "8526": [
+  "Einheit: Deutschritter.",
+  "Unique Techs: Zinnen und Panzerung.",
+  "Bauernhöfe kosten weniger Holz.",
+  "Kaserne- und Stall-Einheiten gewinnen Nahkampfrüstung in Ritter- und Imperialzeit.",
+  "Gemeindezentren und Türme gewinnen zusätzliche Garantenkapazität.",
+  "Mönche heilen aus größerer Entfernung.",
+  "Mordlöcher und Kräutermedizin sind kostenlos.",
+  "Team: Einheiten widerstehen der Bekehrung."
+ ],
+ "8527": [
+  "Einheit: Berserker.",
+  "Unique Techs: Bogsveigar und Stammesführer.",
+  "Infanterie plus zwanzig Prozent Trefferpunkte ab der Feudalzeit.",
+  "Schubkarre und Handkarren sind kostenlos.",
+  "Kriegsschiffe kosten weniger.",
+  "Team: Docks kosten weniger."
+ ],
+ "8528": [
+  "Einheit: Rattanschütze.",
+  "Unique Techs: Papiergeld und Chatras.",
+  "Feindliche Gemeindezentren werden zu Beginn aufgedeckt.",
+  "Schießanlagen-Einheiten plus zwanzig Prozent Trefferpunkte.",
+  "Aushebung ist kostenlos.",
+  "Wirtschaftstechnologien kosten kein Holz und werden schneller erforscht.",
+  "Team: Imperialer Speerwerfer ist erforschbar."
+ ],
+ "8529": [
+  "Einheit: Orgelkanone.",
+  "Unique Techs: Arkebuse und Weltumsegelung.",
+  "Schiffe gewinnen in jedem Zeitalter extra Trefferpunkte.",
+  "Alle Einheiten kosten zwanzig Prozent weniger Gold.",
+  "Sammler sammeln auch Holz.",
+  "Können eine Feitoria bauen.",
+  "Pulverwaffen treffen bewegte Ziele genauer.",
+  "Team: Technologien werden schneller erforscht."
+ ],
+ "8530": [
+  "Einheit: Jaguarkrieger.",
+  "Unique Techs: Blumenkrieg und Atlatl.",
+  "Start mit fünfzig extra Gold.",
+  "Dorfbewohner tragen drei mehr.",
+  "Militär wird schneller ausgebildet.",
+  "Mönche erhalten fünf Trefferpunkte je Klostertechnologie.",
+  "Team: Reliquien erzeugen extra Gold."
+ ],
+ "8531": [
+  "Einheit: Waidläufer.",
+  "Unique Techs: Keltische Wut und Festung.",
+  "Infanterie plus fünf Prozent Geschwindigkeit je Zeitalter ab der Dunklen Zeit.",
+  "Holzfäller arbeiten schneller.",
+  "Belagerungswaffen feuern schneller.",
+  "Können feindliche Herden stehlen, auch wenn eine Einheit daneben steht.",
+  "Team: Belagerungswerkstätten arbeiten schneller."
+ ],
+ "8532": [
+  "Einheit: Gbeto.",
+  "Unique Techs: Farimba und Tigui.",
+  "Gebäude kosten fünfzehn Prozent weniger Holz, außer Farmen.",
+  "Kasernen-Einheiten erhalten Durchschlagrüstung je Zeitalter.",
+  "Dorfbewohner liefern zehn Prozent mehr Gold ab.",
+  "Gemeindezentren schießen ohne Garnison Pfeile ab.",
+  "Team: Universitäten arbeiten schneller."
+ ],
+ "8533": [
+  "Einheit: Mamluken.",
+  "Unique Techs: Gegengewichte und Bimaristan.",
+  "Markthandel kostet nur fünf Prozent.",
+  "Kameleinheiten plus fünfundzwanzig Prozent Trefferpunkte.",
+  "Galeerenlinie greift schneller an.",
+  "Transportschiffe haben doppelte Trefferpunkte und tragen mehr.",
+  "Team: Fußschützen und Plänkler plus zwei Angriff gegen Gebäude."
+ ],
+ "8540": [
+  "Unique unit Huskarl.",
+  "Unique Techs: Perfusion und Anarchie.",
+  "Der Webstuhl wird sofort erforscht.",
+  "Jäger tragen mehr und erlegte Tiere halten länger.",
+  "Infantry costs less.",
+  "Infanterie gewinnt in Feudal-, Ritter- und Imperialzeit Angriff gegen Gebäude.",
+  "Team: Kasernen arbeiten schneller."
+ ],
+ "8541": [
+  "Unique unit War Elephant.",
+  "Unique Techs: Zitadellen und Kamandaran.",
+  "Start with fifty extra food and wood.",
+  "Gemeindezentren und Docks gewinnen je Zeitalter Trefferpunkte und arbeiten schneller.",
+  "Parthische Taktiken sind ab der Ritterzeit verfügbar.",
+  "Können in der Imperialzeit einen Karawanserei bauen.",
+  "Team: Ritterlinie plus zwei Angriff gegen Fernkampfsoldaten."
+ ],
+ "8542": [
+  "Unique unit Boyar.",
+  "Unique Techs: Druzhina und Detinets.",
+  "Bauern arbeiten schneller.",
+  "Brandstiftung und Gambesons sind kostenlos.",
+  "Einheiten der Belagerungswerkstätten kosten weniger.",
+  "Mönche bewegen sich schneller.",
+  "Team: Militärgebäude bieten fünf Bevölkerung zusätzlich."
+ ],
+ "8543": [
+  "Unique unit Kipchak.",
+  "Unique techs Cuman Mercenaries and Steppe Husbandry.",
+  "Can build a second Town Center in Feudal Age.",
+  "Berittene Einheiten bewegen sich in jedem Zeitalter schneller.",
+  "Schießstände und Ställe kosten weniger Holz.",
+  "Belagerungswerkstatt und Rammbock sind ab der Feudalzeit verfügbar.",
+  "Team: Palisadenwände gewinnen Trefferpunkte."
+ ],
+ "8544": [
+  "Unique unit Tarkan.",
+  "Unique techs Atheism and Marauders.",
+  "Brauchen keine Häuser, starten aber mit weniger Holz.",
+  "Berittene Bogenschützen kosten in Ritter- und Imperialzeit weniger.",
+  "Triboks sind gegen Einheiten und kleine Ziele genauer.",
+  "Auf Nomadenkarten erscheint beim ersten Gemeindezentrum ein Aufklärungsross.",
+  "Team: Ställe arbeiten schneller."
+ ],
+ "8545": [
+  "Unique unit War Wagon.",
+  "Unique Techs: Shinkichon und Eupseong.",
+  "Steinminenarbeiter arbeiten schneller.",
+  "Fernkampfsoldaten und Infanterie kosten die Hälfte Holz.",
+  "Bogenschützenrüstung und Turm-Upgrades sind kostenlos.",
+  "Kriegsschiffe kosten weniger Holz.",
+  "Team: Dorfbewohner plus drei Sichtweite."
+ ],
+ "8546": [
+  "Unique unit Plumed Archer.",
+  "Unique Techs: Holcán und Hul'che-Speerwerfer.",
+  "Start mit einem zusätzlichen Dorfbewohner, aber weniger Nahrung.",
+  "Resources last longer on the map.",
+  "Fußschützen kosten in jedem Zeitalter weniger Nahrung.",
+  "Team: Mauern kosten die Hälfte."
+ ],
+ "8547": [
+  "Einheit: Ghulam.",
+  "Unique Techs: Shatagni und Grand Trunk Road.",
+  "Dorfbewohner kosten in jedem Zeitalter weniger.",
+  "Kamelreiter greifen schneller an.",
+  "Pulverwaffen gewinnen Nahkampf- und Durchschlagrüstung.",
+  "Können in der Imperialzeit einen Karawanserei bauen.",
+  "Team: Kundschafterlinie und Kameleinheiten plus zwei Angriff gegen Gebäude."
+ ],
+ "8548": [
+  "Unique unit Conquistador.",
+  "Unique techs Supremacy and Inquisition.",
+  "Builders work faster.",
+  "Erhalten Gold für jede erforschte Technologie.",
+  "Schmiede-Upgrades kosten kein Gold.",
+  "Pulverwaffen greifen schneller an.",
+  "Kanonengaleeren sind gegen bewegte Ziele genauer.",
+  "Team: Handelseinheiten erzeugen extra Gold."
+ ],
+ "8549": [
+  "Unique unit Magyar Huszar.",
+  "Unique Techs: Recurve-Bogen und Corvinianische Armee.",
+  "Dorfbewohner besiegen Wölfe mit einem Schlag.",
+  "Kundschafterlinie kostet weniger.",
+  "Nahkampfangriff-Upgrades sind kostenlos.",
+  "Berittene Bogenschützen gewinnen Angriff und Reichweite.",
+  "Team: Berittene Bogenschützen werden schneller ausgebildet."
+ ],
+ "8550": [
+  "Einheit: Obuch.",
+  "Unique Techs: Lechitisches Erbe und Szlachta-Privilegien.",
+  "Der Folwark ersetzt die Mühle.",
+  "Dorfbewohner regenerieren in jedem Zeitalter Trefferpunkte.",
+  "Steinminenarbeiter erzeugen auch Gold.",
+  "Blutlinien und Kundschafterlinien-Upgrades kosten die Hälfte Nahrung.",
+  "Team: Kundschafterlinie plus ein Angriff gegen Fernkampfsoldaten."
+ ],
+ "8551": [
+  "Unique unit Genoese Crossbowman.",
+  "Unique Techs: Seidenstraße und Pavise.",
+  "Der Aufstieg zur nächsten Zeit kostet weniger.",
+  "Fußschützen und Condottieri gewinnen Nahkampf- und Durchschlagrüstung.",
+  "Dock- und Universitätstechnologien kosten weniger.",
+  "Pulverwaffen kosten weniger.",
+  "Fischboote kosten weniger.",
+  "Handelseinheiten kosten die Hälfte.",
+  "Team: Condottiere sind ab der Imperialzeit in der Kaserne verfügbar."
+ ],
+ "8552": [
+  "Unique unit Hussite Wagon.",
+  "Unique Techs: Hussitische Reformen und Wagenburg-Taktik.",
+  "Bergwerk-Technologien sind kostenlos.",
+  "Schmieden und Universitäten kosten weniger Holz.",
+  "Speerkämpferlinie verursacht zusätzlichen Bonus-Schaden.",
+  "Fervor und Heiligkeit wirken auch auf Dorfbewohner.",
+  "Chemie und Handkanonier sind ab der Ritterzeit verfügbar.",
+  "Team: Märkte arbeiten schneller."
+ ],
+ "8553": [
+  "Unique unit Janissary.",
+  "Unique Techs: Artillerie und Sipahi.",
+  "Goldminenarbeiter arbeiten schneller.",
+  "Kundschafterlinie gewinnt Durchschlagrüstung und deren Upgrades sind kostenlos.",
+  "Chemie ist kostenlos und Pulvertechnologien kosten weniger.",
+  "Pulverwaffen plus fünfundzwanzig Prozent Trefferpunkte.",
+  "Bombardtürme und Kanonen gewinnen Reichweite.",
+  "Team: Pulverwaffen werden schneller ausgebildet."
+ ],
+ "8554": [
+  "Einheit: Konnik.",
+  "Unique Techs: Bagains und Steigbügel.",
+  "Miliz-Upgrades sind kostenlos.",
+  "Schmiede- und Belagerungswerkstatt-Technologien kosten die Hälfte Nahrung.",
+  "Gemeindezentren kosten die Hälfte Stein.",
+  "Können in der Ritterzeit einen Krepost bauen.",
+  "Kavallerie greift schneller an.",
+  "Team: Schmieden arbeiten schneller."
+ ],
+ "8555": [
+  "Einheit: Leitis.",
+  "Unique Techs: Turmschilde und Hügelfesten.",
+  "Jedes Gemeindezentrum liefert zusätzliche Nahrung.",
+  "Speerkämpferlinie und Plänkler bewegen sich schneller.",
+  "Jedes eingeriegelte Relikt gibt der Ritterlinie und dem Leitis extra Angriff.",
+  "Gemeindezentren gewinnen Reichweite.",
+  "Speerkämpferlinie und Plänkler gewinnen Durchschlagrüstung.",
+  "Team: Klöster arbeiten schneller."
+ ],
+ "8556": [
+  "Einheit: Keschik.",
+  "Unique Techs: Timuridische Belagerungskunst und Seidenrüstung.",
+  "Vieh lebt länger.",
+  "Einheiten verursachen extra Schaden, wenn sie von höherer Position kämpfen.",
+  "Neue Gemeindezentren bringen ab der Ritterzeit zwei Schafe hervor.",
+  "Daumenring und Parthische Taktiken sind kostenlos.",
+  "Triboks gewinnen Reichweite.",
+  "Team: Berittene Bogenschützen plus zwei Sichtweite."
+ ],
+ "8557": [
+  "Einheit: Kamelbogenschütze.",
+  "Unique Techs: Maghrebi-Kamel und Kasbah.",
+  "Dorfbewohner bewegen sich schneller, ab der Feudalzeit noch schneller.",
+  "Stall-Einheiten kosten in Ritter- und Imperialzeit weniger.",
+  "Schiffe bewegen sich schneller.",
+  "Kameleinheiten regenerieren Trefferpunkte.",
+  "Team: Genitour ist ab der Ritterzeit im Schießstand verfügbar."
+ ],
+ "8558": [
+  "Einheit: Shotel Warrior.",
+  "Unique Techs: Königliche Erben und Torsionsmaschinen.",
+  "Erhalten beim Aufstieg zur nächsten Zeit extra Gold und Nahrung.",
+  "Fußschützen greifen schneller an.",
+  "Pikenier-Upgrade ist kostenlos.",
+  "Einheiten der Belagerungswerkstätten haben einen größeren Explosionsradius.",
+  "Team: Außenposten gewinnen Sichtweite und kosten keinen Stein."
+ ],
+ "8559": [
+  "Einheit: Ballista Elephant.",
+  "Unique Techs: Doppelkreuzzbogen und Stoßzahnschwerter.",
+  "Für den Aufstieg zur nächsten Zeit sind keine Gebäude nötig.",
+  "Bauern brauchen weder Mühlen noch Gemeindezentren, um Nahrung abzuliefern.",
+  "Dorfbewohner können in Häusern einquartiert werden.",
+  "Elefantenreiter bewegen sich schneller.",
+  "Elefantenreiter gewinnen Angriff.",
+  "Team: Skorpione gewinnen Reichweite."
+ ],
+ "8560": [
+  "Einheit: Karambit Warrior.",
+  "Unique Techs: Zwangsrekrutierung und Thalassokratie.",
+  "Der Aufstieg zur nächsten Zeit ist wesentlich schneller.",
+  "Infanterie-Rüstungs-Upgrades sind kostenlos.",
+  "Elefantenreiter kosten in Ritter- und Imperialzeit weniger Nahrung.",
+  "Fischfallen kosten weniger und liefern mehr Nahrung.",
+  "Docks werden zu Häfen ausgebaut.",
+  "Team: Docks plus sechs Sichtweite."
+ ],
+ "8561": [
+  "Einheit: Arambai.",
+  "Unique Techs: Manipur-Kavallerie und Howdah.",
+  "Holzlager-Technologien sind kostenlos.",
+  "Infanterie gewinnt in Feudal-, Ritter- und Imperialzeit Angriff.",
+  "Elefantenreiter gewinnen Nahkampf- und Durchschlagrüstung.",
+  "Klostertechnologien kosten die Hälfte.",
+  "Team: Relikte sind von Beginn an auf der Karte sichtbar."
+ ],
+ "8562": [
+  "Einheit: Coustillier.",
+  "Unique Techs: Flämische Revolution und Burgundische Weingärten.",
+  "Wirtschafts-Upgrades sind ein Zeitalter früher verfügbar und kosten weniger Nahrung.",
+  "Stall-Technologien kosten die Hälfte.",
+  "Chevalier-Upgrade ist ab der Ritterzeit verfügbar.",
+  "Pulverwaffen plus fünfundzwanzig Prozent Angriff.",
+  "Bauern erzeugen langsam Gold zusätzlich zur Nahrung.",
+  "Team: Relikte erzeugen Nahrung zusätzlich zum Gold."
+ ],
+ "8563": [
+  "Einheit: Serjeant.",
+  "Unique Techs: Hauberk und Erster Kreuzzug.",
+  "Start mit zusätzlichem Stein.",
+  "Bauernhof-Upgrades liefern zusätzliche Nahrung.",
+  "Soldaten erhalten weniger Bonus-Schaden.",
+  "Können in der Dunklen Zeit ein Donjon bauen.",
+  "Befestigungsanlagen werden schneller gebaut.",
+  "Ritterlinie gewinnt Nahkampf- und Durchschlagrüstung.",
+  "Team: Transportschiffe gewinnen Sichtweite und kosten die Hälfte."
+ ],
+ "8564": [
+  "Einheit: Kompositbogen-Schütze.",
+  "Unique Techs: Fereter und Kilikische Flotte.",
+  "Maultierkarren kosten weniger.",
+  "Die Effekte der Maultierkarren-Technologie sind stärker.",
+  "Upgrades der Speerkämpfer- und Milizlinie sind ein Zeitalter früher verfügbar.",
+  "Die erste Befestigte Kirche erhält ein freies Relikt.",
+  "Galeerenlinie und Dromons feuern einen zusätzlichen Geschoß.",
+  "Team: Infanterie plus zwei Sichtweite."
+ ],
+ "8565": [
+  "Einheit: Monaspa.",
+  "Unique Techs: Asnaurische Kavallerie und Swen-Türme.",
+  "Start mit einem Maultierkarren.",
+  "Einheiten und Gebäude erleiden auf höherer Position weniger Schaden.",
+  "Berittene Einheiten regenerieren in jedem Zeitalter Trefferpunkte.",
+  "Befestigte Kirchen beschleunigen nahe Dorfbewohner.",
+  "Team: Gebäudereparaturen kosten weniger."
+ ],
+ "8566": [
+  "Einheit: Kamayuk.",
+  "Unique Techs: Stoffschild und Anden-Schlinge.",
+  "Häuser und Siedlungen bieten zusätzliche Bevölkerung.",
+  "Gebäude kosten weniger Stein.",
+  "Militäreinheiten kosten in jedem Zeitalter weniger Nahrung.",
+  "Dorfbewohner erhalten ab der Ritterzeit die Upgrades der Infanterie-Schmiede.",
+  "Team: Start mit einem kostenlosen Lama."
+ ],
+ "8567": [
+  "Einheit: Zenturio.",
+  "Unique Techs: Comitatenses und Ballisten.",
+  "Dorfbewohner sammeln, bauen und reparieren schneller.",
+  "Die Effekte der Infanterie-Rüstungs-Upgrades sind verdoppelt.",
+  "Skorpione kosten die Hälfte Gold.",
+  "Galeerenlinie und Dromons gewinnen Nahkampf- und Durchschlagrüstung.",
+  "Team: Skorpione haben weniger Mindestreichweite."
+ ]
+}

@@ -143,17 +143,17 @@ def test_chapter_zero_is_the_intro_cutscene():
     assert type(ch0).__name__ == "CutSceneChapter", (
         f"ch0 must be CutSceneChapter, got {type(ch0).__name__}"
     )
-    assert list(ch0.title) == [9140], f"ch0 title must be 9140, got {ch0.title}"
-    assert 9142 in ch0.sequence and 9143 in ch0.sequence, (
-        f"ch0 sequence must contain 9142 and 9143, got {ch0.sequence}"
+    assert list(ch0.title) == [9840], f"ch0 title must be 9840, got {ch0.title}"
+    assert 9842 in ch0.sequence and 9843 in ch0.sequence, (
+        f"ch0 sequence must contain 9842 and 9843, got {ch0.sequence}"
     )
 
 
 def test_campaign_metadata_uses_the_campaign_tts_ids():
     text = _read("campaign.txt")
-    assert re.search(r"^title\s+9140\b", text, re.MULTILINE), text
-    assert re.search(r"^synopsis\s+9141\b", text, re.MULTILINE), text
-    assert re.search(r"^intro\s+9142\s+9143\b", text, re.MULTILINE), text
+    assert re.search(r"^title\s+9840\b", text, re.MULTILINE), text
+    assert re.search(r"^synopsis\s+9841\b", text, re.MULTILINE), text
+    assert re.search(r"^intro\s+9842\s+9843\b", text, re.MULTILINE), text
     assert re.search(r"^default_faction\s+spanish\b", text, re.MULTILINE), text
 
 

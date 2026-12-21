@@ -1,0 +1,395 @@
+{
+ "8520": [
+  "Unikátní jednotka: dlouhý lukostřelec.",
+  "Unikátní technologie: Yeomen a Warwolf.",
+  "Pastýři pracují o dvacet pět procent rychleji.",
+  "Radnice stojí od hradního věku polovinu dřeva.",
+  "Pěší lučištníci plus jeden dostřel v hradním a plus jeden v císařském věku.",
+  "Trebuchety způsobují blastové poškození a jsou přesnější.",
+  "Bonus týmu: střelnice pracují rychleji."
+ ],
+ "8521": [
+  "Unikátní jednotka: vrhač seker.",
+  "Unikátní technologie: rytířství a vousatá sekera.",
+  "Sběrači pracují rychleji.",
+  "Technologie mlýnu jsou zdarma.",
+  "Jízda plus dvacet procent životů od feudálního věku.",
+  "Hrady stojí méně kamene od hradního věku.",
+  "Bonus týmu: rytíři plus dvě viditelnosti."
+ ],
+ "8522": [
+  "Unikátní jednotka: Chu Ko Nu.",
+  "Unikátní technologie: rakety a Velká zeď.",
+  "Start se třemi extra vesničany, minus padesát dřeva a dvě stě jídla.",
+  "Technologie jsou o pět, deset a patnáct procent levnější ve feudálním, hradním a císařském věku.",
+  "Radnice mají plus sedm viditelnosti a poskytují patnáct populace.",
+  "Ohnivé lodě a ohnivé jezdce se od hradního věku pohybují rychleji.",
+  "Bonus týmu: farmy obsahují o deset procent více jídla."
+ ],
+ "8523": [
+  "Unikátní jednotka: Mangudaj.",
+  "Unikátní technologie: Drill a Nomádi.",
+  "Lovci pracují rychleji.",
+  "Jezdečtí lučištníci střílejí rychleji.",
+  "Linie zvědů a stepní kopiníci plus dvacet, pak třicet procent životů v hradním a císařském věku.",
+  "Jednotky obléhacích dílny se pohybují mnohem rychleji.",
+  "Bonus týmu: linie zvědů plus dvě viditelnosti."
+ ],
+ "8524": [
+  "Unikátní jednotka: katafrakt.",
+  "Unikátní technologie: Logistika a Řecký oheň.",
+  "Budovy získávají extra životy v každém věku.",
+  "Velbloudi, prakovníci a kopiníci jsou levnější.",
+  "Městská hlídka a Městská hlídka jsou zdarma.",
+  "Císařský věk stojí o třicet tři procent méně.",
+  "Ohnivé lodě a dromóny útočí rychleji.",
+  "Bonus týmu: mniši léčí rychleji."
+ ],
+ "8525": [
+  "Unikátní jednotka: samuraj.",
+  "Unikátní technologie: Kataparuto a Yasama.",
+  "Pěchota útočí rychleji od feudálního věku.",
+  "Jezdečtí lučištníci plus dva útoku proti střelcům.",
+  "Rybářské lodě pracují rychleji a mají extra životy.",
+  "Mlýny a tábory jsou levnější.",
+  "Bonus týmu: galéry plus čtyři viditelnosti."
+ ],
+ "8526": [
+  "Unikátní jednotka: teutonský rytíř.",
+  "Unikátní technologie: cimbuří a Pancíř.",
+  "Farmy stojí méně dřeva.",
+  "Jednotky kasáren a stájí získávají zbroj na blízko v hradním a císařském věku.",
+  "Radnice a věže získávají větší kapacitu posádky.",
+  "Mniši léčí z větší vzdálenosti.",
+  "Střílny a Bylinkářství jsou zdarma.",
+  "Bonus týmu: jednotky odolávají obrácení."
+ ],
+ "8527": [
+  "Unikátní jednotka: berserk.",
+  "Unikátní technologie: Bogsveigar a Náčelníci.",
+  "Pěchota plus dvacet procent životů od feudálního věku.",
+  "Trakař a Ruční vozík jsou zdarma.",
+  "Válečné lodě jsou levnější.",
+  "Bonus týmu: doky jsou levnější."
+ ],
+ "8528": [
+  "Unikátní jednotka: ratanový lučištník.",
+  "Unikátní technologie: Papírové peníze a Chatras.",
+  "Odhalí nepřátelské radnice na začátku.",
+  "Jednotky střelnice plus dvacet procent životů.",
+  "Odvedení je zdarma.",
+  "Ekonomické technologie nestojí dřevo a zkoumají se rychleji.",
+  "Bonus týmu: císařský prakovník je dostupný."
+ ],
+ "8529": [
+  "Unikátní jednotka: varhany.",
+  "Unikátní technologie: Arkebuza a Obeplutí světa.",
+  "Lodě získávají extra životy v každém věku.",
+  "Všechny jednotky stojí o dvacet procent méně zlata.",
+  "Sběrači sbírají i dřevo.",
+  "Mohou stavět Feitorii.",
+  "Jednotky střelného prachu střílejí přesněji na pohybující se cíle.",
+  "Bonus týmu: technologie se zkoumají rychleji."
+ ],
+ "8530": [
+  "Unikátní jednotka: jaguáří válečník.",
+  "Unikátní technologie: Květinová válka a Atlatl.",
+  "Start s padesáti zlaty navíc.",
+  "Vesničané nesou o tři více.",
+  "Vojsko se cvičí rychleji.",
+  "Mniši získávají pět životů za každou technologii kláštera.",
+  "Bonus týmu: relikvie dávají extra zlato."
+ ],
+ "8531": [
+  "Unikátní jednotka: woadský nájezdník.",
+  "Unikátní technologie: Keltská zuřivost a Pevnost.",
+  "Pěchota plus pět procent rychlosti v každém věku od temného věku.",
+  "Dřevorubci pracují rychleji.",
+  "Obléhací zbraně střílejí rychleji.",
+  "Mohou krást nepřátelská stáda, i když vedle stojí jednotka.",
+  "Bonus týmu: obléhací dílny pracují rychleji."
+ ],
+ "8532": [
+  "Unikátní jednotka: Gbeto.",
+  "Unikátní technologie: Farimba a Tigui.",
+  "Budovy stojí o patnáct procent méně dřeva, kromě farem.",
+  "Jednotky kasáren získávají průbojnou zbroj podle věku.",
+  "Vesničané odevzdávají o deset procent více zlata.",
+  "Radnice střílejí šípy bez posádky.",
+  "Bonus týmu: univerzity pracují rychleji."
+ ],
+ "8533": [
+  "Unikátní jednotka: Mamlúk.",
+  "Unikátní technologie: Závaží a Bimaristan.",
+  "Tržní poplatek činí pouze pět procent.",
+  "Jednotky na velbloudech plus dvacet pět procent životů.",
+  "Linie galér útočí rychleji.",
+  "Transportní lodě mají dvojnásobné životy a odvezou více.",
+  "Bonus týmu: pěší lučištníci a oszczepníci plus dva útoku proti budovám."
+ ],
+ "8540": [
+  "Unique unit Huskarl.",
+  "Unikátní technologie: Perfúze a Anarchie.",
+  "Tkalcovský stav je prozkoumán okamžitě.",
+  "Lovci nosí více a ulovená zvířata vydrží déle.",
+  "Infantry costs less.",
+  "Pěchota získává útok proti budovám ve feudálním, hradním a císařském věku.",
+  "Bonus týmu: kasárny pracují rychleji."
+ ],
+ "8541": [
+  "Unique unit War Elephant.",
+  "Unikátní technologie: Citadely a Kamandaran.",
+  "Start with fifty extra food and wood.",
+  "Radnice a dokky získávají životy a pracují rychleji v každém věku.",
+  "Parthanská taktika je dostupná v hradním věku.",
+  "Mohou postavit karavanseraj v císařském věku.",
+  "Bonus týmu: linie rytířů plus dva útoku proti střelcům."
+ ],
+ "8542": [
+  "Unique unit Boyar.",
+  "Unikátní technologie: Družina a Detinets.",
+  "Farmáři pracují rychleji.",
+  "Žháření a Gambesony jsou zdarma.",
+  "Jednotky obléhacích dílny stojí méně.",
+  "Mniši se pohybují rychleji.",
+  "Bonus týmu: vojenské budovy poskytují plus pět populace."
+ ],
+ "8543": [
+  "Unique unit Kipchak.",
+  "Unique techs Cuman Mercenaries and Steppe Husbandry.",
+  "Can build a second Town Center in Feudal Age.",
+  "Jednotky na koni se v každém věku pohybují rychleji.",
+  "Střelnice a stáje stojí méně dřeva.",
+  "Obléhací dílna a beran jsou dostupné ve feudálním věku.",
+  "Bonus týmu: palisády získávají životy."
+ ],
+ "8544": [
+  "Unique unit Tarkan.",
+  "Unique techs Atheism and Marauders.",
+  "Nepotřebují domy, ale začínají s méně dřevem.",
+  "Jezdečtí lučištníci stojí méně v hradním a císařském věku.",
+  "Trebuchety jsou přesnější proti jednotkám a malým cílům.",
+  "Na nomádských mapách první radnice vytvoří zvědného koně.",
+  "Bonus týmu: stáje pracují rychleji."
+ ],
+ "8545": [
+  "Unique unit War Wagon.",
+  "Unikátní technologie: Shinkichon a Eupseong.",
+  "Kamenočezi pracují rychleji.",
+  "Střelci a pěchota stojí polovinu dřeva.",
+  "Zbroj lučištníka a vylepšení věží jsou zdarma.",
+  "Válečné lodě stojí méně dřeva.",
+  "Bonus týmu: vesničané plus tři viditelnosti."
+ ],
+ "8546": [
+  "Unique unit Plumed Archer.",
+  "Unikátní technologie: Holcáni a Hul'che kopíčníci.",
+  "Start s jedním extra vesničanem, ale s méně jídlem.",
+  "Resources last longer on the map.",
+  "Pěší lučištníci stojí v každém věku méně jídla.",
+  "Bonus týmu: zdi stojí polovinu."
+ ],
+ "8547": [
+  "Unikátní jednotka: Ghulam.",
+  "Unikátní technologie: Shatagni a Velká cesta.",
+  "Vesničané stojí v každém věku méně.",
+  "Velbloudí jezdci útočí rychleji.",
+  "Jednotky střelného prachu získávají zbroj na blízko i průbojnou.",
+  "Mohou postavit karavanseraj v císařském věku.",
+  "Bonus týmu: linie zvědů a jednotky na velbloudech plus dva útoku proti budovám."
+ ],
+ "8548": [
+  "Unique unit Conquistador.",
+  "Unique techs Supremacy and Inquisition.",
+  "Builders work faster.",
+  "Získají zlato za každou prozkoumanou technologii.",
+  "Vylepšení kovárny nestojí zlato.",
+  "Jednotky střelného prachu útočí rychleji.",
+  "Dělové galeony jsou přesnější proti pohybujícím se cílům.",
+  "Bonus týmu: obchodní jednotky vytvářejí extra zlato."
+ ],
+ "8549": [
+  "Unique unit Magyar Huszar.",
+  "Unikátní technologie: Ohýbaný luk a Korvínská armáda.",
+  "Vesničané porazí vlky jedním úderem.",
+  "Linie zvědů stojí méně.",
+  "Vylepšení útoku na blízko jsou zdarma.",
+  "Jezdečtí lučištníci získávají útok a dostřel.",
+  "Bonus týmu: jezdečtí lučištníci se cvičí rychleji."
+ ],
+ "8550": [
+  "Unikátní jednotka: Obuch.",
+  "Unikátní technologie: Lechitské dědictví a Výsady šlechty.",
+  "Folwark nahrazuje mlýn.",
+  "Vesničané regenerují životy v každém věku.",
+  "Kamenočezi také vytvářejí zlato.",
+  "Vylepšení Krve a linie zvědů stojí polovinu jídla.",
+  "Bonus týmu: linie zvědů plus jeden útok proti střelcům."
+ ],
+ "8551": [
+  "Unique unit Genoese Crossbowman.",
+  "Unikátní technologie: Hedvábná cesta a Pavéza.",
+  "Přechod do dalšího věku stojí méně.",
+  "Pěší lučištníci a kondotiéři získávají zbroj na blízko i průbojnou.",
+  "Technologie doků a univerzity stojí méně.",
+  "Jednotky střelného prachu stojí méně.",
+  "Rybářské lodě stojí méně.",
+  "Obchodní jednotky stojí polovinu.",
+  "Bonus týmu: kondotiéři je dostupný v kasárně v císařském věku."
+ ],
+ "8552": [
+  "Unique unit Hussite Wagon.",
+  "Unikátní technologie: Husitské reformy a Taktika Wagenburga.",
+  "Technologie důlního tábora jsou zdarma.",
+  "Kovárny a univerzity stojí méně dřeva.",
+  "Linie kopiníků způsobuje extra bonusové poškození.",
+  "Zápal a Posvěcení působí i na vesničany.",
+  "Chemie a Kanonier jsou dostupné v hradním věku.",
+  "Bonus týmu: trhy pracují rychleji."
+ ],
+ "8553": [
+  "Unique unit Janissary.",
+  "Unikátní technologie: Dělostřelectvo a Sipahové.",
+  "Zlatokopy pracují rychleji.",
+  "Linie zvědů získává průbojnou zbroj a její vylepšení jsou zdarma.",
+  "Chemie je zdarma a technologie střelného prachu stojí méně.",
+  "Jednotky střelného prachu plus dvacet pět procent životů.",
+  "Dělové věže a děla získávají dostřel.",
+  "Bonus týmu: jednotky střelného prachu se cvičí rychleji."
+ ],
+ "8554": [
+  "Unikátní jednotka: Konnik.",
+  "Unikátní technologie: Bagainové a Ostruhy.",
+  "Vylepšení linie stráže obyvatelstva jsou zdarma.",
+  "Technologie kovárny a obléhací dílny stojí polovinu jídla.",
+  "Radnice stojí polovinu kamene.",
+  "Mohou postavit Krepost v hradním věku.",
+  "Jízda útočí rychleji.",
+  "Bonus týmu: kovárny pracují rychleji."
+ ],
+ "8555": [
+  "Unikátní jednotka: Leitis.",
+  "Unikátní technologie: Věžové štíty a Hradby na kopci.",
+  "Každá radnice poskytuje extra jídlo.",
+  "Linie kopiníků a oszczepníci se pohybují rychleji.",
+  "Každá ubytovaná relikvie dává linii rytířů a Leitis extra útok.",
+  "Radnice získávají dostřel.",
+  "Linie kopiníků a oszczepníci získávají průbojnou zbroj.",
+  "Bonus týmu: kláštery pracují rychleji."
+ ],
+ "8556": [
+  "Unikátní jednotka: Keskik.",
+  "Unikátní technologie: Tímuridská obléhací technika a Hedvábné brnění.",
+  "Dobytek žije déle.",
+  "Jednotky způsobují extra poškození, když bojují z vyššího stanoviště.",
+  "Nové radnice od hradního věku vytvoří dvě ovce.",
+  "Palcový prsten a Parthanská taktika jsou zdarma.",
+  "Trebuchety získávají dostřel.",
+  "Bonus týmu: jezdečtí lučištníci plus dvě viditelnosti."
+ ],
+ "8557": [
+  "Unikátní jednotka: Střelec na velbloudovi.",
+  "Unikátní technologie: Maghrébští velbloudi a Kasbah.",
+  "Vesničané se pohybují rychleji, a od feudálního věku ještě rychleji.",
+  "Jednotky stájí stojí méně v hradním a císařském věku.",
+  "Lodě se pohybují rychleji.",
+  "Jednotky na velbloudech regenerují životy.",
+  "Bonus týmu: genitour je dostupný na střelnici od hradního věku."
+ ],
+ "8558": [
+  "Unikátní jednotka: Shotel Warrior.",
+  "Unikátní technologie: Královští dědici a Torzní stroje.",
+  "Získají extra zlato a jídlo při přechodu do dalšího věku.",
+  "Pěší lučištníci útočí rychleji.",
+  "Vylepšení pikemana je zdarma.",
+  "Jednotky obléhacích dílny mají větší poloměr výbuchu.",
+  "Bonus týmu: přední hlásky získávají viditelnost a nestojí kámen."
+ ],
+ "8559": [
+  "Unikátní jednotka: Ballista Elephant.",
+  "Unikátní technologie: Dvojitá kuše a Meče z klů.",
+  "Pro přechod do dalšího věku nejsou potřeba žádné budovy.",
+  "Farmáři nepotřebují mlýny ani radnice, aby odevzdali jídlo.",
+  "Vesničané mohou být ubytováni v domech.",
+  "Slni bojovníci se pohybují rychleji.",
+  "Slni bojovníci získávají útok.",
+  "Bonus týmu: skorpióni získávají dostřel."
+ ],
+ "8560": [
+  "Unikátní jednotka: Karambit Warrior.",
+  "Unikátní technologie: Nucená rekrutace a Talosokracie.",
+  "Přechod do dalšího věku je mnohem rychlejší.",
+  "Vylepšení pěchotní zbroje jsou zdarma.",
+  "Slni bojovníci stojí méně jídla v hradním a císařském věku.",
+  "Rybí pasti stojí méně a poskytují více jídla.",
+  "Dokky se přestavují na přístavy.",
+  "Bonus týmu: dokky plus šest viditelnosti."
+ ],
+ "8561": [
+  "Unikátní jednotka: Arambai.",
+  "Unikátní technologie: Manípurská kavalerie a Howdah.",
+  "Technologie těžebního tábora jsou zdarma.",
+  "Pěchota získává útok ve feudálním, hradním a císařském věku.",
+  "Slni bojovníci získávají zbroj na blízko i průbojnou.",
+  "Technologie kláštera stojí polovinu.",
+  "Bonus týmu: relikvie jsou na mapě vidět od začátku."
+ ],
+ "8562": [
+  "Unikátní jednotka: Coustillier.",
+  "Unikátní technologie: Flámská revoluce a Burgundské vinohrady.",
+  "Ekonomická vylepšení jsou dostupná o věk dříve a stojí méně jídla.",
+  "Technologie stájí stojí polovinu.",
+  "Vylepšení kawalerzysty je dostupné v hradním věku.",
+  "Jednotky střelného prachu plus dvacet pět procent útoku.",
+  "Farmáři pomalu vytvářejí zlato navíc k jídlu.",
+  "Bonus týmu: relikvie vytvářejí jídlo navíc ke zlatu."
+ ],
+ "8563": [
+  "Unikátní jednotka: Serjeant.",
+  "Unikátní technologie: Hauberk a První křížová výprava.",
+  "Start s extra kamenem.",
+  "Vylepšení farem poskytují extra jídlo.",
+  "Soldáři dostávají méně bonusového poškození.",
+  "Mohou postavit Donjon v temném věku.",
+  "Opevnění se staví rychleji.",
+  "Linie rytířů získává zbroj na blízko i průbojnou.",
+  "Bonus týmu: transportní lodě získávají viditelnost a stojí polovinu."
+ ],
+ "8564": [
+  "Unikátní jednotka: Kompozitní lučištník.",
+  "Unikátní technologie: Fereteři a Kilikijská flota.",
+  "Mulí vozíky stojí méně.",
+  "Účinky technologie mulího vozíku jsou silnější.",
+  "Vylepšení linií kopiníků a stráže obyvatelstva jsou dostupná o věk dříve.",
+  "První opevněný kostel získá zdarma relikvii.",
+  "Linie galér a dromóny vypálí další střelu.",
+  "Bonus týmu: pěchota plus dvě viditelnosti."
+ ],
+ "8565": [
+  "Unikátní jednotka: Monaspa.",
+  "Unikátní technologie: Aznaurská kavalerie a Svan věže.",
+  "Start s mulím vozíkem.",
+  "Jednotky a budovy utrpí na vyvýšenině méně poškození.",
+  "Jednotky na koni regenerují životy v každém věku.",
+  "Opevněné kostely urychlují blízké vesničany.",
+  "Bonus týmu: opravy budov stojí méně."
+ ],
+ "8566": [
+  "Unikátní jednotka: Kamayuk.",
+  "Unikátní technologie: Látkové štíty a Andský prak.",
+  "Domy a osady poskytují extra populace.",
+  "Budovy stojí méně kamene.",
+  "Vojska stojí v každém věku méně jídla.",
+  "Vesničané získávají vylepšení pěchotní kovárny od hradního věku.",
+  "Bonus týmu: start s bezplatnou lamou."
+ ],
+ "8567": [
+  "Unikátní jednotka: Centurion.",
+  "Unikátní technologie: Comitatenses a Ballisty.",
+  "Vesničané sbírají, staví a opravují rychleji.",
+  "Účinky vylepšení pěchotní zbroje jsou zdvojnásobeny.",
+  "Skorpióni stojí polovinu zlata.",
+  "Linie galér a dromóny získávají zbroj na blízko i průbojnou.",
+  "Bonus týmu: minimální dostřel skorpiónů je zmenšen."
+ ]
+}

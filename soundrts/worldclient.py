@@ -547,12 +547,12 @@ class Coordinator(_Client):  # client coordinator for multiplayer games
                 login = unescape_text(args[1]) if len(args) > 1 else ""
                 text = unescape_text(" ".join(args[2:]))
                 from . import msgparts as mp
-                from .lib.msgs import literal_text_msg
+                from .lib.msgs import literal_text_msg, player_name_msg
 
                 self.push(
                     "msg",
                     encode_msg(
-                        mp.WHISPER_FROM + [login] + mp.PERIOD + literal_text_msg(text)
+                        mp.WHISPER_FROM + player_name_msg(login) + mp.PERIOD + literal_text_msg(text)
                     ),
                 )
                 from . import chat_log

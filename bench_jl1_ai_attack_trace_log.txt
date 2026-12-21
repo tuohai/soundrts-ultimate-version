@@ -1,0 +1,381 @@
+
+==============================================================================
+SEED 45
+==============================================================================
+[ 0m01.8s] STATUS res=[10000, 5000, 0] workers=1 soldiers={} line=1:watchdog 600 
+[ 0m09.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[10000, 5000, 0] fighters=0
+[ 0m12.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[10000, 5000, 0] fighters=0
+[ 0m15.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[10000, 5000, 0] fighters=0
+[ 0m18.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[10000, 5000, 0] fighters=0
+[ 0m21.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[10000, 5000, 0] fighters=0
+[ 0m24.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[10000, 5000, 0] fighters=0
+[ 0m27.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[10000, 5000, 0] fighters=0
+[ 0m30.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[10000, 5000, 0] fighters=0
+[ 0m33.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[10000, 5000, 0] fighters=0
+[ 0m36.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[10000, 5000, 0] fighters=0
+[ 0m39.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[10000, 5000, 0] fighters=0
+[ 0m42.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[10000, 5000, 0] fighters=0
+[ 0m45.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[10000, 5000, 0] fighters=0
+[ 0m48.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[10000, 5000, 0] fighters=0
+[ 0m51.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[10000, 5000, 0] fighters=0
+[ 0m54.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[10000, 5000, 0] fighters=0
+[ 0m57.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[10000, 5000, 0] fighters=0
+[ 1m00.0s] STATUS res=[10000, 5000, 0] workers=1 soldiers={} line=19:get 9 peasant 15 archer 1 new_flyingmachine 5 knight 5 priest
+[ 1m00.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[10000, 5000, 0] fighters=0
+[ 1m03.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[10000, 5000, 0] fighters=0
+[ 1m06.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[10000, 5000, 0] fighters=0
+[ 1m09.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[10000, 5000, 0] fighters=0
+[ 1m12.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[10000, 5000, 0] fighters=0
+[ 1m15.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[10000, 5000, 0] fighters=0
+[ 1m18.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[10000, 5000, 0] fighters=0
+[ 1m21.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[10000, 5000, 0] fighters=0
+[ 1m24.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[10000, 5000, 0] fighters=0
+[ 1m27.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[10000, 5000, 0] fighters=0
+[ 1m30.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[10000, 5000, 0] fighters=0
+[ 1m33.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[10000, 5000, 0] fighters=0
+[ 1m36.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[10000, 5000, 0] fighters=0
+[ 1m39.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[10000, 5000, 0] fighters=0
+[ 1m42.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[10000, 5000, 0] fighters=0
+[ 1m45.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[10000, 5000, 0] fighters=0
+[ 1m48.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[10000, 5000, 0] fighters=0
+[ 1m51.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[10000, 5000, 0] fighters=0
+[ 1m54.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[10000, 5000, 0] fighters=0
+[ 1m57.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[10000, 5000, 0] fighters=0
+[ 2m00.0s] STATUS res=[10000, 5000, 0] workers=1 soldiers={} line=19:get 9 peasant 15 archer 1 new_flyingmachine 5 knight 5 priest
+[ 2m00.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[10000, 5000, 0] fighters=0
+[ 2m03.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[10000, 5000, 0] fighters=0
+[ 2m06.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[10000, 5000, 0] fighters=0
+[ 2m09.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[10000, 5000, 0] fighters=0
+[ 2m12.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[10000, 5000, 0] fighters=0
+[ 2m15.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[8000, 5000, 0] fighters=0
+[ 2m18.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[8000, 5000, 0] fighters=0
+[ 2m21.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[6000, 5000, 0] fighters=0
+[ 2m24.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[6000, 5000, 0] fighters=0
+[ 2m27.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[4000, 5000, 0] fighters=0
+[ 2m30.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[4000, 5000, 0] fighters=0
+[ 2m33.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[2000, 5000, 0] fighters=0
+[ 2m36.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[2000, 5000, 0] fighters=0
+[ 2m39.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[2000, 7000, 0] fighters=0
+[ 2m42.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[2000, 7000, 0] fighters=0
+[ 2m45.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[2000, 7000, 0] fighters=0
+[ 2m48.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[3000, 7000, 0] fighters=0
+[ 2m51.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[4000, 7000, 0] fighters=0
+[ 2m54.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[2000, 7000, 0] fighters=0
+[ 2m57.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[2000, 7000, 0] fighters=0
+[ 3m00.0s] STATUS res=[2000, 7000, 0] workers=6 soldiers={} line=19:get 9 peasant 15 archer 1 new_flyingmachine 5 knight 5 priest
+[ 3m00.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[2000, 7000, 0] fighters=0
+[ 3m03.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[2000, 9000, 0] fighters=0
+[ 3m06.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[2000, 9000, 0] fighters=0
+[ 3m09.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[2000, 9000, 0] fighters=0
+[ 3m12.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[2000, 11000, 0] fighters=0
+[ 3m15.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[4000, 11000, 0] fighters=0
+[ 3m18.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[2000, 13000, 0] fighters=0
+[ 3m21.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[2000, 13000, 0] fighters=0
+[ 3m24.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[2000, 13000, 0] fighters=0
+[ 3m27.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[2000, 13000, 0] fighters=0
+[ 3m30.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[2000, 13000, 0] fighters=0
+[ 3m33.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[2000, 13000, 0] fighters=0
+[ 3m36.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[2000, 15000, 0] fighters=0
+[ 3m39.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[3000, 15000, 0] fighters=0
+[ 3m42.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[3000, 15000, 0] fighters=0
+[ 3m45.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[3000, 15000, 0] fighters=0
+[ 3m48.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[4000, 17000, 0] fighters=0
+[ 3m51.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[2000, 17000, 0] fighters=0
+[ 3m54.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[2000, 17000, 0] fighters=0
+[ 3m57.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[2000, 17000, 0] fighters=0
+[ 4m00.0s] STATUS res=[2000, 17000, 0] workers=8 soldiers={} line=19:get 9 peasant 15 archer 1 new_flyingmachine 5 knight 5 priest
+[ 4m00.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[2000, 17000, 0] fighters=0
+[ 4m03.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[2000, 17000, 0] fighters=0
+[ 4m06.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[3000, 19000, 0] fighters=0
+[ 4m09.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[3000, 19000, 0] fighters=0
+[ 4m12.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[4000, 19000, 0] fighters=0
+[ 4m15.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[2000, 19000, 0] fighters=0
+[ 4m18.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[2000, 19000, 0] fighters=0
+[ 4m21.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[2000, 21000, 0] fighters=0
+[ 4m24.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[2000, 21000, 0] fighters=0
+[ 4m27.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[2000, 21000, 0] fighters=0
+[ 4m30.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[4000, 21000, 0] fighters=0
+[ 4m33.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[4000, 21000, 0] fighters=0
+[ 4m36.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[2000, 18000, 0] fighters=0
+[ 4m39.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[0, 18000, 0] fighters=0
+[ 4m42.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[0, 18000, 0] fighters=0
+[ 4m45.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[0, 18000, 0] fighters=0
+[ 4m48.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[1000, 18000, 0] fighters=0
+[ 4m51.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[1000, 18000, 0] fighters=0
+[ 4m54.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[2000, 18000, 0] fighters=0
+[ 4m57.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[2000, 18000, 0] fighters=0
+[ 5m00.0s] STATUS res=[3000, 18000, 0] workers=9 soldiers={} line=19:get 9 peasant 15 archer 1 new_flyingmachine 5 knight 5 priest
+[ 5m00.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[3000, 18000, 0] fighters=0
+[ 5m03.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[3000, 18000, 0] fighters=0
+[ 5m06.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[3000, 18000, 0] fighters=0
+[ 5m09.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[3000, 18000, 0] fighters=0
+[ 5m12.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[3000, 18000, 0] fighters=0
+[ 5m15.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[4000, 20000, 0] fighters=0
+[ 5m18.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[5000, 20000, 0] fighters=0
+[ 5m21.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[0, 15000, 0] fighters=0
+[ 5m24.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[0, 15000, 0] fighters=0
+[ 5m27.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[2000, 15000, 0] fighters=0
+[ 5m30.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[2000, 15000, 0] fighters=0
+[ 5m33.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[2000, 15000, 0] fighters=0
+[ 5m36.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[2000, 15000, 0] fighters=0
+[ 5m39.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[3000, 15000, 0] fighters=0
+[ 5m42.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[3000, 15000, 0] fighters=0
+[ 5m45.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[3000, 15000, 0] fighters=0
+[ 5m48.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[3000, 15000, 0] fighters=0
+[ 5m51.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[4000, 17000, 0] fighters=0
+[ 5m54.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[5000, 17000, 0] fighters=0
+[ 5m57.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[5000, 19000, 0] fighters=0
+[ 6m00.0s] STATUS res=[5000, 19000, 0] workers=9 soldiers={} line=19:get 9 peasant 15 archer 1 new_flyingmachine 5 knight 5 priest
+[ 6m00.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[5000, 19000, 0] fighters=0
+[ 6m03.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[5000, 19000, 0] fighters=0
+[ 6m06.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[6000, 19000, 0] fighters=0
+[ 6m09.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[6000, 19000, 0] fighters=0
+[ 6m12.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[6000, 19000, 0] fighters=0
+[ 6m15.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[4000, 19000, 0] fighters=0
+[ 6m18.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[5000, 19000, 0] fighters=0
+[ 6m21.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[4000, 21000, 0] fighters=0
+[ 6m24.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[4000, 21000, 0] fighters=0
+[ 6m27.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[2000, 21000, 0] fighters=0
+[ 6m30.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[2000, 23000, 0] fighters=0
+[ 6m33.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[3000, 23000, 0] fighters=0
+[ 6m36.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[3000, 23000, 0] fighters=0
+[ 6m39.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[3000, 23000, 0] fighters=0
+[ 6m42.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[4000, 23000, 0] fighters=0
+[ 6m45.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[4000, 23000, 0] fighters=0
+[ 6m48.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[5000, 23000, 0] fighters=0
+[ 6m51.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[5000, 23000, 0] fighters=0
+[ 6m54.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[5000, 25000, 0] fighters=0
+[ 6m57.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[6000, 25000, 0] fighters=0
+[ 7m00.0s] STATUS res=[7000, 27000, 0] workers=12 soldiers={} line=19:get 9 peasant 15 archer 1 new_flyingmachine 5 knight 5 priest
+[ 7m00.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[7000, 27000, 0] fighters=0
+[ 7m03.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[0, 18000, 0] fighters=0
+[ 7m06.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[0, 18000, 0] fighters=0
+[ 7m09.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[1000, 18000, 0] fighters=0
+[ 7m12.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[1000, 18000, 0] fighters=0
+[ 7m15.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[2000, 18000, 0] fighters=0
+[ 7m18.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[2000, 18000, 0] fighters=0
+[ 7m21.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[3000, 18000, 0] fighters=0
+[ 7m24.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[3000, 18000, 0] fighters=0
+[ 7m27.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[4000, 18000, 0] fighters=0
+[ 7m30.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[4000, 18000, 0] fighters=0
+[ 7m33.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[2000, 15000, 0] fighters=0
+[ 7m36.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[2000, 15000, 0] fighters=0
+[ 7m39.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[2000, 15000, 0] fighters=0
+[ 7m42.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[0, 15000, 0] fighters=0
+[ 7m45.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[1000, 15000, 0] fighters=0
+[ 7m48.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[3000, 15000, 0] fighters=0
+[ 7m51.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[4000, 15000, 0] fighters=0
+[ 7m54.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[4000, 15000, 0] fighters=0
+[ 7m57.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[4000, 15000, 0] fighters=0
+[ 8m00.0s] STATUS res=[4000, 15000, 0] workers=12 soldiers={} line=19:get 9 peasant 15 archer 1 new_flyingmachine 5 knight 5 priest
+[ 8m00.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[4000, 15000, 0] fighters=0
+[ 8m03.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[4000, 15000, 0] fighters=0
+[ 8m06.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[4000, 15000, 0] fighters=0
+[ 8m09.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[4000, 17000, 0] fighters=0
+[ 8m12.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[3000, 12000, 0] fighters=0
+[ 8m15.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[2000, 12000, 0] fighters=0
+[ 8m18.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[2000, 14000, 0] fighters=0
+[ 8m21.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[2000, 14000, 0] fighters=0
+[ 8m24.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[2000, 14000, 0] fighters=0
+[ 8m27.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[4000, 14000, 0] fighters=0
+[ 8m30.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[4000, 16000, 0] fighters=0
+[ 8m33.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[4000, 16000, 0] fighters=0
+[ 8m36.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[5000, 16000, 0] fighters=0
+[ 8m39.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[2000, 15000, 0] fighters=0
+[ 8m42.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[2000, 15000, 0] fighters=0
+[ 8m45.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[3000, 15000, 0] fighters=0
+[ 8m48.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[3000, 15000, 0] fighters=0
+[ 8m51.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[5000, 15000, 0] fighters=0
+[ 8m54.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[2000, 16000, 0] fighters=0
+[ 8m57.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[2000, 18000, 0] fighters=0
+[ 9m00.0s] STATUS res=[3000, 18000, 0] workers=12 soldiers={'archer': 1} line=19:get 9 peasant 15 archer 1 new_flyingmachine 5 knight 5 priest
+[ 9m00.0s] attack_try places=[] threat=[] my_menace=0 need>0 ratio=180 ok=[] res=[3000, 18000, 0] fighters=0
+[ 9m03.0s] attack_try places=[] threat=[] my_menace=957 need>0 ratio=180 ok=[] res=[4000, 20000, 0] fighters=1
+[ 9m06.0s] attack_try places=[] threat=[] my_menace=957 need>0 ratio=180 ok=[] res=[4000, 20000, 0] fighters=1
+[ 9m09.0s] attack_try places=[] threat=[] my_menace=957 need>0 ratio=180 ok=[] res=[5000, 20000, 0] fighters=1
+[ 9m12.0s] attack_try places=[] threat=[] my_menace=957 need>0 ratio=180 ok=[] res=[2000, 19000, 0] fighters=1
+[ 9m15.0s] attack_try places=[] threat=[] my_menace=957 need>0 ratio=180 ok=[] res=[3000, 19000, 0] fighters=1
+[ 9m18.0s] attack_try places=[] threat=[] my_menace=957 need>0 ratio=180 ok=[] res=[3000, 19000, 0] fighters=1
+[ 9m21.0s] attack_try places=[] threat=[] my_menace=1914 need>0 ratio=180 ok=[] res=[3000, 19000, 0] fighters=2
+[ 9m24.0s] attack_try places=[] threat=[] my_menace=1914 need>0 ratio=180 ok=[] res=[4000, 19000, 0] fighters=2
+[ 9m27.0s] attack_try places=[] threat=[] my_menace=1914 need>0 ratio=180 ok=[] res=[4000, 21000, 0] fighters=2
+[ 9m30.0s] attack_try places=[] threat=[] my_menace=1914 need>0 ratio=180 ok=[] res=[4000, 21000, 0] fighters=2
+[ 9m33.0s] attack_try places=[] threat=[] my_menace=1914 need>0 ratio=180 ok=[] res=[5000, 23000, 0] fighters=2
+[ 9m36.0s] attack_try places=[] threat=[] my_menace=1914 need>0 ratio=180 ok=[] res=[3000, 22000, 0] fighters=2
+[ 9m39.0s] attack_try places=[] threat=[] my_menace=1914 need>0 ratio=180 ok=[] res=[5000, 24000, 0] fighters=2
+[ 9m42.0s] attack_try places=[] threat=[] my_menace=1914 need>0 ratio=180 ok=[] res=[5000, 24000, 0] fighters=2
+[ 9m45.0s] attack_try places=[] threat=[] my_menace=2871 need>0 ratio=180 ok=[] res=[5000, 24000, 0] fighters=3
+[ 9m48.0s] attack_try places=[] threat=[] my_menace=2871 need>0 ratio=180 ok=[] res=[3000, 23000, 0] fighters=3
+[ 9m51.0s] attack_try places=[] threat=[] my_menace=2871 need>0 ratio=180 ok=[] res=[3000, 23000, 0] fighters=3
+[ 9m54.0s] attack_try places=[] threat=[] my_menace=2871 need>0 ratio=180 ok=[] res=[3000, 23000, 0] fighters=3
+[ 9m57.0s] attack_try places=[] threat=[] my_menace=3828 need>0 ratio=180 ok=[] res=[4000, 23000, 0] fighters=4
+[10m00.0s] STATUS res=[5000, 31000, 0] workers=12 soldiers={'archer': 5} line=19:get 9 peasant 15 archer 1 new_flyingmachine 5 knight 5 priest
+[10m00.0s] attack_try places=[] threat=[] my_menace=3828 need>0 ratio=180 ok=[] res=[5000, 31000, 0] fighters=4
+[10m03.0s] attack_try places=[] threat=[] my_menace=3828 need>0 ratio=180 ok=[] res=[1000, 26000, 0] fighters=4
+[10m06.0s] attack_try places=[] threat=[] my_menace=3828 need>0 ratio=180 ok=[] res=[1000, 26000, 0] fighters=4
+[10m09.0s] attack_try places=[] threat=[] my_menace=3828 need>0 ratio=180 ok=[] res=[1000, 26000, 0] fighters=4
+[10m12.0s] attack_try places=[] threat=[] my_menace=3828 need>0 ratio=180 ok=[] res=[3000, 26000, 0] fighters=4
+[10m15.0s] attack_try places=[] threat=[] my_menace=3828 need>0 ratio=180 ok=[] res=[3000, 26000, 0] fighters=4
+[10m18.0s] attack_try places=[] threat=[] my_menace=3828 need>0 ratio=180 ok=[] res=[3000, 26000, 0] fighters=4
+[10m21.0s] attack_try places=[] threat=[] my_menace=3828 need>0 ratio=180 ok=[] res=[3000, 26000, 0] fighters=4
+[10m24.0s] attack_try places=[] threat=[] my_menace=3828 need>0 ratio=180 ok=[] res=[5000, 26000, 0] fighters=4
+[10m27.0s] attack_try places=[] threat=[] my_menace=3828 need>0 ratio=180 ok=[] res=[2000, 25000, 0] fighters=4
+[10m30.0s] attack_try places=[] threat=[] my_menace=3828 need>0 ratio=180 ok=[] res=[3000, 27000, 0] fighters=4
+[10m33.0s] attack_try places=[] threat=[] my_menace=3828 need>0 ratio=180 ok=[] res=[3000, 27000, 0] fighters=4
+[10m36.0s] attack_try places=[] threat=[] my_menace=4785 need>0 ratio=180 ok=[] res=[3000, 27000, 0] fighters=5
+[10m39.0s] attack_try places=[] threat=[] my_menace=4785 need>0 ratio=180 ok=[] res=[3000, 27000, 0] fighters=5
+[10m42.0s] attack_try places=[] threat=[] my_menace=4785 need>0 ratio=180 ok=[] res=[3000, 29000, 0] fighters=5
+[10m45.0s] attack_try places=[] threat=[] my_menace=4785 need>0 ratio=180 ok=[] res=[3000, 31000, 0] fighters=5
+[10m48.0s] attack_try places=[] threat=[] my_menace=4785 need>0 ratio=180 ok=[] res=[5000, 33000, 0] fighters=5
+[10m51.0s] attack_try places=[] threat=[] my_menace=4785 need>0 ratio=180 ok=[] res=[2000, 32000, 0] fighters=5
+[10m54.0s] attack_try places=[] threat=[] my_menace=4785 need>0 ratio=180 ok=[] res=[3000, 32000, 0] fighters=5
+[10m57.0s] attack_try places=[] threat=[] my_menace=4785 need>0 ratio=180 ok=[] res=[3000, 32000, 0] fighters=5
+[11m00.0s] STATUS res=[4000, 34000, 0] workers=12 soldiers={'archer': 7} line=19:get 9 peasant 15 archer 1 new_flyingmachine 5 knight 5 priest
+[11m00.0s] attack_try places=[] threat=[] my_menace=5742 need>0 ratio=180 ok=[] res=[4000, 34000, 0] fighters=6
+[11m03.0s] attack_try places=[] threat=[] my_menace=5742 need>0 ratio=180 ok=[] res=[4000, 34000, 0] fighters=6
+[11m06.0s] attack_try places=[] threat=[] my_menace=5742 need>0 ratio=180 ok=[] res=[4000, 34000, 0] fighters=6
+[11m09.0s] attack_try places=[] threat=[] my_menace=5742 need>0 ratio=180 ok=[] res=[4000, 34000, 0] fighters=6
+[11m12.0s] attack_try places=[] threat=[] my_menace=5742 need>0 ratio=180 ok=[] res=[5000, 36000, 0] fighters=6
+[11m15.0s] attack_try places=[] threat=[] my_menace=5742 need>0 ratio=180 ok=[] res=[5000, 35000, 0] fighters=6
+[11m18.0s] attack_try places=[] threat=[] my_menace=5742 need>0 ratio=180 ok=[] res=[7000, 37000, 0] fighters=6
+[11m21.0s] attack_try places=[] threat=[] my_menace=5742 need>0 ratio=180 ok=[] res=[8000, 39000, 0] fighters=6
+[11m24.0s] attack_try places=[] threat=[] my_menace=6699 need>0 ratio=180 ok=[] res=[8000, 39000, 0] fighters=7
+[11m27.0s] attack_try places=[] threat=[] my_menace=6699 need>0 ratio=180 ok=[] res=[5000, 38000, 0] fighters=7
+[11m30.0s] attack_try places=[] threat=[] my_menace=6699 need>0 ratio=180 ok=[] res=[5000, 38000, 0] fighters=7
+[11m33.0s] attack_try places=[] threat=[] my_menace=6699 need>0 ratio=180 ok=[] res=[6000, 40000, 0] fighters=7
+[11m36.0s] attack_try places=[] threat=[] my_menace=7656 need>0 ratio=180 ok=[] res=[7000, 40000, 0] fighters=8
+[11m39.0s] attack_try places=[] threat=[] my_menace=7656 need>0 ratio=180 ok=[] res=[4000, 39000, 0] fighters=8
+[11m42.0s] attack_try places=[] threat=[] my_menace=7656 need>0 ratio=180 ok=[] res=[5000, 39000, 0] fighters=8
+[11m45.0s] attack_try places=[] threat=[] my_menace=7656 need>0 ratio=180 ok=[] res=[5000, 41000, 0] fighters=8
+[11m48.0s] attack_try places=[] threat=[] my_menace=8613 need>0 ratio=180 ok=[] res=[5000, 42551, 0] fighters=9
+[11m51.0s] attack_try places=[] threat=[] my_menace=8613 need>0 ratio=180 ok=[] res=[5000, 41551, 0] fighters=9
+[11m54.0s] attack_try places=[] threat=[] my_menace=8613 need>0 ratio=180 ok=[] res=[6000, 41551, 0] fighters=9
+[11m57.0s] attack_try places=[] threat=[] my_menace=8613 need>0 ratio=180 ok=[] res=[7000, 41551, 0] fighters=9
+[12m00.0s] STATUS res=[8000, 41551, 0] workers=12 soldiers={'archer': 11} line=19:get 9 peasant 15 archer 1 new_flyingmachine 5 knight 5 priest
+[12m00.0s] attack_try places=[] threat=[] my_menace=9570 need>0 ratio=180 ok=[] res=[8000, 41551, 0] fighters=10
+[12m03.0s] attack_try places=[] threat=[] my_menace=9570 need>0 ratio=180 ok=[] res=[5000, 40551, 0] fighters=10
+[12m06.0s] attack_try places=[] threat=[] my_menace=9570 need>0 ratio=180 ok=[] res=[6000, 40551, 0] fighters=10
+[12m09.0s] attack_try places=[] threat=[] my_menace=9570 need>0 ratio=180 ok=[] res=[8000, 40551, 0] fighters=10
+[12m12.0s] attack_try places=[] threat=[] my_menace=10527 need>0 ratio=180 ok=[] res=[10000, 40551, 0] fighters=11
+[12m15.0s] attack_try places=[] threat=[] my_menace=10527 need>0 ratio=180 ok=[] res=[8000, 39551, 0] fighters=11
+[12m18.0s] attack_try places=[] threat=[] my_menace=10527 need>0 ratio=180 ok=[] res=[3000, 34551, 0] fighters=11
+[12m21.0s] attack_try places=[] threat=[] my_menace=10527 need>0 ratio=180 ok=[] res=[3000, 34551, 0] fighters=11
+[12m24.0s] attack_try places=[] threat=[] my_menace=11484 need>0 ratio=180 ok=[] res=[5000, 34551, 0] fighters=12
+[12m27.0s] attack_try places=[] threat=[] my_menace=11484 need>0 ratio=180 ok=[] res=[7000, 34551, 0] fighters=12
+[12m30.0s] attack_try places=[] threat=[] my_menace=11484 need>0 ratio=180 ok=[] res=[9000, 34551, 0] fighters=12
+[12m33.0s] attack_try places=[] threat=[] my_menace=11484 need>0 ratio=180 ok=[] res=[9000, 34551, 0] fighters=12
+[12m36.0s] attack_try places=[] threat=[] my_menace=11484 need>0 ratio=180 ok=[] res=[10000, 34551, 0] fighters=12
+[12m39.0s] attack_try places=[] threat=[] my_menace=11484 need>0 ratio=180 ok=[] res=[8000, 33551, 0] fighters=12
+[12m42.0s] attack_try places=[] threat=[] my_menace=11484 need>0 ratio=180 ok=[] res=[8000, 33551, 0] fighters=12
+[12m45.0s] attack_try places=[] threat=[] my_menace=11484 need>0 ratio=180 ok=[] res=[8000, 33551, 0] fighters=12
+[12m48.0s] attack_try places=[] threat=[] my_menace=12441 need>0 ratio=180 ok=[] res=[9000, 33551, 0] fighters=13
+[12m51.0s] attack_try places=[] threat=[] my_menace=12441 need>0 ratio=180 ok=[] res=[7000, 32551, 0] fighters=13
+[12m54.0s] attack_try places=[] threat=[] my_menace=12441 need>0 ratio=180 ok=[] res=[8000, 32551, 0] fighters=13
+[12m57.0s] attack_try places=[] threat=[] my_menace=12441 need>0 ratio=180 ok=[] res=[8000, 32551, 0] fighters=13
+[13m00.0s] STATUS res=[10000, 32551, 0] workers=12 soldiers={'archer': 15} line=19:get 9 peasant 15 archer 1 new_flyingmachine 5 knight 5 priest
+[13m00.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[10000, 32551, 0] fighters=14
+[13m03.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[12000, 32551, 0] fighters=14
+[13m06.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[13000, 32551, 0] fighters=14
+[13m09.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[15000, 32551, 0] fighters=14
+[13m12.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[15000, 32551, 0] fighters=14
+[13m15.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[15000, 32551, 0] fighters=14
+[13m18.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[15000, 32551, 0] fighters=14
+[13m21.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[15000, 32551, 0] fighters=14
+[13m24.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[16000, 32551, 0] fighters=14
+[13m27.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[17000, 32551, 0] fighters=14
+[13m30.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[17000, 32551, 0] fighters=14
+[13m33.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[19000, 32551, 0] fighters=14
+[13m36.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[3000, 2551, 0] fighters=14
+[13m39.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[4000, 2551, 0] fighters=14
+[13m42.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[6000, 2551, 0] fighters=14
+[13m45.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[7000, 2551, 0] fighters=14
+[13m48.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[7000, 2551, 0] fighters=14
+[13m51.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[9000, 2551, 0] fighters=14
+[13m54.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[9000, 2551, 0] fighters=14
+[13m57.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[10000, 2551, 0] fighters=14
+[14m00.0s] STATUS res=[11000, 2551, 0] workers=12 soldiers={'archer': 15} line=19:get 9 peasant 15 archer 1 new_flyingmachine 5 knight 5 priest
+[14m00.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[11000, 2551, 0] fighters=14
+[14m03.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[11000, 2551, 0] fighters=14
+[14m06.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[12000, 2551, 0] fighters=14
+[14m09.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[12000, 2551, 0] fighters=14
+[14m12.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[12000, 2551, 0] fighters=14
+[14m15.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[12000, 2551, 0] fighters=14
+[14m18.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[14000, 2551, 0] fighters=14
+[14m21.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[14000, 4551, 0] fighters=14
+[14m24.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[14000, 8551, 0] fighters=14
+[14m27.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[14000, 10551, 0] fighters=14
+[14m30.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[8000, 3551, 0] fighters=14
+[14m33.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[9000, 3551, 0] fighters=14
+[14m36.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[10000, 3551, 0] fighters=14
+[14m39.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[10000, 5551, 0] fighters=14
+[14m42.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[11000, 5551, 0] fighters=14
+[14m45.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[11000, 5551, 0] fighters=14
+[14m48.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[11000, 5551, 0] fighters=14
+[14m51.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[11000, 5551, 0] fighters=14
+[14m54.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[11000, 5551, 0] fighters=14
+[14m57.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[11000, 5551, 0] fighters=14
+[15m00.0s] STATUS res=[12000, 5551, 0] workers=12 soldiers={'archer': 15} line=19:get 9 peasant 15 archer 1 new_flyingmachine 5 knight 5 priest
+[15m00.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[12000, 5551, 0] fighters=14
+[15m03.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[12000, 7551, 0] fighters=14
+[15m06.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[12000, 9551, 0] fighters=14
+[15m09.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[13000, 9551, 0] fighters=14
+[15m12.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[13000, 15551, 0] fighters=14
+[15m15.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[14000, 15551, 0] fighters=14
+[15m18.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[14000, 17551, 0] fighters=14
+[15m21.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[14000, 19551, 0] fighters=14
+[15m24.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[14000, 21551, 0] fighters=14
+[15m27.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[14000, 21551, 0] fighters=14
+[15m30.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[14000, 21551, 0] fighters=14
+[15m33.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[14000, 21551, 0] fighters=14
+[15m36.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[14000, 21551, 0] fighters=14
+[15m39.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[14000, 21551, 0] fighters=14
+[15m42.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[14000, 21551, 0] fighters=14
+[15m45.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[15000, 23551, 0] fighters=14
+[15m48.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[17000, 23551, 0] fighters=14
+[15m51.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[18000, 26551, 0] fighters=14
+[15m54.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[18000, 32551, 0] fighters=14
+[15m57.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[18000, 32551, 0] fighters=14
+[16m00.0s] STATUS res=[18000, 35551, 0] workers=12 soldiers={'archer': 15} line=19:get 9 peasant 15 archer 1 new_flyingmachine 5 knight 5 priest
+[16m00.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[18000, 35551, 0] fighters=14
+[16m03.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[18000, 38551, 0] fighters=14
+[16m06.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[18000, 38551, 0] fighters=14
+[16m09.0s] attack_try places=[] threat=[] my_menace=13398 need>0 ratio=180 ok=[] res=[18000, 38551, 0] fighters=14
+[16m12.0s] attack_try places=[] threat=[] my_menace=14169 need>0 ratio=180 ok=[] res=[18000, 38551, 0] fighters=14
+[16m15.0s] attack_try places=[] threat=[] my_menace=19566 need>0 ratio=180 ok=[] res=[10000, 23551, 0] fighters=14
+[16m18.0s] attack_try places=[] threat=[] my_menace=24192 need>0 ratio=180 ok=[] res=[12000, 26551, 0] fighters=14
+[16m21.0s] attack_try places=[] threat=[] my_menace=24192 need>0 ratio=180 ok=[] res=[14000, 29551, 0] fighters=14
+[16m24.0s] attack_try places=[] threat=[] my_menace=24192 need>0 ratio=180 ok=[] res=[13000, 29551, 0] fighters=14
+[16m27.0s] attack_try places=[] threat=[] my_menace=24192 need>0 ratio=180 ok=[] res=[14000, 29551, 0] fighters=14
+[16m30.0s] attack_try places=[] threat=[] my_menace=24192 need>0 ratio=180 ok=[] res=[14000, 29551, 0] fighters=14
+[16m33.0s] attack_try places=[] threat=[] my_menace=24192 need>0 ratio=180 ok=[] res=[14000, 29551, 0] fighters=14
+[16m36.0s] attack_try places=[] threat=[] my_menace=24192 need>0 ratio=180 ok=[] res=[14000, 29551, 0] fighters=14
+[16m39.0s] attack_try places=[] threat=[] my_menace=24192 need>0 ratio=180 ok=[] res=[14000, 32551, 0] fighters=14
+[16m42.0s] attack_try places=[] threat=[] my_menace=24192 need>0 ratio=180 ok=[] res=[6000, 2551, 0] fighters=14
+[16m45.0s] attack_try places=[] threat=[] my_menace=24192 need>0 ratio=180 ok=[] res=[6000, 5551, 0] fighters=14
+[16m48.0s] attack_try places=[] threat=[] my_menace=24192 need>0 ratio=180 ok=[] res=[6000, 5551, 0] fighters=14
+[16m51.0s] attack_try places=[] threat=[] my_menace=24192 need>0 ratio=180 ok=[] res=[6000, 5551, 0] fighters=14
+[16m54.0s] attack_try places=[] threat=[] my_menace=24192 need>0 ratio=180 ok=[] res=[6000, 5551, 0] fighters=14
+[16m57.0s] attack_try places=[] threat=[] my_menace=24192 need>0 ratio=180 ok=[] res=[6000, 8551, 0] fighters=14
+[17m00.0s] STATUS res=[4000, 11551, 0] workers=12 soldiers={'archer': 15} line=19:get 9 peasant 15 archer 1 new_flyingmachine 5 knight 5 priest
+[17m00.0s] attack_try places=['6'] threat=[('6', 96)] my_menace=24192 need>172 ratio=180 ok=[('6', True)] res=[4000, 11551, 0] fighters=14
+[17m03.0s] attack_try places=['6'] threat=[('6', 96)] my_menace=1728 need>172 ratio=180 ok=[('6', True)] res=[4000, 11551, 0] fighters=1
+[17m06.0s] attack_try places=['6'] threat=[('6', 96)] my_menace=1728 need>172 ratio=180 ok=[('6', True)] res=[4000, 11551, 0] fighters=1
+[17m09.0s] attack_try places=['6'] threat=[('6', 96)] my_menace=1728 need>172 ratio=180 ok=[('6', True)] res=[4000, 14551, 0] fighters=1
+[17m12.0s] attack_try places=['6'] threat=[('6', 96)] my_menace=1728 need>172 ratio=180 ok=[('6', True)] res=[4000, 14551, 0] fighters=1
+[17m15.0s] attack_try places=['6'] threat=[('6', 96)] my_menace=1728 need>172 ratio=180 ok=[('6', True)] res=[4000, 14551, 0] fighters=1
+[17m18.0s] attack_try places=['6'] threat=[('6', 96)] my_menace=1728 need>172 ratio=180 ok=[('6', True)] res=[4000, 14551, 0] fighters=1
+[17m21.0s] attack_try places=['6'] threat=[('6', 96)] my_menace=1728 need>172 ratio=180 ok=[('6', True)] res=[4000, 14551, 0] fighters=1
+[17m24.0s] attack_try places=['6'] threat=[('6', 96)] my_menace=1728 need>172 ratio=180 ok=[('6', True)] res=[4000, 14551, 0] fighters=1
+[17m27.0s] attack_try places=['6'] threat=[('6', 96)] my_menace=1728 need>172 ratio=180 ok=[('6', True)] res=[4000, 14551, 0] fighters=1
+[17m30.0s] attack_try places=['6'] threat=[('6', 96)] my_menace=1728 need>172 ratio=180 ok=[('6', True)] res=[4000, 17551, 0] fighters=1
+[17m33.0s] attack_try places=['6'] threat=[('6', 96)] my_menace=1728 need>172 ratio=180 ok=[('6', True)] res=[4000, 17551, 0] fighters=1
+[17m36.0s] attack_try places=['6'] threat=[('6', 0)] my_menace=1728 need>0 ratio=180 ok=[('6', True)] res=[4000, 20551, 0] fighters=1
+[17m39.0s] attack_try places=['6'] threat=[('6', 0)] my_menace=1728 need>0 ratio=180 ok=[('6', True)] res=[4000, 20551, 0] fighters=1
+[17m42.0s] attack_try places=['6'] threat=[('6', 0)] my_menace=1728 need>0 ratio=180 ok=[('6', True)] res=[4000, 20551, 0] fighters=1
+[17m45.0s] attack_try places=['6'] threat=[('6', 0)] my_menace=1728 need>0 ratio=180 ok=[('6', True)] res=[4000, 23551, 0] fighters=1
+[17m48.0s] attack_try places=['6'] threat=[('6', 0)] my_menace=1728 need>0 ratio=180 ok=[('6', True)] res=[2000, 18551, 0] fighters=1
+[17m51.0s] attack_try places=['6'] threat=[('6', 0)] my_menace=1728 need>0 ratio=180 ok=[('6', True)] res=[3000, 21551, 0] fighters=1
+[17m54.0s] attack_try places=['6'] threat=[('6', 0)] my_menace=3456 need>0 ratio=180 ok=[('6', True)] res=[3000, 21551, 0] fighters=2
+*** HUMAN DEFEATED at 17m54.3s
+first 'go' order issued at 17m00.3s
+

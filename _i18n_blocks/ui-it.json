@@ -1,0 +1,395 @@
+{
+ "8520": [
+  "Unità unica: arciere con arco lungo.",
+  "Tecnologie uniche: Yeomen e Warwolf.",
+  "I pastori lavorano il venticinque per cento più velocemente.",
+  "I centri cittadini costano metà legno dall'età dei castelli.",
+  "Gli arcieri a piedi più uno di gittata nell'età dei castelli e più uno in età imperiale.",
+  "I trabucchi causano danni d'area e sono più precisi.",
+  "Bonus di squadra: i campi di tiro lavorano più in fretta."
+ ],
+ "8521": [
+  "Unità unica: lanciatore d'ascia.",
+  "Tecnologie uniche: cavalleria e ascia barbuta.",
+  "I raccoglitori lavorano più in fretta.",
+  "Le tecnologie dei mulini sono gratuite.",
+  "Cavalleria più venti per cento di punti ferita dall'età feudale.",
+  "I castelli costano meno pietra dall'età dei castelli.",
+  "Bonus di squadra: cavalieri più due di visuale."
+ ],
+ "8522": [
+  "Unità unica: Chu Ko Nu.",
+  "Tecnologie uniche: razzi e Grande Muraglia.",
+  "Inizio con tre villici extra, meno cinquanta legno e duecento cibo.",
+  "Le tecnologie costano il cinque, dieci e quindici per cento in meno in feudale, castelli e imperiale.",
+  "I centri cittadini hanno più sette di visuale e forniscono quindici di popolazione.",
+  "Le lance da fuoco e le navi incendiarie si muovono più velocemente dall'età dei castelli.",
+  "Bonus di squadra: le fattorie contengono il dieci per cento di cibo in più."
+ ],
+ "8523": [
+  "Unità unica: Mangudai.",
+  "Tecnologie uniche: Drill e Nomadi.",
+  "I cacciatori lavorano più in fretta.",
+  "Gli arcieri a cavallo sparano più in fretta.",
+  "Linea esploratori e lanciatori della steppa più venti e poi trenta per cento di punti ferita in età dei castelli e imperiale.",
+  "Le unità degli ateliers d'assedio si muovono molto più velocemente.",
+  "Bonus di squadra: linea esploratori più due di visuale."
+ ],
+ "8524": [
+  "Unità unica: catafratto.",
+  "Tecnologie uniche: Logistica e Fuoco greco.",
+  "Gli edifici guadagnano punti ferita extra a ogni età.",
+  "Cammelli, frombolieri e lancieri costano meno.",
+  "Guardia urbana e Pattuglia urbana sono gratuite.",
+  "L'età imperiale costa il trentatré per cento in meno.",
+  "Le navi incendiarie e i dromoni attaccano più velocemente.",
+  "Bonus di squadra: i monaci curano più in fretta."
+ ],
+ "8525": [
+  "Unità unica: samurai.",
+  "Tecnologie uniche: Kataparuto e Yasama.",
+  "La fanteria attacca più in fretta dall'età feudale.",
+  "Gli arcieri a cavallo più due di attacco contro i soldati a distanza.",
+  "Le barche da pesca lavorano più velocemente e hanno punti ferita extra.",
+  "Mulini e accampamenti costano meno.",
+  "Bonus di squadra: galee più quattro di visuale."
+ ],
+ "8526": [
+  "Unità unica: cavaliere teutonico.",
+  "Tecnologie uniche: merlature e corazza.",
+  "Le fattorie costano meno legno.",
+  "Le unità di caserma e scuderia guadagnano armatura da mischia in età dei castelli e imperiale.",
+  "I centri cittadini e le torri guadagnano capacità di guarnigione.",
+  "I monaci curano da più lontano.",
+  "Feritoie e Medicina erboristica sono gratuite.",
+  "Bonus di squadra: le unità resistono alla conversione."
+ ],
+ "8527": [
+  "Unità unica: berserker.",
+  "Tecnologie uniche: Bogsveigar e capi tribù.",
+  "Fanteria più venti per cento di punti ferita dall'età feudale.",
+  "Carriola e Carretto a mano sono gratuiti.",
+  "Le navi da guerra costano meno.",
+  "Bonus di squadra: i moli costano meno."
+ ],
+ "8528": [
+  "Unità unica: arciere di rattan.",
+  "Tecnologie uniche: cartamoneta e Chatras.",
+  "Rivela i centri cittadini nemici all'inizio.",
+  "Unità del campo di tiro più venti per cento di punti ferita.",
+  "Coscrizione è gratuita.",
+  "Le tecnologie economiche non costano legno e si ricercano più in fretta.",
+  "Bonus di squadra: il fromboliere imperiale è disponibile."
+ ],
+ "8529": [
+  "Unità unica: organo da guerra.",
+  "Tecnologie uniche: archibugio e circumnavigazione.",
+  "Le navi guadagnano punti ferita extra in ogni età.",
+  "Tutte le unità costano il venti per cento di oro in meno.",
+  "I raccoglitori raccolgono anche legno.",
+  "Possono costruire una Feitoria.",
+  "Le unità da polvere sparano con più precisione contro bersagli in movimento.",
+  "Bonus di squadra: le tecnologie si ricercano più in fretta."
+ ],
+ "8530": [
+  "Unità unica: guerriero giaguaro.",
+  "Tecnologie uniche: guerra dei fiori e atlatl.",
+  "Inizio con cinquanta oro extra.",
+  "I villici trasportano tre in più.",
+  "L'esercito si addestra più in fretta.",
+  "I monaci guadagnano cinque punti ferita per tecnologia del monastero.",
+  "Bonus di squadra: le reliquie producono oro extra."
+ ],
+ "8531": [
+  "Unità unica: razziatore woad.",
+  "Tecnologie uniche: Furor Celtica e Fortezza.",
+  "Fanteria più cinque per cento di velocità a ogni età dall'età oscura.",
+  "I boscaioli lavorano più in fretta.",
+  "Le armi d'assedio sparano più in fretta.",
+  "Possono rubare le mandrie nemiche anche se un'unità è accanto.",
+  "Bonus di squadra: le officine d'assedio lavorano più in fretta."
+ ],
+ "8532": [
+  "Unità unica: Gbeto.",
+  "Tecnologie uniche: Farimba e Tigui.",
+  "Gli edifici costano il quindici per cento in meno di legno, tranne le fattorie.",
+  "Le unità della caserma guadagnano armatura perforante per età.",
+  "Gli abitanti depositano il dieci per cento di oro in più.",
+  "I centri cittadini sparano frecce senza guarnigione.",
+  "Bonus di squadra: le università lavorano più velocemente."
+ ],
+ "8533": [
+  "Unità unica: Mamelucco.",
+  "Tecnologie uniche: contrappesi e Bimaristan.",
+  "La tassa di mercato è solo del cinque per cento.",
+  "Le unità cammelliere più venticinque per cento di punti ferita.",
+  "La linea di galee attacca più velocemente.",
+  "Le navi da trasporto hanno il doppio dei punti ferita e trasportano di più.",
+  "Bonus di squadra: arcieri a piedi e fanteria leggera più due di attacco contro gli edifici."
+ ],
+ "8540": [
+  "Unique unit Huskarl.",
+  "Tecnologie uniche: Perfusione e Anarchia.",
+  "Il telaio viene ricercato all'istante.",
+  "I cacciatori trasportano di più e gli animali cacciati durano più a lungo.",
+  "Infantry costs less.",
+  "La fanteria guadagna attacco contro gli edifici in età feudale, dei castelli e imperiale.",
+  "Bonus di squadra: le caserme lavorano più velocemente."
+ ],
+ "8541": [
+  "Unique unit War Elephant.",
+  "Tecnologie uniche: Cittadelle e Kamandaran.",
+  "Start with fifty extra food and wood.",
+  "I centri cittadini e i moli guadagnano punti ferita e lavorano più velocemente a ogni età.",
+  "Tattica partica disponibile in età dei castelli.",
+  "Può costruire un caravanserai in età imperiale.",
+  "Bonus di squadra: la linea di cavalieri più due di attacco contro i soldati a distanza."
+ ],
+ "8542": [
+  "Unique unit Boyar.",
+  "Tecnologie uniche: Druzhina e Detinets.",
+  "I contadini lavorano più velocemente.",
+  "L'incendio e i Gambeson sono gratuiti.",
+  "Le unità degli ateliers d'assedio costano meno.",
+  "I monaci si muovono più velocemente.",
+  "Bonus di squadra: gli edifici militari forniscono cinque di popolazione in più."
+ ],
+ "8543": [
+  "Unique unit Kipchak.",
+  "Unique techs Cuman Mercenaries and Steppe Husbandry.",
+  "Can build a second Town Center in Feudal Age.",
+  "Le unità a cavallo si muovono più velocemente a ogni età.",
+  "Le aree di tiro con l'arco e le stalle costano meno legno.",
+  "Atelier d'assedio e ariete disponibili in età feudale.",
+  "Bonus di squadra: le palizzate guadagnano punti ferita."
+ ],
+ "8544": [
+  "Unique unit Tarkan.",
+  "Unique techs Atheism and Marauders.",
+  "Non hanno bisogno di case, ma iniziano con meno legno.",
+  "Gli arcieri a cavallo costano meno in età dei castelli e imperiale.",
+  "I trabucchi sono più precisi contro le unità e i bersagli piccoli.",
+  "Nelle mappe nomadi il primo centro cittadino genera un cavallo da esploratore.",
+  "Bonus di squadra: le stalle lavorano più velocemente."
+ ],
+ "8545": [
+  "Unique unit War Wagon.",
+  "Tecnologie uniche: Shinkichon e Eupseong.",
+  "I minatori di pietra lavorano più velocemente.",
+  "I soldati a distanza e la fanteria costano metà legno.",
+  "L'armatura degli arcieri e gli upgrade delle torri sono gratuiti.",
+  "Le navi da guerra costano meno legno.",
+  "Bonus di squadra: gli abitanti del villaggio più tre di visuale."
+ ],
+ "8546": [
+  "Unique unit Plumed Archer.",
+  "Tecnologie uniche: Holcan e lancieri hul'che.",
+  "Inizi con un abitante in più, ma con meno cibo.",
+  "Resources last longer on the map.",
+  "Gli arcieri a piedi costano meno cibo a ogni età.",
+  "Bonus di squadra: i muri costano metà."
+ ],
+ "8547": [
+  "Unità unica: Ghulam.",
+  "Tecnologie uniche: Shatagni e Grande Strada.",
+  "Gli abitanti del villaggio costano meno a ogni età.",
+  "I camellieri attaccano più velocemente.",
+  "Le unità da polvere guadagnano armatura da mischia e perforante.",
+  "Può costruire un caravanserai in età imperiale.",
+  "Bonus di squadra: linea esploratori e unità camelliere più due di attacco contro gli edifici."
+ ],
+ "8548": [
+  "Unique unit Conquistador.",
+  "Unique techs Supremacy and Inquisition.",
+  "Builders work faster.",
+  "Ricevono oro per ogni tecnologia ricercata.",
+  "Gli upgrade delle forge non costano oro.",
+  "Le unità da polvere attaccano più velocemente.",
+  "Le galee a cannone sono più precise contro i bersagli in movimento.",
+  "Bonus di squadra: le unità commerciali generano oro extra."
+ ],
+ "8549": [
+  "Unique unit Magyar Huszar.",
+  "Tecnologie uniche: arco ricurvo e Esercito corviniano.",
+  "Gli abitanti del villaggio sconfiggono i lupi con un solo colpo.",
+  "La linea esploratori costa meno.",
+  "Gli upgrade di attacco da mischia sono gratuiti.",
+  "Gli arcieri a cavallo guadagnano attacco e gittata.",
+  "Bonus di squadra: gli arcieri a cavallo si addestrano più velocemente."
+ ],
+ "8550": [
+  "Unità unica: Obuch.",
+  "Tecnologie uniche: Eredità lechitica e Privilegi della szlachta.",
+  "Il folwark sostituisce il mulino.",
+  "Gli abitanti del villaggio rigenerano punti ferita a ogni età.",
+  "I minatori di pietra generano anche oro.",
+  "Le Stirpe e gli upgrade della linea esploratori costano metà cibo.",
+  "Bonus di squadra: linea esploratori più uno di attacco contro i soldati a distanza."
+ ],
+ "8551": [
+  "Unique unit Genoese Crossbowman.",
+  "Tecnologie uniche: Via della Seta e Pavese.",
+  "Passare all'età successiva costa meno.",
+  "Gli arcieri a piedi e i condottieri guadagnano armatura da mischia e perforante.",
+  "Le tecnologie dei moli e dell'università costano meno.",
+  "Le unità da polvere costano meno.",
+  "Le barche da pesca costano meno.",
+  "Le unità commerciali costano metà.",
+  "Bonus di squadra: il condottiero è disponibile alla caserma in età imperiale."
+ ],
+ "8552": [
+  "Unique unit Hussite Wagon.",
+  "Tecnologie uniche: Riforme hussite e Tattica del Wagenburg.",
+  "Le tecnologie dei campi minerari sono gratuite.",
+  "Le forge e le università costano meno legno.",
+  "La linea dei lancieri causa danni bonus extra.",
+  "Fervore e Santità riguardano gli abitanti del villaggio.",
+  "Chimica e cannoniere sono disponibili in età dei castelli.",
+  "Bonus di squadra: i mercati lavorano più velocemente."
+ ],
+ "8553": [
+  "Unique unit Janissary.",
+  "Tecnologie uniche: Artiglieria e Sipahi.",
+  "I minatori d'oro lavorano più velocemente.",
+  "La linea esploratori guadagna armatura perforante e i suoi upgrade sono gratuiti.",
+  "La chimica è gratuita e le tecnologie da polvere costano meno.",
+  "Le unità da polvere più venticinque per cento di punti ferita.",
+  "Le torri a bombarda e i cannoni guadagnano gittata.",
+  "Bonus di squadra: le unità da polvere si addestrano più velocemente."
+ ],
+ "8554": [
+  "Unità unica: Konnik.",
+  "Tecnologie uniche: Bagains e Staffe.",
+  "Gli upgrade della linea di milizia sono gratuiti.",
+  "Le tecnologie di forgia e atelier d'assedio costano metà cibo.",
+  "I centri cittadini costano metà pietra.",
+  "Può costruire un Krepost in età dei castelli.",
+  "La cavalleria attacca più velocemente.",
+  "Bonus di squadra: le forge lavorano più velocemente."
+ ],
+ "8555": [
+  "Unità unica: Leitis.",
+  "Tecnologie uniche: Scudi torre e Fortificazioni collinari.",
+  "Ogni centro cittadino fornisce cibo extra.",
+  "La linea dei lancieri e la fanteria leggera si muovono più velocemente.",
+  "Ogni reliquia in guarnigione dà alla linea dei cavalieri e al Leitis un attacco extra.",
+  "I centri cittadini guadagnano gittata.",
+  "La linea dei lancieri e la fanteria leggera guadagnano armatura perforante.",
+  "Bonus di squadra: i monasteri lavorano più velocemente."
+ ],
+ "8556": [
+  "Unità unica: Keshik.",
+  "Tecnologie uniche: Arte d'assedio timuride e Armatura di seta.",
+  "Il bestiame dura più a lungo.",
+  "Le unità causano danni extra quando combattono da una posizione più elevata.",
+  "I nuovi centri cittadini generano due pecore dall'età dei castelli.",
+  "L'Anello da pollice e la Tattica partica sono gratuiti.",
+  "I trabucchi guadagnano gittata.",
+  "Bonus di squadra: gli arcieri a cavallo più due di visuale."
+ ],
+ "8557": [
+  "Unità unica: Arciere di cammello.",
+  "Tecnologie uniche: Cammelli maghrebini e Kasbah.",
+  "Gli abitanti del villaggio si muovono più velocemente, e ancora di più dall'età feudale.",
+  "Le unità di stalla costano meno in età dei castelli e imperiale.",
+  "Le navi si muovono più velocemente.",
+  "Le unità camelliere rigenerano punti ferita.",
+  "Bonus di squadra: il genitour è disponibile nell'area di tiro con l'arco dall'età dei castelli."
+ ],
+ "8558": [
+  "Unità unica: Shotel Warrior.",
+  "Tecnologie uniche: Eredi reali e Macchine a torsione.",
+  "Ricevono oro e cibo extra passando all'età successiva.",
+  "Gli arcieri a piedi attaccano più velocemente.",
+  "L'upgrade dei picchieri è gratuito.",
+  "Le unità degli ateliers d'assedio hanno un raggio d'esplosione maggiore.",
+  "Bonus di squadra: gli avamposti guadagnano visuale e non costano pietra."
+ ],
+ "8559": [
+  "Unità unica: Ballista Elephant.",
+  "Tecnologie uniche: Balestra doppia e Spade di zanna.",
+  "Non servono edifici per passare all'età successiva.",
+  "I contadini non hanno bisogno di mulini o centri cittadini per consegnare il cibo.",
+  "Gli abitanti del villaggio possono essere di guarnigione nelle case.",
+  "Gli elefanti da combattimento si muovono più velocemente.",
+  "Gli elefanti da combattimento guadagnano attacco.",
+  "Bonus di squadra: gli scorpioni guadagnano gittata."
+ ],
+ "8560": [
+  "Unità unica: Karambit Warrior.",
+  "Tecnologie uniche: Coscrizione forzata e Talassocrazia.",
+  "Passare all'età successiva è molto più rapido.",
+  "Gli upgrade dell'armatura della fanteria sono gratuiti.",
+  "Gli elefanti da combattimento costano meno cibo in età dei castelli e imperiale.",
+  "Le trappole per pesci costano meno e forniscono più cibo.",
+  "I moli vengono potenziati in porti.",
+  "Bonus di squadra: i moli più sei di visuale."
+ ],
+ "8561": [
+  "Unità unica: Arambai.",
+  "Tecnologie uniche: Cavalleria di Manipur e Howdah.",
+  "Le tecnologie dei campi di taglio legname sono gratuite.",
+  "La fanteria guadagna attacco in età feudale, dei castelli e imperiale.",
+  "Gli elefanti da combattimento guadagnano armatura da mischia e perforante.",
+  "Le tecnologie dei monasteri costano metà.",
+  "Bonus di squadra: le reliquie sono visibili sulla mappa dall'inizio."
+ ],
+ "8562": [
+  "Unità unica: Coustillier.",
+  "Tecnologie uniche: Rivoluzione fiamminga e Vigneti borgognoni.",
+  "Gli upgrade economici sono disponibili un'età prima e costano meno cibo.",
+  "Le tecnologie di stalla costano metà.",
+  "L'upgrade del cavaliere scelto è disponibile in età dei castelli.",
+  "Le unità da polvere più venticinque per cento di attacco.",
+  "I contadini generano lentamente dell'oro in aggiunta al cibo.",
+  "Bonus di squadra: le reliquie generano cibo in aggiunta all'oro."
+ ],
+ "8563": [
+  "Unità unica: Serjeant.",
+  "Tecnologie uniche: Hauberk e Prima crociata.",
+  "Inizi con pietra extra.",
+  "Gli upgrade delle fattorie forniscono cibo extra.",
+  "I soldati ricevono meno danni bonus.",
+  "Può costruire un Donjon in età oscura.",
+  "Le fortificazioni vengono costruite più velocemente.",
+  "La linea dei cavalieri guadagna armatura da mischia e perforante.",
+  "Bonus di squadra: le navi da trasporto guadagnano visuale e costano metà."
+ ],
+ "8564": [
+  "Unità unica: Arciere composite.",
+  "Tecnologie uniche: Fereter e Flotta cilicia.",
+  "I carri mula costano meno.",
+  "Gli effetti della tecnologia del carro mula sono più forti.",
+  "Gli upgrade delle linee di lancieri e milizia sono disponibili un'età prima.",
+  "La prima chiesa fortificata riceve una reliquia gratuita.",
+  "La linea di galee e i dromoni sparano un proiettile aggiuntivo.",
+  "Bonus di squadra: la fanteria più due di visuale."
+ ],
+ "8565": [
+  "Unità unica: Monaspa.",
+  "Tecnologie uniche: Cavalleria aznau e Torri svan.",
+  "Inizi con un carro mula.",
+  "Le unità e gli edifici subiscono meno danni in altura.",
+  "Le unità a cavallo rigenerano punti ferita a ogni età.",
+  "Le chiese fortificate velocizzano gli abitanti del villaggio vicini.",
+  "Bonus di squadra: le riparazioni degli edifici costano meno."
+ ],
+ "8566": [
+  "Unità unica: Kamayuk.",
+  "Tecnologie uniche: Scudi di tessuto e Fionda andina.",
+  "Le case e gli insediamenti forniscono popolazione extra.",
+  "Gli edifici costano meno pietra.",
+  "Le unità militari costano meno cibo a ogni età.",
+  "Gli abitanti del villaggio beneficiano degli upgrade delle forge di fanteria dall'età dei castelli.",
+  "Bonus di squadra: inizi con un llama gratuito."
+ ],
+ "8567": [
+  "Unità unica: Centurione.",
+  "Tecnologie uniche: Comitatenses e Baliste.",
+  "Gli abitanti del villaggio raccolgono, costruiscono e riparano più velocemente.",
+  "Gli effetti degli upgrade dell'armatura della fanteria sono raddoppiati.",
+  "Gli scorpioni costano metà oro.",
+  "La linea di galee e i dromoni guadagnano armatura da mischia e perforante.",
+  "Bonus di squadra: la gittata minima degli scorpioni è ridotta."
+ ]
+}

@@ -1,0 +1,188 @@
+[
+  {
+    "seed": 1,
+    "ai_type": "intermediate",
+    "no_scout": true,
+    "force_scout": false,
+    "game_minutes": 25.0,
+    "first_attack_min": 13.9,
+    "enemy_known_min": null,
+    "attack_events": [
+      [
+        13.9,
+        1
+      ],
+      [
+        14.05,
+        2
+      ],
+      [
+        14.1,
+        1
+      ],
+      [
+        14.15,
+        1
+      ],
+      [
+        14.2,
+        3
+      ],
+      [
+        14.25,
+        2
+      ],
+      [
+        14.3,
+        2
+      ],
+      [
+        14.35,
+        4
+      ],
+      [
+        14.4,
+        3
+      ],
+      [
+        14.45,
+        3
+      ],
+      [
+        14.5,
+        5
+      ],
+      [
+        14.55,
+        4
+      ]
+    ],
+    "final_army": [
+      60
+    ]
+  },
+  {
+    "seed": 2,
+    "ai_type": "intermediate",
+    "no_scout": true,
+    "force_scout": false,
+    "game_minutes": 25.0,
+    "first_attack_min": 13.9,
+    "enemy_known_min": null,
+    "attack_events": [
+      [
+        13.9,
+        1
+      ],
+      [
+        14.05,
+        2
+      ],
+      [
+        14.1,
+        1
+      ],
+      [
+        14.15,
+        1
+      ],
+      [
+        14.2,
+        3
+      ],
+      [
+        14.25,
+        2
+      ],
+      [
+        14.3,
+        2
+      ],
+      [
+        14.35,
+        4
+      ],
+      [
+        14.4,
+        3
+      ],
+      [
+        14.45,
+        3
+      ],
+      [
+        14.5,
+        5
+      ],
+      [
+        14.55,
+        4
+      ]
+    ],
+    "final_army": [
+      59
+    ]
+  },
+  {
+    "seed": 3,
+    "ai_type": "intermediate",
+    "no_scout": true,
+    "force_scout": false,
+    "game_minutes": 25.0,
+    "first_attack_min": 13.9,
+    "enemy_known_min": null,
+    "attack_events": [
+      [
+        13.9,
+        1
+      ],
+      [
+        14.05,
+        2
+      ],
+      [
+        14.1,
+        1
+      ],
+      [
+        14.15,
+        1
+      ],
+      [
+        14.2,
+        3
+      ],
+      [
+        14.25,
+        2
+      ],
+      [
+        14.3,
+        2
+      ],
+      [
+        14.35,
+        4
+      ],
+      [
+        14.4,
+        3
+      ],
+      [
+        14.45,
+        3
+      ],
+      [
+        14.5,
+        5
+      ],
+      [
+        14.55,
+        4
+      ]
+    ],
+    "final_army": [
+      60
+    ]
+  }
+]

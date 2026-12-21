@@ -12,6 +12,9 @@
 8607 Zawrzeć sojusz
 8608 Bitwa pod Falkirk
 
+8617 Zanim Szkocja mogła stanąć przeciw Anglii, musiała nauczyć się stać. William Wallace zjednoczył lud Lanark i przygotował się do wojny.
+8618 Scena jest gotowa. Szkol wojska, zbieraj surowce i przygotuj się na nadchodzące bitwy.
+
 8610 Przenieś milicję na wschód do szkockiej wioski. Zaznacz jednostki, a potem wyślij je na oznaczone pole.
 8611 Zbieraj żywność, drewno i złoto. Buduj farmy, jeśli brakuje żywności. Zbierz po 50 każdego surowca.
 8612 Zbuduj koszary, jeśli trzeba, a potem wyszkol czterech milicjantów.
@@ -34,4 +37,4 @@
 8632 Pole pod Stirling
 8633 Szkockie miasto sojusznika
 8634 Falkirk
-8640 Relikwia
+8599 Relikwia

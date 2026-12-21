@@ -5,7 +5,7 @@ from ..clientmedia import modify_sfx_volume, modify_volume, sounds, voice
 from ..clientmenu import _is_valid_chat_char, chat_panel, input_text
 from ..lib import sound
 from ..lib.log import warning, exception, debug
-from ..lib.msgs import literal_text_msg, nb2msg
+from ..lib.msgs import literal_text_msg, nb2msg, player_name_msg
 
 
 # 基础音频和语音功能
@@ -49,7 +49,7 @@ def cmd_say(interface, *mode):
         # Say it back like the old inline chat did, and keep it in the
         # message list: the server only echoes a ``say`` to the other
         # players, so this client would never see its own line.
-        voice.confirmation([login] + mp.SAYS + literal_text_msg(text))
+        voice.confirmation(player_name_msg(login) + mp.SAYS + literal_text_msg(text))
         from .. import chat_log
 
         chat_log.add(text, "say", login)
@@ -63,7 +63,7 @@ def cmd_say(interface, *mode):
             return
         interface.server.write_line("team_say " + text)
         voice.confirmation(
-            [login] + mp.TEAM_SAYS_MARKER + mp.SAYS + literal_text_msg(text)
+            player_name_msg(login) + mp.TEAM_SAYS_MARKER + mp.SAYS + literal_text_msg(text)
         )
         from .. import chat_log
 
@@ -148,11 +148,11 @@ def cmd_reply(interface):
         # own line in the private list (the echo would be a separate
         # "whisper_sent" entry showing the same text twice).
         chat_log.add(text, "whisper_me", login)
-        voice.confirmation([login] + mp.WHISPER_SENT + literal_text_msg(text))
+        voice.confirmation(player_name_msg(login) + mp.WHISPER_SENT + literal_text_msg(text))
 
     chat_panel(
         send=send,
-        title=mp.CHAT_PRIVATE + [login],
+        title=mp.CHAT_PRIVATE + player_name_msg(login),
         window_title=_msg_text(mp.CHAT_PRIVATE) + ": " + login,
         kinds=("whisper", "whisper_me"),
         modeless=True,
@@ -349,7 +349,7 @@ def cmd_select_alliance_candidate(interface, inc=1):
         voice.item(name_with_faction_msgs(p) + _diplo_relation_msg(interface, p))
     except Exception:
         voice.item(
-            name_with_faction_msgs(p, [getattr(p.client, "login", "?")])
+            name_with_faction_msgs(p, player_name_msg(getattr(p.client, "login", "?")))
             + _diplo_relation_msg(interface, p)
         )
 
@@ -379,7 +379,7 @@ def cmd_alliance_request(interface):
     try:
         voice.item(mp.ALLY_WITH + target.name)
     except Exception:
-        voice.item(mp.ALLY_WITH + [getattr(target.client, 'login', '?')])
+        voice.item(mp.ALLY_WITH + player_name_msg(getattr(target.client, 'login', '?')))
 
 
 def cmd_alliance_accept(interface):

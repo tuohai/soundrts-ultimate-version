@@ -19,6 +19,15 @@
     "Garland Wars": "Garland Wars"
    }
   },
+  "bengalis": {
+   "uu": {
+    "Ratha": "Ratha"
+   },
+   "techs": {
+    "Paiks": "Paiks",
+    "Mahayana": "Mahayana"
+   }
+  },
   "berbers": {
    "uu": {
     "Genitour": "Genitour",
@@ -113,6 +122,25 @@
     "Cuman Mercenaries": "Cuman Mercenaries"
    }
   },
+  "danes": {
+   "uu": {
+    "Jomsviking": "Jomsviking"
+   },
+   "techs": {
+    "Hamask": "Hamask",
+    "Northmen's Fury": "Northmen's Fury"
+   }
+  },
+  "dravidians": {
+   "uu": {
+    "Thirisadai": "Thirisadai",
+    "Urumi Swordsman": "Urumi Swordsman"
+   },
+   "techs": {
+    "Medical Corps": "Medical Corps",
+    "Wootz Steel": "Wootz Steel"
+   }
+  },
   "ethiopians": {
    "uu": {
     "Shotel Warrior": "Shotel Warrior"
@@ -147,6 +175,17 @@
    "techs": {
     "Anarchy": "Anarchy",
     "Perfusion": "Perfusion"
+   }
+  },
+  "gurjaras": {
+   "uu": {
+    "Camel Scout": "Camel Scout",
+    "Shrivamsha Rider": "Shrivamsha Rider",
+    "Chakram Thrower": "Chakram Thrower"
+   },
+   "techs": {
+    "Kshatriyas": "Kshatriyas",
+    "Frontier Guards": "Frontier Guards"
    }
   },
   "hindustanis": {
@@ -194,6 +233,26 @@
    "techs": {
     "Yasama": "Yasama",
     "Kataparuto": "Kataparuto"
+   }
+  },
+  "jurchens": {
+   "uu": {
+    "Grenadier": "Grenadier",
+    "Iron Pagoda": "Iron Pagoda"
+   },
+   "techs": {
+    "Fortified Bastions": "Fortified Bastions",
+    "Thunderclap Bombs": "Thunderclap Bombs"
+   }
+  },
+  "khitans": {
+   "uu": {
+    "Mounted Trebuchet": "Mounted Trebuchet",
+    "Liao Dao": "Liao Dao"
+   },
+   "techs": {
+    "Lamellar Armor": "Lamellar Armor",
+    "Ordo Cavalry": "Ordo Cavalry"
    }
   },
   "khmer": {
@@ -252,6 +311,16 @@
     "Farimba": "Farimba"
    }
   },
+  "mapuche": {
+   "uu": {
+    "Bolas Rider": "Bolas Rider",
+    "Kona": "Kona"
+   },
+   "techs": {
+    "Malon": "Malon",
+    "Butalmapu": "Butalmapu"
+   }
+  },
   "maya": {
    "uu": {
     "Plumed Archer": "Plumed Archer"
@@ -268,6 +337,16 @@
    "techs": {
     "Nomads": "Nomads",
     "Drill": "Drill"
+   }
+  },
+  "muisca": {
+   "uu": {
+    "Temple Guard": "Temple Guard",
+    "Guecha Warrior": "Guecha Warrior"
+   },
+   "techs": {
+    "Herbalism": "Herbalism",
+    "Huaracas": "Huaracas"
    }
   },
   "persians": {
@@ -319,6 +398,26 @@
     "Counterweights": "Counter- weights"
    }
   },
+  "saxons": {
+   "uu": {
+    "Hearth Troop": "Hearth Troop"
+   },
+   "techs": {
+    "Clerical Recruitment": "Clerical Recruitment",
+    "Shield Wall": "Shield Wall"
+   }
+  },
+  "shu": {
+   "uu": {
+    "War Chariot": "War Chariot",
+    "White Feather Guard": "White Feather Guard",
+    "Liu Bei": "Liu Bei"
+   },
+   "techs": {
+    "Coiled Serpent Array": "Coiled Serpent Array",
+    "Bolt Magazine": "Bolt Magazine"
+   }
+  },
   "sicilians": {
    "uu": {
     "Serjeant": "Serjeant"
@@ -366,6 +465,16 @@
     "Crenellations": "Crenellations"
    }
   },
+  "tupi": {
+   "uu": {
+    "Ibirapema Warrior": "Ibirapema Warrior",
+    "Blackwood Archer": "Blackwood Archer"
+   },
+   "techs": {
+    "Caciques": "Caciques",
+    "Curare": "Curare"
+   }
+  },
   "turks": {
    "uu": {
     "Janissary": "Janissary"
@@ -373,6 +482,15 @@
    "techs": {
     "Sipahi": "Sipahi",
     "Artillery": "Artillery"
+   }
+  },
+  "varangians": {
+   "uu": {
+    "Jarl": "Jarl"
+   },
+   "techs": {
+    "Vendel Legacy": "Vendel Legacy",
+    "Gothikon": "Gothikon"
    }
   },
   "vietnamese": {
@@ -392,6 +510,28 @@
    "techs": {
     "Chieftains": "Chieftains",
     "Bogsveigar": "Bogsveigar"
+   }
+  },
+  "wei": {
+   "uu": {
+    "Xianbei Raider": "Xianbei Raider",
+    "Tiger Cavalry": "Tiger Cavalry",
+    "Cao Cao": "Cao Cao"
+   },
+   "techs": {
+    "Tuntian": "Tuntian",
+    "Ming-Kuang Armor": "Ming Guang Armor"
+   }
+  },
+  "wu": {
+   "uu": {
+    "Jian Swordsman": "Jian Swordsman",
+    "Fire Archer": "Fire Archer",
+    "Sun Jian": "Sun Jian"
+   },
+   "techs": {
+    "Red Cliff Tactics": "Red Cliffs Tactics",
+    "Sitting Tiger": "Sitting Tiger"
    }
   }
  },
@@ -413,6 +553,15 @@
    "techs": {
     "Atlatl": "掷矛器",
     "Garland Wars": "荣冠 战争"
+   }
+  },
+  "bengalis": {
+   "uu": {
+    "Ratha": "战车"
+   },
+   "techs": {
+    "Paiks": "派",
+    "Mahayana": "大乘佛教"
    }
   },
   "berbers": {
@@ -509,6 +658,25 @@
     "Cuman Mercenaries": "库曼 雇佣兵"
    }
   },
+  "danes": {
+   "uu": {
+    "Jomsviking": "约姆斯维京"
+   },
+   "techs": {
+    "Hamask": "哈马思克",
+    "Northmen's Fury": "北方人 之怒"
+   }
+  },
+  "dravidians": {
+   "uu": {
+    "Thirisadai": "楼船",
+    "Urumi Swordsman": "乌鲁米 剑士"
+   },
+   "techs": {
+    "Medical Corps": "医疗 部队",
+    "Wootz Steel": "乌兹钢"
+   }
+  },
   "ethiopians": {
    "uu": {
     "Shotel Warrior": "弯刀勇士"
@@ -543,6 +711,17 @@
    "techs": {
     "Anarchy": "无政府",
     "Perfusion": "井喷"
+   }
+  },
+  "gurjaras": {
+   "uu": {
+    "Camel Scout": "骆驼斥候",
+    "Shrivamsha Rider": "施里瓦姆沙 骑手",
+    "Chakram Thrower": "飞轮刃 投掷手"
+   },
+   "techs": {
+    "Kshatriyas": "刹帝利",
+    "Frontier Guards": "边防 部队"
    }
   },
   "hindustanis": {
@@ -590,6 +769,26 @@
    "techs": {
     "Yasama": "射箭孔",
     "Kataparuto": "弹射器"
+   }
+  },
+  "jurchens": {
+   "uu": {
+    "Grenadier": "掷弹兵",
+    "Iron Pagoda": "铁浮屠"
+   },
+   "techs": {
+    "Fortified Bastions": "强化 堡垒",
+    "Thunderclap Bombs": "霹雳 炸弹"
+   }
+  },
+  "khitans": {
+   "uu": {
+    "Mounted Trebuchet": "骆驼 投石机",
+    "Liao Dao": "辽刀兵"
+   },
+   "techs": {
+    "Lamellar Armor": "札甲",
+    "Ordo Cavalry": "斡鲁朵 骑兵"
    }
   },
   "khmer": {
@@ -648,6 +847,16 @@
     "Farimba": "死士"
    }
   },
+  "mapuche": {
+   "uu": {
+    "Bolas Rider": "掷石绳 骑兵",
+    "Kona": "科那"
+   },
+   "techs": {
+    "Malon": "突袭",
+    "Butalmapu": "布图马普"
+   }
+  },
   "maya": {
    "uu": {
     "Plumed Archer": "羽箭手"
@@ -664,6 +873,16 @@
    "techs": {
     "Nomads": "游牧",
     "Drill": "操练"
+   }
+  },
+  "muisca": {
+   "uu": {
+    "Temple Guard": "神庙 护卫",
+    "Guecha Warrior": "格查 战士"
+   },
+   "techs": {
+    "Herbalism": "草药学",
+    "Huaracas": "瓦拉卡斯"
    }
   },
   "persians": {
@@ -715,6 +934,26 @@
     "Counterweights": "配重块"
    }
   },
+  "saxons": {
+   "uu": {
+    "Hearth Troop": "扈从部队"
+   },
+   "techs": {
+    "Clerical Recruitment": "神职人员招募",
+    "Shield Wall": "盾墙"
+   }
+  },
+  "shu": {
+   "uu": {
+    "War Chariot": "战 车",
+    "White Feather Guard": "白毦兵",
+    "Liu Bei": "刘备"
+   },
+   "techs": {
+    "Coiled Serpent Array": "盘蛇阵",
+    "Bolt Magazine": "弩箭匣"
+   }
+  },
   "sicilians": {
    "uu": {
     "Serjeant": "萨金特卫兵"
@@ -762,6 +1001,16 @@
     "Crenellations": "开垛口"
    }
   },
+  "tupi": {
+   "uu": {
+    "Ibirapema Warrior": "伊比拉贝玛 战士",
+    "Blackwood Archer": "黑檀木 步弓手"
+   },
+   "techs": {
+    "Caciques": "卡西克",
+    "Curare": "箭毒"
+   }
+  },
   "turks": {
    "uu": {
     "Janissary": "苏丹亲兵"
@@ -769,6 +1018,15 @@
    "techs": {
     "Sipahi": "西帕希骑兵",
     "Artillery": "火炮术"
+   }
+  },
+  "varangians": {
+   "uu": {
+    "Jarl": "首领"
+   },
+   "techs": {
+    "Vendel Legacy": "文德尔传承",
+    "Gothikon": "哥瑟砍"
    }
   },
   "vietnamese": {
@@ -788,6 +1046,28 @@
    "techs": {
     "Chieftains": "酋长",
     "Bogsveigar": "博格斯维加尔"
+   }
+  },
+  "wei": {
+   "uu": {
+    "Xianbei Raider": "鲜卑 掠骑兵",
+    "Tiger Cavalry": "虎豹骑",
+    "Cao Cao": "曹操"
+   },
+   "techs": {
+    "Tuntian": "屯田",
+    "Ming-Kuang Armor": "明光铠"
+   }
+  },
+  "wu": {
+   "uu": {
+    "Jian Swordsman": "剑 士",
+    "Fire Archer": "火焰 弓箭手",
+    "Sun Jian": "孙坚"
+   },
+   "techs": {
+    "Red Cliff Tactics": "赤壁 战术",
+    "Sitting Tiger": "卧虎"
    }
   }
  },
@@ -809,6 +1089,15 @@
    "techs": {
     "Atlatl": "Атлатль",
     "Garland Wars": "Захватнические войны"
+   }
+  },
+  "bengalis": {
+   "uu": {
+    "Ratha": "Ратха"
+   },
+   "techs": {
+    "Paiks": "Пайки",
+    "Mahayana": "Махаяна"
    }
   },
   "berbers": {
@@ -905,6 +1194,25 @@
     "Cuman Mercenaries": "Половецкие наемники"
    }
   },
+  "danes": {
+   "uu": {
+    "Jomsviking": "Йомсвикинг"
+   },
+   "techs": {
+    "Hamask": "Хамаск",
+    "Northmen's Fury": "Ярость северян"
+   }
+  },
+  "dravidians": {
+   "uu": {
+    "Thirisadai": "Тирисадай",
+    "Urumi Swordsman": "Мечник уруми"
+   },
+   "techs": {
+    "Medical Corps": "Медицинская служба",
+    "Wootz Steel": "Булатная сталь"
+   }
+  },
   "ethiopians": {
    "uu": {
     "Shotel Warrior": "Амхарский воин"
@@ -939,6 +1247,17 @@
    "techs": {
     "Anarchy": "Анархия",
     "Perfusion": "Мобилизация"
+   }
+  },
+  "gurjaras": {
+   "uu": {
+    "Camel Scout": "Разведчик-мехарист",
+    "Shrivamsha Rider": "Всадник на шривамша",
+    "Chakram Thrower": "Метатель чакрамов"
+   },
+   "techs": {
+    "Kshatriyas": "Кшатрии",
+    "Frontier Guards": "Стража пограничья"
    }
   },
   "hindustanis": {
@@ -986,6 +1305,26 @@
    "techs": {
     "Yasama": "Ясама",
     "Kataparuto": "Катапаруто"
+   }
+  },
+  "jurchens": {
+   "uu": {
+    "Grenadier": "Гренадер",
+    "Iron Pagoda": "Железная пагода"
+   },
+   "techs": {
+    "Fortified Bastions": "Укрепленные бастионы",
+    "Thunderclap Bombs": "Громовые бомбы"
+   }
+  },
+  "khitans": {
+   "uu": {
+    "Mounted Trebuchet": "Конный требюше",
+    "Liao Dao": "Мечник с ляо-дао"
+   },
+   "techs": {
+    "Lamellar Armor": "Ламеллярный доспех",
+    "Ordo Cavalry": "Ордосские всадники"
    }
   },
   "khmer": {
@@ -1044,6 +1383,16 @@
     "Farimba": "Фаримба"
    }
   },
+  "mapuche": {
+   "uu": {
+    "Bolas Rider": "Всадник с бола",
+    "Kona": "Кона"
+   },
+   "techs": {
+    "Malon": "Малон",
+    "Butalmapu": "Буталмапу"
+   }
+  },
   "maya": {
    "uu": {
     "Plumed Archer": "Лучник-холькан"
@@ -1060,6 +1409,16 @@
    "techs": {
     "Nomads": "Кочевники",
     "Drill": "Сверло"
+   }
+  },
+  "muisca": {
+   "uu": {
+    "Temple Guard": "Храмовая стража",
+    "Guecha Warrior": "Воин гуэча"
+   },
+   "techs": {
+    "Herbalism": "Траволечение",
+    "Huaracas": "Праща"
    }
   },
   "persians": {
@@ -1111,6 +1470,26 @@
     "Counterweights": "Противовесы"
    }
   },
+  "saxons": {
+   "uu": {
+    "Hearth Troop": "Домашняя стража"
+   },
+   "techs": {
+    "Clerical Recruitment": "Набор духовенства",
+    "Shield Wall": "Стена щитов"
+   }
+  },
+  "shu": {
+   "uu": {
+    "War Chariot": "Боевая колесница",
+    "White Feather Guard": "Страж Белого пера",
+    "Liu Bei": "Лю Бэй"
+   },
+   "techs": {
+    "Coiled Serpent Array": "Клубок змей",
+    "Bolt Magazine": "Обойма болтов"
+   }
+  },
   "sicilians": {
    "uu": {
     "Serjeant": "Сержант"
@@ -1158,6 +1537,16 @@
     "Crenellations": "Зубчатые стены"
    }
   },
+  "tupi": {
+   "uu": {
+    "Ibirapema Warrior": "Воин ибирапема",
+    "Blackwood Archer": "Тупи-чернолучник"
+   },
+   "techs": {
+    "Caciques": "Касики",
+    "Curare": "Кураре"
+   }
+  },
   "turks": {
    "uu": {
     "Janissary": "Янычар"
@@ -1165,6 +1554,15 @@
    "techs": {
     "Sipahi": "Сипахи",
     "Artillery": "Артиллерия"
+   }
+  },
+  "varangians": {
+   "uu": {
+    "Jarl": "Ярл"
+   },
+   "techs": {
+    "Vendel Legacy": "Наследие вандалов",
+    "Gothikon": "Готикон"
    }
   },
   "vietnamese": {
@@ -1184,6 +1582,28 @@
    "techs": {
     "Chieftains": "Ярлы",
     "Bogsveigar": "Богсвейгар"
+   }
+  },
+  "wei": {
+   "uu": {
+    "Xianbei Raider": "Разбойник сяньби",
+    "Tiger Cavalry": "Тигровая кавалерия",
+    "Cao Cao": "Цао Цао"
+   },
+   "techs": {
+    "Tuntian": "Тунтянь",
+    "Ming-Kuang Armor": "Доспехи Мин Гуан"
+   }
+  },
+  "wu": {
+   "uu": {
+    "Jian Swordsman": "Мечник цзянь",
+    "Fire Archer": "Огненный лучник",
+    "Sun Jian": "Сунь Цзянь"
+   },
+   "techs": {
+    "Red Cliff Tactics": "Тактика Красной скалы",
+    "Sitting Tiger": "Сидящий тигр"
    }
   }
  },
@@ -1205,6 +1625,15 @@
    "techs": {
     "Atlatl": "Atlatl",
     "Garland Wars": "Garland Wars"
+   }
+  },
+  "bengalis": {
+   "uu": {
+    "Ratha": "Ratha"
+   },
+   "techs": {
+    "Paiks": "Paiks",
+    "Mahayana": "Mahayana"
    }
   },
   "berbers": {
@@ -1301,6 +1730,25 @@
     "Cuman Mercenaries": "Cuman Mercenaries"
    }
   },
+  "danes": {
+   "uu": {
+    "Jomsviking": "Jomsviking"
+   },
+   "techs": {
+    "Hamask": "Hamask",
+    "Northmen's Fury": "Northmen's Fury"
+   }
+  },
+  "dravidians": {
+   "uu": {
+    "Thirisadai": "Thirisadai",
+    "Urumi Swordsman": "Urumi Swordsman"
+   },
+   "techs": {
+    "Medical Corps": "Medical Corps",
+    "Wootz Steel": "Wootz Steel"
+   }
+  },
   "ethiopians": {
    "uu": {
     "Shotel Warrior": "Shotel Warrior"
@@ -1335,6 +1783,17 @@
    "techs": {
     "Anarchy": "Anarchy",
     "Perfusion": "Perfusion"
+   }
+  },
+  "gurjaras": {
+   "uu": {
+    "Camel Scout": "Camel Scout",
+    "Shrivamsha Rider": "Shrivamsha Rider",
+    "Chakram Thrower": "Chakram Thrower"
+   },
+   "techs": {
+    "Kshatriyas": "Kshatriyas",
+    "Frontier Guards": "Frontier Guards"
    }
   },
   "hindustanis": {
@@ -1382,6 +1841,26 @@
    "techs": {
     "Yasama": "Yasama",
     "Kataparuto": "Kataparuto"
+   }
+  },
+  "jurchens": {
+   "uu": {
+    "Grenadier": "Grenadier",
+    "Iron Pagoda": "Iron Pagoda"
+   },
+   "techs": {
+    "Fortified Bastions": "Fortified Bastions",
+    "Thunderclap Bombs": "Thunderclap Bombs"
+   }
+  },
+  "khitans": {
+   "uu": {
+    "Mounted Trebuchet": "Mounted Trebuchet",
+    "Liao Dao": "Liao Dao"
+   },
+   "techs": {
+    "Lamellar Armor": "Lamellar Armor",
+    "Ordo Cavalry": "Ordo Cavalry"
    }
   },
   "khmer": {
@@ -1440,6 +1919,16 @@
     "Farimba": "Farimba"
    }
   },
+  "mapuche": {
+   "uu": {
+    "Bolas Rider": "Bolas Rider",
+    "Kona": "Kona"
+   },
+   "techs": {
+    "Malon": "Malon",
+    "Butalmapu": "Butalmapu"
+   }
+  },
   "maya": {
    "uu": {
     "Plumed Archer": "Plumed Archer"
@@ -1456,6 +1945,16 @@
    "techs": {
     "Nomads": "Nomads",
     "Drill": "Drill"
+   }
+  },
+  "muisca": {
+   "uu": {
+    "Temple Guard": "Temple Guard",
+    "Guecha Warrior": "Guecha Warrior"
+   },
+   "techs": {
+    "Herbalism": "Herbalism",
+    "Huaracas": "Huaracas"
    }
   },
   "persians": {
@@ -1507,6 +2006,26 @@
     "Counterweights": "Counter- weights"
    }
   },
+  "saxons": {
+   "uu": {
+    "Hearth Troop": "Hearth Troop"
+   },
+   "techs": {
+    "Clerical Recruitment": "Clerical Recruitment",
+    "Shield Wall": "Shield Wall"
+   }
+  },
+  "shu": {
+   "uu": {
+    "War Chariot": "War Chariot",
+    "White Feather Guard": "White Feather Guard",
+    "Liu Bei": "Liu Bei"
+   },
+   "techs": {
+    "Coiled Serpent Array": "Coiled Serpent Array",
+    "Bolt Magazine": "Bolt Magazine"
+   }
+  },
   "sicilians": {
    "uu": {
     "Serjeant": "Serjeant"
@@ -1554,6 +2073,16 @@
     "Crenellations": "Crenellations"
    }
   },
+  "tupi": {
+   "uu": {
+    "Ibirapema Warrior": "Ibirapema Warrior",
+    "Blackwood Archer": "Blackwood Archer"
+   },
+   "techs": {
+    "Caciques": "Caciques",
+    "Curare": "Curare"
+   }
+  },
   "turks": {
    "uu": {
     "Janissary": "Janissary"
@@ -1561,6 +2090,15 @@
    "techs": {
     "Sipahi": "Sipahi",
     "Artillery": "Artillery"
+   }
+  },
+  "varangians": {
+   "uu": {
+    "Jarl": "Jarl"
+   },
+   "techs": {
+    "Vendel Legacy": "Vendel Legacy",
+    "Gothikon": "Gothikon"
    }
   },
   "vietnamese": {
@@ -1580,6 +2118,28 @@
    "techs": {
     "Chieftains": "Chieftains",
     "Bogsveigar": "Bogsveigar"
+   }
+  },
+  "wei": {
+   "uu": {
+    "Xianbei Raider": "Xianbei Raider",
+    "Tiger Cavalry": "Tiger Cavalry",
+    "Cao Cao": "Cao Cao"
+   },
+   "techs": {
+    "Tuntian": "Tuntian",
+    "Ming-Kuang Armor": "Ming Guang Armor"
+   }
+  },
+  "wu": {
+   "uu": {
+    "Jian Swordsman": "Jian Swordsman",
+    "Fire Archer": "Fire Archer",
+    "Sun Jian": "Sun Jian"
+   },
+   "techs": {
+    "Red Cliff Tactics": "Red Cliffs Tactics",
+    "Sitting Tiger": "Sitting Tiger"
    }
   }
  },
@@ -1601,6 +2161,15 @@
    "techs": {
     "Atlatl": "Speer-schleuder",
     "Garland Wars": "Blumen-kriege"
+   }
+  },
+  "bengalis": {
+   "uu": {
+    "Ratha": "Ratha"
+   },
+   "techs": {
+    "Paiks": "Paiks",
+    "Mahayana": "Mahayana"
    }
   },
   "berbers": {
@@ -1697,6 +2266,25 @@
     "Cuman Mercenaries": "Kumanische Söldner"
    }
   },
+  "danes": {
+   "uu": {
+    "Jomsviking": "Jomswikinger"
+   },
+   "techs": {
+    "Hamask": "Hamask",
+    "Northmen's Fury": "Nordmannen-zorn"
+   }
+  },
+  "dravidians": {
+   "uu": {
+    "Thirisadai": "Thirisadai",
+    "Urumi Swordsman": "Urumi-Schwertkämpfer"
+   },
+   "techs": {
+    "Medical Corps": "Medizin-truppen",
+    "Wootz Steel": "Wootz-Stahl"
+   }
+  },
   "ethiopians": {
    "uu": {
     "Shotel Warrior": "Shotelkrieger"
@@ -1731,6 +2319,17 @@
    "techs": {
     "Anarchy": "Anarchie",
     "Perfusion": "Mobilität"
+   }
+  },
+  "gurjaras": {
+   "uu": {
+    "Camel Scout": "Kamelspäher",
+    "Shrivamsha Rider": "Shrivamsha-Reiter",
+    "Chakram Thrower": "Chakram-werfer"
+   },
+   "techs": {
+    "Kshatriyas": "Kshatriyas",
+    "Frontier Guards": "Grenz-wachen"
    }
   },
   "hindustanis": {
@@ -1778,6 +2377,26 @@
    "techs": {
     "Yasama": "Yasama",
     "Kataparuto": "Kataparuto"
+   }
+  },
+  "jurchens": {
+   "uu": {
+    "Grenadier": "Grenadier",
+    "Iron Pagoda": "Eisen-Pagode"
+   },
+   "techs": {
+    "Fortified Bastions": "Befestigte Bastionen",
+    "Thunderclap Bombs": "Donnerschlag-Bomben"
+   }
+  },
+  "khitans": {
+   "uu": {
+    "Mounted Trebuchet": "Montierter Tribok",
+    "Liao Dao": "Liao Dao"
+   },
+   "techs": {
+    "Lamellar Armor": "Lamellen-Rüstung",
+    "Ordo Cavalry": "Ordo-Kavallerie"
    }
   },
   "khmer": {
@@ -1836,6 +2455,16 @@
     "Farimba": "Farimba"
    }
   },
+  "mapuche": {
+   "uu": {
+    "Bolas Rider": "Bolas-reiter",
+    "Kona": "Kona"
+   },
+   "techs": {
+    "Malon": "Malón",
+    "Butalmapu": "Butalmapu"
+   }
+  },
   "maya": {
    "uu": {
     "Plumed Archer": "Federpfeilschütze"
@@ -1852,6 +2481,16 @@
    "techs": {
     "Nomads": "Nomaden",
     "Drill": "Drill"
+   }
+  },
+  "muisca": {
+   "uu": {
+    "Temple Guard": "Tempel-wächter",
+    "Guecha Warrior": "Guecha-Krieger"
+   },
+   "techs": {
+    "Herbalism": "Kräuterkunde",
+    "Huaracas": "Huaracas"
    }
   },
   "persians": {
@@ -1903,6 +2542,26 @@
     "Counterweights": "Gegengewichte"
    }
   },
+  "saxons": {
+   "uu": {
+    "Hearth Troop": "Hausmacht"
+   },
+   "techs": {
+    "Clerical Recruitment": "Klerikerrekrutierung",
+    "Shield Wall": "Schildmauer"
+   }
+  },
+  "shu": {
+   "uu": {
+    "War Chariot": "Kriegs-streitwagen",
+    "White Feather Guard": "Wächter der weißen Feder",
+    "Liu Bei": "Liu Bei"
+   },
+   "techs": {
+    "Coiled Serpent Array": "Gewundene Schlangenanordnung",
+    "Bolt Magazine": "Bolzen-magazin"
+   }
+  },
   "sicilians": {
    "uu": {
     "Serjeant": "Serjeant"
@@ -1950,6 +2609,16 @@
     "Crenellations": "Zinnen"
    }
   },
+  "tupi": {
+   "uu": {
+    "Ibirapema Warrior": "Ibirapema-Krieger",
+    "Blackwood Archer": "Schwarzholz-Bogenschütze"
+   },
+   "techs": {
+    "Caciques": "Caciques",
+    "Curare": "Kurare"
+   }
+  },
   "turks": {
    "uu": {
     "Janissary": "Janitschar"
@@ -1957,6 +2626,15 @@
    "techs": {
     "Sipahi": "Sipahi",
     "Artillery": "Artillerie"
+   }
+  },
+  "varangians": {
+   "uu": {
+    "Jarl": "Jarl"
+   },
+   "techs": {
+    "Vendel Legacy": "Vendelvermächtnis",
+    "Gothikon": "Gothikon"
    }
   },
   "vietnamese": {
@@ -1976,6 +2654,28 @@
    "techs": {
     "Chieftains": "Stammesführer",
     "Bogsveigar": "Bogsveigar"
+   }
+  },
+  "wei": {
+   "uu": {
+    "Xianbei Raider": "Xianbei-Plünderer",
+    "Tiger Cavalry": "Tiger-Kavallerie",
+    "Cao Cao": "Cao Cao"
+   },
+   "techs": {
+    "Tuntian": "Tuntian",
+    "Ming-Kuang Armor": "Ming-Guang-Rüstung"
+   }
+  },
+  "wu": {
+   "uu": {
+    "Jian Swordsman": "Jian-Schwertkämpfer",
+    "Fire Archer": "Feuer-Bogenschütze",
+    "Sun Jian": "Sun Jian"
+   },
+   "techs": {
+    "Red Cliff Tactics": "Rote-Klippen-Taktik",
+    "Sitting Tiger": "Sitzender Tiger"
    }
   }
  },
@@ -1997,6 +2697,15 @@
    "techs": {
     "Atlatl": "Átlatl",
     "Garland Wars": "Guerras Floridas"
+   }
+  },
+  "bengalis": {
+   "uu": {
+    "Ratha": "Ratha"
+   },
+   "techs": {
+    "Paiks": "Paiks",
+    "Mahayana": "Mahāyāna"
    }
   },
   "berbers": {
@@ -2093,6 +2802,25 @@
     "Cuman Mercenaries": "Mercenarios cumanos"
    }
   },
+  "danes": {
+   "uu": {
+    "Jomsviking": "Vikingo de Jomsborg"
+   },
+   "techs": {
+    "Hamask": "Hamask",
+    "Northmen's Fury": "Furia Nórdica"
+   }
+  },
+  "dravidians": {
+   "uu": {
+    "Thirisadai": "Thirisadai",
+    "Urumi Swordsman": "Espadachín urumi"
+   },
+   "techs": {
+    "Medical Corps": "Cuerpo de médicos",
+    "Wootz Steel": "Acero wootz"
+   }
+  },
   "ethiopians": {
    "uu": {
     "Shotel Warrior": "Shotelai"
@@ -2127,6 +2855,17 @@
    "techs": {
     "Anarchy": "Anarquía",
     "Perfusion": "Movilización"
+   }
+  },
+  "gurjaras": {
+   "uu": {
+    "Camel Scout": "Explorador a camello",
+    "Shrivamsha Rider": "Jinete shrivamsha",
+    "Chakram Thrower": "Lanzador de chakrams"
+   },
+   "techs": {
+    "Kshatriyas": "Chatrias",
+    "Frontier Guards": "Guardas fronterizos"
    }
   },
   "hindustanis": {
@@ -2174,6 +2913,26 @@
    "techs": {
     "Yasama": "Yasama",
     "Kataparuto": "Kataparuto"
+   }
+  },
+  "jurchens": {
+   "uu": {
+    "Grenadier": "Granadero",
+    "Iron Pagoda": "Pagoda de hierro"
+   },
+   "techs": {
+    "Fortified Bastions": "Bastiones fortificados",
+    "Thunderclap Bombs": "Bombas trueno"
+   }
+  },
+  "khitans": {
+   "uu": {
+    "Mounted Trebuchet": "Trebuchet montado",
+    "Liao Dao": "Liao Dao"
+   },
+   "techs": {
+    "Lamellar Armor": "Armadura laminada",
+    "Ordo Cavalry": "Caballería ordo"
    }
   },
   "khmer": {
@@ -2232,6 +2991,16 @@
     "Farimba": "Farimba"
    }
   },
+  "mapuche": {
+   "uu": {
+    "Bolas Rider": "Jinete con boleadoras",
+    "Kona": "Kona"
+   },
+   "techs": {
+    "Malon": "Malón",
+    "Butalmapu": "Butalmapu"
+   }
+  },
   "maya": {
    "uu": {
     "Plumed Archer": "Arquero emplumado"
@@ -2248,6 +3017,16 @@
    "techs": {
     "Nomads": "Nómadas",
     "Drill": "Instrucción militar"
+   }
+  },
+  "muisca": {
+   "uu": {
+    "Temple Guard": "Guardia del templo",
+    "Guecha Warrior": "Guerrero guecha"
+   },
+   "techs": {
+    "Herbalism": "Herbología",
+    "Huaracas": "Huaracas"
    }
   },
   "persians": {
@@ -2299,6 +3078,26 @@
     "Counterweights": "Contrapesos"
    }
   },
+  "saxons": {
+   "uu": {
+    "Hearth Troop": "Tropas del hogar"
+   },
+   "techs": {
+    "Clerical Recruitment": "Reclutamiento administrativo",
+    "Shield Wall": "Muralla escudo"
+   }
+  },
+  "shu": {
+   "uu": {
+    "War Chariot": "Carro de guerra",
+    "White Feather Guard": "Guardia de la pluma blanca",
+    "Liu Bei": "Liu Bei"
+   },
+   "techs": {
+    "Coiled Serpent Array": "Arsenal de la serpiente enroscada",
+    "Bolt Magazine": "Cargador"
+   }
+  },
   "sicilians": {
    "uu": {
     "Serjeant": "Serjeant"
@@ -2346,6 +3145,16 @@
     "Crenellations": "Almenas"
    }
   },
+  "tupi": {
+   "uu": {
+    "Ibirapema Warrior": "Guerrero ibirapema",
+    "Blackwood Archer": "Arquero de los bosques"
+   },
+   "techs": {
+    "Caciques": "Caciques",
+    "Curare": "Curare"
+   }
+  },
   "turks": {
    "uu": {
     "Janissary": "Jenízaro"
@@ -2353,6 +3162,15 @@
    "techs": {
     "Sipahi": "Sipahi",
     "Artillery": "Artillería"
+   }
+  },
+  "varangians": {
+   "uu": {
+    "Jarl": "Jarl"
+   },
+   "techs": {
+    "Vendel Legacy": "Legado de Vendel",
+    "Gothikon": "Gothikon"
    }
   },
   "vietnamese": {
@@ -2372,6 +3190,28 @@
    "techs": {
     "Chieftains": "Hérsires",
     "Bogsveigar": "Bogsveigar"
+   }
+  },
+  "wei": {
+   "uu": {
+    "Xianbei Raider": "Saqueador xianbei",
+    "Tiger Cavalry": "Caballería tigresa",
+    "Cao Cao": "Cao Cao"
+   },
+   "techs": {
+    "Tuntian": "Tuntian",
+    "Ming-Kuang Armor": "Armadura de Ming Guang"
+   }
+  },
+  "wu": {
+   "uu": {
+    "Jian Swordsman": "Espadachín de Jian",
+    "Fire Archer": "Arquero de fuego",
+    "Sun Jian": "Sun Jian"
+   },
+   "techs": {
+    "Red Cliff Tactics": "Tácticas de los Acantilados Rojos",
+    "Sitting Tiger": "Tigre sentado"
    }
   }
  },
@@ -2393,6 +3233,15 @@
    "techs": {
     "Atlatl": "Propulseur",
     "Garland Wars": "Guerres glorieuses"
+   }
+  },
+  "bengalis": {
+   "uu": {
+    "Ratha": "Ratha"
+   },
+   "techs": {
+    "Paiks": "Païks",
+    "Mahayana": "Mahayana"
    }
   },
   "berbers": {
@@ -2489,6 +3338,25 @@
     "Cuman Mercenaries": "Mercenaires coumans"
    }
   },
+  "danes": {
+   "uu": {
+    "Jomsviking": "Jomsviking"
+   },
+   "techs": {
+    "Hamask": "Hamask",
+    "Northmen's Fury": "Furie nordique"
+   }
+  },
+  "dravidians": {
+   "uu": {
+    "Thirisadai": "Thirisadai",
+    "Urumi Swordsman": "Épéiste urumi"
+   },
+   "techs": {
+    "Medical Corps": "Corps médical",
+    "Wootz Steel": "Acier wootz"
+   }
+  },
   "ethiopians": {
    "uu": {
     "Shotel Warrior": "Guerrier à shotel"
@@ -2523,6 +3391,17 @@
    "techs": {
     "Anarchy": "Anarchie",
     "Perfusion": "Mobilisation rapide"
+   }
+  },
+  "gurjaras": {
+   "uu": {
+    "Camel Scout": "Éclaireur de chamellerie",
+    "Shrivamsha Rider": "Pillards Shrivamsha",
+    "Chakram Thrower": "Lanceur de chakrams"
+   },
+   "techs": {
+    "Kshatriyas": "Kshatriya",
+    "Frontier Guards": "Gardes-frontières"
    }
   },
   "hindustanis": {
@@ -2570,6 +3449,26 @@
    "techs": {
     "Yasama": "Yasama",
     "Kataparuto": "Kataparuto"
+   }
+  },
+  "jurchens": {
+   "uu": {
+    "Grenadier": "Grenadier",
+    "Iron Pagoda": "Pagode de fer"
+   },
+   "techs": {
+    "Fortified Bastions": "Bastions fortifiés",
+    "Thunderclap Bombs": "Bombes Tonnerre"
+   }
+  },
+  "khitans": {
+   "uu": {
+    "Mounted Trebuchet": "Trébuchet monté",
+    "Liao Dao": "Liao dao"
+   },
+   "techs": {
+    "Lamellar Armor": "Armure lamellaire",
+    "Ordo Cavalry": "Cavalerie des Ordos"
    }
   },
   "khmer": {
@@ -2628,6 +3527,16 @@
     "Farimba": "Farimba"
    }
   },
+  "mapuche": {
+   "uu": {
+    "Bolas Rider": "Cavalier bolas",
+    "Kona": "Kona"
+   },
+   "techs": {
+    "Malon": "Malon",
+    "Butalmapu": "Butalmapu"
+   }
+  },
   "maya": {
    "uu": {
     "Plumed Archer": "Archer à plumes"
@@ -2644,6 +3553,16 @@
    "techs": {
     "Nomads": "Nomades",
     "Drill": "Manœuvres"
+   }
+  },
+  "muisca": {
+   "uu": {
+    "Temple Guard": "Garde de temple",
+    "Guecha Warrior": "Guerrier Guecha"
+   },
+   "techs": {
+    "Herbalism": "Herboristerie",
+    "Huaracas": "Huaracas"
    }
   },
   "persians": {
@@ -2695,6 +3614,26 @@
     "Counterweights": "Contrepoids"
    }
   },
+  "saxons": {
+   "uu": {
+    "Hearth Troop": "Troupe du Foyer"
+   },
+   "techs": {
+    "Clerical Recruitment": "Recrutement ecclésiastique",
+    "Shield Wall": "Mur de boucliers"
+   }
+  },
+  "shu": {
+   "uu": {
+    "War Chariot": "Char de guerre",
+    "White Feather Guard": "Garde plume blanche",
+    "Liu Bei": "Liu Bei"
+   },
+   "techs": {
+    "Coiled Serpent Array": "Évent. serp. torsadés",
+    "Bolt Magazine": "Arsenal à carreaux"
+   }
+  },
   "sicilians": {
    "uu": {
     "Serjeant": "Sergent"
@@ -2742,6 +3681,16 @@
     "Crenellations": "Crénelures"
    }
   },
+  "tupi": {
+   "uu": {
+    "Ibirapema Warrior": "Guerrier Ibirapema",
+    "Blackwood Archer": "Archer Bois noir"
+   },
+   "techs": {
+    "Caciques": "Caciques",
+    "Curare": "Curare"
+   }
+  },
   "turks": {
    "uu": {
     "Janissary": "Janissaire"
@@ -2749,6 +3698,15 @@
    "techs": {
     "Sipahi": "Sipahi",
     "Artillery": "Artillerie"
+   }
+  },
+  "varangians": {
+   "uu": {
+    "Jarl": "Jarl"
+   },
+   "techs": {
+    "Vendel Legacy": "Héritage de Vendel",
+    "Gothikon": "Gothikon"
    }
   },
   "vietnamese": {
@@ -2768,6 +3726,28 @@
    "techs": {
     "Chieftains": "Chefs de tribu",
     "Bogsveigar": "Bogsveigar"
+   }
+  },
+  "wei": {
+   "uu": {
+    "Xianbei Raider": "Cavalier Xianbei",
+    "Tiger Cavalry": "Cavalerie du tigre",
+    "Cao Cao": "Cao Cao"
+   },
+   "techs": {
+    "Tuntian": "Tuntian",
+    "Ming-Kuang Armor": "Armure Ming Guang"
+   }
+  },
+  "wu": {
+   "uu": {
+    "Jian Swordsman": "Fantassin à jian",
+    "Fire Archer": "Archer de feu",
+    "Sun Jian": "Sun Jian"
+   },
+   "techs": {
+    "Red Cliff Tactics": "Tact. Falaise rouge",
+    "Sitting Tiger": "Tigre assis"
    }
   }
  },
@@ -2789,6 +3769,15 @@
    "techs": {
     "Atlatl": "Atlatl",
     "Garland Wars": "Guerre delle ghirlande"
+   }
+  },
+  "bengalis": {
+   "uu": {
+    "Ratha": "Ratha"
+   },
+   "techs": {
+    "Paiks": "Paik",
+    "Mahayana": "Mahayana"
    }
   },
   "berbers": {
@@ -2885,6 +3874,25 @@
     "Cuman Mercenaries": "Mercenari cumani"
    }
   },
+  "danes": {
+   "uu": {
+    "Jomsviking": "Jómsvíking"
+   },
+   "techs": {
+    "Hamask": "Hamask",
+    "Northmen's Fury": "Furia nordica"
+   }
+  },
+  "dravidians": {
+   "uu": {
+    "Thirisadai": "Thirisadai",
+    "Urumi Swordsman": "Spadaccino urumi"
+   },
+   "techs": {
+    "Medical Corps": "Corpo medico",
+    "Wootz Steel": "Acciaio wootz"
+   }
+  },
   "ethiopians": {
    "uu": {
     "Shotel Warrior": "Guerriero con Shotel"
@@ -2919,6 +3927,17 @@
    "techs": {
     "Anarchy": "Anarchia",
     "Perfusion": "Mobilitazione"
+   }
+  },
+  "gurjaras": {
+   "uu": {
+    "Camel Scout": "Esploratore con cammello",
+    "Shrivamsha Rider": "Cavaliere con Shrivamsha",
+    "Chakram Thrower": "Lanciatore di chakram"
+   },
+   "techs": {
+    "Kshatriyas": "Kshatriya",
+    "Frontier Guards": "Guardie di frontiera"
    }
   },
   "hindustanis": {
@@ -2966,6 +3985,26 @@
    "techs": {
     "Yasama": "Yasama",
     "Kataparuto": "Kataparuto"
+   }
+  },
+  "jurchens": {
+   "uu": {
+    "Grenadier": "Granatiere",
+    "Iron Pagoda": "Pagoda di ferro"
+   },
+   "techs": {
+    "Fortified Bastions": "Bastioni fortificati",
+    "Thunderclap Bombs": "Bombe tonanti"
+   }
+  },
+  "khitans": {
+   "uu": {
+    "Mounted Trebuchet": "Trabucco con cavalcatura",
+    "Liao Dao": "Liao dao"
+   },
+   "techs": {
+    "Lamellar Armor": "Armatura lamellare",
+    "Ordo Cavalry": "Cavalleria ordo"
    }
   },
   "khmer": {
@@ -3024,6 +4063,16 @@
     "Farimba": "Farimba"
    }
   },
+  "mapuche": {
+   "uu": {
+    "Bolas Rider": "Cavaliere con bolas",
+    "Kona": "Kona"
+   },
+   "techs": {
+    "Malon": "Malon",
+    "Butalmapu": "Butalmapu"
+   }
+  },
   "maya": {
    "uu": {
     "Plumed Archer": "Arciere piumato"
@@ -3040,6 +4089,16 @@
    "techs": {
     "Nomads": "Nomadi",
     "Drill": "Esercitazioni"
+   }
+  },
+  "muisca": {
+   "uu": {
+    "Temple Guard": "Guardia del Tempio",
+    "Guecha Warrior": "Guerriero guecha"
+   },
+   "techs": {
+    "Herbalism": "Erboristeria",
+    "Huaracas": "Huaracas"
    }
   },
   "persians": {
@@ -3091,6 +4150,26 @@
     "Counterweights": "Contrappesi"
    }
   },
+  "saxons": {
+   "uu": {
+    "Hearth Troop": "Fanteria domestica"
+   },
+   "techs": {
+    "Clerical Recruitment": "Reclutamento religioso",
+    "Shield Wall": "Muro di scudi"
+   }
+  },
+  "shu": {
+   "uu": {
+    "War Chariot": "Carro da guerra",
+    "White Feather Guard": "Guardia alata bianca",
+    "Liu Bei": "Liu Bei"
+   },
+   "techs": {
+    "Coiled Serpent Array": "Schiera della serpe avviluppata",
+    "Bolt Magazine": "Caricatore di dardi"
+   }
+  },
   "sicilians": {
    "uu": {
     "Serjeant": "Serjeant"
@@ -3138,6 +4217,16 @@
     "Crenellations": "Merli"
    }
   },
+  "tupi": {
+   "uu": {
+    "Ibirapema Warrior": "Guerriero ibirapema",
+    "Blackwood Archer": "Arciere ebano"
+   },
+   "techs": {
+    "Caciques": "Cacicco",
+    "Curare": "Curaro"
+   }
+  },
   "turks": {
    "uu": {
     "Janissary": "Giannizzero"
@@ -3145,6 +4234,15 @@
    "techs": {
     "Sipahi": "Sipahi",
     "Artillery": "Artiglieria"
+   }
+  },
+  "varangians": {
+   "uu": {
+    "Jarl": "Jarl"
+   },
+   "techs": {
+    "Vendel Legacy": "Eredità di Vendel",
+    "Gothikon": "Gothikon"
    }
   },
   "vietnamese": {
@@ -3164,6 +4262,28 @@
    "techs": {
     "Chieftains": "Capitani",
     "Bogsveigar": "Bogsveigar"
+   }
+  },
+  "wei": {
+   "uu": {
+    "Xianbei Raider": "Predone xianbei",
+    "Tiger Cavalry": "Cavalleria della tigre",
+    "Cao Cao": "Cao Cao"
+   },
+   "techs": {
+    "Tuntian": "Tecnologia Tuntiana",
+    "Ming-Kuang Armor": "Corazza ming guang"
+   }
+  },
+  "wu": {
+   "uu": {
+    "Jian Swordsman": "Spadaccino Jian",
+    "Fire Archer": "Arciere con frecce infuocate",
+    "Sun Jian": "Sun Jian"
+   },
+   "techs": {
+    "Red Cliff Tactics": "Tattiche delle Scogliere Rosse",
+    "Sitting Tiger": "Tigre seduta"
    }
   }
  },
@@ -3185,6 +4305,15 @@
    "techs": {
     "Atlatl": "Atlatl",
     "Garland Wars": "Wojny kwiatów"
+   }
+  },
+  "bengalis": {
+   "uu": {
+    "Ratha": "Wóz ratha"
+   },
+   "techs": {
+    "Paiks": "Paika",
+    "Mahayana": "Mahajana"
    }
   },
   "berbers": {
@@ -3281,6 +4410,25 @@
     "Cuman Mercenaries": "Kumańscy najemnicy"
    }
   },
+  "danes": {
+   "uu": {
+    "Jomsviking": "Jomswiking"
+   },
+   "techs": {
+    "Hamask": "Hamask",
+    "Northmen's Fury": "Gniew Nordów"
+   }
+  },
+  "dravidians": {
+   "uu": {
+    "Thirisadai": "Thirisadai",
+    "Urumi Swordsman": "Zbrojny urumi"
+   },
+   "techs": {
+    "Medical Corps": "Korpus medyczny",
+    "Wootz Steel": "Stal wootz"
+   }
+  },
   "ethiopians": {
    "uu": {
     "Shotel Warrior": "Wojownik z szotelem"
@@ -3315,6 +4463,17 @@
    "techs": {
     "Anarchy": "Anarchia",
     "Perfusion": "Perfuzja"
+   }
+  },
+  "gurjaras": {
+   "uu": {
+    "Camel Scout": "Zwiadowca na wielbłądzie",
+    "Shrivamsha Rider": "Jeździec śriwamśa",
+    "Chakram Thrower": "Wojownik z czakramem"
+   },
+   "techs": {
+    "Kshatriyas": "Kszatrijowie",
+    "Frontier Guards": "Straż graniczna"
    }
   },
   "hindustanis": {
@@ -3362,6 +4521,26 @@
    "techs": {
     "Yasama": "Yasama",
     "Kataparuto": "Kataparuto"
+   }
+  },
+  "jurchens": {
+   "uu": {
+    "Grenadier": "Grenadier",
+    "Iron Pagoda": "Żelazna pagoda"
+   },
+   "techs": {
+    "Fortified Bastions": "Umocnione bastiony",
+    "Thunderclap Bombs": "Bomby grzmotowe"
+   }
+  },
+  "khitans": {
+   "uu": {
+    "Mounted Trebuchet": "Zaprzęgnięty trebusz",
+    "Liao Dao": "Liao dao"
+   },
+   "techs": {
+    "Lamellar Armor": "Pancerz lamelkowy",
+    "Ordo Cavalry": "Kawaleria Ordo"
    }
   },
   "khmer": {
@@ -3420,6 +4599,16 @@
     "Farimba": "Farimba"
    }
   },
+  "mapuche": {
+   "uu": {
+    "Bolas Rider": "Jeździec z bolasem",
+    "Kona": "Kona"
+   },
+   "techs": {
+    "Malon": "Malon",
+    "Butalmapu": "Butalmapu"
+   }
+  },
   "maya": {
    "uu": {
     "Plumed Archer": "Łucznik w pióropuszu"
@@ -3436,6 +4625,16 @@
    "techs": {
     "Nomads": "Koczownicy",
     "Drill": "Musztra"
+   }
+  },
+  "muisca": {
+   "uu": {
+    "Temple Guard": "Strażnik świątynny",
+    "Guecha Warrior": "Wojownik Guecha"
+   },
+   "techs": {
+    "Herbalism": "Ziołolecznictwo",
+    "Huaracas": "Huaracas"
    }
   },
   "persians": {
@@ -3487,6 +4686,26 @@
     "Counterweights": "Przeciwwagi"
    }
   },
+  "saxons": {
+   "uu": {
+    "Hearth Troop": "Saski huskarl"
+   },
+   "techs": {
+    "Clerical Recruitment": "Rekrutacja duchownych",
+    "Shield Wall": "Mur tarcz"
+   }
+  },
+  "shu": {
+   "uu": {
+    "War Chariot": "Rydwan bojowy",
+    "White Feather Guard": "Straż białych piór",
+    "Liu Bei": "Liu Bei"
+   },
+   "techs": {
+    "Coiled Serpent Array": "Szyk zwiniętego węża",
+    "Bolt Magazine": "Magazynek na bełty"
+   }
+  },
   "sicilians": {
    "uu": {
     "Serjeant": "Serjeant"
@@ -3534,6 +4753,16 @@
     "Crenellations": "Blanki"
    }
   },
+  "tupi": {
+   "uu": {
+    "Ibirapema Warrior": "Wojownik Ibirapema",
+    "Blackwood Archer": "Leśny łucznik"
+   },
+   "techs": {
+    "Caciques": "Cacique",
+    "Curare": "Kurara"
+   }
+  },
   "turks": {
    "uu": {
     "Janissary": "Janczar"
@@ -3541,6 +4770,15 @@
    "techs": {
     "Sipahi": "Spahisi",
     "Artillery": "Artyleria"
+   }
+  },
+  "varangians": {
+   "uu": {
+    "Jarl": "Jarl"
+   },
+   "techs": {
+    "Vendel Legacy": "Dziedzictwo Vendel",
+    "Gothikon": "Gothikon"
    }
   },
   "vietnamese": {
@@ -3560,6 +4798,28 @@
    "techs": {
     "Chieftains": "Wodzowie",
     "Bogsveigar": "Bogsveigar"
+   }
+  },
+  "wei": {
+   "uu": {
+    "Xianbei Raider": "Najeźdźca Xianbei",
+    "Tiger Cavalry": "Tygrysia kawaleria",
+    "Cao Cao": "Cao Cao"
+   },
+   "techs": {
+    "Tuntian": "Tuntian",
+    "Ming-Kuang Armor": "Pancerz Ming Guang"
+   }
+  },
+  "wu": {
+   "uu": {
+    "Jian Swordsman": "Szermierz Jian",
+    "Fire Archer": "Łucznik z płonącymi strzałami",
+    "Sun Jian": "Sun Jian"
+   },
+   "techs": {
+    "Red Cliff Tactics": "Taktyka Czerwonych Klifów",
+    "Sitting Tiger": "Siedzący tygrys"
    }
   }
  },
@@ -3581,6 +4841,15 @@
    "techs": {
     "Atlatl": "Atlatl",
     "Garland Wars": "Guerras Florais"
+   }
+  },
+  "bengalis": {
+   "uu": {
+    "Ratha": "Ratha"
+   },
+   "techs": {
+    "Paiks": "Paiks",
+    "Mahayana": "Maaiana"
    }
   },
   "berbers": {
@@ -3677,6 +4946,25 @@
     "Cuman Mercenaries": "Mercenários Cumanos"
    }
   },
+  "danes": {
+   "uu": {
+    "Jomsviking": "Viquingue de Jomsburgo"
+   },
+   "techs": {
+    "Hamask": "Hamask",
+    "Northmen's Fury": "Fúria dos Nórdicos"
+   }
+  },
+  "dravidians": {
+   "uu": {
+    "Thirisadai": "Thirisadai",
+    "Urumi Swordsman": "Espadachim Urumi"
+   },
+   "techs": {
+    "Medical Corps": "Corpo Médico",
+    "Wootz Steel": "Aço Wootz"
+   }
+  },
   "ethiopians": {
    "uu": {
     "Shotel Warrior": "Guerreiro de Shotel"
@@ -3711,6 +4999,17 @@
    "techs": {
     "Anarchy": "Anarquia",
     "Perfusion": "Perfusão"
+   }
+  },
+  "gurjaras": {
+   "uu": {
+    "Camel Scout": "Batedor a Camelo",
+    "Shrivamsha Rider": "Cavaleiro com Shrivamsha",
+    "Chakram Thrower": "Lançador de Chakram"
+   },
+   "techs": {
+    "Kshatriyas": "Xátrias",
+    "Frontier Guards": "Guardas de Fronteira"
    }
   },
   "hindustanis": {
@@ -3758,6 +5057,26 @@
    "techs": {
     "Yasama": "Yasama",
     "Kataparuto": "Kataparuto"
+   }
+  },
+  "jurchens": {
+   "uu": {
+    "Grenadier": "Granadeiro",
+    "Iron Pagoda": "Pagode de Ferro"
+   },
+   "techs": {
+    "Fortified Bastions": "Bastiões Fortificados",
+    "Thunderclap Bombs": "Bombas Trovejantes"
+   }
+  },
+  "khitans": {
+   "uu": {
+    "Mounted Trebuchet": "Trabuco Montado",
+    "Liao Dao": "Liao Dao"
+   },
+   "techs": {
+    "Lamellar Armor": "Armadura Lamelar",
+    "Ordo Cavalry": "Cavalaria Ordo"
    }
   },
   "khmer": {
@@ -3816,6 +5135,16 @@
     "Farimba": "Farimba"
    }
   },
+  "mapuche": {
+   "uu": {
+    "Bolas Rider": "Cavaleiro Boleador",
+    "Kona": "Kona"
+   },
+   "techs": {
+    "Malon": "Malon",
+    "Butalmapu": "Butalmapu"
+   }
+  },
   "maya": {
    "uu": {
     "Plumed Archer": "Arqueiro Plumado"
@@ -3832,6 +5161,16 @@
    "techs": {
     "Nomads": "Nômades",
     "Drill": "Treino"
+   }
+  },
+  "muisca": {
+   "uu": {
+    "Temple Guard": "Guarda do Templo",
+    "Guecha Warrior": "Guerreiro Guecha"
+   },
+   "techs": {
+    "Herbalism": "Herbalismo",
+    "Huaracas": "Huaracas"
    }
   },
   "persians": {
@@ -3883,6 +5222,26 @@
     "Counterweights": "Contrapesos"
    }
   },
+  "saxons": {
+   "uu": {
+    "Hearth Troop": "Tropa da Forja"
+   },
+   "techs": {
+    "Clerical Recruitment": "Recrutamento Clerical",
+    "Shield Wall": "Parede de Escudos"
+   }
+  },
+  "shu": {
+   "uu": {
+    "War Chariot": "Biga de Guerra",
+    "White Feather Guard": "Guarda da Pluma Branca",
+    "Liu Bei": "Liu Bei"
+   },
+   "techs": {
+    "Coiled Serpent Array": "Formação de Serpente Enrolada",
+    "Bolt Magazine": "Cartucho de Virotes"
+   }
+  },
   "sicilians": {
    "uu": {
     "Serjeant": "Sargento"
@@ -3930,6 +5289,16 @@
     "Crenellations": "Ameias"
    }
   },
+  "tupi": {
+   "uu": {
+    "Ibirapema Warrior": "Guerreiro Ibirapema",
+    "Blackwood Archer": "Arqueiro Tupi"
+   },
+   "techs": {
+    "Caciques": "Caciques",
+    "Curare": "Curare"
+   }
+  },
   "turks": {
    "uu": {
     "Janissary": "Janízaro"
@@ -3937,6 +5306,15 @@
    "techs": {
     "Sipahi": "Sipahi",
     "Artillery": "Artilharia"
+   }
+  },
+  "varangians": {
+   "uu": {
+    "Jarl": "Jarl"
+   },
+   "techs": {
+    "Vendel Legacy": "Legado de Vendel",
+    "Gothikon": "Gothikon"
    }
   },
   "vietnamese": {
@@ -3956,6 +5334,28 @@
    "techs": {
     "Chieftains": "Chefes de Tribo",
     "Bogsveigar": "Bogsveigar"
+   }
+  },
+  "wei": {
+   "uu": {
+    "Xianbei Raider": "Invasor Xianbei",
+    "Tiger Cavalry": "Cavalaria Tigre",
+    "Cao Cao": "Cao Cao"
+   },
+   "techs": {
+    "Tuntian": "Tuntian",
+    "Ming-Kuang Armor": "Armadura de Ming Guang"
+   }
+  },
+  "wu": {
+   "uu": {
+    "Jian Swordsman": "Espadachim de Jian",
+    "Fire Archer": "Arqueiro de Fogo",
+    "Sun Jian": "Sun Jian"
+   },
+   "techs": {
+    "Red Cliff Tactics": "Táticas dos Penhascos Vermelhos",
+    "Sitting Tiger": "Tigre Sentado"
    }
   }
  },
@@ -3977,6 +5377,15 @@
    "techs": {
     "Atlatl": "Атлатль",
     "Garland Wars": "Захватнические войны"
+   }
+  },
+  "bengalis": {
+   "uu": {
+    "Ratha": "Ратха"
+   },
+   "techs": {
+    "Paiks": "Пайки",
+    "Mahayana": "Махаяна"
    }
   },
   "berbers": {
@@ -4073,6 +5482,25 @@
     "Cuman Mercenaries": "Половецкие наемники"
    }
   },
+  "danes": {
+   "uu": {
+    "Jomsviking": "Йомсвикинг"
+   },
+   "techs": {
+    "Hamask": "Хамаск",
+    "Northmen's Fury": "Ярость северян"
+   }
+  },
+  "dravidians": {
+   "uu": {
+    "Thirisadai": "Тирисадай",
+    "Urumi Swordsman": "Мечник уруми"
+   },
+   "techs": {
+    "Medical Corps": "Медицинская служба",
+    "Wootz Steel": "Булатная сталь"
+   }
+  },
   "ethiopians": {
    "uu": {
     "Shotel Warrior": "Амхарский воин"
@@ -4107,6 +5535,17 @@
    "techs": {
     "Anarchy": "Анархия",
     "Perfusion": "Мобилизация"
+   }
+  },
+  "gurjaras": {
+   "uu": {
+    "Camel Scout": "Разведчик-мехарист",
+    "Shrivamsha Rider": "Всадник на шривамша",
+    "Chakram Thrower": "Метатель чакрамов"
+   },
+   "techs": {
+    "Kshatriyas": "Кшатрии",
+    "Frontier Guards": "Стража пограничья"
    }
   },
   "hindustanis": {
@@ -4154,6 +5593,26 @@
    "techs": {
     "Yasama": "Ясама",
     "Kataparuto": "Катапаруто"
+   }
+  },
+  "jurchens": {
+   "uu": {
+    "Grenadier": "Гренадер",
+    "Iron Pagoda": "Железная пагода"
+   },
+   "techs": {
+    "Fortified Bastions": "Укрепленные бастионы",
+    "Thunderclap Bombs": "Громовые бомбы"
+   }
+  },
+  "khitans": {
+   "uu": {
+    "Mounted Trebuchet": "Конный требюше",
+    "Liao Dao": "Мечник с ляо-дао"
+   },
+   "techs": {
+    "Lamellar Armor": "Ламеллярный доспех",
+    "Ordo Cavalry": "Ордосские всадники"
    }
   },
   "khmer": {
@@ -4212,6 +5671,16 @@
     "Farimba": "Фаримба"
    }
   },
+  "mapuche": {
+   "uu": {
+    "Bolas Rider": "Всадник с бола",
+    "Kona": "Кона"
+   },
+   "techs": {
+    "Malon": "Малон",
+    "Butalmapu": "Буталмапу"
+   }
+  },
   "maya": {
    "uu": {
     "Plumed Archer": "Лучник-холькан"
@@ -4228,6 +5697,16 @@
    "techs": {
     "Nomads": "Кочевники",
     "Drill": "Сверло"
+   }
+  },
+  "muisca": {
+   "uu": {
+    "Temple Guard": "Храмовая стража",
+    "Guecha Warrior": "Воин гуэча"
+   },
+   "techs": {
+    "Herbalism": "Траволечение",
+    "Huaracas": "Праща"
    }
   },
   "persians": {
@@ -4279,6 +5758,26 @@
     "Counterweights": "Противовесы"
    }
   },
+  "saxons": {
+   "uu": {
+    "Hearth Troop": "Домашняя стража"
+   },
+   "techs": {
+    "Clerical Recruitment": "Набор духовенства",
+    "Shield Wall": "Стена щитов"
+   }
+  },
+  "shu": {
+   "uu": {
+    "War Chariot": "Боевая колесница",
+    "White Feather Guard": "Страж Белого пера",
+    "Liu Bei": "Лю Бэй"
+   },
+   "techs": {
+    "Coiled Serpent Array": "Клубок змей",
+    "Bolt Magazine": "Обойма болтов"
+   }
+  },
   "sicilians": {
    "uu": {
     "Serjeant": "Сержант"
@@ -4326,6 +5825,16 @@
     "Crenellations": "Зубчатые стены"
    }
   },
+  "tupi": {
+   "uu": {
+    "Ibirapema Warrior": "Воин ибирапема",
+    "Blackwood Archer": "Тупи-чернолучник"
+   },
+   "techs": {
+    "Caciques": "Касики",
+    "Curare": "Кураре"
+   }
+  },
   "turks": {
    "uu": {
     "Janissary": "Янычар"
@@ -4333,6 +5842,15 @@
    "techs": {
     "Sipahi": "Сипахи",
     "Artillery": "Артиллерия"
+   }
+  },
+  "varangians": {
+   "uu": {
+    "Jarl": "Ярл"
+   },
+   "techs": {
+    "Vendel Legacy": "Наследие вандалов",
+    "Gothikon": "Готикон"
    }
   },
   "vietnamese": {
@@ -4352,6 +5870,28 @@
    "techs": {
     "Chieftains": "Ярлы",
     "Bogsveigar": "Богсвейгар"
+   }
+  },
+  "wei": {
+   "uu": {
+    "Xianbei Raider": "Разбойник сяньби",
+    "Tiger Cavalry": "Тигровая кавалерия",
+    "Cao Cao": "Цао Цао"
+   },
+   "techs": {
+    "Tuntian": "Тунтянь",
+    "Ming-Kuang Armor": "Доспехи Мин Гуан"
+   }
+  },
+  "wu": {
+   "uu": {
+    "Jian Swordsman": "Мечник цзянь",
+    "Fire Archer": "Огненный лучник",
+    "Sun Jian": "Сунь Цзянь"
+   },
+   "techs": {
+    "Red Cliff Tactics": "Тактика Красной скалы",
+    "Sitting Tiger": "Сидящий тигр"
    }
   }
  },
@@ -4373,6 +5913,15 @@
    "techs": {
     "Atlatl": "Atlatl",
     "Garland Wars": "Garland Wars"
+   }
+  },
+  "bengalis": {
+   "uu": {
+    "Ratha": "Ratha"
+   },
+   "techs": {
+    "Paiks": "Paiks",
+    "Mahayana": "Mahayana"
    }
   },
   "berbers": {
@@ -4469,6 +6018,25 @@
     "Cuman Mercenaries": "Cuman Mercenaries"
    }
   },
+  "danes": {
+   "uu": {
+    "Jomsviking": "Jomsviking"
+   },
+   "techs": {
+    "Hamask": "Hamask",
+    "Northmen's Fury": "Northmen's Fury"
+   }
+  },
+  "dravidians": {
+   "uu": {
+    "Thirisadai": "Thirisadai",
+    "Urumi Swordsman": "Urumi Swordsman"
+   },
+   "techs": {
+    "Medical Corps": "Medical Corps",
+    "Wootz Steel": "Wootz Steel"
+   }
+  },
   "ethiopians": {
    "uu": {
     "Shotel Warrior": "Shotel Warrior"
@@ -4503,6 +6071,17 @@
    "techs": {
     "Anarchy": "Anarchy",
     "Perfusion": "Perfusion"
+   }
+  },
+  "gurjaras": {
+   "uu": {
+    "Camel Scout": "Camel Scout",
+    "Shrivamsha Rider": "Shrivamsha Rider",
+    "Chakram Thrower": "Chakram Thrower"
+   },
+   "techs": {
+    "Kshatriyas": "Kshatriyas",
+    "Frontier Guards": "Frontier Guards"
    }
   },
   "hindustanis": {
@@ -4550,6 +6129,26 @@
    "techs": {
     "Yasama": "Yasama",
     "Kataparuto": "Kataparuto"
+   }
+  },
+  "jurchens": {
+   "uu": {
+    "Grenadier": "Grenadier",
+    "Iron Pagoda": "Iron Pagoda"
+   },
+   "techs": {
+    "Fortified Bastions": "Fortified Bastions",
+    "Thunderclap Bombs": "Thunderclap Bombs"
+   }
+  },
+  "khitans": {
+   "uu": {
+    "Mounted Trebuchet": "Mounted Trebuchet",
+    "Liao Dao": "Liao Dao"
+   },
+   "techs": {
+    "Lamellar Armor": "Lamellar Armor",
+    "Ordo Cavalry": "Ordo Cavalry"
    }
   },
   "khmer": {
@@ -4608,6 +6207,16 @@
     "Farimba": "Farimba"
    }
   },
+  "mapuche": {
+   "uu": {
+    "Bolas Rider": "Bolas Rider",
+    "Kona": "Kona"
+   },
+   "techs": {
+    "Malon": "Malon",
+    "Butalmapu": "Butalmapu"
+   }
+  },
   "maya": {
    "uu": {
     "Plumed Archer": "Plumed Archer"
@@ -4624,6 +6233,16 @@
    "techs": {
     "Nomads": "Nomads",
     "Drill": "Drill"
+   }
+  },
+  "muisca": {
+   "uu": {
+    "Temple Guard": "Temple Guard",
+    "Guecha Warrior": "Guecha Warrior"
+   },
+   "techs": {
+    "Herbalism": "Herbalism",
+    "Huaracas": "Huaracas"
    }
   },
   "persians": {
@@ -4675,6 +6294,26 @@
     "Counterweights": "Counter- weights"
    }
   },
+  "saxons": {
+   "uu": {
+    "Hearth Troop": "Hearth Troop"
+   },
+   "techs": {
+    "Clerical Recruitment": "Clerical Recruitment",
+    "Shield Wall": "Shield Wall"
+   }
+  },
+  "shu": {
+   "uu": {
+    "War Chariot": "War Chariot",
+    "White Feather Guard": "White Feather Guard",
+    "Liu Bei": "Liu Bei"
+   },
+   "techs": {
+    "Coiled Serpent Array": "Coiled Serpent Array",
+    "Bolt Magazine": "Bolt Magazine"
+   }
+  },
   "sicilians": {
    "uu": {
     "Serjeant": "Serjeant"
@@ -4722,6 +6361,16 @@
     "Crenellations": "Crenellations"
    }
   },
+  "tupi": {
+   "uu": {
+    "Ibirapema Warrior": "Ibirapema Warrior",
+    "Blackwood Archer": "Blackwood Archer"
+   },
+   "techs": {
+    "Caciques": "Caciques",
+    "Curare": "Curare"
+   }
+  },
   "turks": {
    "uu": {
     "Janissary": "Janissary"
@@ -4729,6 +6378,15 @@
    "techs": {
     "Sipahi": "Sipahi",
     "Artillery": "Artillery"
+   }
+  },
+  "varangians": {
+   "uu": {
+    "Jarl": "Jarl"
+   },
+   "techs": {
+    "Vendel Legacy": "Vendel Legacy",
+    "Gothikon": "Gothikon"
    }
   },
   "vietnamese": {
@@ -4748,6 +6406,28 @@
    "techs": {
     "Chieftains": "Chieftains",
     "Bogsveigar": "Bogsveigar"
+   }
+  },
+  "wei": {
+   "uu": {
+    "Xianbei Raider": "Xianbei Raider",
+    "Tiger Cavalry": "Tiger Cavalry",
+    "Cao Cao": "Cao Cao"
+   },
+   "techs": {
+    "Tuntian": "Tuntian",
+    "Ming-Kuang Armor": "Ming Guang Armor"
+   }
+  },
+  "wu": {
+   "uu": {
+    "Jian Swordsman": "Jian Swordsman",
+    "Fire Archer": "Fire Archer",
+    "Sun Jian": "Sun Jian"
+   },
+   "techs": {
+    "Red Cliff Tactics": "Red Cliffs Tactics",
+    "Sitting Tiger": "Sitting Tiger"
    }
   }
  },
@@ -4769,6 +6449,15 @@
    "techs": {
     "Atlatl": "Tên ném",
     "Garland Wars": "Chiến tranh vòng hoa"
+   }
+  },
+  "bengalis": {
+   "uu": {
+    "Ratha": "Ratha"
+   },
+   "techs": {
+    "Paiks": "Paik",
+    "Mahayana": "Đại thừa"
    }
   },
   "berbers": {
@@ -4865,6 +6554,25 @@
     "Cuman Mercenaries": "Lính đánh thuê Cuman"
    }
   },
+  "danes": {
+   "uu": {
+    "Jomsviking": "Jomsviking"
+   },
+   "techs": {
+    "Hamask": "Hamask",
+    "Northmen's Fury": "Cơn cuồng nộ của người phương Bắc"
+   }
+  },
+  "dravidians": {
+   "uu": {
+    "Thirisadai": "Thirisadai",
+    "Urumi Swordsman": "Kiếm sĩ Urumi"
+   },
+   "techs": {
+    "Medical Corps": "Tập đoàn y dược",
+    "Wootz Steel": "Thép Wootz"
+   }
+  },
   "ethiopians": {
    "uu": {
     "Shotel Warrior": "Lính kiếm cong"
@@ -4899,6 +6607,17 @@
    "techs": {
     "Anarchy": "Vô chính phủ",
     "Perfusion": "Kỹ thuật vảy"
+   }
+  },
+  "gurjaras": {
+   "uu": {
+    "Camel Scout": "Lính do thám lạc đà",
+    "Shrivamsha Rider": "Kỵ sĩ Shrivamsha",
+    "Chakram Thrower": "Lính ném Chakram"
+   },
+   "techs": {
+    "Kshatriyas": "Kshatriya",
+    "Frontier Guards": "Lính biên phòng"
    }
   },
   "hindustanis": {
@@ -4946,6 +6665,26 @@
    "techs": {
     "Yasama": "Khe bắn tên",
     "Kataparuto": "Máy bắn đá"
+   }
+  },
+  "jurchens": {
+   "uu": {
+    "Grenadier": "Lính ném lựu",
+    "Iron Pagoda": "Thiết phù đồ"
+   },
+   "techs": {
+    "Fortified Bastions": "Pháo đài gia cố",
+    "Thunderclap Bombs": "Bom sấm sét"
+   }
+  },
+  "khitans": {
+   "uu": {
+    "Mounted Trebuchet": "Máy lăng đá gắn thú",
+    "Liao Dao": "Liêu đao binh"
+   },
+   "techs": {
+    "Lamellar Armor": "Giáp Lamellar",
+    "Ordo Cavalry": "Kỵ binh Ordo"
    }
   },
   "khmer": {
@@ -5004,6 +6743,16 @@
     "Farimba": "Farimba"
    }
   },
+  "mapuche": {
+   "uu": {
+    "Bolas Rider": "Kỵ Binh Bolas",
+    "Kona": "Kona"
+   },
+   "techs": {
+    "Malon": "Malon",
+    "Butalmapu": "Butalmapu"
+   }
+  },
   "maya": {
    "uu": {
     "Plumed Archer": "Cung thủ lông vũ"
@@ -5020,6 +6769,16 @@
    "techs": {
     "Nomads": "Du mục",
     "Drill": "Thao luyện"
+   }
+  },
+  "muisca": {
+   "uu": {
+    "Temple Guard": "Thần Điện Vệ Binh",
+    "Guecha Warrior": "Chiến binh Guecha"
+   },
+   "techs": {
+    "Herbalism": "Thảo Dược Học",
+    "Huaracas": "Huaracas"
    }
   },
   "persians": {
@@ -5071,6 +6830,26 @@
     "Counterweights": "Đối trọng"
    }
   },
+  "saxons": {
+   "uu": {
+    "Hearth Troop": "Cận binh"
+   },
+   "techs": {
+    "Clerical Recruitment": "Chiêu Mộ Giáo Sĩ",
+    "Shield Wall": "Tường khiên"
+   }
+  },
+  "shu": {
+   "uu": {
+    "War Chariot": "Chiến xa",
+    "White Feather Guard": "Bạch Vũ Vệ Binh",
+    "Liu Bei": "Lưu Bị"
+   },
+   "techs": {
+    "Coiled Serpent Array": "Dàn binh xoắn ốc",
+    "Bolt Magazine": "Ổ đựng mũi tên"
+   }
+  },
   "sicilians": {
    "uu": {
     "Serjeant": "Thị vệ"
@@ -5118,6 +6897,16 @@
     "Crenellations": "Tường răng cưa"
    }
   },
+  "tupi": {
+   "uu": {
+    "Ibirapema Warrior": "Chiến binh Ibirapema",
+    "Blackwood Archer": "Hắc Mộc Cung Thủ"
+   },
+   "techs": {
+    "Caciques": "Caciques",
+    "Curare": "Cây Curare"
+   }
+  },
   "turks": {
    "uu": {
     "Janissary": "Vệ binh Đột Quyết"
@@ -5125,6 +6914,15 @@
    "techs": {
     "Sipahi": "Kỵ binh Sipahi",
     "Artillery": "Pháo binh"
+   }
+  },
+  "varangians": {
+   "uu": {
+    "Jarl": "Jarl"
+   },
+   "techs": {
+    "Vendel Legacy": "Di sản Vendel",
+    "Gothikon": "Lễ Gothikon"
    }
   },
   "vietnamese": {
@@ -5144,6 +6942,28 @@
    "techs": {
     "Chieftains": "Thủ lĩnh",
     "Bogsveigar": "Bogsveigar"
+   }
+  },
+  "wei": {
+   "uu": {
+    "Xianbei Raider": "Thảo Khấu Tiên Ti",
+    "Tiger Cavalry": "Kỵ binh Hổ",
+    "Cao Cao": "Tào Tháo"
+   },
+   "techs": {
+    "Tuntian": "Đồn điền",
+    "Ming-Kuang Armor": "Giáp Minh Quang"
+   }
+  },
+  "wu": {
+   "uu": {
+    "Jian Swordsman": "Kiếm sĩ Trung Quốc",
+    "Fire Archer": "Hỏa cung thủ",
+    "Sun Jian": "Tôn Kiên"
+   },
+   "techs": {
+    "Red Cliff Tactics": "Chiến thuật Xích Bích",
+    "Sitting Tiger": "Ngọa Hổ"
    }
   }
  }

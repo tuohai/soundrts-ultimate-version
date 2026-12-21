@@ -1,0 +1,395 @@
+{
+ "8520": [
+  "Unité unique : fantassin à arc long.",
+  "Techs uniques : Yeomen et Warwolf.",
+  "Les bergers travaillent vingt-cinq pour cent plus vite.",
+  "Les forums coûtent moitié moins de bois dès l'âge des châteaux.",
+  "Archers à pied plus une portée à l'âge des châteaux et plus une à l'âge impérial.",
+  "Les trébuchets infligent des dégâts de zone et sont plus précis.",
+  "Bonus d'équipe : les camps de tir travaillent plus vite."
+ ],
+ "8521": [
+  "Unité unique : lanceur de hache.",
+  "Techs uniques : chevalerie et hache barbue.",
+  "Les cueilleurs travaillent plus vite.",
+  "Les technologies de moulin sont gratuites.",
+  "Cavalerie plus vingt pour cent de points de vie dès l'âge féodal.",
+  "Les châteaux coûtent moins de pierre dès l'âge des châteaux.",
+  "Bonus d'équipe : chevaliers plus deux de vision."
+ ],
+ "8522": [
+  "Unité unique : Chu Ko Nu.",
+  "Techs uniques : fusées et Grande Muraille.",
+  "Départ avec trois villageois en plus, moins cinquante bois et deux cents nourriture.",
+  "Technologies moins chères de cinq, dix et quinze pour cent aux âges féodal, des châteaux et impérial.",
+  "Les forums ont plus sept de vision et abritent quinze de population.",
+  "Les lances de feu et les navires de feu vont plus vite dès l'âge des châteaux.",
+  "Bonus d'équipe : les fermes contiennent dix pour cent de nourriture en plus."
+ ],
+ "8523": [
+  "Unité unique : Mangudaï.",
+  "Techs uniques : Drill et Nomades.",
+  "Les chasseurs travaillent plus vite.",
+  "Les archers montés tirent plus vite.",
+  "Ligne d'éclaireurs et lanciers des steppes plus vingt puis trente pour cent de points de vie aux âges des châteaux et impérial.",
+  "Les unités des ateliers de siège bougent beaucoup plus vite.",
+  "Bonus d'équipe : ligne d'éclaireurs plus deux de vision."
+ ],
+ "8524": [
+  "Unité unique : cataphractaire.",
+  "Techs uniques : Logistique et Feu grégeois.",
+  "Les bâtiments gagnent des points de vie à chaque âge.",
+  "Chameaux, javeliniers et lanciers coûtent moins.",
+  "Guet et Patrouille urbaine sont gratuits.",
+  "L'âge impérial coûte trente-trois pour cent de moins.",
+  "Les navires de feu et les dromons attaquent plus vite.",
+  "Bonus d'équipe : les moines soignent plus vite."
+ ],
+ "8525": [
+  "Unité unique : samouraï.",
+  "Techs uniques : Kataparuto et Yasama.",
+  "L'infanterie attaque plus vite dès l'âge féodal.",
+  "Les archers montés gagnent plus deux d'attaque contre les soldats à distance.",
+  "Les bateaux de pêche travaillent plus vite et ont des points de vie en plus.",
+  "Moulins et camps coûtent moins.",
+  "Bonus d'équipe : galères plus quatre de vision."
+ ],
+ "8526": [
+  "Unité unique : chevalier teutonique.",
+  "Techs uniques : créneaux et blindage.",
+  "Les fermes coûtent moins de bois.",
+  "Les unités de caserne et d'écurie gagnent l'armure de mêlée aux âges des châteaux et impérial.",
+  "Les forums et les tours gagnent de la capacité de garnison.",
+  "Les moines soignent de plus loin.",
+  "Meurtrières et Herbes médicinales sont gratuits.",
+  "Bonus d'équipe : les unités résistent à la conversion."
+ ],
+ "8527": [
+  "Unité unique : fou de guerre.",
+  "Techs uniques : Bogsveigar et chefs de clan.",
+  "Infanterie plus vingt pour cent de points de vie dès l'âge féodal.",
+  "Brouette et Chariot à bras sont gratuits.",
+  "Les navires de guerre coûtent moins.",
+  "Bonus d'équipe : les docks coûtent moins."
+ ],
+ "8528": [
+  "Unité unique : fantassin à arc en rotin.",
+  "Techs uniques : papier-monnaie et Chatras.",
+  "Révèle les forums ennemis au départ.",
+  "Unités du camp de tir plus vingt pour cent de points de vie.",
+  "Conscription est gratuite.",
+  "Les technologies économiques ne coûtent pas de bois et se recherchent plus vite.",
+  "Bonus d'équipe : le javelineur impérial est disponible."
+ ],
+ "8529": [
+  "Unité unique : ribaudequin.",
+  "Techs uniques : arquebuse et circumnavigation.",
+  "Les navires gagnent des points de vie en plus à chaque âge.",
+  "Toutes les unités coûtent vingt pour cent d'or en moins.",
+  "Les cueilleurs récoltent aussi du bois.",
+  "Peuvent construire une Feitoria.",
+  "Les unités à poudre sont plus précises contre les cibles en mouvement.",
+  "Bonus d'équipe : les technologies se recherchent plus vite."
+ ],
+ "8530": [
+  "Unité unique : guerrier jaguar.",
+  "Techs uniques : guerre des fleurs et atlatl.",
+  "Départ avec cinquante or en plus.",
+  "Les villageois portent trois de plus.",
+  "L'armée s'entraîne plus vite.",
+  "Les moines gagnent cinq points de vie par technologie du monastère.",
+  "Bonus d'équipe : les reliques produisent plus d'or."
+ ],
+ "8531": [
+  "Unité unique : guerrier à la peinture de guerre.",
+  "Techs uniques : furie celtique et fortin.",
+  "Infanterie plus cinq pour cent de vitesse à chaque âge dès l'âge sombre.",
+  "Les bûcherons travaillent plus vite.",
+  "Les armes de siège tirent plus vite.",
+  "Peuvent voler les troupeaux ennemis même si une unité est à côté.",
+  "Bonus d'équipe : les ateliers de siège travaillent plus vite."
+ ],
+ "8532": [
+  "Unité unique : Gbeto.",
+  "Techs uniques : Farimba et Tigui.",
+  "Les bâtiments coûtent quinze pour cent moins de bois, sauf les fermes.",
+  "Les unités de caserne gagnent de l'armure de perçage par âge.",
+  "Les villageois déposent dix pour cent plus d'or.",
+  "Les forums tirent des flèches sans garnison.",
+  "Bonus d'équipe : les universités travaillent plus vite."
+ ],
+ "8533": [
+  "Unité unique : Mamelouk.",
+  "Techs uniques : contrepoids et Bimaristan.",
+  "Les frais de marché ne sont que de cinq pour cent.",
+  "Les unités à chameau plus vingt-cinq pour cent de points de vie.",
+  "La ligne de galères attaque plus vite.",
+  "Les navires de transport ont le double de points de vie et transportent davantage.",
+  "Bonus d'équipe : les archers à pied et les javeliniers gagnent plus deux d'attaque contre les bâtiments."
+ ],
+ "8540": [
+  "Unique unit Huskarl.",
+  "Techs uniques : Perfusion et Anarchie.",
+  "Le métier à tisser est recherché instantanément.",
+  "Les chasseurs transportent davantage et les animaux chassés durent plus longtemps.",
+  "Infantry costs less.",
+  "L'infanterie gagne de l'attaque contre les bâtiments aux âges féodal, des châteaux et impérial.",
+  "Bonus d'équipe : les casernes travaillent plus vite."
+ ],
+ "8541": [
+  "Unique unit War Elephant.",
+  "Techs uniques : Citadelles et Kamandaran.",
+  "Start with fifty extra food and wood.",
+  "Les forums et les docks gagnent des points de vie et travaillent plus vite à chaque âge.",
+  "La Tactique parthe est disponible à l'âge des châteaux.",
+  "Peut construire un caravansérail à l'âge impérial.",
+  "Bonus d'équipe : la ligne de chevaliers gagne plus deux d'attaque contre les soldats à distance."
+ ],
+ "8542": [
+  "Unique unit Boyar.",
+  "Techs uniques : Druzhina et Detinets.",
+  "Les fermiers travaillent plus vite.",
+  "L'incendie et les Gambesons sont gratuits.",
+  "Les unités des ateliers de siège coûtent moins.",
+  "Les moines se déplacent plus vite.",
+  "Bonus d'équipe : les bâtiments militaires fournissent cinq de population en plus."
+ ],
+ "8543": [
+  "Unique unit Kipchak.",
+  "Unique techs Cuman Mercenaries and Steppe Husbandry.",
+  "Can build a second Town Center in Feudal Age.",
+  "Les unités montées se déplacent plus vite à chaque âge.",
+  "Les camps de tir et les écuries coûtent moins de bois.",
+  "L'atelier de siège et le bélier sont disponibles dès l'âge féodal.",
+  "Bonus d'équipe : les palissades gagnent des points de vie."
+ ],
+ "8544": [
+  "Unique unit Tarkan.",
+  "Unique techs Atheism and Marauders.",
+  "N'ont pas besoin de maisons, mais démarrent avec moins de bois.",
+  "Les archers montés coûtent moins aux âges des châteaux et impérial.",
+  "Les trébuchets sont plus précis contre les unités et les petites cibles.",
+  "Sur les cartes nomades, le premier forum fait apparaître un cheval d'éclaireur.",
+  "Bonus d'équipe : les écuries travaillent plus vite."
+ ],
+ "8545": [
+  "Unique unit War Wagon.",
+  "Techs uniques : Shinkichon et Eupseong.",
+  "Les mineurs de pierre travaillent plus vite.",
+  "Les soldats à distance et l'infanterie coûtent la moitié de bois.",
+  "L'armure d'archer et les améliorations de tour sont gratuites.",
+  "Les navires de guerre coûtent moins de bois.",
+  "Bonus d'équipe : les villageois ont plus trois de vision."
+ ],
+ "8546": [
+  "Unique unit Plumed Archer.",
+  "Techs uniques : Holcán et lanceurs hul'che.",
+  "Départ avec un villageois de plus, mais moins de nourriture.",
+  "Resources last longer on the map.",
+  "Les archers à pied coûtent moins de nourriture à chaque âge.",
+  "Bonus d'équipe : les murs coûtent la moitié."
+ ],
+ "8547": [
+  "Unité unique : Ghulam.",
+  "Techs uniques : Shatagni et Grand Trunk Road.",
+  "Les villageois coûtent moins à chaque âge.",
+  "Les chameliers attaquent plus vite.",
+  "Les unités à poudre gagnent l'armure de mêlée et de perçage.",
+  "Peut construire un caravansérail à l'âge impérial.",
+  "Bonus d'équipe : la ligne d'éclaireurs et les unités à chameau gagnent plus deux d'attaque contre les bâtiments."
+ ],
+ "8548": [
+  "Unique unit Conquistador.",
+  "Unique techs Supremacy and Inquisition.",
+  "Builders work faster.",
+  "Reçoit de l'or pour chaque technologie researched.",
+  "Les améliorations de forgeron ne coûtent pas d'or.",
+  "Les unités à poudre attaquent plus vite.",
+  "Les galéasses à canon sont plus précises contre les cibles en mouvement.",
+  "Bonus d'équipe : les unités de commerce génèrent de l'or en plus."
+ ],
+ "8549": [
+  "Unique unit Magyar Huszar.",
+  "Techs uniques : arc recourbé et armée corvinienne.",
+  "Les villageois terrassent les loups d'un seul coup.",
+  "La ligne d'éclaireurs coûte moins.",
+  "Les améliorations d'attaque de mêlée sont gratuites.",
+  "Les archers montés gagnent de l'attaque et de la portée.",
+  "Bonus d'équipe : les archers montés s'entraînent plus vite."
+ ],
+ "8550": [
+  "Unité unique : Obuch.",
+  "Techs uniques : héritage lechitique et privilèges szlachta.",
+  "Le folwark remplace le moulin.",
+  "Les villageois régénèrent des points de vie à chaque âge.",
+  "Les mineurs de pierre génèrent aussi de l'or.",
+  "Les Lignées et les améliorations de la ligne d'éclaireurs coûtent la moitié de nourriture.",
+  "Bonus d'équipe : la ligne d'éclaireurs gagne plus un d'attaque contre les soldats à distance."
+ ],
+ "8551": [
+  "Unique unit Genoese Crossbowman.",
+  "Techs uniques : route de la soie et pavois.",
+  "Passer à l'âge suivant coûte moins.",
+  "Les archers à pied et les condottieri gagnent l'armure de mêlée et de perçage.",
+  "Les technologies de dock et d'université coûtent moins.",
+  "Les unités à poudre coûtent moins.",
+  "Les bateaux de pêche coûtent moins.",
+  "Les unités de commerce coûtent la moitié.",
+  "Bonus d'équipe : le condottière est disponible à la caserne à l'âge impérial."
+ ],
+ "8552": [
+  "Unique unit Hussite Wagon.",
+  "Techs uniques : réformes hussites et tactique du Wagenburg.",
+  "Les technologies de camp minier sont gratuites.",
+  "Les forgerons et les universités coûtent moins de bois.",
+  "La ligne de lanciers inflige des dégâts bonus supplémentaires.",
+  "Ferveur et Sainteté affectent les villageois.",
+  "La chimie et le canonnier à main sont disponibles à l'âge des châteaux.",
+  "Bonus d'équipe : les marchés travaillent plus vite."
+ ],
+ "8553": [
+  "Unique unit Janissary.",
+  "Techs uniques : artillerie et Sipahi.",
+  "Les mineurs d'or travaillent plus vite.",
+  "La ligne d'éclaireurs gagne l'armure de perçage et ses améliorations sont gratuites.",
+  "La chimie est gratuite et les technologies à poudre coûtent moins.",
+  "Les unités à poudre plus vingt-cinq pour cent de points de vie.",
+  "Les tours à bombardes et les canons gagnent de la portée.",
+  "Bonus d'équipe : les unités à poudre s'entraînent plus vite."
+ ],
+ "8554": [
+  "Unité unique : Konnik.",
+  "Techs uniques : Bagains et étriers.",
+  "Les améliorations de la ligne de milice sont gratuites.",
+  "Les technologies de forgeron et d'atelier de siège coûtent la moitié de nourriture.",
+  "Les forums coûtent la moitié de pierre.",
+  "Peut construire un krepost à l'âge des châteaux.",
+  "La cavalerie attaque plus vite.",
+  "Bonus d'équipe : les forgerons travaillent plus vite."
+ ],
+ "8555": [
+  "Unité unique : Leitis.",
+  "Techs uniques : écoutes et fortifications de colline.",
+  "Chaque forum fournit de la nourriture en plus.",
+  "La ligne de lanciers et les javeliniers se déplacent plus vite.",
+  "Chaque relique en garnison donne à la ligne de chevaliers et au Leitis une attaque en plus.",
+  "Les forums gagnent de la portée.",
+  "La ligne de lanciers et les javeliniers gagnent l'armure de perçage.",
+  "Bonus d'équipe : les monastères travaillent plus vite."
+ ],
+ "8556": [
+  "Unité unique : Keshik.",
+  "Techs uniques : art du siège timuride et armure de soie.",
+  "Le bétail dure plus longtemps.",
+  "Les unités infligent des dégâts supplémentaires en combatant depuis une position plus haute.",
+  "Les nouveaux forums font apparaître deux moutons dès l'âge des châteaux.",
+  "L'anneau de pouce et la Tactique parthe sont gratuits.",
+  "Les trébuchets gagnent de la portée.",
+  "Bonus d'équipe : les archers montés ont plus deux de vision."
+ ],
+ "8557": [
+  "Unité unique : archer de chameau.",
+  "Techs uniques : chameaux maghrébins et Kasbah.",
+  "Les villageois se déplacent plus vite, et encore plus vite dès l'âge féodal.",
+  "Les unités d'écurie coûtent moins aux âges des châteaux et impérial.",
+  "Les navires se déplacent plus vite.",
+  "Les unités à chameau régénèrent des points de vie.",
+  "Bonus d'équipe : le genitour est disponible au camp de tir dès l'âge des châteaux."
+ ],
+ "8558": [
+  "Unité unique : Shotel Warrior.",
+  "Techs uniques : héritiers royaux et machines de torsion.",
+  "Reçoit de l'or et de la nourriture en plus en passant à l'âge suivant.",
+  "Les archers à pied attaquent plus vite.",
+  "L'amélioration de piquier est gratuite.",
+  "Les unités des ateliers de siège ont un plus grand rayon d'explosion.",
+  "Bonus d'équipe : les avant-postes gagnent de la vision et ne coûtent pas de pierre."
+ ],
+ "8559": [
+  "Unité unique : Ballista Elephant.",
+  "Techs uniques : arbalète double et épées de defense.",
+  "Aucun bâtiment n'est requis pour passer à l'âge suivant.",
+  "Les fermiers n'ont besoin ni de moulins ni de forums pour livrer la nourriture.",
+  "Les villageois peuvent être garnisonnés dans les maisons.",
+  "Les éléphants de combat se déplacent plus vite.",
+  "Les éléphants de combat gagnent de l'attaque.",
+  "Bonus d'équipe : les scorpions gagnent de la portée."
+ ],
+ "8560": [
+  "Unité unique : Karambit Warrior.",
+  "Techs uniques : levée forcée et thalassocratie.",
+  "Passer à l'âge suivant est beaucoup plus rapide.",
+  "Les améliorations d'armure d'infanterie sont gratuites.",
+  "Les éléphants de combat coûtent moins de nourriture aux âges des châteaux et impérial.",
+  "Les pêcheries coûtent moins et fournissent plus de nourriture.",
+  "Les docks sont transformés en ports.",
+  "Bonus d'équipe : les docks ont plus six de vision."
+ ],
+ "8561": [
+  "Unité unique : Arambai.",
+  "Techs uniques : cavalerie de Manipur et houdah.",
+  "Les technologies de camp de bûcheronnage sont gratuites.",
+  "L'infanterie gagne de l'attaque aux âges féodal, des châteaux et impérial.",
+  "Les éléphants de combat gagnent l'armure de mêlée et de perçage.",
+  "Les technologies de monastère coûtent la moitié.",
+  "Bonus d'équipe : les reliques sont visibles sur la carte dès le début."
+ ],
+ "8562": [
+  "Unité unique : Coustillier.",
+  "Techs uniques : révolution flamande et vignobles bourguignons.",
+  "Les améliorations économiques sont disponibles un âge plus tôt et coûtent moins de nourriture.",
+  "Les technologies d'écurie coûtent la moitié.",
+  "L'amélioration de cavalier est disponible à l'âge des châteaux.",
+  "Les unités à poudre plus vingt-cinq pour cent d'attaque.",
+  "Les fermiers génèrent lentement de l'or en plus de la nourriture.",
+  "Bonus d'équipe : les reliques génèrent de la nourriture en plus de l'or."
+ ],
+ "8563": [
+  "Unité unique : Serjeant.",
+  "Techs uniques : haubergeon et première croisade.",
+  "Départ avec de la pierre en plus.",
+  "Les améliorations de ferme fournissent de la nourriture en plus.",
+  "Les soldats subissent moins de dégâts bonus.",
+  "Peut construire un donjon à l'âge sombre.",
+  "Les fortifications sont construites plus vite.",
+  "La ligne de chevaliers gagne l'armure de mêlée et de perçage.",
+  "Bonus d'équipe : les navires de transport gagnent de la vision et coûtent la moitié."
+ ],
+ "8564": [
+  "Unité unique : archer composite.",
+  "Techs uniques : Féreter et flotte cilicienne.",
+  "Les charrettes à ânes coûtent moins.",
+  "Les effets de la technologie de charrette à ânes sont plus forts.",
+  "Les améliorations des lignes de lanciers et de milice sont disponibles un âge plus tôt.",
+  "La première église fortifiée reçoit une relique gratuite.",
+  "La ligne de galères et les dromons tirent un projectile supplémentaire.",
+  "Bonus d'équipe : l'infanterie a plus deux de vision."
+ ],
+ "8565": [
+  "Unité unique : Monaspa.",
+  "Techs uniques : cavalerie aznaurie et tours svans.",
+  "Départ avec une charrette à ânes.",
+  "Les unités et les bâtiments subissent moins de dégâts en hauteur.",
+  "Les unités montées régénèrent des points de vie à chaque âge.",
+  "Les églises fortifiées accélèrent les villageois proches.",
+  "Bonus d'équipe : les réparations de bâtiments coûtent moins."
+ ],
+ "8566": [
+  "Unité unique : Kamayuk.",
+  "Techs uniques : écus de tissu et fronde des Andes.",
+  "Les maisons et les établissements fournissent de la population en plus.",
+  "Les bâtiments coûtent moins de pierre.",
+  "Les unités militaires coûtent moins de nourriture à chaque âge.",
+  "Les villageois profitent des améliorations de forgeron d'infanterie dès l'âge des châteaux.",
+  "Bonus d'équipe : départ avec un lama gratuit."
+ ],
+ "8567": [
+  "Unité unique : Centurion.",
+  "Techs uniques : Comitatenses et balistes.",
+  "Les villageois collectent, construisent et réparent plus vite.",
+  "Les effets des améliorations d'armure d'infanterie sont doublés.",
+  "Les scorpions coûtent la moitié de l'or.",
+  "La ligne de galères et les dromons gagnent l'armure de mêlée et de perçage.",
+  "Bonus d'équipe : la portée minimale des scorpions est réduite."
+ ]
+}

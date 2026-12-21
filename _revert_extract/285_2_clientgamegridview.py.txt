@@ -1,0 +1,25 @@
+PATH: C:\Users\Administrator\Desktop\soundrts1.3.8.1项目\soundrts-1.4.5.1\soundrts\clientgamegridview.py
+===== OLD =====
+def _model_unplaced(model):
+===== NEW =====
+def visible_cell_range(ox, oy, ymax, cw, ch, sw, sh, margin, cols, rows):
+    """[c0, c1) × [r0, r1) of squares whose pixel rect overlaps the padded view."""
+    if cw <= 0 or ch <= 0 or cols <= 0 or rows <= 0:
+        return 0, max(0, cols), 0, max(0, rows)
+    c0 = int(floor((-margin - ox) / float(cw)))
+    c1 = int(ceil((sw + margin - ox) / float(cw)))
+    r0 = int(floor((oy + ymax - sh - margin) / float(ch)))
+    r1 = int(ceil((oy + ymax + margin) / float(ch)))
+    if c0 < 0:
+        c0 = 0
+    if r0 < 0:
+        r0 = 0
+    if c1 > cols:
+        c1 = cols
+    if r1 > rows:
+        r1 = rows
+    if c1 < c0:
+        c1 = c0
+    if r1 < r0:
+        r1 = r0
+    return c0, c1, r0, r1

@@ -1,0 +1,10 @@
+PATH: C:\Users\Administrator\Desktop\soundrts1.3.8.1项目\soundrts-1.4.5.1\soundrts\worldplayercomputer.py
+===== OLD =====
+        targets = self._enemy_land_assault_targets()
+        for transport in loaded:
+            ag = getattr(transport, "airground_type", None)
+===== NEW =====
+        targets = self._enemy_land_assault_targets()
+        for transport in loaded:
+            unload_land = self._choose_unload_land_for_transport(transport, targets)
+            ag = getattr(transport, "airground_type", None)

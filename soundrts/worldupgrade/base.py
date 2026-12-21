@@ -26,6 +26,7 @@ class Upgrade(CostEffectsMixin, AttributeEffectsMixin, ProductionEffectsMixin, G
     can_use_skill = ()  # 添加can_use_skill支持，表示单位可以使用的技能
     reveal_enemies = 0  # AoE2 Spies: see all hostile units/buildings
     reveal_map = 0  # AoE2 Circumnavigation: explore entire map
+    aura_hp_target_types = ()  # Proximity-HP aura recipients (string-list rules property)
     cost_per_enemy_worker = 0  # AoE2 Spies: gold per enemy villager (rules int × PRECISION)
     market_tax_guilds = 0  # AoE2 Guilds: lower commodity tax
     tribute_fee_permille = -1  # AoE2 Coinage/Banking: set player tribute fee (200=20%, 0=free)
@@ -54,7 +55,8 @@ class Upgrade(CostEffectsMixin, AttributeEffectsMixin, ProductionEffectsMixin, G
     conversion_resist = 0
     
     # 定义必须使用整数的属性集合
-    integer_stats = {'hp', 'hp_max', 'minimal_damage', 'population_cost', 'time_cost', 'resource_volume_max'}
+    integer_stats = {'hp', 'hp_max', 'minimal_damage', 'population_cost', 'time_cost', 'resource_volume_max',
+                     'death_explosion_damage', 'rdg_explosion_damage', 'aura_hp_bonus'}
 
     # 保留成本相关的全局效果字典
     _global_cost_effects = {}

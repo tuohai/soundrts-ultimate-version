@@ -1,0 +1,50 @@
+; coding: utf-8
+; Attyla Hun — TTS 9600-9699
+9600 Attyla Hun
+9601 Czy władca może zjednoczyć step i złamać rzymski świat? Attyla wyrasta z rywalizujących klanów, by poprowadzić Hunów przeciwko imperiom, którym niegdyś służył.
+9602 Rzymski dworski historyk opowiada o wzlocie Attyli, władcy, którego sojusznicy i wrogowie nazywali Biczem Bożym.
+9603 Nigdy nie zdobył Rzymu, lecz jego imię przetrwało cesarstwo, które się go bało. To historia Huna, który zmusił cesarzy do płacenia za pokój.
+9610 Bicz Boży
+9611 Wielka jazda
+9612 Mury Konstantynopola
+9613 Barbarzyńskie zaślubiny
+9614 Pola Katalaunijskie
+9615 Upadek Rzymu
+9620 Step, 434. Władca musi podporządkować sobie rywalizujące klany hunskie, zanim wyzwie królestwa za stepem.
+9621 Bałkany, 441. Jedź na wschód przez rzymskie ziemie, zdobywaj twierdze i zmuszaj dwór cesarski do odpowiedzi złotem lub stalą.
+9622 Tracja, 447. Mury Teodozjusza odparły każdą armię. Znajdź inny sposób, by złamać dumny Konstantynopol.
+9623 Rawenna, 450. Siostra cesarza składa dziwną propozycję: małżeństwo, skarby i tron dla króla Hunów.
+9624 Galia, 451. Aecjusz zebrał zachodnich Rzymian i ich gockich sojuszników. Spotkaj ich na Polach Katalaunijskich i zdecyduj, kto będzie rządził Galią.
+9625 Włochy, 452. Polowe armie Zachodu zniknęły, a Attyla stoi u bram Rzymu, za którymi stoi stary porządek.
+9630 Pokonaj rywalizujących władców frankońskich i gockich.
+9631 Zniszcz ostatnią niezależną osadę hunską.
+9632 Pokonaj rzymską armię na Bałkanach.
+9633 Doprowadź Attylę do wschodniej granicy.
+9634 Zburz mury Teodozjusza.
+9635 Zdobądź cesarską twierdzę.
+9636 Odprowadź hunskiego posła na dwór cesarski.
+9637 Zerwij zaręczyny, pokonując straż Honorii.
+9638 Pokonaj Aecjusza i króla Gotów.
+9639 Zniszcz rzymską armię polową.
+9640 Schwytaj zachodniego cesarza rzymskiego.
+9641 Zniszcz ostatni cesarski zamek.
+9650 Step
+9651 Bałkany
+9652 Konstantynopol
+9653 Rawenna
+9654 Galia
+9655 Rzym
+9660 Attyla: Jeden władca jest wart więcej niż dziesięciu kłócących się wodzów.
+9661 Poseł: Widziałem ich mury. Są wysokie, ale ich władcy są słabi.
+9662 Honoria: Wolę wyjść za króla, niż zostać sprzedana senatorowi.
+9663 Aecjusz: Jest nas mniej. Więc musimy być lepsi.
+9664 Teodoryk: Gotowie nie klękają przed Hunem, żywym ani martwym.
+9665 Narrator: Attyla dotarł do bram Rzymu i zawrócił. Miasto przetrwało, cesarstwo nie.
+9666 Attyla: Nie chcę Rzymu. Chcę, by świat wiedział, że Rzym nie może mi odmówić.
+9667 Dworski historyk: Jego imię stało się przeklęciem w każdym domu od Brytanii po Eufrat.
+9690 Attyla
+9691 Priskos
+9692 Honoria
+9693 Aecjusz
+9694 Teodoryk
+9695 Romulus Augustulus

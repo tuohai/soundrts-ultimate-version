@@ -1,0 +1,261 @@
+
+_has_pursue_attacker: ncalls=805908 tottime=0.235s cumtime=0.344s
+   Ordered by: internal time
+   List reduced from 1288 to 5 due to restriction <5>
+
+Function                               called...
+                                           ncalls  tottime  cumtime
+{built-in method builtins.getattr}     ->    3960    0.002    0.002  base.py:403(is_playing)
+                                              125    0.000    0.000  base.py:495(allied_victory)
+                                             8847    0.005    0.005  world_attributes.py:204(menace)
+                                            95794    0.019    0.019  world_core.py:214(turn)
+                                           768947    0.228    0.309  worldaction.py:97(target)
+                                              418    0.001    0.001  worldcreature.py:1138(have_inventory_space)
+                                             1230    0.005    0.138  worldcreature.py:1731(can_build)
+                                              339    0.001    0.016  worldcreature.py:1990(can_train)
+                                            11703    0.003    0.005  worldentity.py:147(is_memory)
+                                           346165    0.051    0.051  worldentity.py:315(is_inside)
+                                             4607    0.001    0.001  worldentity.py:323(radius)
+                                           439000    0.126    0.126  worldexit.py:43(other_side)
+                                           141157    0.017    0.017  worldplayercomputer.py:293(get_line_nb)
+                                              763    0.001    0.002  worldworker.py:67(basic_skills)
+world_ai_decision.py:341(decide)       ->  254458    0.137    0.137  combat.py:166(enemy_menace)
+                                             3658    0.033    0.060  combat.py:215(balance)
+                                           449672    0.947    9.065  targeting.py:113(_choose_enemy)
+                                             8224    0.006    0.022  world_ai_decision.py:80(_is_approach_only_target)
+                                           805908    0.235    0.344  world_ai_decision.py:104(_has_pursue_attacker)
+                                           805908    0.285    0.356  world_ai_decision.py:145(_flee_on_hit_enabled)
+                                           805908    0.291    0.772  world_ai_decision.py:207(_wildlife_wander)
+                                                4    0.000    0.000  world_ai_decision.py:522(<listcomp>)
+                                              714    0.002    0.026  world_ai_decision.py:887(can_attack)
+                                           127231    0.054    0.074  world_movement.py:222(_must_hold)
+                                                4    0.000    0.000  world_order.py:18(take_order)
+                                             1204    0.000    0.000  worldaction.py:97(target)
+                                            38547    0.070    0.117  worldcreature.py:667(is_an_enemy)
+                                           805908    0.164    0.164  worldentity.py:315(is_inside)
+                                                4    0.000    0.000  worldentity.py:336(notify)
+                                                8    0.000    0.000  worldexit.py:43(other_side)
+                                          3430341    0.516    0.830  {built-in method builtins.getattr}
+                                             1204    0.000    0.001  {built-in method builtins.hasattr}
+                                                4    0.000    0.000  {built-in method builtins.min}
+                                           805908    0.068    0.068  {method 'get' of 'dict' objects}
+world_status_update.py:539(update)     ->  457016    2.213   12.695  world_ai_decision.py:341(decide)
+                                          1045106    0.275    0.275  world_status_update.py:633(has_imperative_orders)
+                                           277116    0.206    4.963  world_status_update.py:635(_execute_orders)
+                                          1024832    0.276    0.381  world_status_update.py:644(_is_attacking)
+                                            13170    0.040    1.125  world_status_update.py:1011(heal_nearby_units)
+                                           768420    0.075    0.075  worldaction.py:122(update)
+                                           222336    0.416   13.005  worldaction.py:127(update)
+                                             9567    0.024    0.635  worldaction.py:163(update)
+                                             8828    0.047    1.419  worldaction.py:178(update)
+                                           221378    0.165    1.568  worldcreature.py:2057(decide)
+                                           127514    0.145    1.856  worldworker.py:91(decide)
+perception.py:176(known_enemies)       ->  111930    0.259    0.259  base.py:361(__setattr__)
+                                            13170    0.005    0.005  open_container.py:38(index_inside_units_visible_from_places)
+                                             3285    0.014    0.056  perception.py:211(<listcomp>)
+                                           138216    0.014    0.014  {built-in method builtins.getattr}
+                                           151386    0.018    0.018  {built-in method builtins.id}
+                                            98336    0.075    0.075  {method 'extend' of 'list' objects}
+                                          2111501    0.172    0.172  {method 'get' of 'dict' objects}
+perception.py:535(_update_perception)  ->   45010    0.047    0.047  base.py:361(__setattr__)
+                                             4755    0.002    0.002  base.py:499(allied_vision)
+                                             3285    1.251    1.251  perception.py:81(collect_partial_static_cap)
+                                             3285    0.003    0.023  perception.py:529(_team_has_lost)
+                                             3677    0.002    0.002  perception.py:805(<setcomp>)
+                                             3285    0.017    0.028  perception.py:847(<listcomp>)
+                                             3285    0.320    0.324  perception.py:920(_bulk_visibility_check)
+                                             9855    0.026    0.990  perception.py:1228(_memorize_unseen_exit_pairs)
+                                             3285    0.354    1.306  perception.py:1246(_ensure_static_fog_memory)
+                                           291803    0.147    0.252  world_attributes.py:73(height)
+                                             3285    0.008    0.038  world_ecs.py:41(ecs_enabled)
+                                             3285    1.943    2.549  world_ecs.py:203(batch_see_enemies)
+                                            19361    0.060    0.374  world_transport.py:445(get_observed_squares_optimized)
+                                           291803    0.059    0.059  worldentity.py:315(is_inside)
+                                            13630    0.002    0.002  {built-in method builtins.getattr}
+                                             3775    0.001    0.001  {built-in method builtins.hasattr}
+                                              498    0.000    0.000  {built-in method builtins.len}
+                                             3285    0.009    0.014  {built-in method builtins.sorted}
+                                          1594828    0.114    0.114  {method 'add' of 'set' objects}
+                                           291803    0.019    0.019  {method 'append' of 'list' objects}
+                                              980    0.001    0.001  {method 'copy' of 'set' objects}
+                                            24528    0.020    0.020  {method 'extend' of 'list' objects}
+                                            69389    0.008    0.008  {method 'get' of 'dict' objects}
+                                             4167    0.001    0.001  {method 'items' of 'dict' objects}
+                                             3677    0.000    0.000  {method 'keys' of 'dict' objects}
+                                            48481    0.092    0.094  {method 'update' of 'set' objects}
+
+
+
+_flee_on_hit_enabled: ncalls=805908 tottime=0.285s cumtime=0.356s
+   Ordered by: internal time
+   List reduced from 1288 to 5 due to restriction <5>
+
+Function                               called...
+                                           ncalls  tottime  cumtime
+{built-in method builtins.getattr}     ->    3960    0.002    0.002  base.py:403(is_playing)
+                                              125    0.000    0.000  base.py:495(allied_victory)
+                                             8847    0.005    0.005  world_attributes.py:204(menace)
+                                            95794    0.019    0.019  world_core.py:214(turn)
+                                           768947    0.228    0.309  worldaction.py:97(target)
+                                              418    0.001    0.001  worldcreature.py:1138(have_inventory_space)
+                                             1230    0.005    0.138  worldcreature.py:1731(can_build)
+                                              339    0.001    0.016  worldcreature.py:1990(can_train)
+                                            11703    0.003    0.005  worldentity.py:147(is_memory)
+                                           346165    0.051    0.051  worldentity.py:315(is_inside)
+                                             4607    0.001    0.001  worldentity.py:323(radius)
+                                           439000    0.126    0.126  worldexit.py:43(other_side)
+                                           141157    0.017    0.017  worldplayercomputer.py:293(get_line_nb)
+                                              763    0.001    0.002  worldworker.py:67(basic_skills)
+world_ai_decision.py:341(decide)       ->  254458    0.137    0.137  combat.py:166(enemy_menace)
+                                             3658    0.033    0.060  combat.py:215(balance)
+                                           449672    0.947    9.065  targeting.py:113(_choose_enemy)
+                                             8224    0.006    0.022  world_ai_decision.py:80(_is_approach_only_target)
+                                           805908    0.235    0.344  world_ai_decision.py:104(_has_pursue_attacker)
+                                           805908    0.285    0.356  world_ai_decision.py:145(_flee_on_hit_enabled)
+                                           805908    0.291    0.772  world_ai_decision.py:207(_wildlife_wander)
+                                                4    0.000    0.000  world_ai_decision.py:522(<listcomp>)
+                                              714    0.002    0.026  world_ai_decision.py:887(can_attack)
+                                           127231    0.054    0.074  world_movement.py:222(_must_hold)
+                                                4    0.000    0.000  world_order.py:18(take_order)
+                                             1204    0.000    0.000  worldaction.py:97(target)
+                                            38547    0.070    0.117  worldcreature.py:667(is_an_enemy)
+                                           805908    0.164    0.164  worldentity.py:315(is_inside)
+                                                4    0.000    0.000  worldentity.py:336(notify)
+                                                8    0.000    0.000  worldexit.py:43(other_side)
+                                          3430341    0.516    0.830  {built-in method builtins.getattr}
+                                             1204    0.000    0.001  {built-in method builtins.hasattr}
+                                                4    0.000    0.000  {built-in method builtins.min}
+                                           805908    0.068    0.068  {method 'get' of 'dict' objects}
+world_status_update.py:539(update)     ->  457016    2.213   12.695  world_ai_decision.py:341(decide)
+                                          1045106    0.275    0.275  world_status_update.py:633(has_imperative_orders)
+                                           277116    0.206    4.963  world_status_update.py:635(_execute_orders)
+                                          1024832    0.276    0.381  world_status_update.py:644(_is_attacking)
+                                            13170    0.040    1.125  world_status_update.py:1011(heal_nearby_units)
+                                           768420    0.075    0.075  worldaction.py:122(update)
+                                           222336    0.416   13.005  worldaction.py:127(update)
+                                             9567    0.024    0.635  worldaction.py:163(update)
+                                             8828    0.047    1.419  worldaction.py:178(update)
+                                           221378    0.165    1.568  worldcreature.py:2057(decide)
+                                           127514    0.145    1.856  worldworker.py:91(decide)
+perception.py:176(known_enemies)       ->  111930    0.259    0.259  base.py:361(__setattr__)
+                                            13170    0.005    0.005  open_container.py:38(index_inside_units_visible_from_places)
+                                             3285    0.014    0.056  perception.py:211(<listcomp>)
+                                           138216    0.014    0.014  {built-in method builtins.getattr}
+                                           151386    0.018    0.018  {built-in method builtins.id}
+                                            98336    0.075    0.075  {method 'extend' of 'list' objects}
+                                          2111501    0.172    0.172  {method 'get' of 'dict' objects}
+perception.py:535(_update_perception)  ->   45010    0.047    0.047  base.py:361(__setattr__)
+                                             4755    0.002    0.002  base.py:499(allied_vision)
+                                             3285    1.251    1.251  perception.py:81(collect_partial_static_cap)
+                                             3285    0.003    0.023  perception.py:529(_team_has_lost)
+                                             3677    0.002    0.002  perception.py:805(<setcomp>)
+                                             3285    0.017    0.028  perception.py:847(<listcomp>)
+                                             3285    0.320    0.324  perception.py:920(_bulk_visibility_check)
+                                             9855    0.026    0.990  perception.py:1228(_memorize_unseen_exit_pairs)
+                                             3285    0.354    1.306  perception.py:1246(_ensure_static_fog_memory)
+                                           291803    0.147    0.252  world_attributes.py:73(height)
+                                             3285    0.008    0.038  world_ecs.py:41(ecs_enabled)
+                                             3285    1.943    2.549  world_ecs.py:203(batch_see_enemies)
+                                            19361    0.060    0.374  world_transport.py:445(get_observed_squares_optimized)
+                                           291803    0.059    0.059  worldentity.py:315(is_inside)
+                                            13630    0.002    0.002  {built-in method builtins.getattr}
+                                             3775    0.001    0.001  {built-in method builtins.hasattr}
+                                              498    0.000    0.000  {built-in method builtins.len}
+                                             3285    0.009    0.014  {built-in method builtins.sorted}
+                                          1594828    0.114    0.114  {method 'add' of 'set' objects}
+                                           291803    0.019    0.019  {method 'append' of 'list' objects}
+                                              980    0.001    0.001  {method 'copy' of 'set' objects}
+                                            24528    0.020    0.020  {method 'extend' of 'list' objects}
+                                            69389    0.008    0.008  {method 'get' of 'dict' objects}
+                                             4167    0.001    0.001  {method 'items' of 'dict' objects}
+                                             3677    0.000    0.000  {method 'keys' of 'dict' objects}
+                                            48481    0.092    0.094  {method 'update' of 'set' objects}
+
+
+
+_wildlife_wander: ncalls=805908 tottime=0.291s cumtime=0.772s
+   Ordered by: internal time
+   List reduced from 1288 to 5 due to restriction <5>
+
+Function                               called...
+                                           ncalls  tottime  cumtime
+{built-in method builtins.getattr}     ->    3960    0.002    0.002  base.py:403(is_playing)
+                                              125    0.000    0.000  base.py:495(allied_victory)
+                                             8847    0.005    0.005  world_attributes.py:204(menace)
+                                            95794    0.019    0.019  world_core.py:214(turn)
+                                           768947    0.228    0.309  worldaction.py:97(target)
+                                              418    0.001    0.001  worldcreature.py:1138(have_inventory_space)
+                                             1230    0.005    0.138  worldcreature.py:1731(can_build)
+                                              339    0.001    0.016  worldcreature.py:1990(can_train)
+                                            11703    0.003    0.005  worldentity.py:147(is_memory)
+                                           346165    0.051    0.051  worldentity.py:315(is_inside)
+                                             4607    0.001    0.001  worldentity.py:323(radius)
+                                           439000    0.126    0.126  worldexit.py:43(other_side)
+                                           141157    0.017    0.017  worldplayercomputer.py:293(get_line_nb)
+                                              763    0.001    0.002  worldworker.py:67(basic_skills)
+world_ai_decision.py:341(decide)       ->  254458    0.137    0.137  combat.py:166(enemy_menace)
+                                             3658    0.033    0.060  combat.py:215(balance)
+                                           449672    0.947    9.065  targeting.py:113(_choose_enemy)
+                                             8224    0.006    0.022  world_ai_decision.py:80(_is_approach_only_target)
+                                           805908    0.235    0.344  world_ai_decision.py:104(_has_pursue_attacker)
+                                           805908    0.285    0.356  world_ai_decision.py:145(_flee_on_hit_enabled)
+                                           805908    0.291    0.772  world_ai_decision.py:207(_wildlife_wander)
+                                                4    0.000    0.000  world_ai_decision.py:522(<listcomp>)
+                                              714    0.002    0.026  world_ai_decision.py:887(can_attack)
+                                           127231    0.054    0.074  world_movement.py:222(_must_hold)
+                                                4    0.000    0.000  world_order.py:18(take_order)
+                                             1204    0.000    0.000  worldaction.py:97(target)
+                                            38547    0.070    0.117  worldcreature.py:667(is_an_enemy)
+                                           805908    0.164    0.164  worldentity.py:315(is_inside)
+                                                4    0.000    0.000  worldentity.py:336(notify)
+                                                8    0.000    0.000  worldexit.py:43(other_side)
+                                          3430341    0.516    0.830  {built-in method builtins.getattr}
+                                             1204    0.000    0.001  {built-in method builtins.hasattr}
+                                                4    0.000    0.000  {built-in method builtins.min}
+                                           805908    0.068    0.068  {method 'get' of 'dict' objects}
+world_status_update.py:539(update)     ->  457016    2.213   12.695  world_ai_decision.py:341(decide)
+                                          1045106    0.275    0.275  world_status_update.py:633(has_imperative_orders)
+                                           277116    0.206    4.963  world_status_update.py:635(_execute_orders)
+                                          1024832    0.276    0.381  world_status_update.py:644(_is_attacking)
+                                            13170    0.040    1.125  world_status_update.py:1011(heal_nearby_units)
+                                           768420    0.075    0.075  worldaction.py:122(update)
+                                           222336    0.416   13.005  worldaction.py:127(update)
+                                             9567    0.024    0.635  worldaction.py:163(update)
+                                             8828    0.047    1.419  worldaction.py:178(update)
+                                           221378    0.165    1.568  worldcreature.py:2057(decide)
+                                           127514    0.145    1.856  worldworker.py:91(decide)
+perception.py:176(known_enemies)       ->  111930    0.259    0.259  base.py:361(__setattr__)
+                                            13170    0.005    0.005  open_container.py:38(index_inside_units_visible_from_places)
+                                             3285    0.014    0.056  perception.py:211(<listcomp>)
+                                           138216    0.014    0.014  {built-in method builtins.getattr}
+                                           151386    0.018    0.018  {built-in method builtins.id}
+                                            98336    0.075    0.075  {method 'extend' of 'list' objects}
+                                          2111501    0.172    0.172  {method 'get' of 'dict' objects}
+perception.py:535(_update_perception)  ->   45010    0.047    0.047  base.py:361(__setattr__)
+                                             4755    0.002    0.002  base.py:499(allied_vision)
+                                             3285    1.251    1.251  perception.py:81(collect_partial_static_cap)
+                                             3285    0.003    0.023  perception.py:529(_team_has_lost)
+                                             3677    0.002    0.002  perception.py:805(<setcomp>)
+                                             3285    0.017    0.028  perception.py:847(<listcomp>)
+                                             3285    0.320    0.324  perception.py:920(_bulk_visibility_check)
+                                             9855    0.026    0.990  perception.py:1228(_memorize_unseen_exit_pairs)
+                                             3285    0.354    1.306  perception.py:1246(_ensure_static_fog_memory)
+                                           291803    0.147    0.252  world_attributes.py:73(height)
+                                             3285    0.008    0.038  world_ecs.py:41(ecs_enabled)
+                                             3285    1.943    2.549  world_ecs.py:203(batch_see_enemies)
+                                            19361    0.060    0.374  world_transport.py:445(get_observed_squares_optimized)
+                                           291803    0.059    0.059  worldentity.py:315(is_inside)
+                                            13630    0.002    0.002  {built-in method builtins.getattr}
+                                             3775    0.001    0.001  {built-in method builtins.hasattr}
+                                              498    0.000    0.000  {built-in method builtins.len}
+                                             3285    0.009    0.014  {built-in method builtins.sorted}
+                                          1594828    0.114    0.114  {method 'add' of 'set' objects}
+                                           291803    0.019    0.019  {method 'append' of 'list' objects}
+                                              980    0.001    0.001  {method 'copy' of 'set' objects}
+                                            24528    0.020    0.020  {method 'extend' of 'list' objects}
+                                            69389    0.008    0.008  {method 'get' of 'dict' objects}
+                                             4167    0.001    0.001  {method 'items' of 'dict' objects}
+                                             3677    0.000    0.000  {method 'keys' of 'dict' objects}
+                                            48481    0.092    0.094  {method 'update' of 'set' objects}
+
+

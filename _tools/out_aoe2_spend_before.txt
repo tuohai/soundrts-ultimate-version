@@ -1,0 +1,15 @@
+﻿pygame-ce 2.5.8 (SDL 2.32.10, Python 3.12.8)
+watching britons line=0
+
+=== gains ===
+('ADD', 'resource3'): 398.1
+('ADD', 'resource2'): 103.6
+('ADD', 'resource4'): 0.1
+=== pay sites ===
+     5  worldplayercomputer.py:6320 _maybe_workers
+     4  resources.py:144 free_resources
+     4  worldcreature.py:713 _put_building_site
+     4  worldplayercomputer.py:478 _follow_plan
+     3  worldplayercomputer.py:7412 build_or_train_or_upgradeto_or_summon
+     1  worldplayercomputer.py:1357 _build_a_warehouse_for
+     1  worldplayercomputer.py:6243 play

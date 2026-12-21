@@ -1,0 +1,198 @@
+civ	type	name	building	age	link_id	replaces
+armenians	UniqueUnit	Composite Bowman	Castle	3		
+armenians	UniqueUnit	Elite Composite Bowman	Castle	4	1800	Composite Bowman
+armenians	UniqueTech	Cilician Fleet	Castle	3		
+armenians	UniqueTech	Fereters	Castle	4		
+armenians	UniqueUnit	Warrior Priest	Fortified Church	3		
+aztecs	UniqueUnit	Jaguar Warrior	Castle	3		
+aztecs	UniqueUnit	Elite Jaguar Warrior	Castle	4	725	Jaguar Warrior
+aztecs	UniqueTech	Atlatl	Castle	3		
+aztecs	UniqueTech	Garland Wars	Castle	4		
+berbers	UniqueUnit	Genitour	Archery Range	3		
+berbers	UniqueUnit	Elite Genitour	Archery Range	4	1010	Genitour
+berbers	UniqueUnit	Camel Archer	Castle	3		
+berbers	UniqueUnit	Elite Camel Archer	Castle	4	1007	Camel Archer
+berbers	UniqueTech	Kasbah	Castle	3		
+berbers	UniqueTech	Maghrebi Camels	Castle	4		
+bohemians	UniqueUnit	Houfnice	Siege Workshop	4	36	Bombard Cannon
+bohemians	UniqueUnit	Hussite Wagon	Castle	3		
+bohemians	UniqueUnit	Elite Hussite Wagon	Castle	4	1704	Hussite Wagon
+bohemians	UniqueTech	Wagenburg Tactics	Castle	3		
+bohemians	UniqueTech	Hussite Reforms	Castle	4		
+britons	UniqueUnit	Longbowman	Castle	3		
+britons	UniqueUnit	Elite Longbowman	Castle	4	8	Town Watch
+britons	UniqueTech	Yeomen	Castle	3		
+britons	UniqueTech	Warwolf	Castle	4		
+bulgarians	UniqueUnit	Konnik	Castle	3		
+bulgarians	UniqueUnit	Elite Konnik	Castle	4	1225	Konnik
+bulgarians	UniqueTech	Stirrups	Castle	3		
+bulgarians	UniqueTech	Bagains	Castle	4		
+bulgarians	UniqueUnit	Konnik	Krepost	3		
+bulgarians	UniqueUnit	Elite Konnik	Krepost	4	1254	Konnik
+burgundians	UniqueUnit	Flemish Militia	Barracks	2		
+burgundians	UniqueUnit	Coustillier	Castle	3		
+burgundians	UniqueUnit	Elite Coustillier	Castle	4	1655	Coustillier
+burgundians	UniqueTech	Burgundian Vineyards	Castle	3		
+burgundians	UniqueTech	Flemish Revolution	Castle	4		
+burmese	UniqueUnit	Arambai	Castle	3		
+burmese	UniqueUnit	Elite Arambai	Castle	4	1126	Arambai
+burmese	UniqueTech	Manipur Cavalry	Castle	3		
+burmese	UniqueTech	Howdah	Castle	4		
+byzantines	UniqueUnit	Cataphract	Castle	3		
+byzantines	UniqueUnit	Elite Cataphract	Castle	4	40	Cataphract
+byzantines	UniqueTech	Greek Fire	Castle	3		
+byzantines	UniqueTech	Logistica	Castle	4		
+celts	UniqueUnit	Woad Raider	Castle	3		
+celts	UniqueUnit	Elite Woad Raider	Castle	4	232	Woad Raider
+celts	UniqueTech	Stronghold	Castle	3		
+celts	UniqueTech	Furor Celtica	Castle	4		
+chinese	UniqueUnit	Dragon Ship	Dock	4	529	Fire Ship
+chinese	UniqueUnit	Chu Ko Nu	Castle	3		
+chinese	UniqueUnit	Elite Chu Ko Nu	Castle	4	73	Chu Ko Nu
+chinese	UniqueTech	Great Wall	Castle	3		
+chinese	UniqueTech	Rocketry	Castle	4		
+cumans	UniqueUnit	Kipchak	Castle	3		
+cumans	UniqueUnit	Elite Kipchak	Castle	4	1231	Kipchak
+cumans	UniqueTech	Steppe Husbandry	Castle	3		
+cumans	UniqueTech	Cuman Mercenaries	Castle	4		
+cumans	UniqueUnit	Elite Kipchak	Castle	4	690	Cuman Mercenaries
+ethiopians	UniqueUnit	Shotel Warrior	Castle	3		
+ethiopians	UniqueUnit	Elite Shotel Warrior	Castle	4	1016	Shotel Warrior
+ethiopians	UniqueTech	Royal Heirs	Castle	3		
+ethiopians	UniqueTech	Torsion Engines	Castle	4		
+franks	UniqueUnit	Throwing Axeman	Castle	3		
+franks	UniqueUnit	Elite Throwing Axeman	Castle	4	281	Throwing Axeman
+franks	UniqueTech	Ordonnance Companies	Castle	3		
+franks	UniqueTech	Chivalry	Castle	4		
+georgians	UniqueUnit	Monaspa	Castle	3		
+georgians	UniqueUnit	Elite Monaspa	Castle	4	1803	Monaspa
+georgians	UniqueTech	Svan Towers	Castle	3		
+georgians	UniqueTech	Aznauri Cavalry	Castle	4		
+goths	UniqueUnit	Huskarl	Barracks	3		
+goths	UniqueUnit	Elite Huskarl	Barracks	4	759	Huskarl
+goths	UniqueUnit	Huskarl	Castle	3		
+goths	UniqueUnit	Elite Huskarl	Castle	4	41	Huskarl
+goths	UniqueTech	Anarchy	Castle	3		
+goths	UniqueTech	Perfusion	Castle	4		
+hindustanis	UniqueUnit	Imperial Camel Rider	Stable	4	330	Heavy Camel Rider
+hindustanis	UniqueUnit	Ghulam	Castle	3		
+hindustanis	UniqueUnit	Elite Ghulam	Castle	4	1747	Ghulam
+hindustanis	UniqueTech	Grand Trunk Road	Castle	3		
+hindustanis	UniqueTech	Shatagni	Castle	4		
+huns	UniqueUnit	Tarkan	Stable	3		
+huns	UniqueUnit	Elite Tarkan	Stable	4	886	Tarkan
+huns	UniqueUnit	Tarkan	Castle	3		
+huns	UniqueUnit	Elite Tarkan	Castle	4	755	Tarkan
+huns	UniqueTech	Marauders	Castle	3		
+huns	UniqueTech	Atheism	Castle	4		
+inca	UniqueUnit	Kamayuk	Castle	3		
+inca	UniqueUnit	Elite Kamayuk	Castle	4	879	Kamayuk
+inca	UniqueTech	Andean Sling	Castle	3		
+inca	UniqueTech	Fabric Shields	Castle	4		
+italians	UniqueUnit	Condottiero	Barracks	4		
+italians	UniqueUnit	Genoese Crossbowman	Castle	3		
+italians	UniqueUnit	Elite Genoese Crossbowman	Castle	4	866	Genoese Crossbowman
+italians	UniqueTech	Silk Road	Castle	3		
+italians	UniqueTech	Pirotechnia	Castle	4		
+japanese	UniqueUnit	Samurai	Castle	3		
+japanese	UniqueUnit	Elite Samurai	Castle	4	291	Samurai
+japanese	UniqueTech	Yasama	Castle	3		
+japanese	UniqueTech	Kataparuto	Castle	4		
+khmer	UniqueUnit	Ballista Elephant	Castle	3		
+khmer	UniqueUnit	Elite Ballista Elephant	Castle	4	1120	Ballista Elephant
+khmer	UniqueTech	Tusk Swords	Castle	3		
+khmer	UniqueTech	Double Crossbow	Castle	4		
+koreans	UniqueUnit	Turtle Ship	Dock	3		
+koreans	UniqueUnit	Elite Turtle Ship	Dock	4	831	Turtle Ship
+koreans	UniqueUnit	War Wagon	Castle	3		
+koreans	UniqueUnit	Elite War Wagon	Castle	4	827	War Wagon
+koreans	UniqueTech	Eupseong	Castle	3		
+koreans	UniqueTech	Shinkichon	Castle	4		
+lithuanians	UniqueUnit	Winged Hussar	Stable	4	546	Light Cavalry
+lithuanians	UniqueUnit	Leitis	Castle	3		
+lithuanians	UniqueUnit	Elite Leitis	Castle	4	1234	Leitis
+lithuanians	UniqueTech	Hill Forts	Castle	3		
+lithuanians	UniqueTech	Tower Shields	Castle	4		
+magyars	UniqueUnit	Magyar Huszar	Castle	3		
+magyars	UniqueUnit	Elite Magyar Huszar	Castle	4	869	Magyar Huszar
+magyars	UniqueTech	Corvinian Army	Castle	3		
+magyars	UniqueTech	Recurve Bow	Castle	4		
+malay	UniqueBuilding	Harbor	Dock	3	45	Faith
+malay	UniqueUnit	Karambit Warrior	Castle	3		
+malay	UniqueUnit	Elite Karambit Warrior	Castle	4	1123	Karambit Warrior
+malay	UniqueTech	Thalassocracy	Castle	3		
+malay	UniqueTech	Forced Levy	Castle	4		
+malians	UniqueUnit	Gbeto	Castle	3		
+malians	UniqueUnit	Elite Gbeto	Castle	4	1013	Gbeto
+malians	UniqueTech	Tigui	Castle	3		
+malians	UniqueTech	Farimba	Castle	4		
+maya	UniqueUnit	Plumed Archer	Castle	3		
+maya	UniqueUnit	Elite Plumed Archer	Castle	4	763	Plumed Archer
+maya	UniqueTech	Hul'che Javelineers	Castle	3		
+maya	UniqueTech	Holcans	Castle	4		
+mongols	UniqueUnit	Mangudai	Castle	3		
+mongols	UniqueUnit	Elite Mangudai	Castle	4	11	Mangudai
+mongols	UniqueTech	Nomads	Castle	3		
+mongols	UniqueTech	Drill	Castle	4		
+persians	UniqueUnit	Savar	Stable	4	283	Cavalier
+persians	UniqueUnit	War Elephant	Castle	3		
+persians	UniqueUnit	Elite War Elephant	Castle	4	239	War Elephant
+persians	UniqueTech	Kamandaran	Castle	3		
+persians	UniqueTech	Citadels	Castle	4		
+poles	UniqueUnit	Winged Hussar	Stable	4	546	Light Cavalry
+poles	UniqueUnit	Obuch	Castle	3		
+poles	UniqueUnit	Elite Obuch	Castle	4	1701	Obuch
+poles	UniqueTech	Szlachta Privileges	Castle	3		
+poles	UniqueTech	Lechitic Legacy	Castle	4		
+portuguese	UniqueUnit	Caravel	Dock	3		
+portuguese	UniqueUnit	Elite Caravel	Dock	4	1004	Caravel
+portuguese	UniqueUnit	Organ Gun	Castle	3		
+portuguese	UniqueUnit	Elite Organ Gun	Castle	4	1001	Organ Gun
+portuguese	UniqueTech	Circumnavigation	Castle	3		
+portuguese	UniqueTech	Arquebus	Castle	4		
+romans	UniqueUnit	Legionary	Barracks	4	77	Plate Mail Armor
+romans	UniqueUnit	Centurion	Castle	3		
+romans	UniqueUnit	Elite Centurion	Castle	4	1790	Centurion
+romans	UniqueTech	Ballistas	Castle	3		
+romans	UniqueTech	Comitatenses	Castle	4		
+saracens	UniqueUnit	Mameluke	Castle	3		
+saracens	UniqueUnit	Elite Mameluke	Castle	4	282	Mameluke
+saracens	UniqueTech	Bimaristan	Castle	3		
+saracens	UniqueTech	Counterweights	Castle	4		
+sicilians	UniqueUnit	Serjeant	Castle	3		
+sicilians	UniqueUnit	Elite Serjeant	Castle	4	1658	Serjeant
+sicilians	UniqueTech	First Crusade	Castle	3		
+sicilians	UniqueTech	Hauberk	Castle	4		
+sicilians	UniqueUnit	Serjeant	Donjon	2		
+sicilians	UniqueUnit	Elite Serjeant	Donjon	4	1660	Serjeant
+slavs	UniqueUnit	Boyar	Castle	3		
+slavs	UniqueUnit	Elite Boyar	Castle	4	876	Boyar
+slavs	UniqueTech	Detinets	Castle	3		
+slavs	UniqueTech	Druzhina	Castle	4		
+spanish	UniqueUnit	Conquistador	Castle	3		
+spanish	UniqueUnit	Elite Conquistador	Castle	4	771	Conquistador
+spanish	UniqueTech	Inquisition	Castle	3		
+spanish	UniqueTech	Supremacy	Castle	4		
+spanish	UniqueUnit	Missionary	Monastery	3		
+tatars	UniqueUnit	Flaming Camel	Siege Workshop	4	542	Heavy Scorpion
+tatars	UniqueUnit	Keshik	Castle	3		
+tatars	UniqueUnit	Elite Keshik	Castle	4	1228	Keshik
+tatars	UniqueTech	Silk Armor	Castle	3		
+tatars	UniqueTech	Timurid Siegecraft	Castle	4		
+teutons	UniqueUnit	Teutonic Knight	Castle	3		
+teutons	UniqueUnit	Elite Teutonic Knight	Castle	4	25	Teutonic Knight
+teutons	UniqueTech	Ironclad	Castle	3		
+teutons	UniqueTech	Crenellations	Castle	4		
+turks	UniqueUnit	Janissary	Castle	3		
+turks	UniqueUnit	Elite Janissary	Castle	4	46	Devotion
+turks	UniqueTech	Sipahi	Castle	3		
+turks	UniqueTech	Artillery	Castle	4		
+vietnamese	UniqueUnit	Imperial Skirmisher	Archery Range	4	6	Elite Skirmisher
+vietnamese	UniqueUnit	Rattan Archer	Castle	3		
+vietnamese	UniqueUnit	Elite Rattan Archer	Castle	4	1129	Rattan Archer
+vietnamese	UniqueTech	Chatras	Castle	3		
+vietnamese	UniqueTech	Paper Money	Castle	4		
+vikings	UniqueUnit	Berserk	Castle	3		
+vikings	UniqueUnit	Elite Berserk	Castle	4	692	Berserk
+vikings	UniqueTech	Chieftains	Castle	3		
+vikings	UniqueTech	Bogsveigar	Castle	4		

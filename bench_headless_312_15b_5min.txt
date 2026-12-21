@@ -1,0 +1,42 @@
+==============================================================================
+bench_headless - 无头 World.update 紧循环报告
+==============================================================================
+
+说明: 不打开游戏窗口；不按实时倍速等待。墙钟 ≈ CPU 仿真成本。
+
+配置:
+  地图:           D:\Documents\Downloads\Compressed\soundrts-ultimate-version-main\res\multi\cw1.txt
+  mods:           (none)
+  AI:             15 x beginner (all-ai, no idle human)
+  seed:           42
+  game-minutes:   5.0
+  ticks limit:    (none)
+  wall-seconds:   (none)
+  warmup-ticks:   50
+  profile:        False
+  display:        False  (Ctrl+F2 grid_view)
+
+实测:
+  停止原因:       game-minutes
+  测量 tick:      950
+  游戏时间:       300.0 s (300000 ms)
+  实时耗时:       46.0 s
+  实测倍速:       6.52x  (游戏时间/墙钟)
+  玩家/单位:      15 / 1373
+  每 tick 游戏时: 300 ms
+  客户端视图对象: 0
+
+------------------------------------------------------------------------------
+单 tick 墙钟时长 (ms) — World.update
+------------------------------------------------------------------------------
+  count=950  min=16.139  avg=46.592
+  p50=43.422  p95=93.294  p99=122.056  max=192.599
+
+(未采集 cProfile)
+
+如何缩短等待:
+  --wall-seconds 30     最多跑 30 秒墙钟就出报告
+  --ticks 300           只测固定 tick 数
+  --game-minutes 0.5    游戏内 30 秒就停
+  --no-profile          关掉 cProfile 略快
+  完整 20 分钟游戏内负载仍需执行约 4000 tick，无法「凭空缩短」。

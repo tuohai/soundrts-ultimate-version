@@ -1,0 +1,395 @@
+{
+ "8520": [
+  "Unidad única: arquero de arco largo.",
+  "Tecnologías únicas: Yeomen y Warwolf.",
+  "Los pastores trabajan un veinticinco por ciento más rápido.",
+  "Los centros urbanos cuestan la mitad de madera desde la Edad de los Castillos.",
+  "Arqueros a pie más uno de alcance en la Edad de los Castillos y más uno en la Edad Imperial.",
+  "Los lanzapiedras infligen daño de área y son más precisos.",
+  "Bonificación de equipo: los campos de tiro trabajan más rápido."
+ ],
+ "8521": [
+  "Unidad única: lanzador de hachas.",
+  "Tecnologías únicas: Código caballeresco y Hacha de arista.",
+  "Los recolectores trabajan más rápido.",
+  "Las tecnologías de molino son gratuitas.",
+  "Caballería más veinte por ciento de puntos de resistencia desde la Edad Feudal.",
+  "Los castillos cuestan menos piedra desde la Edad de los Castillos.",
+  "Bonificación de equipo: caballeros más dos de visión."
+ ],
+ "8522": [
+  "Unidad única: Chu Ko Nu.",
+  "Tecnologías únicas: cohetería y Gran Muralla.",
+  "Empiezan con tres aldeanos extra, menos cincuenta de madera y doscientos de comida.",
+  "Las tecnologías cuestan cinco, diez y quince por ciento menos en Feudal, Castillos e Imperial.",
+  "Los centros de población tienen más siete de visión y albergan quince de población.",
+  "Los lanceros de fuego y los barcos de fuego se mueven más rápido desde la Edad de los Castillos.",
+  "Bonificación de equipo: las granjas contienen diez por ciento más de comida."
+ ],
+ "8523": [
+  "Unidad única: Mangudai.",
+  "Tecnologías únicas: Drill y Nómadas.",
+  "Los cazadores trabajan más rápido.",
+  "Los arqueros a caballo disparan más rápido.",
+  "Línea de caballería de exploración y lanceros esteparios más veinte y treinta por ciento de puntos de vida en las Edades de los Castillos e Imperial.",
+  "Las unidades de los talleres de asedio se mueven mucho más rápido.",
+  "Bonificación de equipo: línea de exploradores más dos de visión."
+ ],
+ "8524": [
+  "Unidad única: catafracto.",
+  "Tecnologías únicas: Logística y Fuego griego.",
+  "Los edificios ganan puntos de resistencia extra en cada edad.",
+  "Camellos, honderos y lanceros cuestan menos.",
+  "Vigilancia urbana y Patrulla urbana son gratis.",
+  "La Edad Imperial cuesta un treinta y tres por ciento menos.",
+  "Los barcos de fuego y los dromones atacan más rápido.",
+  "Bonificación de equipo: los monjes curan más rápido."
+ ],
+ "8525": [
+  "Unidad única: samurái.",
+  "Tecnologías únicas: Kataparuto y Yasama.",
+  "La infantería ataca más rápido desde la Edad Feudal.",
+  "Los arqueros a caballo más dos de ataque contra soldados a distancia.",
+  "Los barcos pesqueros trabajan más rápido y tienen puntos de vida extra.",
+  "Molinos y campamentos cuestan menos.",
+  "Bonificación de equipo: galeras más cuatro de visión."
+ ],
+ "8526": [
+  "Unidad única: caballero teutónico.",
+  "Tecnologías únicas: Almenas y Blindaje.",
+  "Las granjas cuestan menos madera.",
+  "Las unidades de cuartel y establo ganan armadura cuerpo a cuerpo en las Edades de los Castillos e Imperial.",
+  "Los centros de población y las torres ganan capacidad de guarnición.",
+  "Los monjes curan desde más lejos.",
+  "Saeteras y Medicina herbal son gratis.",
+  "Bonificación de equipo: las unidades resisten la conversión."
+ ],
+ "8527": [
+  "Unidad única: berserker.",
+  "Tecnologías únicas: Bogsveigar y Jefes tribales.",
+  "Infantería más veinte por ciento de puntos de resistencia desde la Edad Feudal.",
+  "Carretilla y Carro de mano son gratis.",
+  "Los barcos de guerra cuestan menos.",
+  "Bonificación de equipo: los muelles cuestan menos."
+ ],
+ "8528": [
+  "Unidad única: arquero de ratán.",
+  "Tecnologías únicas: Dinero de papel y Chatras.",
+  "Revelan los centros urbanos enemigos al inicio.",
+  "Unidades del campo de tiro más veinte por ciento de puntos de resistencia.",
+  "Conscripción es gratis.",
+  "Las tecnologías económicas no cuestan madera y se investigan más rápido.",
+  "Bonificación de equipo: el hondero imperial está disponible."
+ ],
+ "8529": [
+  "Unidad única: organillo.",
+  "Tecnologías únicas: Arcabuz y Circumnavegación.",
+  "Los barcos ganan puntos de vida extra en cada edad.",
+  "Todas las unidades cuestan veinte por ciento menos de oro.",
+  "Los recolectores también recogen madera.",
+  "Pueden construir una Feitoria.",
+  "Las unidades de pólvora disparan con más precisión a objetivos en movimiento.",
+  "Bonificación de equipo: las tecnologías se investigan más rápido."
+ ],
+ "8530": [
+  "Unidad única: guerrero jaguar.",
+  "Tecnologías únicas: Guerra de las flores y Atlatl.",
+  "Empiezan con cincuenta de oro extra.",
+  "Los aldeanos cargan tres más.",
+  "El ejército se entrena más rápido.",
+  "Los monjes ganan cinco puntos de resistencia por tecnología del monasterio.",
+  "Bonificación de equipo: las reliquias generan oro extra."
+ ],
+ "8531": [
+  "Unidad única: asaltante woad.",
+  "Tecnologías únicas: Furor celta y Fortaleza.",
+  "Infantería más cinco por ciento de velocidad en cada edad desde la Edad Oscura.",
+  "Los leñadores trabajan más rápido.",
+  "Las armas de asedio disparan más rápido.",
+  "Pueden robar rebaños enemigos aunque haya una unidad al lado.",
+  "Bonificación de equipo: los talleres de asedio trabajan más rápido."
+ ],
+ "8532": [
+  "Unidad única: guardiana gbeto.",
+  "Tecnologías únicas: Farimba y Tigui.",
+  "Los edificios cuestan un quince por ciento menos de madera, excepto granjas.",
+  "Las unidades de cuarteles ganan armadura antiperforación por edad.",
+  "Los aldeanos depositan un diez por ciento más de oro.",
+  "Los centros de población disparan flechas sin guarnición.",
+  "Bonificación de equipo: las universidades funcionan más rápido."
+ ],
+ "8533": [
+  "Unidad única: mameluco.",
+  "Tecnologías únicas: Contrapesos y Bimaristan.",
+  "La comisión de mercado es solo del cinco por ciento.",
+  "Las unidades de camello más veinticinco por ciento de puntos de vida.",
+  "La línea de galeras ataca más rápido.",
+  "Los barcos de transporte tienen el doble de puntos de vida y transportan más.",
+  "Bonificación de equipo: arqueros a pie y hostigadores más dos de ataque contra edificios."
+ ],
+ "8540": [
+  "Unique unit Huskarl.",
+  "Tecnologías únicas: Perfusión y Anarquía.",
+  "El telar se investiga al instante.",
+  "Los cazadores transportan más y los animales cazados duran más.",
+  "Infantry costs less.",
+  "La infantería gana ataque contra edificios en las Edades Feudal, de los Castillos e Imperial.",
+  "Bonificación de equipo: los cuarteles trabajan más rápido."
+ ],
+ "8541": [
+  "Unique unit War Elephant.",
+  "Tecnologías únicas: Ciudadelas y Kamandarán.",
+  "Start with fifty extra food and wood.",
+  "Los centros de población y los muelles ganan puntos de vida y trabajan más rápido en cada edad.",
+  "Tácticas partias disponibles en la Edad de los Castillos.",
+  "Puede construir un caravasar en la Edad Imperial.",
+  "Bonificación de equipo: la línea de caballeros más dos de ataque contra soldados a distancia."
+ ],
+ "8542": [
+  "Unique unit Boyar.",
+  "Tecnologías únicas: Druzhina y Detinets.",
+  "Los graneros trabajan más rápido.",
+  "El incendio y las gambesonas son gratuitos.",
+  "Las unidades de los talleres de asedio cuestan menos.",
+  "Los monjes se mueven más rápido.",
+  "Bonificación de equipo: los edificios militares proporcionan cinco de población extra."
+ ],
+ "8543": [
+  "Unique unit Kipchak.",
+  "Unique techs Cuman Mercenaries and Steppe Husbandry.",
+  "Can build a second Town Center in Feudal Age.",
+  "Las unidades montadas se mueven más rápido en cada edad.",
+  "Las galerías de tiro y los establos cuestan menos madera.",
+  "Taller de asedio y ariete disponibles en la Edad Feudal.",
+  "Bonificación de equipo: las empalizadas ganan puntos de vida."
+ ],
+ "8544": [
+  "Unique unit Tarkan.",
+  "Unique techs Atheism and Marauders.",
+  "No necesitan casas, pero empiezan con menos madera.",
+  "Los arqueros a caballo cuestan menos en las Edades de los Castillos e Imperial.",
+  "Los lanzapiedras son más precisos contra unidades y objetivos pequeños.",
+  "En mapas nómadas, el primer centro de población genera un caballo explorador.",
+  "Bonificación de equipo: los establos trabajan más rápido."
+ ],
+ "8545": [
+  "Unique unit War Wagon.",
+  "Tecnologías únicas: Shinkichon y Eupseong.",
+  "Los mineros de piedra trabajan más rápido.",
+  "Los soldados a distancia y la infantería cuestan la mitad de madera.",
+  "La armadura de arquero y las mejoras de torre son gratuitas.",
+  "Los barcos de guerra cuestan menos madera.",
+  "Bonificación de equipo: los aldeanos más tres de visión."
+ ],
+ "8546": [
+  "Unique unit Plumed Archer.",
+  "Tecnologías únicas: Holcanes y Lanceros hul'che.",
+  "Empieza con un aldeano extra, pero con menos comida.",
+  "Resources last longer on the map.",
+  "Los arqueros a pie cuestan menos comida en cada edad.",
+  "Bonificación de equipo: los muros cuestan la mitad."
+ ],
+ "8547": [
+  "Unidad única: Ghulam.",
+  "Tecnologías únicas: Shatagni y Gran Ruta.",
+  "Los aldeanos cuestan menos en cada edad.",
+  "Los jinetes de camello atacan más rápido.",
+  "Las unidades de pólvora ganan armadura cuerpo a cuerpo y perforante.",
+  "Puede construir un caravasar en la Edad Imperial.",
+  "Bonificación de equipo: línea de caballería de exploración y unidades de camello más dos de ataque contra edificios."
+ ],
+ "8548": [
+  "Unique unit Conquistador.",
+  "Unique techs Supremacy and Inquisition.",
+  "Builders work faster.",
+  "Reciben oro por cada tecnología investigada.",
+  "Las mejoras de herrero no cuestan oro.",
+  "Las unidades de pólvora atacan más rápido.",
+  "Las galeones de cañón son más precisas contra objetivos en movimiento.",
+  "Bonificación de equipo: las unidades de comercio generan oro extra."
+ ],
+ "8549": [
+  "Unique unit Magyar Huszar.",
+  "Tecnologías únicas: Arco recurvo y Ejército corviniano.",
+  "Los aldeanos derrotan a los lobos de un solo golpe.",
+  "La línea de caballería de exploración cuesta menos.",
+  "Las mejoras de ataque cuerpo a cuerpo son gratuitas.",
+  "Los arqueros a caballo ganan ataque y alcance.",
+  "Bonificación de equipo: los arqueros a caballo se entrenan más rápido."
+ ],
+ "8550": [
+  "Unidad única: Obuch.",
+  "Tecnologías únicas: Legado lejítico y Privilegios de la szlachta.",
+  "El folwark sustituye al molino.",
+  "Los aldeanos regeneran puntos de vida en cada edad.",
+  "Los mineros de piedra también generan oro.",
+  "Las mejoras de Linajes y de la línea de caballería de exploración cuestan la mitad de comida.",
+  "Bonificación de equipo: línea de caballería de exploración más un ataque contra soldados a distancia."
+ ],
+ "8551": [
+  "Unique unit Genoese Crossbowman.",
+  "Tecnologías únicas: Ruta de la Seda y Pavisa.",
+  "Avanzar a la siguiente edad cuesta menos.",
+  "Los arqueros a pie y los condotieros ganan armadura cuerpo a cuerpo y perforante.",
+  "Las tecnologías de muelle y universidad cuestan menos.",
+  "Las unidades de pólvora cuestan menos.",
+  "Los barcos pesqueros cuestan menos.",
+  "Las unidades de comercio cuestan la mitad.",
+  "Bonificación de equipo: el condotiero está disponible en el cuartel en la Edad Imperial."
+ ],
+ "8552": [
+  "Unique unit Hussite Wagon.",
+  "Tecnologías únicas: Reformas husitas y Táctica del Wagenburg.",
+  "Las tecnologías de campamento minero son gratuitas.",
+  "Las herrerías y las universidades cuestan menos madera.",
+  "La línea de lanceros inflige daño bonus adicional.",
+  "Fervor y Santidad afectan a los aldeanos.",
+  "Química y artillero manual disponibles en la Edad de los Castillos.",
+  "Bonificación de equipo: los mercados trabajan más rápido."
+ ],
+ "8553": [
+  "Unique unit Janissary.",
+  "Tecnologías únicas: Artillería y Sipahi.",
+  "Los mineros de oro trabajan más rápido.",
+  "La línea de caballería de exploración gana armadura perforante y sus mejoras son gratuitas.",
+  "La química es gratuita y las tecnologías de pólvora cuestan menos.",
+  "Las unidades de pólvora más veinticinco por ciento de puntos de vida.",
+  "Las torres de bombardeo y los cañones ganan alcance.",
+  "Bonificación de equipo: las unidades de pólvora se entrenan más rápido."
+ ],
+ "8554": [
+  "Unidad única: Konnik.",
+  "Tecnologías únicas: Bagains y Estribos.",
+  "Las mejoras de la línea de milicia son gratuitas.",
+  "Las tecnologías de herrero y taller de asedio cuestan la mitad de comida.",
+  "Los centros de población cuestan la mitad de piedra.",
+  "Puede construir un Krepost en la Edad de los Castillos.",
+  "La caballería ataca más rápido.",
+  "Bonificación de equipo: las herrerías trabajan más rápido."
+ ],
+ "8555": [
+  "Unidad única: Leitis.",
+  "Tecnologías únicas: Escudos torre y Fortificaciones de colina.",
+  "Cada centro de población proporciona comida extra.",
+  "La línea de lanceros y los hostigadores se mueven más rápido.",
+  "Cada reliquia en guarnición da a la línea de caballeros y al Leitis un ataque extra.",
+  "Los centros de población ganan alcance.",
+  "La línea de lanceros y los hostigadores ganan armadura perforante.",
+  "Bonificación de equipo: los monasterios trabajan más rápido."
+ ],
+ "8556": [
+  "Unidad única: Keshik.",
+  "Tecnologías únicas: Arte del asedio timurida y Armadura de seda.",
+  "El ganado dura más tiempo.",
+  "Las unidades causan daño extra al luchar desde una posición más elevada.",
+  "Los nuevos centros de población generan dos ovejas desde la Edad de los Castillos.",
+  "El Anillo de pulgar y las Tácticas partias son gratuitos.",
+  "Los lanzapiedras ganan alcance.",
+  "Bonificación de equipo: los arqueros a caballo más dos de visión."
+ ],
+ "8557": [
+  "Unidad única: Arquero de camello.",
+  "Tecnologías únicas: Camellos magrebíes y Kasbah.",
+  "Los aldeanos se mueven más rápido, y aún más rápido desde la Edad Feudal.",
+  "Las unidades de establo cuestan menos en las Edades de los Castillos e Imperial.",
+  "Los barcos se mueven más rápido.",
+  "Las unidades de camello regeneran puntos de vida.",
+  "Bonificación de equipo: el genitour está disponible en la galería de tiro desde la Edad de los Castillos."
+ ],
+ "8558": [
+  "Unidad única: Shotel Warrior.",
+  "Tecnologías únicas: Herederos reales y Máquinas de torsión.",
+  "Reciben oro y comida extra al avanzar a la siguiente edad.",
+  "Los arqueros a pie atacan más rápido.",
+  "La mejora de piquero es gratuita.",
+  "Las unidades de los talleres de asedio tienen un radio de explosión mayor.",
+  "Bonificación de equipo: los puestos de avanzada ganan visión y no cuestan piedra."
+ ],
+ "8559": [
+  "Unidad única: Ballista Elephant.",
+  "Tecnologías únicas: Ballesta doble y Espadas de colmillo.",
+  "No se necesita ningún edificio para avanzar a la siguiente edad.",
+  "Los graneros no necesitan molinos ni centros de población para entregar la comida.",
+  "Los aldeanos pueden ser guarnicionados en las casas.",
+  "Los elefantes de combate se mueven más rápido.",
+  "Los elefantes de combate ganan ataque.",
+  "Bonificación de equipo: los escorpiones ganan alcance."
+ ],
+ "8560": [
+  "Unidad única: Karambit Warrior.",
+  "Tecnologías únicas: Leva forzada y Talasocracia.",
+  "Avanzar a la siguiente edad es mucho más rápido.",
+  "Las mejoras de armadura de infantería son gratuitas.",
+  "Los elefantes de combate cuestan menos comida en las Edades de los Castillos e Imperial.",
+  "Las pesquerías cuestan menos y proporcionan más comida.",
+  "Los muelles se transforman en puertos.",
+  "Bonificación de equipo: los muelles más seis de visión."
+ ],
+ "8561": [
+  "Unidad única: Arambai.",
+  "Tecnologías únicas: Caballería de Manipur y Howdah.",
+  "Las tecnologías de campamento maderero son gratuitas.",
+  "La infantería gana ataque en las Edades Feudal, de los Castillos e Imperial.",
+  "Los elefantes de combate ganan armadura cuerpo a cuerpo y perforante.",
+  "Las tecnologías de monasterio cuestan la mitad.",
+  "Bonificación de equipo: las reliquias son visibles en el mapa desde el principio."
+ ],
+ "8562": [
+  "Unidad única: Coustillier.",
+  "Tecnologías únicas: Revolución flamenca y Viñedos borgoñones.",
+  "Las mejoras económicas están disponibles una edad antes y cuestan menos comida.",
+  "Las tecnologías de establo cuestan la mitad.",
+  "La mejora de caballero está disponible en la Edad de los Castillos.",
+  "Las unidades de pólvora más veinticinco por ciento de ataque.",
+  "Los graneros generan lentamente oro además de comida.",
+  "Bonificación de equipo: las reliquias generan comida además de oro."
+ ],
+ "8563": [
+  "Unidad única: Serjeant.",
+  "Tecnologías únicas: Hauberk y Primera cruzada.",
+  "Empieza con piedra extra.",
+  "Las mejoras de granja proporcionan comida extra.",
+  "Los soldados reciben menos daño bonus.",
+  "Puede construir un Donjon en la Edad Oscura.",
+  "Las fortificaciones se construyen más rápido.",
+  "La línea de caballeros gana armadura cuerpo a cuerpo y perforante.",
+  "Bonificación de equipo: los barcos de transporte ganan visión y cuestan la mitad."
+ ],
+ "8564": [
+  "Unidad única: Arquero composite.",
+  "Tecnologías únicas: Fereters y Flota cilicia.",
+  "Los carros de mula cuestan menos.",
+  "Los efectos de la tecnología de carro de mula son más fuertes.",
+  "Las mejoras de las líneas de lanceros y milicia están disponibles una edad antes.",
+  "La primera iglesia fortificada recibe una reliquia gratuita.",
+  "La línea de galeras y los dromones disparan un proyectil adicional.",
+  "Bonificación de equipo: la infantería más dos de visión."
+ ],
+ "8565": [
+  "Unidad única: Monaspa.",
+  "Tecnologías únicas: Caballería aznaui y Torres svan.",
+  "Empieza con un carro de mula.",
+  "Las unidades y los edificios reciben menos daño en las alturas.",
+  "Las unidades montadas regeneran puntos de vida en cada edad.",
+  "Las iglesias fortificadas aceleran a los aldeanos cercanos.",
+  "Bonificación de equipo: las reparaciones de edificios cuestan menos."
+ ],
+ "8566": [
+  "Unidad única: Kamayuk.",
+  "Tecnologías únicas: Escudos de tela y Honda andina.",
+  "Las casas y los asentamientos proporcionan población extra.",
+  "Los edificios cuestan menos piedra.",
+  "Las unidades militares cuestan menos comida en cada edad.",
+  "Los aldeanos obtienen las mejoras de herrero de infantería desde la Edad de los Castillos.",
+  "Bonificación de equipo: empieza con una llama gratuitа."
+ ],
+ "8567": [
+  "Unidad única: Centurión.",
+  "Tecnologías únicas: Comitatenses y Balistas.",
+  "Los aldeanos recogen, construyen y reparan más rápido.",
+  "Los efectos de las mejoras de armadura de infantería se duplican.",
+  "Los escorpiones cuestan la mitad de oro.",
+  "La línea de galeras y los dromones ganan armadura cuerpo a cuerpo y perforante.",
+  "Bonificación de equipo: se reduce el alcance mínimo de los escorpiones."
+ ]
+}

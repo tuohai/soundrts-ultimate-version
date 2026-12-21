@@ -1,0 +1,26 @@
+; coding: utf-8
+; Saladin campaign local styles. Every story NPC needs a title so the
+; engine exposes it to selection and place summary.
+def npc_saladin
+is_a camel_rider
+title 9390
+
+def npc_reynald
+is_a aoe_knight
+title 9391
+
+def npc_richard
+is_a aoe_knight
+title 9392
+
+def npc_guy
+is_a aoe_knight
+title 9393
+
+def npc_norman
+is_a mameluke
+title 9394
+
+def npc_caliph
+is_a monk
+title 9395

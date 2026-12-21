@@ -1,0 +1,5 @@
+# 帮助编辑器以 UTF-8 打开 tts 译文，避免 GBK/UTF-8 误判导致乱码。
+[**/ui*/tts.txt]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true

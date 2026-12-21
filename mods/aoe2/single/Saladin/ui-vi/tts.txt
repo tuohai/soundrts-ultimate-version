@@ -1,0 +1,79 @@
+; ---------------------------------------------------------------------------
+; Saladin campaign — TTS block 9300-9399
+;
+; Layout (kept disjoint from the civ intros 8520-8583 and the other
+; campaigns):
+;   9300  campaign title
+;   9301  synopsis
+;   9302-9303 campaign intro / narrator quote
+;   9310-9315 chapter titles (1-6)
+;   9320-9325 chapter intros (1-6)
+;   9330-9355 objectives
+;   9360-9365 place names
+;   9370-9385 cutscenes
+;   9390-9395 named characters
+; ---------------------------------------------------------------------------
+9300 Saladin
+9301 The Holy Land is ruled by the Saracens. Zealous European knights have carved out four Crusader kingdoms in the desert. Saladin rallies his troops to drive back the invaders.
+9302 A Norman knight, lost in the desert on his way to Egypt, is found by Saracen horse archers and brought before Saladin.
+9303 Saladin is more chivalrous than any knight I have met, yet the Crusaders answer his mercy with treachery. I will serve him willingly.
+9310 An Arabian Knight
+9311 Lord of Arabia
+9312 The Horns of Hattin
+9313 The Siege of Jerusalem
+9314 Jihad!
+9315 The Lion and the Demon
+9320 Egypt, 1168. The Crusader kingdom of Jerusalem threatens the Fatimid caliphate. Join Saladin's first campaign and defeat the invaders.
+9321 Arabia, 1183. The Nile is secure. Now Saladin must unite the Muslim world and punish the raiders who prey on his trade routes.
+9322 Galilee, 1187. Reynald de Chatillon has broken the truce. Lure the Crusader army onto the dry hills of Hattin and destroy it.
+9323 Jerusalem, 1187. After Hattin, the holy city is within reach. Take Jerusalem, but spare the people who surrender.
+9324 Syria, 1188. The Third Crusade has begun. Break the Crusader siege and defend the Muslim heartland.
+9325 Acre, 1191. Richard the Lionheart has landed. Hold the coast against his army and force the invaders to make peace.
+9330 Defeat the Crusader raiders and reach Saladin's camp.
+9331 Destroy the Crusader fortress.
+9332 Capture or kill Reynald de Chatillon.
+9333 Destroy the Crusader army at Hattin.
+9334 Capture Jerusalem.
+9335 Defeat the Crusader siege army.
+9336 Defeat King Richard's army.
+9337 Bring the holy relic to Saladin.
+9338 Destroy the Cathedral of the Holy Sepulcher.
+9339 Protect Saladin.
+9340 Destroy the Templar camp.
+9341 Destroy the Cathedral of the Holy Sepulcher.
+9342 Capture the ark and bring it to the Cathedral.
+9343 Convert the Crusader chapel.
+9344 Destroy all enemy castles.
+9345 Hold Jerusalem for 20 minutes.
+9346 Build a wonder.
+9347 Collect four relics in the monastery.
+9348 Defeat the Persian invasion force.
+9349 Destroy Richard's camp before Saladin dies.
+9350 Destroy the three Crusader castles.
+9351 Bring Saladin safely to Jerusalem.
+9352 Destroy the army of King Guy.
+9353 Destroy the army of Frederick Barbarossa.
+9354 Destroy the army of Philip II.
+9355 Destroy the army of Richard the Lionheart.
+9360 Egypt
+9361 Arabia
+9362 Hattin
+9363 Jerusalem
+9364 Acre
+9365 Damascus
+9370 Saladin: The Nile is ours. The Crusaders will learn that a Saracen general can defend Egypt.
+9371 The Norman knight: I had expected hospitality from Saracens. Instead I found a leader more honourable than the knights who hunted me.
+9372 Saladin: Reynald breaks every truce. His raids on our caravans will end here.
+9373 Saladin: The horns of Hattin will be their grave. Strike when the sun burns the armor from their bodies.
+9374 The Norman knight: We entered Jerusalem with mercy, not slaughter. Even the bells fell silent.
+9375 Saladin: Jihad is not a word spoken in anger. It is the duty to defend our homes.
+9376 Saladin: Richard is brave, but he is far from home. We will make the desert his enemy.
+9377 The Norman knight: I could have gone home. I chose to remain, because my master needed a knight who understood both worlds.
+9380 The treaty is signed. Jerusalem remains in Muslim hands, and the Crusaders may travel in peace.
+9381 Saladin dies in Damascus. His wealth is given to the poor; his legend outlives every kingdom.
+9390 Saladin
+9391 Reynald de Chatillon
+9392 Richard the Lionheart
+9393 Guy de Lusignan
+9394 The Norman Knight
+9395 The Caliph

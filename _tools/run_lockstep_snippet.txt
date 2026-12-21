@@ -1,0 +1,29 @@
+def run_lockstep(worlds, coordinators, frames=30, false_checksum_for=None):
+    # Consume the coordinator's initial sentinel turn once.
+    for coordinator in coordinators.values():
+        coordinator.get_orders()
+
+    for _ in range(frames):
+        pump_server()
+        for coordinator in coordinators.values():
+            coordinator.update()
+            for line in coordinator.main_server.poll():
+                pass
+        for login, coordinator in coordinators.items():
+            pump_server()
+            if not coordinator.orders_are_ready():
+                continue
+            for player, order in coordinator.get_orders():
+                coordinator.world.queue_command(player, order)
+            if login == false_checksum_for:
+                # Inject a false digest into the server synchronization check.
+                coordinator.get_digest = lambda: "0-0.0-0-" + "0" * 32
+            coordinator.world.queue_command(None, coordinator.world.update)
+        time.sleep(0.002)
+
+    deadline = time.time() + 10
+    while time.time() < deadline:
+        times = [w.time for w in worlds.values()]
+        if len(set(times)) == 1 and times[0] > 0:
+            break
+        time.sleep(0.01)

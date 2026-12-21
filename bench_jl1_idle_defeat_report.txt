@@ -1,0 +1,52 @@
+==============================================================================
+jl1 挂机 vs 中级电脑 — 灭队时间多 seed 报告
+==============================================================================
+
+地图: D:\Documents\Downloads\Compressed\soundrts-ultimate-version-main\res\multi\jl1.txt
+AI:   1 x intermediate
+超时: 25.0 游戏分钟
+seed: [42, 43, 44, 45, 46, 47, 48, 49, 50, 51]
+
+说明: intermediate AI 开局 `goto_random very_early_rush early_rush rush phase2`
+      四选一，所以进攻/灭队时间会明显分叉。
+      approach = 敌军战斗单位首次踩进我方出生格；damage = 我方首次掉血/损兵。
+
+------------------------------------------------------------------------------
+  seed  opening                 enter_base          damage          defeat  result
+------------------------------------------------------------------------------
+    42  rush                8m40.2s (520200 ms)  8m15.0s (495000 ms)  11m26.4s (686400 ms)  human_defeated
+    43  early_rush          17m31.2s (1051200 ms)  17m38.4s (1058400 ms)  18m22.5s (1102500 ms)  human_defeated
+    44  early_rush          12m58.5s (778500 ms)  13m01.8s (781800 ms)  13m31.5s (811500 ms)  human_defeated
+    45  phase2              17m33.0s (1053000 ms)  17m36.0s (1056000 ms)  17m54.3s (1074300 ms)  human_defeated
+    46  very_early_rush     9m07.2s (547200 ms)  8m46.2s (526200 ms)  9m58.5s (598500 ms)  human_defeated
+    47  phase2              17m33.0s (1053000 ms)  17m36.0s (1056000 ms)  17m54.3s (1074300 ms)  human_defeated
+    48  rush                8m40.2s (520200 ms)  8m15.0s (495000 ms)  11m26.4s (686400 ms)  human_defeated
+    49  phase2              17m33.0s (1053000 ms)  17m36.0s (1056000 ms)  17m54.3s (1074300 ms)  human_defeated
+    50  rush                8m40.2s (520200 ms)  8m15.0s (495000 ms)  11m26.4s (686400 ms)  human_defeated
+    51  early_rush          12m58.5s (778500 ms)  13m01.8s (781800 ms)  13m31.5s (811500 ms)  human_defeated
+------------------------------------------------------------------------------
+
+按开局分支汇总:
+  very_early_rush: n=1
+    进家: min=9m07.2s (547200 ms)  avg=9m07.2s (547200 ms)  max=9m07.2s (547200 ms)
+    掉血: min=8m46.2s (526200 ms)  avg=8m46.2s (526200 ms)  max=8m46.2s (526200 ms)
+    灭队: min=9m58.5s (598500 ms)  avg=9m58.5s (598500 ms)  max=9m58.5s (598500 ms)
+  early_rush: n=3
+    进家: min=12m58.5s (778500 ms)  avg=14m29.4s (869400 ms)  max=17m31.2s (1051200 ms)
+    掉血: min=13m01.8s (781800 ms)  avg=14m34.0s (874000 ms)  max=17m38.4s (1058400 ms)
+    灭队: min=13m31.5s (811500 ms)  avg=15m08.5s (908500 ms)  max=18m22.5s (1102500 ms)
+  rush: n=3
+    进家: min=8m40.2s (520200 ms)  avg=8m40.2s (520200 ms)  max=8m40.2s (520200 ms)
+    掉血: min=8m15.0s (495000 ms)  avg=8m15.0s (495000 ms)  max=8m15.0s (495000 ms)
+    灭队: min=11m26.4s (686400 ms)  avg=11m26.4s (686400 ms)  max=11m26.4s (686400 ms)
+  phase2: n=3
+    进家: min=17m33.0s (1053000 ms)  avg=17m33.0s (1053000 ms)  max=17m33.0s (1053000 ms)
+    掉血: min=17m36.0s (1056000 ms)  avg=17m36.0s (1056000 ms)  max=17m36.0s (1056000 ms)
+    灭队: min=17m54.3s (1074300 ms)  avg=17m54.3s (1074300 ms)  max=17m54.3s (1074300 ms)
+
+全体:
+  进家: min=8m40.2s (520200 ms)  max=17m33.0s (1053000 ms)  span=8.9 min
+  掉血: min=8m15.0s (495000 ms)  max=17m38.4s (1058400 ms)  span=9.4 min
+  灭队: min=9m58.5s (598500 ms)  max=18m22.5s (1102500 ms)  span=8.4 min
+  超时未灭: 0/10
+

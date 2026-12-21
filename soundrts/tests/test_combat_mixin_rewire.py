@@ -76,6 +76,26 @@ class TestGetDamageVs:
         t = _MockTarget("orc", expanded_is_a=())
         assert a._get_ranged_damage_vs(t) == 80
 
+    def test_percentage_vs_building(self):
+        a = _MockAttackerWithDamage()
+        a.mdg_vs_pct = {"building": 40}
+        a.rdg_vs_pct = {"building": 40}
+        t = _MockTarget("building", expanded_is_a=())
+        assert a._get_melee_damage_vs(t) == 140
+        assert a._get_ranged_damage_vs(t) == 112
+
+    def test_missing_hp_scaling(self):
+        a = _MockAttackerWithDamage()
+        a.hp_loss_damage_max = 5
+        a.hp_max = 1000 * 1000
+        t = _MockTarget("dwarf", expanded_is_a=("beast",))
+        a.hp = a.hp_max
+        assert a._get_melee_damage_vs(t) == 100
+        a.hp = a.hp_max // 2
+        assert a._get_melee_damage_vs(t) == 102
+        a.hp = a.hp_max // 10
+        assert a._get_melee_damage_vs(t) == 104
+
 
 class _MockAttackerForDefense:
     """模拟攻击者，供防守端 _get_*_defense_vs 测试用。"""
@@ -173,3 +193,9 @@ class TestPiercing:
         attacker.mdg_piercing = 10
         # net pierce = 10 - 5 = 5; reduced = 30 - 5 = 25
         assert target._get_total_melee_defense_vs(attacker) == 25
+
+    def test_ignore_armor_bypasses_all_defense(self):
+        target = _MockTargetForDamage(mdf=30)
+        attacker = _SimpleAttacker()
+        attacker.mdg_ignore_armor = 1
+        assert target._calculate_actual_damage(50, attacker, is_melee=True) == 50

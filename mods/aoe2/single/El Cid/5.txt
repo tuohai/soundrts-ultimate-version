@@ -50,8 +50,8 @@
 ; south_north_paths in rows 1..7 (see Joan of Arc/6.txt for the full
 ; explanation of the toroidal wrap).
 
-title 9164
-intro 9174
+title 9864
+intro 9874
 
 ; THE CIVILIZATION SWITCHES BACK: ch. 5 is played as the Spanish.
 player_faction spanish
@@ -75,20 +75,20 @@ random_starts 0
 starting_squares b7 g7 c6 e3 k6 k2
 
 ; Place names (square_name ids in tts.txt).
-;   9237 = El Cid's exile camp   (b7 -- the player's start)
-;   9238 = Denia                (g7 -- the coastal town to capture)
-;   9239 = Monastery of Gaia    (c6 -- the monks who give 2 missionaries)
-;   9240 = Lerida               (e3 -- the knights who change sides)
-;   9241 = Valencia             (k2 -- the city on the coast)
-;   9242 = Berenguer's army     (k6 -- the Frankish besiegers)
-;   9243 = the Ebro bridge      (g4 -- the stone bridge)
-square_name 9237 2,7
-square_name 9238 7,7
-square_name 9239 3,6
-square_name 9240 5,3
-square_name 9241 11,2
-square_name 9242 11,6
-square_name 9243 7,4
+;   9937 = El Cid's exile camp   (b7 -- the player's start)
+;   9938 = Denia                (g7 -- the coastal town to capture)
+;   9939 = Monastery of Gaia    (c6 -- the monks who give 2 missionaries)
+;   9940 = Lerida               (e3 -- the knights who change sides)
+;   9941 = Valencia             (k2 -- the city on the coast)
+;   9942 = Berenguer's army     (k6 -- the Frankish besiegers)
+;   9943 = the Ebro bridge      (g4 -- the stone bridge)
+square_name 9937 2,7
+square_name 9938 7,7
+square_name 9939 3,6
+square_name 9940 5,3
+square_name 9941 11,2
+square_name 9942 11,6
+square_name 9943 7,4
 
 ; Land-grid paths.  The Ebro is row 4 (a4..l4).  south_north_paths
 ; must SKIP row 4 for every column except the crossing columns d, g
@@ -233,15 +233,15 @@ trigger computer4 (timer 0) (ai intermediate)
 ; "optional objective 1", not 6.
 ; ---------------------------------------------------------------------------
 trigger player1 (timer 0) (register_objective 1 2 3 4 5)
-trigger player1 (timer 0) (add_objective 1 9197)
-trigger player1 (timer 0) (add_objective 2 9198)
-trigger player1 (timer 0) (add_objective 3 9199)
-trigger player1 (timer 0) (add_objective 4 9200)
-trigger player1 (timer 0) (add_objective 5 9201)
-trigger player1 (timer 0) (add_secondary_objective 1 9202)
+trigger player1 (timer 0) (add_objective 1 9897)
+trigger player1 (timer 0) (add_objective 2 9898)
+trigger player1 (timer 0) (add_objective 3 9899)
+trigger player1 (timer 0) (add_objective 4 9900)
+trigger player1 (timer 0) (add_objective 5 9901)
+trigger player1 (timer 0) (add_secondary_objective 1 9902)
 
 ; Objective 1: El Cid reaches Denia (g7) and takes the town.
-trigger player1 (has_entered g7 npc_cid_mounted) (do (objective_complete 1) (cut_scene 9261) (transfer_units computer1 player1))
+trigger player1 (has_entered g7 npc_cid_mounted) (do (objective_complete 1) (cut_scene 9961) (transfer_units computer1 player1))
 
 ; Objective 2: El Cid flees SOUTH across the Ebro.  He has to end up
 ; on the southern bank -- the trigger watches the three southern
@@ -251,12 +251,12 @@ trigger player1 (has_entered g7 npc_cid_mounted) (do (objective_complete 1) (cut
 ; north of the river with his trebuchets, so a player who lingers on
 ; the northern bank is fighting the siege he is supposed to run away
 ; from.
-trigger player1 repeat (has_entered d3 npc_cid_mounted) (do (objective_complete 2) (cut_scene 9262))
-trigger player1 repeat (has_entered g3 npc_cid_mounted) (do (objective_complete 2) (cut_scene 9262))
-trigger player1 repeat (has_entered j3 npc_cid_mounted) (do (objective_complete 2) (cut_scene 9262))
+trigger player1 repeat (has_entered d3 npc_cid_mounted) (do (objective_complete 2) (cut_scene 9962))
+trigger player1 repeat (has_entered g3 npc_cid_mounted) (do (objective_complete 2) (cut_scene 9962))
+trigger player1 repeat (has_entered j3 npc_cid_mounted) (do (objective_complete 2) (cut_scene 9962))
 
 ; Objective 3: the knights and camel riders of Lerida change sides.
-trigger player1 (has_entered e3 npc_cid_mounted) (do (objective_complete 3) (cut_scene 9263) (transfer_units computer3 player1))
+trigger player1 (has_entered e3 npc_cid_mounted) (do (objective_complete 3) (cut_scene 9963) (transfer_units computer3 player1))
 
 ; Optional objective 1: the monastery of Gaia and its 2 missionaries.
 trigger player1 (has_entered c6 npc_cid_mounted) (do (secondary_objective_complete 1) (transfer_units computer2 player1))
@@ -279,7 +279,7 @@ trigger player1 (has_entered c6 npc_cid_mounted) (do (secondary_objective_comple
 ; could be won without ever fighting the siege.
 trigger player1 (timer 0) (set_var siege 0)
 trigger player1 (timer 0) (set_var siege_started 0)
-trigger player1 (has_entered k2 npc_cid_mounted) (do (objective_complete 4) (add_units k2 1 npc_wonder) (cut_scene 9264) (set_var siege 0) (set_var siege_started 1))
+trigger player1 (has_entered k2 npc_cid_mounted) (do (objective_complete 4) (add_units k2 1 npc_wonder) (cut_scene 9964) (set_var siege 0) (set_var siege_started 1))
 
 ; Objective 5: hold Valencia until the Wonder is finished.
 ;
@@ -298,18 +298,18 @@ trigger player1 (has_entered k2 npc_cid_mounted) (do (objective_complete 4) (add
 ; The original map-start timings are preserved as ratios of the
 ; 15-tick (600 s) siege:
 ;
-;   (timer 10) -> 400 s -> siege 21 -> cut_scene 9265
-;   (timer 13) -> 520 s -> siege 27 -> cut_scene 9266
-;   (timer 14) -> 560 s -> siege 29 -> cut_scene 9267
+;   (timer 10) -> 400 s -> siege 21 -> cut_scene 9965
+;   (timer 13) -> 520 s -> siege 27 -> cut_scene 9966
+;   (timer 14) -> 560 s -> siege 29 -> cut_scene 9967
 ;   (timer 15) -> 600 s -> siege 31 -> objective 5 + victory
 ;
-; The announcements at 9265 / 9266 / 9267 make the wait legible --
+; The announcements at 9965 / 9966 / 9967 make the wait legible --
 ; without them the player has no idea how long the siege still has to
 ; last.
 trigger player1 repeat 20 (var siege_started >= 1) (add_var siege 1)
-trigger player1 (var siege >= 21) (cut_scene 9265)
-trigger player1 (var siege >= 27) (cut_scene 9266)
-trigger player1 (var siege >= 29) (cut_scene 9267)
+trigger player1 (var siege >= 21) (cut_scene 9965)
+trigger player1 (var siege >= 27) (cut_scene 9966)
+trigger player1 (var siege >= 29) (cut_scene 9967)
 trigger player1 (var siege >= 31) (do (objective_complete 5) (victory))
 
 ; ---------------------------------------------------------------------------

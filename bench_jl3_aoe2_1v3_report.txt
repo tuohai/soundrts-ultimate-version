@@ -1,0 +1,20 @@
+=== seed 42 (wall 26.9s) ===
+  AI0: disc=- soldier=0m01.8s milbld=4m22.2s feudal=19m40.8s castle=- dispatch=4m22.2s enter=1m34.2s
+       line_nb=1
+  AI1: disc=- soldier=0m01.8s milbld=7m27.6s feudal=22m08.7s castle=- dispatch=7m27.6s enter=-
+       line_nb=1
+  AI2: disc=6m32.4s soldier=0m01.8s milbld=- feudal=14m21.6s castle=- dispatch=- enter=6m32.1s
+       line_nb=0
+  AI3: disc=- soldier=- milbld=- feudal=- castle=- dispatch=- enter=-
+       line_nb=0
+  AI4: disc=- soldier=- milbld=- feudal=- castle=- dispatch=- enter=-
+       line_nb=0
+  AI5: disc=- soldier=- milbld=- feudal=- castle=- dispatch=- enter=-
+       line_nb=0
+  AI6: disc=- soldier=- milbld=- feudal=- castle=- dispatch=- enter=-
+       line_nb=0
+  AI7: disc=- soldier=0m01.8s milbld=- feudal=- castle=- dispatch=- enter=-
+       line_nb=0
+  AI8: disc=- soldier=0m01.8s milbld=- feudal=- castle=- dispatch=- enter=-
+       line_nb=0
+  human_defeated=False

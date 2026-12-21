@@ -1,0 +1,96 @@
+         541259608 function calls (538981581 primitive calls) in 282.841 seconds
+
+   Ordered by: internal time, cumulative time
+   List reduced from 1129 to 40 due to restriction <40>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+   114284   16.984    0.000   19.939    0.000 perception.py:1362(_update_memory)
+97943640/97244394   13.285    0.000   16.216    0.000 {built-in method builtins.getattr}
+     5573   12.526    0.002   16.319    0.003 perception.py:2150(squares_to_watch)
+    48890    7.681    0.000   39.908    0.001 perception.py:529(_update_perception)
+107173048    7.605    0.000    7.630    0.000 {built-in method builtins.isinstance}
+    48377    5.977    0.000    5.999    0.000 perception.py:80(collect_partial_static_cap)
+    48890    5.607    0.000    7.017    0.000 world_ecs.py:203(batch_see_enemies)
+  1212541    5.561    0.000   94.638    0.000 world_status_update.py:539(update)
+  1117730    4.994    0.000   13.865    0.000 world_ai_decision.py:327(decide)
+  7351017    4.429    0.000    5.426    0.000 definitions.py:748(get)
+     7865    4.166    0.001    7.608    0.001 worldplayercomputer.py:2933(_known_ok_deposits_compute)
+   175175    3.887    0.000    5.184    0.000 perception.py:1185(_expand_unseen_exit_pairs)
+   190400    3.860    0.000    5.350    0.000 resources.py:64(_update_actual_speed)
+ 18202963    3.719    0.000    3.719    0.000 worldexit.py:43(other_side)
+    91489    3.427    0.000   12.235    0.000 worldroom.py:576(_ground_astar_exits_only)
+ 28073402    3.375    0.000    3.375    0.000 {method 'get' of 'dict' objects}
+  1763638    3.103    0.000    6.117    0.000 worldworker.py:1037(_gather_terrain_ok_for_unit)
+   190400    3.014    0.000   75.469    0.000 perception.py:1502(_update_perception_and_memory)
+5191637/5182682    3.008    0.000    3.014    0.000 base.py:357(__setattr__)
+    47502    2.981    0.000    4.217    0.000 perception.py:1753(_refresh_combat_snapshot)
+    48377    2.714    0.000    2.752    0.000 perception.py:914(_bulk_visibility_check)
+2735070/2562306    2.705    0.000    6.544    0.000 worldplayercomputer.py:4769(_nb_lookup)
+  2746328    2.460    0.000    3.562    0.000 world_movement.py:132(_can_go)
+     5950    2.268    0.000  282.785    0.048 world_game.py:241(update)
+     1785    2.213    0.001    3.302    0.002 world_inventory_victory.py:65(_iter_victory_item_holders)
+  5396984    2.102    0.000    2.906    0.000 <frozen importlib._bootstrap>:405(parent)
+   490116    1.990    0.000   22.838    0.000 world_movement.py:267(_try)
+18126636/18125080    1.988    0.000    1.998    0.000 {built-in method builtins.hasattr}
+    48377    1.985    0.000    4.357    0.000 perception.py:1240(_ensure_static_fog_memory)
+   313785    1.976    0.000    6.399    0.000 world_transport.py:339(get_observed_squares)
+ 19020493    1.937    0.000    2.010    0.000 combat.py:297(is_an_enemy)
+   666997    1.847    0.000    9.318    0.000 world_transport.py:376(get_observed_squares_optimized)
+   190400    1.828    0.000    2.743    0.000 world_game.py:51(_incremental_player_buckets)
+   496475    1.756    0.000    5.623    0.000 worldroom.py:181(is_passable_for)
+  2054533    1.656    0.000    4.712    0.000 combat.py:172(is_very_dangerous)
+   489668    1.638    0.000    2.275    0.000 square_terrain_rules.py:654(resolve_square_type_name)
+   190400    1.630    0.000    3.002    0.000 resources.py:35(_update_allied_upgrades)
+    65394    1.533    0.000    9.512    0.000 perception.py:1941(_incremental_perception_update)
+  1416901    1.532    0.000    1.532    0.000 collision.py:107(remove)
+   175851    1.459    0.000    2.671    0.000 perception.py:175(known_enemies)
+
+
+         541259608 function calls (538981581 primitive calls) in 282.841 seconds
+
+   Ordered by: cumulative time
+   List reduced from 1129 to 40 due to restriction <40>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     5950    0.042    0.000  282.833    0.048 bench_headless.py:215(_one_tick)
+     5950    2.268    0.000  282.785    0.048 world_game.py:241(update)
+   190400    1.192    0.000  166.217    0.001 __init__.py:42(update)
+  1212541    5.561    0.000   94.638    0.000 world_status_update.py:539(update)
+   190400    3.014    0.000   75.469    0.000 perception.py:1502(_update_perception_and_memory)
+   190400    0.116    0.000   72.545    0.000 worldplayercomputer.py:4267(play)
+     8925    0.284    0.000   71.014    0.008 worldplayercomputer.py:4278(_play_body)
+   622647    0.462    0.000   43.415    0.000 world_status_update.py:624(_execute_orders)
+   620934    0.333    0.000   42.951    0.000 base.py:155(update)
+1450022/803927    0.862    0.000   41.313    0.000 worldplayercomputer.py:384(_play_memo_get)
+    48890    7.681    0.000   39.908    0.001 perception.py:529(_update_perception)
+    84925    0.048    0.000   30.193    0.000 computer.py:43(execute)
+    84925    0.347    0.000   30.145    0.000 worldcreature.py:1583(do_auto_explore)
+   457073    0.886    0.000   26.505    0.000 worldaction.py:78(update)
+    21143    0.093    0.000   25.274    0.001 worldplayercomputer.py:4931(get)
+43974/21762    0.389    0.000   25.030    0.001 worldplayercomputer.py:4951(_get)
+   465096    0.770    0.000   24.086    0.000 world_movement.py:294(_reach)
+   490116    1.990    0.000   22.838    0.000 world_movement.py:267(_try)
+21928/21326    0.154    0.000   21.921    0.001 worldplayercomputer.py:5262(build_or_train_or_upgradeto_or_summon)
+    21700    0.067    0.000   20.072    0.001 worldplayercomputer.py:5153(gather)
+   114284   16.984    0.000   19.939    0.000 perception.py:1362(_update_memory)
+   102263    0.183    0.000   19.589    0.000 worldplayercomputer.py:3325(_choose_gather_target)
+    27689    0.444    0.000   19.318    0.001 worldplayercomputer.py:3574(_send_workers_toward_resources)
+    27684    0.024    0.000   19.148    0.001 worldplayercomputer.py:3348(<lambda>)
+    27684    1.431    0.000   19.124    0.001 worldplayercomputer.py:3353(_choose_gather_target_compute)
+   319277    0.507    0.000   16.630    0.000 world_movement.py:497(go_to_xy)
+     5573   12.526    0.002   16.319    0.003 perception.py:2150(squares_to_watch)
+97943640/97244394   13.285    0.000   16.216    0.000 {built-in method builtins.getattr}
+  1117730    4.994    0.000   13.865    0.000 world_ai_decision.py:327(decide)
+   264698    0.379    0.000   13.272    0.000 worldroom.py:64(decorated_f)
+   101588    0.308    0.000   12.799    0.000 worldroom.py:380(_shortest_path_to)
+    91489    3.427    0.000   12.235    0.000 worldroom.py:576(_ground_astar_exits_only)
+     8925    0.061    0.000   11.586    0.001 worldplayercomputer.py:2765(_maintain_resource_buildings)
+   517551    1.076    0.000   11.549    0.000 gathering.py:533(execute)
+   463552    0.762    0.000   10.608    0.000 worldcreature.py:266(move_to)
+    41694    0.126    0.000   10.334    0.000 worldplayercomputer.py:1813(_would_spend_past_plan_building)
+   170628    0.318    0.000   10.291    0.000 worldbase.py:849(next_stage)
+   463710    1.247    0.000    9.681    0.000 worldentity.py:239(move_to)
+    29162    0.143    0.000    9.535    0.000 worldplayercomputer.py:2811(_idle_resource_buildings_produce)
+    65394    1.533    0.000    9.512    0.000 perception.py:1941(_incremental_perception_update)
+
+

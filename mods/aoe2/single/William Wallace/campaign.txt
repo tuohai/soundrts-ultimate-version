@@ -1,4 +1,9 @@
 title 8600
 synopsis 8601
 default_faction celts
-intro 8602 8710 8711
+intro 8602 8617 8618
+; AoE2 DE style co-op: only the chapters that play well with two allied
+; players are selected (the tutorial walk in ch. 1-4 is not).
+coop_campaign 1
+coop_intro 0
+coop_missions 6 7

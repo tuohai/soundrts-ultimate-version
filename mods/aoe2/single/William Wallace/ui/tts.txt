@@ -14,8 +14,8 @@
 8608 The Battle of Falkirk
 
 ; Cutscene narration
-8710 Before Scotland could stand against England, it had to learn to stand. William Wallace rallied the people of Lanark and prepared for war.
-8711 The stage is set. Train your troops, gather your resources, and prepare for the battles to come.
+8617 Before Scotland could stand against England, it had to learn to stand. William Wallace rallied the people of Lanark and prepared for war.
+8618 The stage is set. Train your troops, gather your resources, and prepare for the battles to come.
 
 ; Intros
 8610 Move your militia east to the Scottish village. Select units, then order them to the flagged square.
@@ -42,4 +42,4 @@
 8632 Stirling field
 8633 Scottish ally town
 8634 Falkirk
-8640 relic
+8599 relic

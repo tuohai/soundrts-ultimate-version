@@ -1,0 +1,45 @@
+; Attila the Hun 1 — The Scourge of God
+title 9610
+intro 9620
+
+player_faction huns
+square_width 12
+nb_columns 6
+nb_lines 5
+nb_players_min 1
+nb_players_max 2
+random_starts 0
+starting_squares a1 b1 d4 e5
+square_name 9653 1,1 9654 4,3
+
+west_east_paths a1 b1 c1 d1 e1
+west_east_paths a2 b2 c2 d2 e2
+west_east_paths a3 b3 c3 d3 e3
+west_east_paths a4 b4 c4 d4 e4
+south_north_paths a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 d1 d2 d3 d4 e1 e2 e3 e4
+
+goldmines 300 a1 b1
+woods 400 a1 b1
+orchard 250 a1
+nb_meadows_by_square 2
+
+player 300 220 250 200 a1 1 town_center 12 hun_villager 6 woad_raider 4 tarkan 1 npc_attila
+player 300 220 250 200 b1 1 town_center 10 hun_villager 5 woad_raider 3 tarkan
+computer_only 0 0 0 0 non_neutral faction franks d4 1 town_center 1 aoe_castle 12 militia 8 aoe_archer 2 knight
+computer_only 0 0 0 0 non_neutral faction goths e5 1 town_center 10 militia 6 aoe_archer 2 knight
+
+timer_coefficient 40
+trigger player1 (timer 0) (alliance 1)
+trigger player2 (timer 0) (alliance 1)
+trigger computer1 (timer 0) (alliance 2)
+trigger computer2 (timer 0) (alliance 2)
+trigger computer1 (timer 0) (ai intermediate)
+trigger computer2 (timer 0) (ai intermediate)
+trigger player1 (timer 0) (register_objective 1 2)
+trigger player1 (timer 0) (add_objective 1 9630)
+trigger player1 (timer 0) (add_objective 2 9631)
+trigger player1 (enemy_building_destroyed aoe_castle) (objective_complete 1)
+trigger player1 (enemy_building_destroyed d4 town_center) (do (objective_complete 2) (victory))
+trigger player1 (key_unit_killed npc_attila) (defeat)
+trigger player1 (building_lost town_center) (defeat)
+trigger player2 (building_lost town_center) (defeat)

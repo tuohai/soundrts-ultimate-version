@@ -1,0 +1,36 @@
+ seed         发现        有目标         灭队
+   40   16m57.9s   16m59.4s   18m22.5s
+      human units:  0m01.8s (('townhall', '6'), ('house', '6'), ('peasant', '6')); 17m37.2s (('townhall', '6'), ('house', '6'), ('peasant', '10')); 17m48.0s (('townhall', '6'), ('peasant', '10')); 18m21.9s (('peasant', '10'),); 18m22.5s ()
+   41   12m25.5s   12m26.4s   13m31.5s
+      human units:  0m01.8s (('townhall', '6'), ('house', '6'), ('peasant', '6')); 13m05.7s (('townhall', '6'), ('house', '6'), ('peasant', '10')); 13m12.0s (('townhall', '6'), ('peasant', '10')); 13m31.5s ()
+   42    8m07.5s    8m09.0s   11m26.4s
+      human units:  0m01.8s (('townhall', '6'), ('house', '6'), ('peasant', '6'));  8m16.8s (('townhall', '6'), ('house', '6'));  9m08.1s (('townhall', '6'),); 11m26.1s ()
+   43   16m57.9s   16m59.4s   18m22.5s
+      human units:  0m01.8s (('townhall', '6'), ('house', '6'), ('peasant', '6')); 17m37.2s (('townhall', '6'), ('house', '6'), ('peasant', '10')); 17m48.0s (('townhall', '6'), ('peasant', '10')); 18m21.9s (('peasant', '10'),); 18m22.5s ()
+   44   12m25.5s   12m26.4s   13m31.5s
+      human units:  0m01.8s (('townhall', '6'), ('house', '6'), ('peasant', '6')); 13m05.7s (('townhall', '6'), ('house', '6'), ('peasant', '10')); 13m12.0s (('townhall', '6'), ('peasant', '10')); 13m31.5s ()
+   45   16m59.1s   16m59.4s   17m54.3s
+      human units:  0m01.8s (('townhall', '6'), ('house', '6'), ('peasant', '6')); 17m36.0s (('townhall', '6'), ('house', '6')); 17m52.8s (('house', '6'),); 17m53.7s ()
+   46    8m36.3s    8m36.3s    9m58.5s
+      human units:  0m01.8s (('townhall', '6'), ('house', '6'), ('peasant', '6'));  8m47.4s (('townhall', '6'), ('house', '6'));  9m39.6s (('house', '6'),);  9m58.2s ()
+   47   16m59.1s   16m59.4s   17m54.3s
+      human units:  0m01.8s (('townhall', '6'), ('house', '6'), ('peasant', '6')); 17m36.0s (('townhall', '6'), ('house', '6')); 17m52.8s (('house', '6'),); 17m53.7s ()
+   48    8m07.5s    8m09.0s   11m26.4s
+      human units:  0m01.8s (('townhall', '6'), ('house', '6'), ('peasant', '6'));  8m16.8s (('townhall', '6'), ('house', '6'));  9m08.1s (('townhall', '6'),); 11m26.1s ()
+   49   16m59.1s   16m59.4s   17m54.3s
+      human units:  0m01.8s (('townhall', '6'), ('house', '6'), ('peasant', '6')); 17m36.0s (('townhall', '6'), ('house', '6')); 17m52.8s (('house', '6'),); 17m53.7s ()
+   50    8m07.5s    8m09.0s   11m26.4s
+      human units:  0m01.8s (('townhall', '6'), ('house', '6'), ('peasant', '6'));  8m16.8s (('townhall', '6'), ('house', '6'));  9m08.1s (('townhall', '6'),); 11m26.1s ()
+   51   12m25.5s   12m26.4s   13m31.5s
+      human units:  0m01.8s (('townhall', '6'), ('house', '6'), ('peasant', '6')); 13m05.7s (('townhall', '6'), ('house', '6'), ('peasant', '10')); 13m12.0s (('townhall', '6'), ('peasant', '10')); 13m31.5s ()
+   52   16m59.1s   16m59.4s   17m54.3s
+      human units:  0m01.8s (('townhall', '6'), ('house', '6'), ('peasant', '6')); 17m36.0s (('townhall', '6'), ('house', '6')); 17m52.8s (('house', '6'),); 17m53.7s ()
+   53   16m59.1s   16m59.4s   17m54.3s
+      human units:  0m01.8s (('townhall', '6'), ('house', '6'), ('peasant', '6')); 17m36.0s (('townhall', '6'), ('house', '6')); 17m52.8s (('house', '6'),); 17m53.7s ()
+   54    8m07.5s    8m09.0s   11m26.4s
+      human units:  0m01.8s (('townhall', '6'), ('house', '6'), ('peasant', '6'));  8m16.8s (('townhall', '6'), ('house', '6'));  9m08.1s (('townhall', '6'),); 11m26.1s ()
+   55   16m57.9s   16m59.4s   18m22.5s
+      human units:  0m01.8s (('townhall', '6'), ('house', '6'), ('peasant', '6')); 17m37.2s (('townhall', '6'), ('house', '6'), ('peasant', '10')); 17m48.0s (('townhall', '6'), ('peasant', '10')); 18m21.9s (('peasant', '10'),); 18m22.5s ()
+
+发现时间: min= 8m07.5s max=16m59.1s span=8.9 min
+   8m07.5s,  8m07.5s,  8m07.5s,  8m07.5s,  8m36.3s, 12m25.5s, 12m25.5s, 12m25.5s, 16m57.9s, 16m57.9s, 16m57.9s, 16m59.1s, 16m59.1s, 16m59.1s, 16m59.1s, 16m59.1s

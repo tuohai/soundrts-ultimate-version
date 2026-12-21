@@ -1,0 +1,11 @@
+﻿pygame-ce 2.5.8 (SDL 2.32.10, Python 3.12.8)
+map=jl3.txt seed=42 minutes=30 comps=3
+
+   faction   feudal   castle   milbld  soldier  maxarmy   attack  last_state
+    franks     1170        -        -       30        8      72s  res=[130, 166, 0] line=8
+   britons        -        -        -        -        0     144s  res=[150, 220, 339] line=8
+    franks      840        -        -       30       10     121s  res=[90, 49, 1] line=8
+
+  franks: bld=['farm', 'frank_barracks', 'frank_mill', 'house', 'lumbermill', 'town_center'] army=['frank_villager', 'frank_villager', 'frank_villager', 'frank_villager', 'frank_villager', 'militia'] farms=[(0, None)]
+  britons: bld=['farm', 'house', 'mill', 'town_center'] army=[] farms=[(0, None)]
+  franks: bld=['farm', 'frank_barracks', 'frank_mill', 'frank_stable', 'house', 'house', 'lumbermill', 'town_center'] army=['frank_villager', 'frank_villager', 'frank_villager', 'frank_villager', 'frank_villager', 'frank_villager', 'frank_villager', 'frank_villager', 'militia', 'militia'] farms=[(0, None)]

@@ -173,12 +173,13 @@
 8328 Tường gia cố
 8329 Cổng thành gia cố
 8319 Tiền đồn
-5544 Tháp canh
+9221 Tháp canh
 8314 Nhà xay lương
 8315 Bãi khai thác
 8316 Chợ
 8317 Kỳ quan
 8318 Mỏ đá
+8640 Thánh vật
 8320 Bụi quả mọng
 8321 Nai
 8322 Cừu
@@ -756,6 +757,134 @@
   Nỏ máy tấn công nhanh hơn +33%; dòng Thuyền ga-lê +2 điểm tấn công
   Dòng Dân binh, Hiệp sĩ và Centurion huấn luyện nhanh hơn +50% và nhận được một tấn công xung kích
   Thưởng đội: Giảm phạm vi tối thiểu của Nỏ máy.
+8570 Đơn vị độc quyền: Ratha.
+  Công nghệ độc quyền: Paiks và Đại thừa.
+  Nhà chính sinh ra 2 Dân làng khi lên đến Thời đại tiếp theo
+  Kỵ binh +2 điểm tấn công khi đối đầu Lính giao tranh
+  Giảm -25% sát thương thưởng mà đơn vị cưỡi voi phải chịu và có khả năng chống chuyển đổi cao hơn
+  Thầy tu +3 giáp cận chiến/+3 giáp chống xuyên
+  Tàu hồi 15 Máu mỗi phút
+  Ratha và đơn vị cưỡi Voi tấn công nhanh hơn +20%
+  Giảm -10% suất dân số cho Dân làng và Thầy tu
+  Thưởng đội: Ngoài vàng ra, đơn vị giao thương còn tạo ra +10% lương thực.
+8571 Đơn vị độc quyền: Kiếm sĩ Urumi, Thirisadai.
+  Công nghệ độc quyền: Quân đoàn Y tế và Thép Wootz.
+  Ngư dân và Tàu đánh cá mang thêm +15 tài nguyên
+  Nhận +200 gỗ khi tiến lên Thời đại tiếp theo
+  Lính giao tranh và Cung thủ cưỡi voi tấn công nhanh hơn +25%
+  Công nghệ ở Nhà lính giảm -50% chi phí
+  Vũ khí công thành giảm -33% chi phí gỗ
+  Đơn vị cưỡi Voi hồi 30 Máu mỗi phút
+  Bộ binh và Kỵ binh tấn công bỏ qua giáp địch
+  Thưởng đội: Bến tàu cung cấp thêm +5 suất dân số.
+8572 Đơn vị độc quyền: Lính ném Chakram, Kỵ binh Shrivamsha, Lạc đà do thám.
+  Công nghệ độc quyền: Đẳng cấp Kshatriyas và Vệ binh biên giới.
+  Bắt đầu với 2 Bụi cỏ
+  Có thể đồn trú gia súc trong Nhà xay lương để sản xuất lương thực thụ động
+  Đơn vị cưỡi thú gây +20/30/40% sát thương thưởng trong Thời Phong kiến/Thời Lâu đài/Thời đại Đế quốc
+  Đơn vị quân đội giảm -25% chi phí lương thực
+  Kỵ sĩ lạc đà và Cung thủ cưỡi voi +4 giáp cận chiến
+  Thưởng đội: Đơn vị cưỡi lạc đà và cưỡi voi huấn luyện nhanh hơn +25%.
+8573 Đơn vị độc quyền: Thiết phù đồ, Lính lựu đạn.
+  Công nghệ độc quyền: Pháo đài gia cố và Bom sấm sét.
+  Thịt của động vật săn được và gia súc không bị phân hủy
+  Đơn vị cưỡi thú và Kỵ binh giáo lửa tấn công nhanh hơn +25% bắt đầu từ Thời phong kiến
+  Có Kỹ sư công thành từ Thời lâu đài
+  Chi phí nâng cấp đơn vị công thành và Tường gia cố giảm -75% gỗ và được nghiên cứu nhanh hơn +100%
+  Sát thương mà các đơn vị phải chịu do hỏa lực đồng minh giảm -50%
+  Tường gia cố hồi 500 Máu mỗi phút
+  Xe hỏa tiễn, Lính lựu đạn và Lâu thuyền phát nổ khi bị đánh bại; đạn gây thêm các vụ nổ
+  Thưởng đội: Đơn vị quân dùng Thuốc súng được +2 tầm nhìn.
+8574 Đơn vị độc quyền: Liêu đao binh, Máy lăng đá gắn thú.
+  Công nghệ độc quyền: Giáp Lamellar và Kỵ binh Ordo.
+  Đồng cỏ thay thế Nông trại
+  Hiệu ứng nâng cấp tấn công cận chiến tăng gấp đôi
+  Huấn luyện và nâng cấp Lính giao tranh, dòng Lính giáo và dòng Kỵ binh do thám nhanh hơn +15%
+  Nâng cấp Cung kỵ binh hạng nặng có sẵn trong Thời Lâu đài và chi phí giảm -50%
+  Bộ binh và Lính giao tranh phản lại 25% sát thương cận chiến lên kẻ tấn công
+  Kỵ binh hồi máu trong khi chiến đấu
+  Thưởng đội: Bộ binh được +2 điểm tấn công khi đối đầu Lính đánh xa.
+8575 Đơn vị độc quyền: Bạch vũ vệ binh, Chiến xa, Lưu Bị.
+  Công nghệ độc quyền: Dàn binh xoắn tốc và Ổ đạn.
+  Ngoài gỗ, Thợ đốn gỗ còn tạo ra lương thực
+  Công nghệ của Đơn vị cung thủ tại Trường bắn và Lò rèn giảm -25% chi phí
+  Vũ khí công thành và Thuyền chiến công thành di chuyển nhanh hơn +10/15% trong Thời Lâu đài/Thời đại Đế quốc
+  Dòng lính giáo và Bạch vũ vệ binh tăng Máu khi ở gần nhau
+  Dòng Cung thủ, Chiến xa và Lâu thuyền bắn thêm đạn
+  Thưởng đội: Cung thủ đi bộ được +2 tầm nhìn.
+8576 Đơn vị độc quyền: Kỵ binh Hổ, Thảo Khấu Tiên Ti, Tào Tháo.
+  Công nghệ độc quyền: Đồn điền và Giáp Minh Quang.
+  Nhận một Dân làng miễn phí cho mỗi nâng cấp kinh tế được nghiên cứu
+  Kỵ binh Hắc Quang và Thảo Khấu Tiên Ti +20/30% Máu trong Thời Lâu đài/Thời đại Đế quốc
+  Máy bắn đá người kéo và Lâu thuyền giảm -25% chi phí
+  Binh lính sản xuất lương thực thụ động
+  Đơn vị cưỡi thú +4 giáp cận chiến
+  Thưởng đội: Kỵ binh +2 điểm tấn công khi đối đầu Vũ khí công thành.
+8577 Đơn vị độc quyền: Hỏa cung thủ, Kiếm sĩ Trung quốc, Tôn Kiên.
+  Công nghệ độc quyền: Chiến thuật Xích Bích và Ngọa Hổ.
+  Các công trình sản xuất quân sự và Bến tàu cung cấp +55 Lương thực khi được xây dựng
+  Bộ binh hồi 10/15/30 Máu mỗi phút trong Thời Phong kiến/Thời Lâu đài/Thời đại Đế quốc
+  Kiếm sĩ Trung Quốc và Kỵ binh Hắc Quang +2 điểm tấn công trong Thời đại Đế quốc
+  Nối đất, Xưởng cạn được miễn phí
+  Tàu phá hủy và Hỏa cung thủ gây sát thương hỏa lực cho tàu và công trình
+  Máy bắn đá người kéo và Máy lăng đá Lâu Thuyền bắn thêm đá
+  Thưởng đội: Nhà ở xây nhanh hơn +100%.
+8578 Đơn vị độc quyền: Kona, Kỵ Binh Bolas.
+  Công nghệ độc quyền: Malon và Butalmapu.
+  Thợ cắt cỏ thả thêm +25% Lương thực
+  Các Khu định cư có thể huấn luyện đơn vị dòng Lính giáo và Lính giao tranh
+  Bộ binh, Lính Ném Đá và Lính giao tranh được +5/10/15 Máu trong Thời Phong kiến/Lâu đài/Đế quốc
+  Các đơn vị kỵ binh tạo ra +3 Vàng khi đánh bại các đơn vị quân đội
+  Lâu đài của kẻ địch được tiết lộ trên bản đồ
+  Kỵ Binh Bolas, Lính Ném Đá và Lính giao tranh gây sát thương đâm xuyên
+  Chi phí huấn luyện Đơn vị chuyên biệt từ Lâu đài Đội và Kỵ Binh Bolas giảm -15%
+  Thưởng đội: Đơn vị dòng Lính giáo và Lính giao tranh được +2 tầm nhìn.
+8579 Đơn vị độc quyền: Chiến binh Guecha, Thần Điện Vệ Binh.
+  Công nghệ độc quyền: Thảo dược và Huaracas.
+  Chi phí phát triển lên Thời đại tiếp theo giảm -50% Vàng
+  Chi phí Khu định cư giảm -33% và Khu định cư hồi máu cho các đơn vị lân cận
+  Chiến binh Champi và Đơn vị từ Trường bắn được tăng +1/2/3 giáp cận chiến trong Thời Phong kiến/Lâu đài/Đế quốc
+  Thầy tu phục hồi đức tin nhanh hơn +50%
+  Xe lưu động, Phường hội được miễn phí
+  Đơn vị dòng Cung thủ và Chiến Binh Champi di chuyển nhanh hơn +15%
+  Lính Ném Đá được +1 tầm bắn; huấn luyện nhanh hơn +50%
+  Thưởng đội: Mỏ Vàng tự nhiên tồn tại lâu hơn +15%.
+8580 Đơn vị độc quyền: Hắc Mộc Cung Thủ, Chiến binh Ibirapema.
+  Công nghệ độc quyền: Caciques và Curare.
+  Bắt đầu với mỗi loại tài nguyên được tăng +25
+  Dân làng có thể đồn trú trong Khu định cư
+  Các đơn vị tử trận trả lại 15% chi phí
+  Chi phí nâng cấp Trường bắn và Nhà lính giảm -50% lương thực
+  Chiến binh Champi và Lính Ném Đá tấn công nhanh hơn +25%
+  Cung thủ đi bộ và Công sự gây ra sát thương độc
+  Thưởng đội: Tháp và Lâu đài cung cấp thêm +10 suất dân số.
+8581 Đơn vị độc quyền: Jomsviking.
+  Công nghệ độc quyền: Hamask và Cơn cuồng nộ của người phương Bắc.
+  Tàu đánh cá và Dân làng thả thêm +5% Lương thực
+  Thu hồi 25% chi phí tài nguyên cho mỗi công trình bị phá hủy
+  Chi phí nâng cấp Nhà lính và Xưởng vũ khí công thành giảm -66% Vàng
+  Vệ binh Varangian và Tàu dài di chuyển nhanh hơn +10%
+  Bộ binh gây thêm sát thương khi mất Máu
+  Dòng Máy bắn đá và Chiến hạm bắn đá được +1 tầm bắn; Vũ khí công thành và tàu chiến công thành được +40% điểm tấn công khi đối đầu công trình
+  Thưởng đội: Vũ khí công thành được +2 tầm nhìn.
+8582 Đơn vị độc quyền: Cận binh.
+  Công nghệ độc quyền: Chiêu Mộ Giáo Sĩ và Tường khiên.
+  Nhà xay lương, Trại đốn gỗ và Trại khai thác cung cấp thêm +50 Lương thực và +10 Đá khi được xây dựng
+  Chi phí huấn luyện Bộ binh giảm -5% cho mỗi Nhà chính hoặc Lâu đài đang kiểm soát (giảm tối đa -20%)
+  Tháp và Lâu đài bắn thêm +100% mũi tên cơ bản bắt đầu từ Thời Lâu đài
+  Tàu dài và Chiến hạm bắn đá được +20% Máu
+  Thầy tu được +1 phạm vi chuyển đổi; huấn luyện nhanh hơn +33%
+  Bộ binh nhận thêm giáp khi tập trung thành đội hình đông quân
+  Thưởng đội: Thợ sửa chữa làm việc nhanh hơn +25%.
+8583 Đơn vị độc quyền: Jarl.
+  Công nghệ độc quyền: Di sản Vendel và Lễ Gothikon.
+  Chăn gia súc, đánh cá và săn bắn cũng tạo ra Vàng
+  Hiệu ứng Huyết mạch và Xe lưu động được +50%
+  Vệ binh Varangian tấn công nhanh hơn +25% và tạo ra thêm +50% vàng
+  Tàu dài và Chiến hạm bắn đá tấn công nhanh hơn +15%
+  Dòng Hiệp sĩ gây sát thương giẫm đạp
+  Vệ binh Varangian ném rìu theo chu kỳ
+  Thưởng đội: Dòng Hiệp sĩ được +1 điểm tấn công khi đối đầu bộ binh.
 
 ; New unique unit titles (9029-9039)
 9029 Konnik
@@ -876,3 +1005,114 @@
 9129 Linh mục chiến binh
 9130 Tàu rồng
 9131 Savar
+
+8331 pasture
+9132 Arrowslits
+9133 Bombard Tower
+9134 Incendiaries
+9135 Ratha
+9136 Elite Ratha
+9137 Urumi Swordsman
+9138 Elite Urumi Swordsman
+9139 Thirisadai
+9140 Chakram Thrower
+9141 Elite Chakram Thrower
+9142 Shrivamsha Rider
+9143 Elite Shrivamsha Rider
+9144 Camel Scout
+9145 Iron Pagoda
+9146 Elite Iron Pagoda
+9147 Grenadier
+9148 Liao Dao
+9149 Elite Liao Dao
+9150 Mounted Trebuchet
+9151 White Feather Guard
+9152 Elite White Feather Guard
+9153 War Chariot
+9154 Tiger Cavalry
+9155 Elite Tiger Cavalry
+9156 Xianbei Raider
+9157 Jian Swordsman
+9158 Fire Archer
+9159 Elite Fire Archer
+9160 Kona
+9161 Elite Kona
+9162 Bolas Rider
+9163 Elite Bolas Rider
+9164 Temple Guard
+9165 Elite Temple Guard
+9166 Guecha Warrior
+9167 Elite Guecha Warrior
+9168 Ibirapema Warrior
+9169 Elite Ibirapema Warrior
+9170 Blackwood Archer
+9171 Elite Blackwood Archer
+9172 Jomsviking
+9173 Elite Jomsviking
+9174 Hearth Troop
+9175 Elite Hearth Troop
+9176 Jarl
+9177 Elite Jarl
+9178 Hei Guang Cavalry
+9179 Elite Hei Guang Cavalry
+9180 Traction Trebuchet
+9181 Lou Chuan
+9182 Fire Lancer
+9183 Elite Fire Lancer
+9184 Rocket Cart
+9185 Elite Rocket Cart
+9186 Catapult Galleon
+9187 Champi Scout
+9188 Champi Runner
+9189 Champi Warrior
+9190 Elite Champi Warrior
+9191 Varangian Guard
+9192 Elite Varangian Guard
+9193 Liu Bei
+9194 Cao Cao
+9195 Sun Jian
+9196 Paiks
+9197 Mahayana
+9198 Medical Corps
+9199 Wootz Steel
+9200 Kshatriyas
+9201 Frontier Guards
+9202 Fortified Bastions
+9203 Thunderclap Bombs
+9204 Lamellar Armor
+9205 Ordo Cavalry
+9206 Coiled Serpent Array
+9207 Bolt Magazine
+9208 Tuntian
+9209 Ming Kuang Armor
+9210 Red Cliff Tactics
+9211 Sitting Tiger
+9212 Malon
+9213 Butalmapu
+9214 Herbalism
+9215 Huaracas
+9216 Caciques
+9217 Curare
+9218 Hamask
+9219 Northmen S Fury
+9220 Clerical Recruitment
+9222 Vendel Legacy
+9223 Gothikon
+; >>> 14 DLC civilizations (generated by _gen14.py)
+8730 Quân Bengal
+8731 Quân Dravida
+8732 Quân Gurjara
+8733 Nữ Chân
+8734 Khiết Đan
+8735 Thục
+8736 Ngụy
+8737 Ngô
+8738 Mapuche
+8739 Muisca
+8740 Tupi
+8741 Người Dane
+8742 Người Saxon
+8743 Quân Varangian
+; <<< 14 DLC civilizations
+9224 Donjon
+9225 Kỵ binh cung nặng Khitan

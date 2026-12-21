@@ -1,0 +1,62 @@
+﻿pygame-ce 2.5.8 (SDL 2.32.10, Python 3.12.8)
+watching britons line=0
+PLAN:
+  [0] counter_skill 50
+  [1] watchdog 720
+  [2] constant_attacks 1
+  [3] research 1
+  [4] workers 16
+  [5] attack_ratio 120
+  [6] label bi1
+  [7] get 8 peasant
+  [8] get 4 militia 8 aoe_archer
+  [9] attack
+  [10] get 14 peasant 8 aoe_knight 8 longbowman 3 battering_ram
+  [11] attack
+  [12] get 4 battering_ram 2 mangonel
+  [13] attack
+  [14] goto bi1
+t=  60s line=7 res=[200, 215, 100] bld=['house', 'mill', 'town_center']
+      farms=[] army=['scout_cavalry', 'sheep', 'sheep']
+t= 120s line=7 res=[200, 215, 0] bld=['farm', 'house', 'mill', 'town_center']
+      farms=[(175, None)] army=['scout_cavalry', 'sheep', 'sheep', 'sheep']
+t= 180s line=7 res=[200, 215, 51] bld=['farm', 'house', 'mill', 'town_center']
+      farms=[(175, None)] army=[]
+t= 240s line=7 res=[200, 215, 11] bld=['farm', 'house', 'mill', 'town_center']
+      farms=[(173, None)] army=[]
+t= 300s line=7 res=[200, 215, 31] bld=['farm', 'house', 'mill', 'town_center']
+      farms=[(169, None)] army=[]
+t= 360s line=7 res=[200, 215, 4] bld=['farm', 'house', 'mill', 'town_center']
+      farms=[(169, None)] army=[]
+t= 420s line=7 res=[200, 215, 14] bld=['farm', 'house', 'mill', 'town_center']
+      farms=[(159, None)] army=[]
+t= 480s line=7 res=[200, 215, 39] bld=['farm', 'house', 'mill', 'town_center']
+      farms=[(159, None)] army=['sheep']
+t= 540s line=7 res=[200, 215, 39] bld=['farm', 'house', 'mill', 'town_center']
+      farms=[(139, None)] army=['sheep']
+t= 600s line=7 res=[200, 215, 19] bld=['farm', 'house', 'mill', 'town_center']
+      farms=[(139, None)] army=['sheep']
+t= 660s line=7 res=[200, 215, 19] bld=['farm', 'house', 'mill', 'town_center']
+      farms=[(104, None)] army=['sheep']
+t= 720s line=7 res=[200, 215, 49] bld=['farm', 'house', 'mill', 'town_center']
+      farms=[(98, None)] army=['sheep']
+t= 780s line=7 res=[200, 115, 13] bld=['buildingsite', 'farm', 'house', 'mill', 'town_center']
+      farms=[(74, None)] army=[]
+t= 840s line=7 res=[200, 116, 33] bld=['farm', 'house', 'lumbermill', 'mill', 'town_center']
+      farms=[(57, None)] army=[]
+t= 900s line=7 res=[200, 147, 3] bld=['farm', 'house', 'lumbermill', 'mill', 'town_center']
+      farms=[(44, None)] army=[]
+t= 960s line=8 res=[150, 167, 13] bld=['farm', 'house', 'lumbermill', 'mill', 'town_center']
+      farms=[(23, None)] army=[]
+t=1020s line=8 res=[150, 176, 34] bld=['farm', 'house', 'lumbermill', 'mill', 'town_center']
+      farms=[(13, None)] army=[]
+t=1080s line=8 res=[150, 187, 44] bld=['farm', 'house', 'mill', 'town_center']
+      farms=[(0, None)] army=[]
+t=1140s line=8 res=[150, 198, 97] bld=['farm', 'house', 'mill', 'town_center']
+      farms=[(0, None)] army=[]
+t=1200s line=8 res=[150, 219, 148] bld=['farm', 'house', 'mill', 'town_center']
+      farms=[(0, None)] army=[]
+t=1260s line=8 res=[150, 220, 222] bld=['farm', 'house', 'mill', 'town_center']
+      farms=[(0, None)] army=[]
+t=1320s line=8 res=[150, 220, 271] bld=['farm', 'house', 'mill', 'town_center']
+      farms=[(0, None)] army=[]

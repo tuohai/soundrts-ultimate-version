@@ -6,6 +6,30 @@ from .lib.nofloat import PRECISION
 from .worldentity import Entity
 
 
+def _melee_upgrade_multiplier(player):
+    """Player-level multiplier for melee blacksmith upgrades (rules driven).
+
+    Reads ``melee_upgrade_multiplier`` from the player attributes.  A
+    multiplier of ``2`` doubles melee attack upgrades; ``0`` / missing
+    means no change (factor 1).
+    """
+    if player is None:
+        return 1
+    try:
+        value = player.get("melee_upgrade_multiplier") if hasattr(player, "get") else getattr(player, "melee_upgrade_multiplier", None)
+    except Exception:
+        value = None
+    if value is None:
+        return 1
+    try:
+        value = int(value)
+    except (TypeError, ValueError):
+        return 1
+    if value <= 0:
+        return 1
+    return value
+
+
 class Weapon(Entity):
     """武器类，继承自Creature，用于实现武器系统。
     单位可以装备一个或多个武器，武器的属性会应用到单位上。
@@ -284,6 +308,7 @@ class Weapon(Entity):
         vs_attributes = [
             # 基本伤害vs
             "mdg_vs", "rdg_vs",
+            "mdg_vs_pct", "rdg_vs_pct",
             # 暴击vs
             "mdg_crit_vs", "rdg_crit_vs",
             "mdg_crit_rate_vs", "rdg_crit_rate_vs",
@@ -312,7 +337,7 @@ class Weapon(Entity):
                 
                 # 检查是否需要PRECISION转换
                 from .definitions import PRECISION
-                needs_precision = any(precision_attr in attr for precision_attr in [
+                needs_precision = not attr.endswith("_pct") and any(precision_attr in attr for precision_attr in [
                     "mdg", "rdg", "mdf", "rdf", "cd", "range", "ready", "cover", "dodge", 
                     "splash", "radius", "minimal_range"
                 ])
@@ -471,6 +496,7 @@ class Weapon(Entity):
                                         total_bonus = value * tech_level
                                         
                                         if attr_name == "mdg":
+                                            total_bonus *= _melee_upgrade_multiplier(self.player)
                                             self._mdg_bonus += total_bonus
                                             self.mdg += total_bonus
                                         elif attr_name == "rdg":
@@ -501,6 +527,7 @@ class Weapon(Entity):
                                                 total_bonus = bonus_value * tech_level
                                                 
                                                 if attr_name == "mdg":
+                                                    total_bonus *= _melee_upgrade_multiplier(self.player)
                                                     self._mdg_bonus += total_bonus
                                                     self.mdg += total_bonus
                                                 elif attr_name == "rdg":
@@ -663,6 +690,7 @@ class Weapon(Entity):
         vs_attributes = [
             # 基本伤害vs
             "mdg_vs", "rdg_vs",
+            "mdg_vs_pct", "rdg_vs_pct",
             # 暴击vs
             "mdg_crit_vs", "rdg_crit_vs",
             "mdg_crit_rate_vs", "rdg_crit_rate_vs",

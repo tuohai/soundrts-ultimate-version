@@ -1,3 +1,8 @@
 title 8800
 synopsis 8801
 default_faction franks
+; AoE2 DE style co-op: a curated subset (escort, siege and defence
+; chapters that suit two allied players), not every chapter.
+coop_campaign 1
+coop_intro 0
+coop_missions 2 5

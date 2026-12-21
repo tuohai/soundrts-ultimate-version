@@ -1,0 +1,9 @@
+PATH: C:\Users\Administrator\Desktop\soundrts1.3.8.1项目\soundrts-1.4.5.1\soundrts\clientgamegridview.py
+===== OLD =====
+                sq = grid[(xc, yc)]
+                if sq in obs or sq in before:
+===== NEW =====
+                sq = grid.get((xc, yc))
+                if sq is None:
+                    continue
+                if sq in obs or sq in before:

@@ -1,0 +1,2973 @@
+[
+  {
+    "seed": 42,
+    "enemy_seen_min": 19.73,
+    "first_attack_min": 19.75,
+    "trace": [
+      [
+        0.01,
+        "townhall:advance@(18000, 6000) house:-@(18000, 6000) peasant:gather@(18000, 6000)"
+      ],
+      [
+        0.17,
+        "townhall:advance@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 6000)"
+      ],
+      [
+        0.34,
+        "townhall:advance@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 6000)"
+      ],
+      [
+        0.52,
+        "townhall:advance@(18000, 6000) house:-@(18000, 6000) peasant:gather@(18000, 6000)"
+      ],
+      [
+        0.69,
+        "townhall:advance@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 6000)"
+      ],
+      [
+        0.85,
+        "townhall:advance@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 6000)"
+      ],
+      [
+        1.02,
+        "townhall:advance@(18000, 6000) house:-@(18000, 6000) peasant:gather@(18000, 6000)"
+      ],
+      [
+        1.2,
+        "townhall:advance@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 6000)"
+      ],
+      [
+        1.36,
+        "townhall:advance@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 6000)"
+      ],
+      [
+        1.53,
+        "townhall:advance@(18000, 6000) house:-@(18000, 6000) peasant:gather@(18000, 6000)"
+      ],
+      [
+        1.71,
+        "townhall:advance@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 6000)"
+      ],
+      [
+        1.88,
+        "townhall:advance@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 6000)"
+      ],
+      [
+        2.04,
+        "townhall:advance@(18000, 6000) house:-@(18000, 6000) peasant:gather@(18000, 6000)"
+      ],
+      [
+        2.21,
+        "townhall:train@(18000, 6000) house:-@(18000, 6000) peasant:build_phase_two@(30000, 6000) buildingsite:-@(30000, 6000)"
+      ],
+      [
+        2.38,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:repair@(30000, 6000) buildingsite:-@(30000, 6000) peasant:repair@(30000, 6000)"
+      ],
+      [
+        2.56,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:repair@(30000, 6000) buildingsite:-@(30000, 6000) peasant:repair@(30000, 6000)"
+      ],
+      [
+        2.73,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:repair@(30000, 6000) buildingsite:-@(30000, 6000) peasant:repair@(30000, 6000)"
+      ],
+      [
+        2.9,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:repair@(30000, 6000) buildingsite:-@(30000, 6000) peasant:repair@(30000, 6000)"
+      ],
+      [
+        3.06,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:repair@(30000, 6000) buildingsite:-@(30000, 6000) peasant:repair@(30000, 6000)"
+      ],
+      [
+        3.23,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 18000) peasant:gather@(30000, 6000) barracks:-@(30000, 6000)"
+      ],
+      [
+        3.4,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 6000) peasant:gather@(18000, 6000) barracks:-@(30000, 6000)"
+      ],
+      [
+        3.58,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(6000, 6000) barracks:-@(30000, 6000)"
+      ],
+      [
+        3.75,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 6000) peasant:gather@(18000, 6000) barracks:-@(30000, 6000)"
+      ],
+      [
+        3.92,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 18000) peasant:gather@(6000, 6000) barracks:-@(30000, 6000)"
+      ],
+      [
+        4.08,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(6000, 6000) barracks:-@(30000, 6000)"
+      ],
+      [
+        4.25,
+        "townhall:train@(18000, 6000) house:-@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) barracks:-@(30000, 6000)"
+      ],
+      [
+        4.42,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 18000) peasant:gather@(6000, 6000) barracks:-@(30000, 6000) peasant:gather@(6000, 6000)"
+      ],
+      [
+        4.59,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 6000) peasant:gather@(18000, 6000) barracks:-@(30000, 6000) peasant:gather@(6000, 6000)"
+      ],
+      [
+        4.76,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(6000, 6000) barracks:-@(30000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000)"
+      ],
+      [
+        4.93,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 6000) peasant:gather@(18000, 6000) barracks:-@(30000, 6000) peasant:gather@(6000, 6000) peasant:gather@(30000, 18000) peasant:gather@(18000, 6000)"
+      ],
+      [
+        5.11,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 18000) peasant:gather@(6000, 6000) barracks:-@(30000, 6000) peasant:gather@(18000, 6000) peasant:gather@(30000, 18000) peasant:gather@(6000, 6000)"
+      ],
+      [
+        5.28,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(6000, 6000) barracks:-@(30000, 6000) peasant:gather@(6000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000)"
+      ],
+      [
+        5.45,
+        "townhall:train@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 6000) peasant:gather@(18000, 6000) barracks:-@(30000, 6000) peasant:gather@(6000, 6000) peasant:gather@(30000, 6000) peasant:gather@(6000, 6000) peasant:gather@(30000, 18000) peasant:-@(18000, 6000)"
+      ],
+      [
+        5.62,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 18000) peasant:gather@(6000, 6000) barracks:-@(30000, 6000) peasant:gather@(6000, 6000) peasant:gather@(30000, 18000) peasant:gather@(6000, 6000) peasant:gather@(30000, 6000) peasant:gather@(6000, 6000) peasant:gather@(18000, 6000)"
+      ],
+      [
+        5.79,
+        "townhall:train@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 6000) peasant:gather@(18000, 6000) barracks:-@(30000, 6000) peasant:gather@(6000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(6000, 6000) peasant:gather@(30000, 18000)"
+      ],
+      [
+        5.96,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(6000, 6000) barracks:-@(30000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(6000, 6000) peasant:gather@(30000, 6000) peasant:gather@(6000, 6000) peasant:gather@(30000, 6000) peasant:gather@(6000, 6000)"
+      ],
+      [
+        6.12,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 18000) peasant:gather@(6000, 6000) barracks:-@(30000, 6000) peasant:gather@(6000, 6000) peasant:gather@(30000, 18000) peasant:gather@(18000, 6000) peasant:gather@(30000, 18000) peasant:gather@(6000, 6000) peasant:gather@(18000, 6000) peasant:gather@(6000, 6000)"
+      ],
+      [
+        6.29,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 18000) peasant:gather@(18000, 6000) barracks:-@(30000, 6000) peasant:gather@(18000, 6000) peasant:gather@(30000, 6000) peasant:gather@(6000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(30000, 6000) peasant:gather@(18000, 6000)"
+      ],
+      [
+        6.46,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(6000, 6000) barracks:-@(30000, 6000) peasant:gather@(6000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(6000, 6000) peasant:gather@(30000, 18000) peasant:gather@(6000, 6000)"
+      ],
+      [
+        6.63,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 6000) peasant:gather@(18000, 6000) barracks:-@(30000, 6000) peasant:gather@(6000, 6000) peasant:gather@(30000, 18000) peasant:gather@(6000, 6000) peasant:gather@(30000, 18000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000)"
+      ],
+      [
+        6.8,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 18000) peasant:gather@(6000, 6000) barracks:-@(30000, 6000) peasant:gather@(18000, 6000) peasant:gather@(30000, 18000) peasant:gather@(6000, 6000) peasant:gather@(30000, 6000) peasant:gather@(6000, 6000) peasant:gather@(30000, 6000) peasant:gather@(6000, 6000)"
+      ],
+      [
+        6.97,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) barracks:-@(30000, 6000) peasant:gather@(6000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(6000, 6000) peasant:gather@(30000, 18000) peasant:gather@(6000, 6000)"
+      ],
+      [
+        7.14,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(6000, 6000) barracks:-@(30000, 6000) peasant:gather@(18000, 6000) peasant:gather@(30000, 6000) peasant:gather@(6000, 6000) peasant:gather@(30000, 18000) peasant:gather@(18000, 6000) peasant:gather@(30000, 6000) peasant:gather@(18000, 6000)"
+      ],
+      [
+        7.32,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 18000) peasant:gather@(6000, 6000) barracks:-@(30000, 6000) peasant:gather@(6000, 6000) peasant:gather@(30000, 18000) peasant:gather@(18000, 6000) peasant:gather@(30000, 18000) peasant:gather@(6000, 6000) peasant:gather@(18000, 6000) peasant:gather@(6000, 6000)"
+      ],
+      [
+        7.49,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 6000) peasant:gather@(18000, 6000) barracks:-@(30000, 6000) peasant:gather@(6000, 6000) peasant:gather@(30000, 6000) peasant:gather@(6000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(30000, 18000) peasant:gather@(18000, 6000)"
+      ],
+      [
+        7.66,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(6000, 6000) barracks:-@(30000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(6000, 6000) peasant:gather@(30000, 6000) peasant:gather@(6000, 6000) peasant:gather@(30000, 6000) peasant:gather@(6000, 6000)"
+      ],
+      [
+        7.83,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 6000) peasant:gather@(18000, 6000) barracks:-@(30000, 6000) peasant:gather@(6000, 6000) peasant:gather@(30000, 18000) peasant:gather@(18000, 6000) peasant:gather@(30000, 18000) peasant:gather@(6000, 6000) peasant:gather@(18000, 6000) peasant:gather@(6000, 6000)"
+      ],
+      [
+        8.0,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 18000) peasant:gather@(6000, 6000) barracks:-@(30000, 6000) peasant:gather@(18000, 6000) peasant:gather@(30000, 6000) peasant:gather@(6000, 6000) peasant:gather@(30000, 6000) peasant:gather@(18000, 6000) peasant:gather@(30000, 6000) peasant:gather@(18000, 6000)"
+      ],
+      [
+        8.16,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(6000, 6000) barracks:-@(30000, 6000) peasant:gather@(6000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(6000, 6000) peasant:gather@(30000, 18000) peasant:gather@(6000, 6000)"
+      ],
+      [
+        8.34,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 6000) peasant:gather@(18000, 6000) barracks:-@(30000, 6000) peasant:gather@(18000, 6000) peasant:gather@(30000, 6000) peasant:gather@(6000, 6000) peasant:gather@(30000, 18000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000)"
+      ],
+      [
+        8.51,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 18000) peasant:gather@(6000, 6000) barracks:-@(30000, 6000) peasant:gather@(6000, 6000) peasant:gather@(30000, 18000) peasant:gather@(6000, 6000) peasant:gather@(30000, 6000) peasant:gather@(6000, 6000) peasant:gather@(30000, 6000) peasant:gather@(6000, 6000)"
+      ],
+      [
+        8.68,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 6000) peasant:gather@(18000, 6000) barracks:-@(30000, 6000) peasant:gather@(6000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(6000, 6000) peasant:gather@(30000, 18000) peasant:gather@(18000, 6000)"
+      ],
+      [
+        8.85,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(6000, 6000) barracks:-@(30000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(6000, 6000) peasant:gather@(30000, 6000) peasant:gather@(18000, 6000) peasant:gather@(30000, 6000) peasant:gather@(6000, 6000)"
+      ],
+      [
+        9.02,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 18000) peasant:gather@(6000, 6000) barracks:-@(30000, 6000) peasant:gather@(6000, 6000) peasant:gather@(30000, 18000) peasant:gather@(18000, 6000) peasant:gather@(30000, 18000) peasant:gather@(6000, 6000) peasant:gather@(18000, 6000) peasant:gather@(6000, 6000)"
+      ],
+      [
+        9.19,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 6000) peasant:gather@(18000, 6000) barracks:-@(30000, 6000) peasant:gather@(18000, 6000) peasant:gather@(30000, 6000) peasant:gather@(6000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(30000, 18000) peasant:gather@(18000, 6000)"
+      ],
+      [
+        9.36,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(6000, 6000) barracks:-@(30000, 6000) peasant:gather@(6000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(30000, 6000) peasant:gather@(6000, 6000) peasant:gather@(30000, 6000) peasant:gather@(6000, 6000)"
+      ],
+      [
+        9.53,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 6000) peasant:gather@(18000, 6000) barracks:-@(30000, 6000) peasant:gather@(6000, 6000) peasant:gather@(30000, 18000) peasant:gather@(6000, 6000) peasant:gather@(30000, 18000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000)"
+      ],
+      [
+        9.7,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 18000) peasant:gather@(6000, 6000) barracks:-@(30000, 6000) peasant:gather@(18000, 6000) peasant:gather@(30000, 18000) peasant:gather@(6000, 6000) peasant:gather@(30000, 6000) peasant:gather@(6000, 6000) peasant:gather@(30000, 6000) peasant:gather@(6000, 6000)"
+      ],
+      [
+        9.87,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 6000) peasant:gather@(18000, 6000) barracks:-@(30000, 6000) peasant:gather@(6000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(6000, 6000) peasant:gather@(30000, 18000) peasant:gather@(6000, 6000)"
+      ],
+      [
+        10.04,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(6000, 6000) barracks:-@(30000, 6000) peasant:gather@(18000, 6000) peasant:gather@(30000, 6000) peasant:gather@(6000, 6000) peasant:gather@(30000, 18000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000)"
+      ],
+      [
+        10.21,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 18000) peasant:gather@(6000, 6000) barracks:-@(30000, 6000) peasant:gather@(6000, 6000) peasant:gather@(30000, 18000) peasant:gather@(18000, 6000) peasant:gather@(30000, 18000) peasant:gather@(6000, 6000) peasant:gather@(30000, 6000) peasant:gather@(6000, 6000)"
+      ],
+      [
+        10.38,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 6000) peasant:gather@(18000, 6000) barracks:-@(30000, 6000) peasant:gather@(6000, 6000) peasant:gather@(30000, 6000) peasant:gather@(6000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(30000, 18000) peasant:gather@(18000, 6000)"
+      ],
+      [
+        10.54,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(6000, 6000) barracks:-@(30000, 6000) peasant:gather@(6000, 6000) peasant:gather@(18000, 6000) peasant:gather@(6000, 6000) peasant:gather@(30000, 6000) peasant:gather@(6000, 6000) peasant:gather@(30000, 6000) peasant:gather@(6000, 6000)"
+      ],
+      [
+        10.71,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 6000) peasant:gather@(18000, 6000) barracks:-@(30000, 6000) peasant:gather@(6000, 6000) peasant:gather@(30000, 18000) peasant:gather@(18000, 6000) peasant:gather@(30000, 18000) peasant:gather@(6000, 6000) peasant:gather@(18000, 6000) peasant:gather@(6000, 6000)"
+      ],
+      [
+        10.88,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 18000) peasant:gather@(6000, 6000) barracks:-@(30000, 6000) peasant:gather@(18000, 6000) peasant:gather@(30000, 6000) peasant:gather@(6000, 6000) peasant:gather@(30000, 6000) peasant:gather@(18000, 6000) peasant:gather@(30000, 18000) peasant:gather@(18000, 6000)"
+      ],
+      [
+        11.05,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(6000, 6000) barracks:-@(30000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(6000, 6000) peasant:gather@(30000, 18000) peasant:gather@(6000, 6000)"
+      ],
+      [
+        11.22,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 6000) peasant:gather@(18000, 6000) barracks:-@(30000, 6000) peasant:gather@(30000, 6000) peasant:gather@(30000, 6000) peasant:gather@(30000, 6000) peasant:gather@(30000, 18000) peasant:gather@(30000, 6000) peasant:gather@(18000, 6000) peasant:gather@(30000, 6000)"
+      ],
+      [
+        11.39,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) barracks:-@(30000, 6000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) peasant:gather@(30000, 6000) peasant:gather@(30000, 6000) peasant:gather@(30000, 6000) peasant:gather@(30000, 6000) peasant:gather@(30000, 18000)"
+      ],
+      [
+        11.56,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 6000) peasant:gather@(30000, 6000) barracks:-@(30000, 6000) peasant:gather@(30000, 18000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(30000, 6000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000)"
+      ],
+      [
+        11.73,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:build_phase_two@(18000, 6000) peasant:build_phase_two@(18000, 6000) barracks:-@(30000, 6000) peasant:gather@(18000, 6000) peasant:build_phase_two@(18000, 6000) peasant:gather@(30000, 6000) peasant:build_phase_two@(18000, 6000) peasant:gather@(30000, 6000) peasant:gather@(18000, 6000) peasant:gather@(30000, 6000) buildingsite:-@(18000, 6000)"
+      ],
+      [
+        11.9,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:build_phase_two@(18000, 6000) peasant:build_phase_two@(18000, 6000) barracks:-@(30000, 6000) peasant:gather@(18000, 6000) peasant:build_phase_two@(18000, 6000) peasant:build_phase_two@(30000, 6000) peasant:build_phase_two@(18000, 6000) peasant:build_phase_two@(30000, 6000) peasant:build_phase_two@(18000, 6000) peasant:build_phase_two@(18000, 6000) buildingsite:-@(18000, 6000) buildingsite:-@(30000, 6000)"
+      ],
+      [
+        12.07,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) barracks:-@(30000, 6000) peasant:gather@(30000, 18000) peasant:gather@(18000, 6000) peasant:build_phase_two@(30000, 6000) peasant:gather@(18000, 6000) peasant:build_phase_two@(30000, 6000) peasant:build_phase_two@(30000, 6000) peasant:build_phase_two@(30000, 6000) buildingsite:-@(30000, 6000) farm:-@(18000, 6000)"
+      ],
+      [
+        12.24,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) barracks:-@(30000, 6000) peasant:gather@(30000, 18000) peasant:gather@(18000, 6000) peasant:gather@(30000, 6000) peasant:gather@(18000, 6000) peasant:gather@(30000, 6000) peasant:gather@(30000, 6000) peasant:gather@(18000, 6000) farm:-@(18000, 6000) farm:-@(30000, 6000)"
+      ],
+      [
+        12.41,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) barracks:-@(30000, 6000) peasant:gather@(30000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(30000, 6000) farm:-@(18000, 6000) farm:-@(30000, 6000)"
+      ],
+      [
+        12.59,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) barracks:-@(30000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(30000, 6000) peasant:gather@(18000, 6000) peasant:gather@(30000, 6000) peasant:gather@(30000, 6000) peasant:gather@(18000, 6000) farm:-@(18000, 6000) farm:-@(30000, 6000)"
+      ],
+      [
+        12.76,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) barracks:-@(30000, 6000) peasant:gather@(30000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(30000, 6000) peasant:gather@(18000, 6000) peasant:gather@(30000, 6000) farm:-@(18000, 6000) farm:-@(30000, 6000)"
+      ],
+      [
+        12.93,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) barracks:-@(30000, 6000) peasant:gather@(30000, 18000) peasant:gather@(18000, 6000) peasant:gather@(30000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(30000, 6000) peasant:gather@(30000, 6000) farm:-@(18000, 6000) farm:-@(30000, 6000)"
+      ],
+      [
+        13.1,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) barracks:-@(30000, 6000) peasant:gather@(30000, 18000) peasant:gather@(18000, 6000) peasant:gather@(30000, 6000) peasant:gather@(18000, 6000) peasant:gather@(30000, 6000) peasant:gather@(30000, 6000) peasant:gather@(18000, 6000) farm:-@(18000, 6000) farm:-@(30000, 6000)"
+      ],
+      [
+        13.27,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) barracks:-@(30000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(30000, 6000) farm:-@(18000, 6000) farm:-@(30000, 6000)"
+      ],
+      [
+        13.44,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:build_phase_two@(6000, 6000) peasant:build_phase_two@(6000, 6000) barracks:-@(30000, 6000) peasant:gather@(30000, 6000) peasant:gather@(18000, 6000) peasant:build_phase_two@(18000, 6000) peasant:gather@(18000, 6000) peasant:build_phase_two@(18000, 6000) peasant:gather@(30000, 6000) peasant:gather@(18000, 6000) farm:-@(18000, 6000) farm:-@(30000, 6000) buildingsite:-@(6000, 6000)"
+      ],
+      [
+        13.61,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:build_phase_two@(6000, 6000) peasant:build_phase_two@(6000, 6000) barracks:-@(30000, 6000) peasant:gather@(30000, 18000) peasant:gather@(18000, 6000) peasant:build_phase_two@(6000, 6000) peasant:gather@(18000, 6000) peasant:build_phase_two@(6000, 6000) peasant:gather@(18000, 6000) peasant:gather@(30000, 6000) farm:-@(18000, 6000) farm:-@(30000, 6000) buildingsite:-@(6000, 6000)"
+      ],
+      [
+        13.78,
+        "townhall:train@(18000, 6000) house:-@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) barracks:train@(30000, 6000) peasant:gather@(30000, 18000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(30000, 6000) peasant:gather@(18000, 6000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000)"
+      ],
+      [
+        13.95,
+        "townhall:train@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 18000) peasant:gather@(30000, 6000) barracks:train@(30000, 6000) peasant:gather@(30000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(30000, 6000) peasant:gather@(18000, 6000) peasant:gather@(30000, 6000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(30000, 6000) footman:go@(30000, 6000) peasant:gather@(18000, 6000)"
+      ],
+      [
+        14.12,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 18000) peasant:gather@(30000, 6000) barracks:train@(30000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(30000, 6000) peasant:gather@(30000, 6000) peasant:gather@(18000, 6000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) peasant:gather@(30000, 6000) footman:-@(18000, 6000) peasant:gather@(30000, 6000)"
+      ],
+      [
+        14.29,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 18000) peasant:gather@(18000, 6000) barracks:-@(30000, 6000) peasant:gather@(30000, 18000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(30000, 6000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) peasant:gather@(18000, 6000) footman:-@(18000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) footman:-@(30000, 6000)"
+      ],
+      [
+        14.46,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(30000, 6000) barracks:-@(30000, 6000) peasant:gather@(30000, 18000) peasant:build_phase_two@(6000, 6000) peasant:build_phase_two@(6000, 6000) peasant:gather@(18000, 6000) peasant:gather@(30000, 6000) peasant:build_phase_two@(6000, 6000) peasant:build_phase_two@(18000, 6000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(30000, 6000) footman:-@(18000, 6000) peasant:gather@(30000, 6000) footman:-@(18000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) footman:-@(18000, 6000) buildingsite:-@(6000, 6000) footman:go@(30000, 6000)"
+      ],
+      [
+        14.62,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:build@(18000, 6000) peasant:build@(30000, 6000) barracks:-@(30000, 6000) peasant:gather@(30000, 18000) peasant:build_phase_two@(6000, 6000) peasant:build_phase_two@(6000, 6000) peasant:build@(18000, 6000) peasant:gather@(30000, 6000) peasant:build_phase_two@(6000, 6000) peasant:build_phase_two@(6000, 6000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(18000, 6000) footman:-@(18000, 6000) peasant:build@(18000, 6000) footman:-@(18000, 6000) peasant:gather@(30000, 6000) footman:-@(18000, 6000) footman:-@(18000, 6000) buildingsite:-@(6000, 6000) footman:-@(18000, 6000)"
+      ],
+      [
+        14.79,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:build_phase_two@(6000, 6000) peasant:build_phase_two@(18000, 6000) barracks:-@(30000, 6000) peasant:gather@(18000, 6000) peasant:gather@(6000, 6000) peasant:gather@(6000, 6000) peasant:build_phase_two@(6000, 6000) peasant:gather@(18000, 6000) peasant:gather@(6000, 6000) peasant:gather@(6000, 6000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) peasant:build_phase_two@(6000, 6000) footman:-@(18000, 6000) peasant:gather@(18000, 6000) footman:-@(18000, 6000) footman:-@(18000, 6000) footman:-@(18000, 6000) buildingsite:-@(6000, 6000) farm:-@(6000, 6000)"
+      ],
+      [
+        14.96,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:build_phase_two@(6000, 6000) peasant:build_phase_two@(6000, 6000) barracks:-@(30000, 6000) peasant:gather@(30000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:build_phase_two@(6000, 6000) peasant:gather@(30000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) peasant:build_phase_two@(6000, 6000) footman:-@(18000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) footman:-@(18000, 6000) footman:-@(18000, 6000) buildingsite:-@(6000, 6000) farm:-@(6000, 6000)"
+      ],
+      [
+        15.13,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(6000, 6000) peasant:gather@(6000, 6000) barracks:train@(30000, 6000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) peasant:gather@(30000, 6000) peasant:gather@(6000, 6000) peasant:gather@(30000, 6000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) peasant:gather@(6000, 6000) footman:-@(18000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) footman:-@(18000, 6000) footman:-@(18000, 6000) farm:-@(6000, 6000) house:-@(6000, 6000)"
+      ],
+      [
+        15.3,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 6000) peasant:gather@(30000, 6000) barracks:train@(30000, 6000) peasant:gather@(30000, 18000) peasant:gather@(30000, 6000) peasant:gather@(30000, 18000) peasant:gather@(30000, 6000) peasant:gather@(18000, 6000) peasant:gather@(30000, 18000) peasant:gather@(30000, 6000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(18000, 6000) footman:-@(18000, 6000) peasant:gather@(18000, 6000) footman:-@(18000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) footman:-@(18000, 6000) footman:-@(18000, 6000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:go@(30000, 6000)"
+      ],
+      [
+        15.47,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) barracks:-@(30000, 6000) peasant:gather@(30000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) peasant:repair@(30000, 18000) peasant:gather@(30000, 6000) peasant:build_phase_two@(30000, 18000) peasant:build_phase_two@(30000, 6000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(30000, 6000) footman:-@(18000, 6000) peasant:gather@(30000, 6000) footman:-@(18000, 6000) peasant:gather@(18000, 6000) footman:-@(18000, 6000) footman:-@(18000, 6000) footman:-@(18000, 6000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:-@(18000, 6000) buildingsite:-@(30000, 18000) archer:go@(30000, 6000)"
+      ],
+      [
+        15.64,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 18000) peasant:gather@(30000, 6000) barracks:train@(30000, 6000) peasant:gather@(18000, 6000) peasant:gather@(30000, 18000) peasant:gather@(30000, 6000) peasant:repair@(30000, 18000) peasant:gather@(30000, 6000) peasant:build_phase_two@(30000, 18000) peasant:build_phase_two@(30000, 18000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) peasant:gather@(30000, 6000) footman:-@(18000, 6000) peasant:gather@(30000, 6000) footman:-@(18000, 6000) footman:-@(18000, 6000) footman:-@(18000, 6000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:-@(18000, 6000) buildingsite:-@(30000, 18000) archer:-@(18000, 6000)"
+      ],
+      [
+        15.81,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 6000) peasant:gather@(18000, 6000) barracks:train@(30000, 6000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) peasant:repair@(30000, 18000) peasant:gather@(18000, 6000) peasant:build_phase_two@(30000, 18000) peasant:build_phase_two@(30000, 18000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) peasant:gather@(18000, 6000) footman:-@(18000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) footman:-@(18000, 6000) footman:-@(18000, 6000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:-@(18000, 6000) buildingsite:-@(30000, 18000) archer:-@(18000, 6000) archer:-@(18000, 6000)"
+      ],
+      [
+        15.98,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(18000, 6000) peasant:gather@(30000, 18000) barracks:train@(30000, 6000) peasant:gather@(30000, 18000) peasant:gather@(18000, 6000) peasant:gather@(30000, 6000) peasant:gather@(30000, 18000) peasant:gather@(30000, 6000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(30000, 6000) footman:-@(18000, 6000) peasant:gather@(30000, 6000) footman:-@(18000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) footman:-@(18000, 6000) footman:-@(18000, 6000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:go@(30000, 6000) lumbermill:-@(30000, 18000)"
+      ],
+      [
+        16.16,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 6000) peasant:gather@(30000, 6000) barracks:train@(30000, 6000) peasant:gather@(30000, 18000) peasant:gather@(30000, 6000) peasant:gather@(18000, 6000) peasant:gather@(30000, 6000) peasant:gather@(30000, 6000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(18000, 6000) footman:-@(18000, 6000) peasant:gather@(30000, 6000) footman:-@(18000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) footman:-@(18000, 6000) footman:-@(18000, 6000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) lumbermill:-@(30000, 18000) archer:go@(30000, 6000)"
+      ],
+      [
+        16.32,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 18000) peasant:build_phase_two@(30000, 18000) barracks:-@(30000, 6000) peasant:gather@(30000, 18000) peasant:build_phase_two@(30000, 18000) peasant:build_phase_two@(30000, 18000) peasant:repair@(30000, 18000) peasant:gather@(30000, 6000) peasant:gather@(30000, 6000) peasant:gather@(30000, 6000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) footman:-@(18000, 6000) footman:-@(18000, 6000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) lumbermill:-@(30000, 18000) archer:-@(18000, 6000) buildingsite:-@(30000, 18000) archer:go@(30000, 6000)"
+      ],
+      [
+        16.5,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 18000) peasant:build_phase_two@(30000, 18000) barracks:train@(30000, 6000) peasant:gather@(30000, 18000) peasant:build_phase_two@(30000, 18000) peasant:build_phase_two@(30000, 18000) peasant:repair@(30000, 18000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) peasant:gather@(30000, 6000) footman:-@(18000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) footman:-@(18000, 6000) footman:-@(18000, 6000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) lumbermill:-@(30000, 18000) archer:-@(18000, 6000) buildingsite:-@(30000, 18000) archer:-@(18000, 6000)"
+      ],
+      [
+        16.66,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:build_phase_two@(18000, 18000) peasant:build_phase_two@(30000, 18000) barracks:train@(30000, 6000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) peasant:repair@(30000, 18000) peasant:build_phase_two@(30000, 6000) peasant:build_phase_two@(30000, 18000) peasant:build_phase_two@(30000, 18000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) peasant:gather@(30000, 6000) footman:-@(18000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) footman:-@(18000, 6000) footman:-@(18000, 6000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) lumbermill:-@(30000, 18000) archer:-@(18000, 6000) buildingsite:-@(30000, 18000) archer:-@(18000, 6000) archer:-@(18000, 6000) buildingsite:-@(18000, 18000)"
+      ],
+      [
+        16.84,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:build_phase_two@(18000, 18000) peasant:build_phase_two@(30000, 18000) barracks:-@(30000, 6000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) peasant:gather@(30000, 6000) peasant:repair@(30000, 18000) peasant:build_phase_two@(18000, 18000) peasant:build_phase_two@(18000, 18000) peasant:build_phase_two@(18000, 18000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) peasant:gather@(30000, 6000) footman:-@(18000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) footman:-@(18000, 6000) footman:-@(18000, 6000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) lumbermill:-@(30000, 18000) archer:-@(18000, 6000) buildingsite:-@(30000, 18000) archer:-@(18000, 6000) archer:-@(18000, 6000) buildingsite:-@(18000, 18000) archer:go@(30000, 6000)"
+      ],
+      [
+        17.0,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(18000, 18000) peasant:build_phase_two@(30000, 18000) barracks:train@(30000, 6000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) peasant:gather@(30000, 6000) peasant:repair@(30000, 18000) peasant:gather@(18000, 18000) peasant:gather@(18000, 18000) peasant:gather@(18000, 18000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) footman:-@(18000, 6000) footman:-@(18000, 6000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) lumbermill:-@(30000, 18000) archer:-@(18000, 6000) buildingsite:-@(30000, 18000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) house:-@(18000, 18000)"
+      ],
+      [
+        17.18,
+        "townhall:advance@(18000, 6000) house:-@(18000, 6000) peasant:gather@(18000, 30000) peasant:gather@(30000, 18000) barracks:train@(30000, 6000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) peasant:gather@(18000, 6000) peasant:gather@(6000, 6000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) peasant:gather@(30000, 6000) footman:-@(18000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) footman:-@(18000, 6000) footman:-@(18000, 6000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) lumbermill:-@(30000, 18000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) house:-@(18000, 18000) townhall:-@(30000, 18000)"
+      ],
+      [
+        17.34,
+        "townhall:advance@(18000, 6000) house:-@(18000, 6000) peasant:gather@(6000, 30000) peasant:gather@(18000, 30000) barracks:-@(30000, 6000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) peasant:gather@(30000, 6000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) peasant:gather@(18000, 6000) peasant:gather@(18000, 6000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) peasant:gather@(30000, 6000) footman:-@(18000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) footman:-@(18000, 6000) footman:-@(18000, 6000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) lumbermill:-@(30000, 18000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) house:-@(18000, 18000) townhall:-@(30000, 18000) archer:-@(18000, 6000)"
+      ],
+      [
+        17.52,
+        "townhall:advance@(18000, 6000) house:-@(18000, 6000) peasant:gather@(18000, 30000) peasant:gather@(6000, 30000) barracks:train@(30000, 6000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) peasant:gather@(30000, 6000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) peasant:gather@(6000, 18000) peasant:gather@(30000, 18000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) footman:-@(18000, 6000) footman:-@(18000, 6000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) lumbermill:-@(30000, 18000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) house:-@(18000, 18000) townhall:-@(30000, 18000) archer:-@(18000, 6000)"
+      ],
+      [
+        17.68,
+        "townhall:advance@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 18000) peasant:gather@(6000, 30000) barracks:train@(30000, 6000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) peasant:gather@(6000, 30000) peasant:gather@(30000, 18000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) peasant:gather@(30000, 6000) footman:-@(18000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) footman:-@(18000, 6000) footman:-@(18000, 6000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) lumbermill:-@(30000, 18000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) house:-@(18000, 18000) townhall:-@(30000, 18000) archer:-@(18000, 6000) archer:-@(18000, 6000)"
+      ],
+      [
+        17.86,
+        "townhall:advance@(18000, 6000) house:-@(18000, 6000) peasant:gather@(18000, 18000) peasant:gather@(18000, 18000) barracks:train@(30000, 6000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) peasant:gather@(30000, 6000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) peasant:gather@(6000, 30000) peasant:gather@(30000, 18000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) peasant:gather@(30000, 6000) footman:-@(18000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) footman:-@(18000, 6000) footman:-@(18000, 6000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) lumbermill:-@(30000, 18000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) house:-@(18000, 18000) townhall:-@(30000, 18000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:go@(18000, 6000)"
+      ],
+      [
+        18.02,
+        "townhall:advance@(18000, 6000) house:-@(18000, 6000) peasant:gather@(18000, 30000) peasant:gather@(30000, 18000) barracks:train@(30000, 6000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) peasant:gather@(30000, 6000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) peasant:gather@(18000, 30000) peasant:gather@(30000, 18000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) footman:-@(18000, 6000) footman:-@(18000, 6000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) lumbermill:-@(30000, 18000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) house:-@(18000, 18000) townhall:-@(30000, 18000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:go@(30000, 6000)"
+      ],
+      [
+        18.2,
+        "townhall:advance@(18000, 6000) house:-@(18000, 6000) peasant:gather@(6000, 30000) peasant:gather@(18000, 30000) barracks:train@(30000, 6000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) peasant:gather@(30000, 6000) footman:-@(18000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) footman:-@(18000, 6000) footman:-@(18000, 6000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) lumbermill:-@(30000, 18000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) house:-@(18000, 18000) townhall:-@(30000, 18000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:go@(30000, 6000)"
+      ],
+      [
+        18.36,
+        "townhall:advance@(18000, 6000) house:-@(18000, 6000) peasant:gather@(18000, 30000) peasant:gather@(6000, 30000) barracks:train@(30000, 6000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) peasant:gather@(30000, 6000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) peasant:gather@(18000, 18000) peasant:gather@(30000, 18000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) peasant:gather@(30000, 6000) footman:-@(18000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) footman:-@(18000, 6000) footman:-@(18000, 6000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) lumbermill:-@(30000, 18000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) house:-@(18000, 18000) townhall:-@(30000, 18000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:go@(30000, 6000)"
+      ],
+      [
+        18.54,
+        "townhall:advance@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 18000) peasant:gather@(6000, 30000) barracks:-@(30000, 6000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) peasant:gather@(30000, 6000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) peasant:gather@(18000, 30000) peasant:gather@(30000, 18000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) footman:-@(18000, 6000) footman:-@(18000, 6000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) lumbermill:-@(30000, 18000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) house:-@(18000, 18000) townhall:-@(30000, 18000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(30000, 6000)"
+      ],
+      [
+        18.7,
+        "townhall:advance@(18000, 6000) house:-@(18000, 6000) peasant:gather@(18000, 18000) peasant:gather@(18000, 18000) barracks:-@(30000, 6000) peasant:build@(30000, 18000) peasant:build@(30000, 18000) peasant:build@(30000, 6000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) peasant:gather@(6000, 30000) peasant:gather@(30000, 18000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) peasant:build@(30000, 6000) footman:-@(18000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) footman:-@(18000, 6000) footman:-@(18000, 6000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) lumbermill:-@(30000, 18000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) house:-@(18000, 18000) townhall:-@(30000, 18000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000)"
+      ],
+      [
+        18.88,
+        "townhall:advance@(18000, 6000) house:-@(18000, 6000) peasant:gather@(18000, 30000) peasant:gather@(30000, 18000) barracks:-@(30000, 6000) peasant:build@(18000, 30000) peasant:build@(18000, 30000) peasant:build@(18000, 18000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) peasant:gather@(18000, 30000) peasant:gather@(30000, 18000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) peasant:build@(18000, 18000) footman:-@(18000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) footman:-@(18000, 6000) footman:-@(18000, 6000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) lumbermill:-@(30000, 18000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) house:-@(18000, 18000) townhall:-@(30000, 18000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000)"
+      ],
+      [
+        19.05,
+        "townhall:advance@(18000, 6000) house:-@(18000, 6000) peasant:repair@(6000, 30000) peasant:gather@(18000, 30000) barracks:-@(30000, 6000) peasant:build_phase_two@(6000, 30000) peasant:build_phase_two@(6000, 30000) peasant:build_phase_two@(6000, 30000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) peasant:repair@(18000, 30000) peasant:gather@(30000, 18000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) peasant:build_phase_two@(6000, 30000) footman:-@(18000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) footman:-@(18000, 6000) footman:-@(18000, 6000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) lumbermill:-@(30000, 18000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) house:-@(18000, 18000) townhall:-@(30000, 18000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) buildingsite:-@(6000, 30000)"
+      ],
+      [
+        19.21,
+        "townhall:advance@(18000, 6000) house:-@(18000, 6000) peasant:repair@(6000, 30000) peasant:gather@(6000, 30000) barracks:-@(30000, 6000) peasant:build_phase_two@(6000, 30000) peasant:build_phase_two@(6000, 30000) peasant:build_phase_two@(6000, 30000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) peasant:repair@(6000, 30000) peasant:gather@(30000, 18000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) peasant:repair@(6000, 30000) footman:-@(18000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) footman:-@(18000, 6000) footman:-@(18000, 6000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) lumbermill:-@(30000, 18000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) house:-@(18000, 18000) townhall:-@(30000, 18000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) buildingsite:-@(6000, 30000)"
+      ],
+      [
+        19.39,
+        "townhall:advance@(18000, 6000) house:-@(18000, 6000) peasant:repair@(6000, 30000) peasant:gather@(6000, 30000) barracks:train@(30000, 6000) peasant:build_phase_two@(6000, 30000) peasant:build_phase_two@(6000, 30000) peasant:build_phase_two@(6000, 30000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) peasant:repair@(6000, 30000) peasant:gather@(30000, 18000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) peasant:repair@(6000, 30000) footman:-@(18000, 6000) peasant:gather@(30000, 18000) footman:-@(18000, 6000) footman:-@(18000, 6000) footman:-@(18000, 6000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) lumbermill:-@(30000, 18000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) house:-@(18000, 18000) townhall:-@(30000, 18000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) archer:-@(18000, 6000) buildingsite:-@(6000, 30000)"
+      ],
+      [
+        19.55,
+        "townhall:advance@(18000, 6000) house:-@(18000, 6000) peasant:gather@(18000, 30000) peasant:gather@(18000, 18000) barracks:train@(30000, 6000) peasant:gather@(6000, 30000) peasant:gather@(18000, 30000) peasant:gather@(6000, 30000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) peasant:gather@(18000, 30000) peasant:gather@(30000, 18000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(30000, 18000) footman:go@(6000, 6000) peasant:gather@(6000, 30000) footman:go@(6000, 6000) peasant:gather@(30000, 18000) footman:go@(6000, 6000) footman:go@(6000, 6000) footman:go@(6000, 6000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:go@(6000, 6000) archer:go@(6000, 6000) archer:go@(6000, 6000) archer:go@(6000, 6000) lumbermill:-@(30000, 18000) archer:go@(6000, 6000) archer:go@(6000, 6000) archer:go@(6000, 6000) archer:go@(6000, 6000) house:-@(18000, 18000) townhall:-@(30000, 18000) archer:go@(6000, 6000) archer:go@(6000, 6000) archer:go@(6000, 6000) archer:go@(6000, 6000) archer:go@(6000, 6000) archer:go@(6000, 6000) archer:go@(6000, 6000) townhall:-@(6000, 30000) archer:go@(30000, 6000)"
+      ],
+      [
+        19.73,
+        "townhall:advance@(18000, 6000) house:-@(18000, 6000) peasant:build_phase_two@(30000, 42000) peasant:build_phase_two@(30000, 18000) barracks:train@(30000, 6000) peasant:gather@(6000, 30000) peasant:gather@(30000, 42000) peasant:gather@(6000, 30000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) peasant:gather@(30000, 42000) peasant:gather@(30000, 18000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:build_phase_two@(30000, 18000) footman:go@(18000, 18000) peasant:gather@(6000, 30000) footman:go@(18000, 18000) peasant:build_phase_two@(30000, 18000) footman:go@(18000, 18000) footman:go@(18000, 18000) footman:go@(18000, 18000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:go@(18000, 18000) archer:go@(18000, 18000) archer:go@(18000, 18000) archer:go@(18000, 18000) lumbermill:-@(30000, 18000) archer:go@(18000, 18000) archer:go@(18000, 18000) archer:go@(18000, 18000) archer:go@(18000, 18000) house:-@(18000, 18000) townhall:-@(30000, 18000) archer:go@(18000, 18000) archer:go@(18000, 18000) archer:go@(18000, 18000) archer:go@(18000, 18000) archer:go@(18000, 18000) archer:go@(18000, 18000) archer:go@(18000, 18000) townhall:-@(6000, 30000) archer:go@(18000, 18000) buildingsite:-@(30000, 42000)"
+      ],
+      [
+        19.89,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:build_phase_two@(30000, 42000) peasant:build_phase_two@(18000, 30000) barracks:train@(30000, 6000) peasant:gather@(6000, 30000) peasant:gather@(30000, 42000) peasant:gather@(6000, 30000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) peasant:repair@(30000, 42000) peasant:gather@(30000, 18000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:build_phase_two@(30000, 30000) footman:-@(6000, 30000) peasant:gather@(6000, 30000) footman:-@(6000, 30000) peasant:build_phase_two@(30000, 30000) footman:go@(6000, 30000) footman:go@(6000, 30000) footman:go@(6000, 30000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:go@(6000, 30000) archer:go@(6000, 30000) lumbermill:-@(30000, 18000) archer:go@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:go@(6000, 30000) house:-@(18000, 18000) townhall:-@(30000, 18000) archer:go@(6000, 30000) archer:go@(6000, 30000) archer:go@(6000, 30000) archer:go@(6000, 30000) archer:-@(6000, 30000) archer:go@(6000, 30000) archer:go@(6000, 30000) townhall:-@(6000, 30000) archer:-@(6000, 30000) buildingsite:-@(30000, 42000) archer:go@(18000, 18000)"
+      ],
+      [
+        20.07,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:build_phase_two@(30000, 42000) peasant:build_phase_two@(30000, 42000) barracks:-@(30000, 6000) peasant:build_phase_two@(6000, 30000) peasant:gather@(18000, 30000) peasant:build_phase_two@(6000, 30000) peasant:build_phase_two@(18000, 18000) peasant:build_phase_two@(18000, 18000) peasant:repair@(30000, 42000) peasant:gather@(30000, 18000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:build_phase_two@(30000, 42000) footman:-@(6000, 30000) peasant:gather@(6000, 30000) footman:go@(6000, 42000) peasant:build_phase_two@(30000, 42000) footman:go@(18000, 42000) footman:go@(18000, 42000) footman:go@(18000, 42000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:go@(6000, 42000) archer:go@(6000, 42000) archer:go@(6000, 42000) archer:go@(6000, 42000) lumbermill:-@(30000, 18000) archer:go@(6000, 42000) archer:go@(18000, 42000) archer:go@(6000, 42000) archer:go@(6000, 42000) house:-@(18000, 18000) townhall:-@(30000, 18000) archer:go@(6000, 42000) archer:go@(6000, 42000) archer:go@(6000, 42000) archer:go@(6000, 42000) archer:go@(6000, 42000) archer:go@(6000, 42000) archer:go@(6000, 42000) townhall:-@(6000, 30000) archer:go@(6000, 42000) buildingsite:-@(30000, 42000) archer:go@(18000, 30000) buildingsite:-@(6000, 30000) archer:go@(30000, 18000)"
+      ],
+      [
+        20.23,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:build_phase_two@(30000, 42000) peasant:build_phase_two@(30000, 42000) barracks:-@(30000, 6000) peasant:build_phase_two@(6000, 30000) peasant:gather@(30000, 18000) peasant:build_phase_two@(6000, 30000) peasant:build_phase_two@(18000, 30000) peasant:build_phase_two@(6000, 30000) peasant:repair@(30000, 42000) peasant:gather@(30000, 18000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:build_phase_two@(30000, 42000) footman:-@(6000, 30000) peasant:gather@(6000, 30000) footman:go@(18000, 42000) peasant:build_phase_two@(30000, 42000) footman:go@(18000, 42000) footman:go@(18000, 42000) footman:go@(18000, 42000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:go@(18000, 42000) archer:go@(18000, 42000) archer:go@(18000, 42000) archer:go@(18000, 42000) lumbermill:-@(30000, 18000) archer:go@(18000, 42000) archer:go@(18000, 42000) archer:go@(18000, 42000) archer:go@(18000, 42000) house:-@(18000, 18000) townhall:-@(30000, 18000) archer:go@(18000, 42000) archer:go@(18000, 42000) archer:go@(18000, 42000) archer:go@(18000, 42000) archer:go@(18000, 42000) archer:go@(18000, 42000) archer:go@(18000, 42000) townhall:-@(6000, 30000) archer:go@(18000, 42000) buildingsite:-@(30000, 42000) archer:go@(6000, 42000) buildingsite:-@(6000, 30000) archer:go@(18000, 30000)"
+      ],
+      [
+        20.41,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:build_phase_two@(30000, 42000) peasant:build_phase_two@(30000, 42000) barracks:train@(30000, 6000) peasant:gather@(6000, 30000) peasant:gather@(18000, 18000) peasant:gather@(6000, 30000) peasant:gather@(6000, 30000) peasant:gather@(6000, 30000) peasant:repair@(30000, 42000) peasant:gather@(30000, 18000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:build_phase_two@(30000, 42000) footman:-@(6000, 30000) peasant:gather@(6000, 30000) footman:go@(30000, 42000) peasant:build_phase_two@(30000, 42000) footman:go@(30000, 42000) footman:go@(30000, 42000) footman:go@(30000, 42000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:go@(30000, 42000) archer:go@(30000, 42000) archer:go@(30000, 42000) archer:go@(30000, 42000) lumbermill:-@(30000, 18000) archer:go@(30000, 42000) archer:go@(30000, 42000) archer:go@(18000, 42000) archer:go@(30000, 42000) house:-@(18000, 18000) townhall:-@(30000, 18000) archer:go@(30000, 42000) archer:go@(30000, 42000) archer:go@(30000, 42000) archer:go@(30000, 42000) archer:go@(30000, 42000) archer:go@(18000, 42000) archer:go@(18000, 42000) townhall:-@(6000, 30000) archer:go@(30000, 42000) buildingsite:-@(30000, 42000) archer:go@(30000, 42000) archer:go@(6000, 30000) house:-@(6000, 30000)"
+      ],
+      [
+        20.57,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(18000, 42000) peasant:gather@(30000, 42000) barracks:train@(30000, 6000) peasant:gather@(18000, 30000) peasant:gather@(30000, 30000) peasant:gather@(18000, 30000) peasant:gather@(18000, 18000) peasant:gather@(6000, 30000) peasant:gather@(30000, 42000) peasant:gather@(30000, 18000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(30000, 42000) footman:-@(6000, 30000) peasant:gather@(6000, 30000) footman:go@(30000, 30000) peasant:gather@(30000, 42000) footman:go@(30000, 30000) footman:go@(30000, 30000) footman:go@(30000, 30000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:go@(30000, 30000) archer:go@(30000, 30000) archer:go@(30000, 30000) archer:go@(30000, 30000) lumbermill:-@(30000, 18000) archer:go@(30000, 30000) archer:go@(30000, 30000) archer:go@(30000, 30000) archer:go@(30000, 30000) house:-@(18000, 18000) townhall:-@(30000, 18000) archer:go@(30000, 30000) archer:go@(30000, 30000) archer:go@(30000, 30000) archer:go@(30000, 30000) archer:go@(30000, 30000) archer:go@(30000, 30000) archer:go@(30000, 30000) townhall:-@(6000, 30000) archer:go@(30000, 30000) archer:go@(30000, 30000) archer:go@(18000, 42000) house:-@(6000, 30000) townhall:-@(30000, 42000)"
+      ],
+      [
+        20.75,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(6000, 42000) peasant:gather@(30000, 42000) barracks:train@(30000, 6000) peasant:gather@(30000, 42000) peasant:gather@(30000, 42000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) peasant:gather@(6000, 30000) peasant:gather@(6000, 42000) peasant:gather@(30000, 18000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(6000, 42000) footman:-@(6000, 30000) peasant:gather@(6000, 30000) footman:go@(18000, 30000) peasant:gather@(30000, 42000) footman:go@(18000, 30000) footman:go@(18000, 30000) footman:go@(18000, 30000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:go@(18000, 30000) archer:go@(18000, 30000) archer:go@(18000, 30000) archer:go@(18000, 30000) lumbermill:-@(30000, 18000) archer:go@(18000, 30000) archer:go@(18000, 30000) archer:go@(18000, 30000) archer:go@(18000, 30000) house:-@(18000, 18000) townhall:-@(30000, 18000) archer:go@(18000, 30000) archer:go@(18000, 30000) archer:go@(18000, 30000) archer:go@(6000, 30000) archer:go@(18000, 30000) archer:go@(18000, 30000) archer:go@(18000, 30000) townhall:-@(6000, 30000) archer:go@(18000, 30000) archer:go@(18000, 30000) archer:go@(30000, 30000) house:-@(6000, 30000) townhall:-@(30000, 42000) archer:go@(18000, 18000)"
+      ],
+      [
+        20.91,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(6000, 30000) peasant:gather@(30000, 42000) barracks:train@(30000, 6000) peasant:gather@(30000, 42000) peasant:gather@(30000, 42000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) peasant:gather@(6000, 30000) peasant:gather@(6000, 30000) peasant:gather@(30000, 18000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(6000, 30000) footman:-@(6000, 30000) peasant:gather@(6000, 30000) footman:-@(6000, 30000) peasant:gather@(30000, 42000) footman:-@(6000, 30000) footman:-@(6000, 30000) footman:-@(6000, 30000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) lumbermill:-@(30000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) house:-@(18000, 18000) townhall:-@(30000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) townhall:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) house:-@(6000, 30000) townhall:-@(30000, 42000) archer:go@(18000, 30000) archer:go@(30000, 18000)"
+      ],
+      [
+        21.09,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:build@(18000, 30000) peasant:build@(30000, 30000) barracks:train@(30000, 6000) peasant:build@(30000, 30000) peasant:gather@(30000, 42000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) peasant:build@(18000, 30000) peasant:gather@(6000, 30000) peasant:gather@(30000, 18000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(6000, 30000) footman:-@(6000, 30000) peasant:gather@(6000, 30000) footman:-@(6000, 30000) peasant:gather@(30000, 42000) footman:-@(6000, 30000) footman:-@(6000, 30000) footman:-@(6000, 30000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) lumbermill:-@(30000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) house:-@(18000, 18000) townhall:-@(30000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) townhall:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) house:-@(6000, 30000) townhall:-@(30000, 42000) archer:-@(6000, 30000) archer:go@(18000, 30000) archer:go@(30000, 18000)"
+      ],
+      [
+        21.25,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:build_phase_two@(18000, 18000) peasant:build_phase_two@(18000, 18000) barracks:train@(30000, 6000) peasant:build_phase_two@(18000, 18000) peasant:gather@(30000, 42000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) peasant:build_phase_two@(18000, 18000) peasant:gather@(6000, 30000) peasant:gather@(30000, 18000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(6000, 30000) footman:-@(6000, 30000) peasant:gather@(6000, 30000) footman:-@(6000, 30000) peasant:gather@(30000, 42000) footman:-@(6000, 30000) footman:-@(6000, 30000) footman:-@(6000, 30000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) lumbermill:-@(30000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) house:-@(18000, 18000) townhall:-@(30000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) townhall:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) house:-@(6000, 30000) townhall:-@(30000, 42000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:go@(18000, 30000) buildingsite:-@(18000, 18000) archer:go@(30000, 6000)"
+      ],
+      [
+        21.43,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:build_phase_two@(18000, 18000) peasant:build_phase_two@(18000, 18000) barracks:train@(30000, 6000) peasant:build_phase_two@(18000, 18000) peasant:gather@(30000, 42000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) peasant:build_phase_two@(18000, 18000) peasant:gather@(6000, 30000) peasant:gather@(30000, 18000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(6000, 30000) footman:-@(6000, 30000) peasant:gather@(6000, 30000) footman:-@(6000, 30000) peasant:gather@(30000, 42000) footman:-@(6000, 30000) footman:-@(6000, 30000) footman:-@(6000, 30000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) lumbermill:-@(30000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) house:-@(18000, 18000) townhall:-@(30000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) townhall:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) house:-@(6000, 30000) townhall:-@(30000, 42000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) buildingsite:-@(18000, 18000) archer:go@(18000, 18000)"
+      ],
+      [
+        21.59,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:-@(18000, 18000) peasant:-@(18000, 18000) barracks:-@(30000, 6000) peasant:-@(18000, 18000) peasant:gather@(18000, 42000) peasant:build_phase_two@(18000, 18000) peasant:build_phase_two@(18000, 18000) peasant:-@(18000, 18000) peasant:build_phase_two@(18000, 30000) peasant:gather@(30000, 18000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(6000, 30000) footman:-@(6000, 30000) peasant:gather@(6000, 30000) footman:-@(6000, 30000) peasant:gather@(30000, 42000) footman:-@(6000, 30000) footman:-@(6000, 30000) footman:-@(6000, 30000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) lumbermill:-@(30000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) house:-@(18000, 18000) townhall:-@(30000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) townhall:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) house:-@(6000, 30000) townhall:-@(30000, 42000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:go@(18000, 18000) buildingsite:-@(30000, 42000) workshop:-@(18000, 18000)"
+      ],
+      [
+        21.77,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) barracks:train@(30000, 6000) peasant:gather@(30000, 18000) peasant:gather@(6000, 42000) peasant:build_phase_two@(30000, 30000) peasant:build_phase_two@(30000, 30000) peasant:gather@(30000, 18000) peasant:build_phase_two@(30000, 30000) peasant:gather@(30000, 18000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(6000, 30000) footman:-@(6000, 30000) peasant:gather@(6000, 30000) footman:-@(6000, 30000) peasant:gather@(30000, 42000) footman:-@(6000, 30000) footman:-@(6000, 30000) footman:-@(6000, 30000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) lumbermill:-@(30000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) house:-@(18000, 18000) townhall:-@(30000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) townhall:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) house:-@(6000, 30000) townhall:-@(30000, 42000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:go@(18000, 30000) buildingsite:-@(30000, 42000) workshop:-@(18000, 18000)"
+      ],
+      [
+        21.93,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 18000) peasant:gather@(30000, 6000) barracks:-@(30000, 6000) peasant:gather@(18000, 18000) peasant:gather@(6000, 42000) peasant:build_phase_two@(30000, 42000) peasant:build_phase_two@(30000, 42000) peasant:gather@(30000, 18000) peasant:build_phase_two@(30000, 42000) peasant:gather@(30000, 18000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(6000, 30000) footman:-@(6000, 30000) peasant:gather@(6000, 30000) footman:-@(6000, 30000) peasant:gather@(30000, 42000) footman:-@(6000, 30000) footman:-@(6000, 30000) footman:-@(6000, 30000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) lumbermill:-@(30000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) house:-@(18000, 18000) townhall:-@(30000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) townhall:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) house:-@(6000, 30000) townhall:-@(30000, 42000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) buildingsite:-@(30000, 42000) workshop:-@(18000, 18000) archer:-@(30000, 6000)"
+      ],
+      [
+        22.11,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 18000) peasant:gather@(30000, 6000) barracks:train@(30000, 6000) peasant:gather@(6000, 30000) peasant:gather@(6000, 30000) peasant:build_phase_two@(30000, 42000) peasant:build_phase_two@(30000, 42000) peasant:gather@(30000, 18000) peasant:build_phase_two@(30000, 42000) peasant:gather@(30000, 18000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(6000, 30000) footman:-@(6000, 30000) peasant:gather@(6000, 30000) footman:-@(6000, 30000) peasant:gather@(30000, 42000) footman:-@(6000, 30000) footman:-@(6000, 30000) footman:-@(6000, 30000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) lumbermill:-@(30000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) house:-@(18000, 18000) townhall:-@(30000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) townhall:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) house:-@(6000, 30000) townhall:-@(30000, 42000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) buildingsite:-@(30000, 42000) workshop:-@(18000, 18000) archer:go@(18000, 18000)"
+      ],
+      [
+        22.27,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) barracks:-@(30000, 6000) peasant:gather@(6000, 30000) peasant:gather@(6000, 42000) peasant:build_phase_two@(30000, 42000) peasant:build_phase_two@(30000, 42000) peasant:gather@(30000, 18000) peasant:build_phase_two@(30000, 42000) peasant:gather@(30000, 18000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(6000, 30000) footman:-@(6000, 30000) peasant:gather@(6000, 30000) footman:-@(6000, 30000) peasant:gather@(30000, 42000) footman:-@(6000, 30000) footman:-@(6000, 30000) footman:-@(6000, 30000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) lumbermill:-@(30000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) house:-@(18000, 18000) townhall:-@(30000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) townhall:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) house:-@(6000, 30000) townhall:-@(30000, 42000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) buildingsite:-@(30000, 42000) workshop:-@(18000, 18000) archer:go@(18000, 30000) archer:go@(30000, 18000) new_flyingmachine:-@(18000, 18000)"
+      ],
+      [
+        22.45,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 18000) peasant:gather@(30000, 6000) barracks:-@(30000, 6000) peasant:gather@(6000, 30000) peasant:gather@(6000, 42000) peasant:gather@(30000, 42000) peasant:gather@(30000, 42000) peasant:gather@(30000, 18000) peasant:gather@(30000, 42000) peasant:gather@(30000, 18000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(6000, 30000) footman:-@(6000, 30000) peasant:gather@(6000, 30000) footman:-@(6000, 30000) peasant:gather@(30000, 42000) footman:-@(6000, 30000) footman:-@(6000, 30000) footman:-@(6000, 30000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) lumbermill:-@(30000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) house:-@(18000, 18000) townhall:-@(30000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) townhall:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) house:-@(6000, 30000) townhall:-@(30000, 42000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) workshop:-@(18000, 18000) archer:-@(6000, 30000) archer:go@(18000, 30000) new_flyingmachine:-@(18000, 18000) temple:-@(30000, 42000)"
+      ],
+      [
+        22.61,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(18000, 30000) peasant:gather@(30000, 18000) barracks:-@(30000, 6000) peasant:gather@(6000, 30000) peasant:build_phase_two@(6000, 30000) peasant:gather@(18000, 42000) peasant:gather@(30000, 30000) peasant:build_phase_two@(18000, 18000) peasant:gather@(30000, 30000) peasant:gather@(30000, 18000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(6000, 30000) footman:-@(6000, 30000) peasant:gather@(6000, 30000) footman:-@(6000, 30000) peasant:gather@(18000, 42000) footman:-@(6000, 30000) footman:-@(6000, 30000) footman:-@(6000, 30000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) lumbermill:-@(30000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) house:-@(18000, 18000) townhall:-@(30000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) townhall:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) house:-@(6000, 30000) townhall:-@(30000, 42000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) workshop:-@(18000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) new_flyingmachine:-@(18000, 18000) temple:-@(30000, 42000) buildingsite:-@(18000, 30000)"
+      ],
+      [
+        22.79,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 18000) peasant:gather@(30000, 6000) barracks:-@(30000, 6000) peasant:gather@(6000, 30000) peasant:build_phase_two@(18000, 30000) peasant:gather@(6000, 30000) peasant:gather@(18000, 18000) peasant:build_phase_two@(18000, 30000) peasant:gather@(18000, 18000) peasant:gather@(30000, 18000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(6000, 30000) footman:-@(6000, 30000) peasant:gather@(6000, 30000) footman:-@(6000, 30000) peasant:gather@(6000, 42000) footman:-@(6000, 30000) footman:-@(6000, 30000) footman:-@(6000, 30000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) lumbermill:-@(30000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) house:-@(18000, 18000) townhall:-@(30000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) townhall:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) house:-@(6000, 30000) townhall:-@(30000, 42000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) workshop:-@(18000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) new_flyingmachine:-@(18000, 18000) temple:-@(30000, 42000) buildingsite:-@(18000, 30000)"
+      ],
+      [
+        22.95,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 18000) peasant:gather@(30000, 6000) barracks:-@(30000, 6000) peasant:gather@(6000, 30000) peasant:build_phase_two@(18000, 30000) peasant:gather@(6000, 30000) peasant:gather@(30000, 18000) peasant:build_phase_two@(18000, 30000) peasant:gather@(30000, 18000) peasant:gather@(30000, 18000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(6000, 30000) footman:-@(6000, 30000) peasant:gather@(6000, 30000) footman:-@(6000, 30000) peasant:gather@(6000, 42000) footman:-@(6000, 30000) footman:-@(6000, 30000) footman:-@(6000, 30000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) lumbermill:-@(30000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) house:-@(18000, 18000) townhall:-@(30000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) townhall:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) house:-@(6000, 30000) townhall:-@(30000, 42000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) workshop:-@(18000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) new_flyingmachine:-@(18000, 18000) temple:-@(30000, 42000) buildingsite:-@(18000, 30000)"
+      ],
+      [
+        23.12,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 18000) peasant:build@(30000, 18000) barracks:train@(30000, 6000) peasant:gather@(6000, 30000) peasant:build_phase_two@(18000, 30000) peasant:gather@(6000, 30000) peasant:build@(30000, 18000) peasant:build_phase_two@(18000, 30000) peasant:gather@(30000, 18000) peasant:build@(30000, 18000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(6000, 30000) footman:-@(6000, 30000) peasant:gather@(6000, 30000) footman:-@(6000, 30000) peasant:build@(6000, 30000) footman:-@(6000, 30000) footman:-@(6000, 30000) footman:-@(6000, 30000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) lumbermill:-@(30000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) house:-@(18000, 18000) townhall:-@(30000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) townhall:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) house:-@(6000, 30000) townhall:-@(30000, 42000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) workshop:-@(18000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) new_flyingmachine:-@(18000, 18000) temple:-@(30000, 42000) buildingsite:-@(18000, 30000)"
+      ],
+      [
+        23.3,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 18000) peasant:build_phase_two@(18000, 30000) barracks:-@(30000, 6000) peasant:gather@(6000, 30000) peasant:build_phase_two@(18000, 30000) peasant:gather@(6000, 30000) peasant:build_phase_two@(18000, 30000) peasant:build_phase_two@(18000, 30000) peasant:gather@(30000, 18000) peasant:build_phase_two@(18000, 30000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(6000, 30000) footman:-@(6000, 30000) peasant:gather@(6000, 30000) footman:-@(6000, 30000) peasant:build_phase_two@(18000, 30000) footman:-@(6000, 30000) footman:-@(6000, 30000) footman:-@(6000, 30000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) lumbermill:-@(30000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) house:-@(18000, 18000) townhall:-@(30000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) townhall:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) house:-@(6000, 30000) townhall:-@(30000, 42000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) workshop:-@(18000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) new_flyingmachine:-@(18000, 18000) temple:-@(30000, 42000) buildingsite:-@(18000, 30000) buildingsite:-@(18000, 30000) archer:go@(30000, 18000)"
+      ],
+      [
+        23.46,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 18000) peasant:-@(18000, 30000) barracks:-@(30000, 6000) peasant:gather@(6000, 30000) peasant:gather@(30000, 30000) peasant:gather@(6000, 30000) peasant:-@(18000, 30000) peasant:gather@(6000, 30000) peasant:gather@(30000, 18000) peasant:-@(18000, 30000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(6000, 30000) footman:-@(6000, 30000) peasant:gather@(6000, 30000) footman:-@(6000, 30000) peasant:-@(18000, 30000) footman:-@(6000, 30000) footman:-@(6000, 30000) footman:-@(6000, 30000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) lumbermill:-@(30000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) house:-@(18000, 18000) townhall:-@(30000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) townhall:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) house:-@(6000, 30000) townhall:-@(30000, 42000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) workshop:-@(18000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) new_flyingmachine:-@(18000, 18000) temple:-@(30000, 42000) archer:go@(18000, 30000) gold_house:producing@(18000, 30000) house:-@(18000, 30000)"
+      ],
+      [
+        23.64,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 18000) peasant:gather@(6000, 30000) barracks:train@(30000, 6000) peasant:gather@(6000, 30000) peasant:gather@(30000, 42000) peasant:gather@(6000, 30000) peasant:gather@(6000, 30000) peasant:gather@(30000, 30000) peasant:gather@(30000, 18000) peasant:gather@(6000, 30000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(6000, 30000) footman:-@(6000, 30000) peasant:gather@(6000, 30000) footman:-@(6000, 30000) peasant:gather@(30000, 18000) footman:-@(6000, 30000) footman:-@(6000, 30000) footman:-@(6000, 30000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) lumbermill:-@(30000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) house:-@(18000, 18000) townhall:-@(30000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) townhall:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) house:-@(6000, 30000) townhall:-@(30000, 42000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) workshop:-@(18000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) new_flyingmachine:-@(18000, 18000) temple:-@(30000, 42000) archer:-@(6000, 30000) gold_house:producing@(18000, 30000) house:-@(18000, 30000)"
+      ],
+      [
+        23.8,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 18000) peasant:gather@(6000, 30000) barracks:train@(30000, 6000) peasant:gather@(6000, 30000) peasant:gather@(30000, 42000) peasant:gather@(6000, 30000) peasant:gather@(6000, 30000) peasant:gather@(30000, 42000) peasant:gather@(30000, 18000) peasant:gather@(6000, 30000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(6000, 30000) footman:-@(6000, 30000) peasant:gather@(6000, 30000) footman:-@(6000, 30000) peasant:gather@(30000, 18000) footman:-@(6000, 30000) footman:-@(6000, 30000) footman:-@(6000, 30000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) lumbermill:-@(30000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) house:-@(18000, 18000) townhall:-@(30000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) townhall:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) house:-@(6000, 30000) townhall:-@(30000, 42000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) workshop:-@(18000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) new_flyingmachine:-@(18000, 18000) temple:-@(30000, 42000) archer:-@(6000, 30000) gold_house:producing@(18000, 30000) house:-@(18000, 30000) archer:go@(30000, 18000)"
+      ],
+      [
+        23.98,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(30000, 18000) peasant:gather@(6000, 30000) barracks:train@(30000, 6000) peasant:gather@(6000, 30000) peasant:gather@(30000, 42000) peasant:gather@(6000, 30000) peasant:gather@(6000, 30000) peasant:gather@(30000, 42000) peasant:gather@(30000, 18000) peasant:gather@(6000, 30000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(6000, 30000) footman:-@(6000, 30000) peasant:gather@(6000, 30000) footman:-@(6000, 30000) peasant:gather@(30000, 18000) footman:-@(6000, 30000) footman:-@(6000, 30000) footman:-@(6000, 30000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) lumbermill:-@(30000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) house:-@(18000, 18000) townhall:-@(30000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) townhall:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) house:-@(6000, 30000) townhall:-@(30000, 42000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) workshop:-@(18000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) new_flyingmachine:-@(18000, 18000) temple:-@(30000, 42000) archer:-@(6000, 30000) gold_house:producing@(18000, 30000) house:-@(18000, 30000) archer:go@(18000, 18000)"
+      ],
+      [
+        24.14,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:build_phase_two@(18000, 30000) peasant:build_phase_two@(6000, 42000) barracks:train@(30000, 6000) peasant:build_phase_two@(6000, 42000) peasant:gather@(30000, 42000) peasant:gather@(6000, 30000) peasant:gather@(6000, 30000) peasant:gather@(30000, 42000) peasant:gather@(30000, 18000) peasant:gather@(6000, 30000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:build_phase_two@(6000, 30000) footman:-@(6000, 30000) peasant:gather@(6000, 30000) footman:-@(6000, 30000) peasant:gather@(30000, 18000) footman:-@(6000, 30000) footman:-@(6000, 30000) footman:-@(6000, 30000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) lumbermill:-@(30000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) house:-@(18000, 18000) townhall:-@(30000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) townhall:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) house:-@(6000, 30000) townhall:-@(30000, 42000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) workshop:-@(18000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) new_flyingmachine:-@(18000, 18000) temple:-@(30000, 42000) archer:-@(6000, 30000) gold_house:producing@(18000, 30000) house:-@(18000, 30000) archer:-@(6000, 30000) archer:go@(18000, 18000) buildingsite:-@(6000, 42000)"
+      ],
+      [
+        24.32,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:build_phase_two@(6000, 30000) peasant:build_phase_two@(6000, 42000) barracks:train@(30000, 6000) peasant:build_phase_two@(6000, 42000) peasant:gather@(30000, 42000) peasant:gather@(6000, 30000) peasant:gather@(6000, 30000) peasant:gather@(30000, 42000) peasant:gather@(30000, 18000) peasant:gather@(6000, 30000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:build_phase_two@(6000, 30000) footman:-@(6000, 30000) peasant:gather@(6000, 30000) footman:-@(6000, 30000) peasant:gather@(30000, 18000) footman:-@(6000, 30000) footman:-@(6000, 30000) footman:-@(6000, 30000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) lumbermill:-@(30000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) house:-@(18000, 18000) townhall:-@(30000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) townhall:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) house:-@(6000, 30000) townhall:-@(30000, 42000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) workshop:-@(18000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) new_flyingmachine:-@(18000, 18000) temple:-@(30000, 42000) archer:-@(6000, 30000) gold_house:producing@(18000, 30000) house:-@(18000, 30000) archer:-@(6000, 30000) archer:go@(18000, 30000) buildingsite:-@(6000, 42000) archer:go@(30000, 18000)"
+      ],
+      [
+        24.48,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:build_phase_two@(6000, 42000) peasant:build_phase_two@(6000, 42000) barracks:-@(30000, 6000) peasant:build_phase_two@(6000, 42000) peasant:build@(18000, 42000) peasant:build@(6000, 30000) peasant:build@(6000, 30000) peasant:gather@(30000, 42000) peasant:build@(30000, 18000) peasant:gather@(6000, 30000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:build_phase_two@(6000, 30000) footman:-@(6000, 30000) peasant:gather@(6000, 30000) footman:-@(6000, 30000) peasant:gather@(30000, 18000) footman:-@(6000, 30000) footman:-@(6000, 30000) footman:-@(6000, 30000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) lumbermill:-@(30000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) house:-@(18000, 18000) townhall:-@(30000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) townhall:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) house:-@(6000, 30000) townhall:-@(30000, 42000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) workshop:-@(18000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) new_flyingmachine:-@(18000, 18000) temple:-@(30000, 42000) archer:-@(6000, 30000) gold_house:producing@(18000, 30000) house:-@(18000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) buildingsite:-@(6000, 42000) archer:go@(18000, 30000) archer:go@(30000, 18000)"
+      ],
+      [
+        24.66,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(6000, 42000) peasant:gather@(6000, 42000) barracks:-@(30000, 6000) peasant:gather@(6000, 30000) peasant:build_phase_two@(6000, 42000) peasant:build_phase_two@(6000, 42000) peasant:build_phase_two@(6000, 42000) peasant:gather@(30000, 42000) peasant:build_phase_two@(18000, 30000) peasant:gather@(6000, 30000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(6000, 30000) footman:-@(6000, 30000) peasant:gather@(6000, 30000) footman:-@(6000, 30000) peasant:gather@(30000, 18000) footman:-@(6000, 30000) footman:-@(6000, 30000) footman:-@(6000, 30000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) lumbermill:-@(30000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) house:-@(18000, 18000) townhall:-@(30000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) townhall:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) house:-@(6000, 30000) townhall:-@(30000, 42000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) workshop:-@(18000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) new_flyingmachine:-@(18000, 18000) temple:-@(30000, 42000) archer:-@(6000, 30000) gold_house:producing@(18000, 30000) house:-@(18000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:go@(18000, 18000) buildingsite:-@(6000, 42000) gold_mint:producing@(6000, 42000)"
+      ],
+      [
+        24.82,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(6000, 30000) peasant:gather@(18000, 42000) barracks:train@(30000, 6000) peasant:gather@(18000, 18000) peasant:build_phase_two@(6000, 42000) peasant:build_phase_two@(6000, 42000) peasant:build_phase_two@(6000, 42000) peasant:gather@(30000, 42000) peasant:build_phase_two@(6000, 30000) peasant:gather@(6000, 30000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(18000, 30000) footman:-@(6000, 30000) peasant:gather@(6000, 30000) footman:-@(6000, 30000) peasant:gather@(30000, 18000) footman:-@(6000, 30000) footman:-@(6000, 30000) footman:-@(6000, 30000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) lumbermill:-@(30000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) house:-@(18000, 18000) townhall:-@(30000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) townhall:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) house:-@(6000, 30000) townhall:-@(30000, 42000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) workshop:-@(18000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) new_flyingmachine:-@(18000, 18000) temple:-@(30000, 42000) archer:-@(6000, 30000) gold_house:producing@(18000, 30000) house:-@(18000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) buildingsite:-@(6000, 42000) gold_mint:producing@(6000, 42000)"
+      ],
+      [
+        25.0,
+        "townhall:-@(18000, 6000) house:-@(18000, 6000) peasant:gather@(6000, 30000) peasant:gather@(30000, 42000) barracks:train@(30000, 6000) peasant:gather@(30000, 18000) peasant:build_phase_two@(6000, 42000) peasant:build_phase_two@(6000, 42000) peasant:build_phase_two@(6000, 42000) peasant:gather@(30000, 42000) peasant:build_phase_two@(6000, 42000) peasant:gather@(6000, 30000) farm:-@(18000, 6000) farm:-@(30000, 6000) house:-@(6000, 6000) peasant:gather@(30000, 42000) footman:-@(6000, 30000) peasant:gather@(6000, 30000) footman:-@(6000, 30000) peasant:gather@(30000, 18000) footman:-@(6000, 30000) footman:-@(6000, 30000) footman:-@(6000, 30000) farm:-@(6000, 6000) house:-@(6000, 6000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) lumbermill:-@(30000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) house:-@(18000, 18000) townhall:-@(30000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) townhall:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) house:-@(6000, 30000) townhall:-@(30000, 42000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) workshop:-@(18000, 18000) archer:-@(6000, 30000) archer:-@(6000, 30000) new_flyingmachine:-@(18000, 18000) temple:-@(30000, 42000) archer:-@(6000, 30000) gold_house:producing@(18000, 30000) house:-@(18000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) archer:-@(6000, 30000) buildingsite:-@(6000, 42000) gold_mint:producing@(6000, 42000) archer:go@(30000, 18000)"
+      ]
+    ],
+    "army_log": [
+      [
+        0.01,
+        "army=[-] pea=1 res(g,w,f)=[10, 5, 0] line=1 'watchdog 600' pop=1/9"
+      ],
+      [
+        0.17,
+        "army=[-] pea=1 res(g,w,f)=[10, 5, 0] line=4 'workers 12' pop=1/9"
+      ],
+      [
+        0.34,
+        "army=[-] pea=1 res(g,w,f)=[10, 5, 0] line=7 'label very_early_rush' pop=1/9"
+      ],
+      [
+        0.52,
+        "army=[-] pea=1 res(g,w,f)=[10, 5, 0] line=8 'get 3 peasant 1 footman' pop=1/9"
+      ],
+      [
+        0.69,
+        "army=[-] pea=1 res(g,w,f)=[10, 7, 0] line=8 'get 3 peasant 1 footman' pop=1/9"
+      ],
+      [
+        0.85,
+        "army=[-] pea=1 res(g,w,f)=[10, 7, 0] line=8 'get 3 peasant 1 footman' pop=1/9"
+      ],
+      [
+        1.02,
+        "army=[-] pea=1 res(g,w,f)=[10, 7, 0] line=8 'get 3 peasant 1 footman' pop=1/9"
+      ],
+      [
+        1.2,
+        "army=[-] pea=1 res(g,w,f)=[10, 9, 0] line=8 'get 3 peasant 1 footman' pop=1/9"
+      ],
+      [
+        1.36,
+        "army=[-] pea=1 res(g,w,f)=[10, 9, 0] line=8 'get 3 peasant 1 footman' pop=1/9"
+      ],
+      [
+        1.53,
+        "army=[-] pea=1 res(g,w,f)=[10, 9, 0] line=8 'get 3 peasant 1 footman' pop=1/9"
+      ],
+      [
+        1.71,
+        "army=[-] pea=1 res(g,w,f)=[10, 11, 0] line=8 'get 3 peasant 1 footman' pop=1/9"
+      ],
+      [
+        1.88,
+        "army=[-] pea=1 res(g,w,f)=[10, 11, 0] line=8 'get 3 peasant 1 footman' pop=1/9"
+      ],
+      [
+        2.04,
+        "army=[-] pea=1 res(g,w,f)=[10, 11, 0] line=8 'get 3 peasant 1 footman' pop=1/9"
+      ],
+      [
+        2.21,
+        "army=[-] pea=1 res(g,w,f)=[1, 4, 0] line=8 'get 3 peasant 1 footman' pop=2/9"
+      ],
+      [
+        2.38,
+        "army=[-] pea=2 res(g,w,f)=[1, 4, 0] line=8 'get 3 peasant 1 footman' pop=2/9"
+      ],
+      [
+        2.56,
+        "army=[-] pea=2 res(g,w,f)=[1, 4, 0] line=8 'get 3 peasant 1 footman' pop=2/9"
+      ],
+      [
+        2.73,
+        "army=[-] pea=2 res(g,w,f)=[1, 4, 0] line=8 'get 3 peasant 1 footman' pop=2/9"
+      ],
+      [
+        2.9,
+        "army=[-] pea=2 res(g,w,f)=[1, 4, 0] line=8 'get 3 peasant 1 footman' pop=2/9"
+      ],
+      [
+        3.06,
+        "army=[-] pea=2 res(g,w,f)=[1, 4, 0] line=8 'get 3 peasant 1 footman' pop=2/9"
+      ],
+      [
+        3.23,
+        "army=[-] pea=2 res(g,w,f)=[1, 4, 0] line=8 'get 3 peasant 1 footman' pop=2/9"
+      ],
+      [
+        3.4,
+        "army=[-] pea=2 res(g,w,f)=[1, 4, 0] line=8 'get 3 peasant 1 footman' pop=2/9"
+      ],
+      [
+        3.58,
+        "army=[-] pea=2 res(g,w,f)=[1, 4, 0] line=8 'get 3 peasant 1 footman' pop=2/9"
+      ],
+      [
+        3.75,
+        "army=[-] pea=2 res(g,w,f)=[2, 4, 0] line=8 'get 3 peasant 1 footman' pop=2/9"
+      ],
+      [
+        3.92,
+        "army=[-] pea=2 res(g,w,f)=[3, 4, 0] line=8 'get 3 peasant 1 footman' pop=2/9"
+      ],
+      [
+        4.08,
+        "army=[-] pea=2 res(g,w,f)=[3, 4, 0] line=8 'get 3 peasant 1 footman' pop=2/9"
+      ],
+      [
+        4.25,
+        "army=[-] pea=2 res(g,w,f)=[3, 4, 0] line=8 'get 3 peasant 1 footman' pop=3/9"
+      ],
+      [
+        4.42,
+        "army=[-] pea=3 res(g,w,f)=[3, 4, 0] line=8 'get 3 peasant 1 footman' pop=3/9"
+      ],
+      [
+        4.59,
+        "army=[-] pea=3 res(g,w,f)=[3, 4, 0] line=8 'get 3 peasant 1 footman' pop=3/9"
+      ],
+      [
+        4.76,
+        "army=[-] pea=4 res(g,w,f)=[4, 4, 0] line=8 'get 3 peasant 1 footman' pop=4/9"
+      ],
+      [
+        4.93,
+        "army=[-] pea=5 res(g,w,f)=[2, 4, 0] line=8 'get 3 peasant 1 footman' pop=5/9"
+      ],
+      [
+        5.11,
+        "army=[-] pea=5 res(g,w,f)=[3, 4, 0] line=8 'get 3 peasant 1 footman' pop=5/9"
+      ],
+      [
+        5.28,
+        "army=[-] pea=6 res(g,w,f)=[2, 4, 0] line=8 'get 3 peasant 1 footman' pop=6/9"
+      ],
+      [
+        5.45,
+        "army=[-] pea=7 res(g,w,f)=[4, 4, 0] line=8 'get 3 peasant 1 footman' pop=7/9"
+      ],
+      [
+        5.62,
+        "army=[-] pea=8 res(g,w,f)=[3, 4, 0] line=8 'get 3 peasant 1 footman' pop=8/9"
+      ],
+      [
+        5.79,
+        "army=[-] pea=8 res(g,w,f)=[2, 4, 0] line=8 'get 3 peasant 1 footman' pop=9/9"
+      ],
+      [
+        5.96,
+        "army=[-] pea=9 res(g,w,f)=[8, 4, 0] line=8 'get 3 peasant 1 footman' pop=9/9"
+      ],
+      [
+        6.12,
+        "army=[-] pea=9 res(g,w,f)=[9, 4, 0] line=8 'get 3 peasant 1 footman' pop=9/9"
+      ],
+      [
+        6.29,
+        "army=[-] pea=9 res(g,w,f)=[13, 4, 0] line=8 'get 3 peasant 1 footman' pop=9/9"
+      ],
+      [
+        6.46,
+        "army=[-] pea=9 res(g,w,f)=[16, 4, 0] line=8 'get 3 peasant 1 footman' pop=9/9"
+      ],
+      [
+        6.63,
+        "army=[-] pea=9 res(g,w,f)=[18, 4, 0] line=8 'get 3 peasant 1 footman' pop=9/9"
+      ],
+      [
+        6.8,
+        "army=[-] pea=9 res(g,w,f)=[23, 4, 0] line=8 'get 3 peasant 1 footman' pop=9/9"
+      ],
+      [
+        6.97,
+        "army=[-] pea=9 res(g,w,f)=[25, 4, 0] line=8 'get 3 peasant 1 footman' pop=9/9"
+      ],
+      [
+        7.14,
+        "army=[-] pea=9 res(g,w,f)=[30, 4, 0] line=8 'get 3 peasant 1 footman' pop=9/9"
+      ],
+      [
+        7.32,
+        "army=[-] pea=9 res(g,w,f)=[32, 4, 0] line=8 'get 3 peasant 1 footman' pop=9/9"
+      ],
+      [
+        7.49,
+        "army=[-] pea=9 res(g,w,f)=[34, 4, 0] line=8 'get 3 peasant 1 footman' pop=9/9"
+      ],
+      [
+        7.66,
+        "army=[-] pea=9 res(g,w,f)=[39, 4, 0] line=8 'get 3 peasant 1 footman' pop=9/9"
+      ],
+      [
+        7.83,
+        "army=[-] pea=9 res(g,w,f)=[41, 4, 0] line=8 'get 3 peasant 1 footman' pop=9/9"
+      ],
+      [
+        8.0,
+        "army=[-] pea=9 res(g,w,f)=[45, 4, 0] line=8 'get 3 peasant 1 footman' pop=9/9"
+      ],
+      [
+        8.16,
+        "army=[-] pea=9 res(g,w,f)=[47, 4, 0] line=8 'get 3 peasant 1 footman' pop=9/9"
+      ],
+      [
+        8.34,
+        "army=[-] pea=9 res(g,w,f)=[51, 4, 0] line=8 'get 3 peasant 1 footman' pop=9/9"
+      ],
+      [
+        8.51,
+        "army=[-] pea=9 res(g,w,f)=[55, 4, 0] line=8 'get 3 peasant 1 footman' pop=9/9"
+      ],
+      [
+        8.68,
+        "army=[-] pea=9 res(g,w,f)=[56, 4, 0] line=8 'get 3 peasant 1 footman' pop=9/9"
+      ],
+      [
+        8.85,
+        "army=[-] pea=9 res(g,w,f)=[63, 4, 0] line=8 'get 3 peasant 1 footman' pop=9/9"
+      ],
+      [
+        9.02,
+        "army=[-] pea=9 res(g,w,f)=[64, 4, 0] line=8 'get 3 peasant 1 footman' pop=9/9"
+      ],
+      [
+        9.19,
+        "army=[-] pea=9 res(g,w,f)=[68, 4, 0] line=8 'get 3 peasant 1 footman' pop=9/9"
+      ],
+      [
+        9.36,
+        "army=[-] pea=9 res(g,w,f)=[71, 4, 0] line=8 'get 3 peasant 1 footman' pop=9/9"
+      ],
+      [
+        9.53,
+        "army=[-] pea=9 res(g,w,f)=[74, 4, 0] line=8 'get 3 peasant 1 footman' pop=9/9"
+      ],
+      [
+        9.7,
+        "army=[-] pea=9 res(g,w,f)=[78, 4, 0] line=8 'get 3 peasant 1 footman' pop=9/9"
+      ],
+      [
+        9.87,
+        "army=[-] pea=9 res(g,w,f)=[80, 4, 0] line=8 'get 3 peasant 1 footman' pop=9/9"
+      ],
+      [
+        10.04,
+        "army=[-] pea=9 res(g,w,f)=[85, 4, 0] line=8 'get 3 peasant 1 footman' pop=9/9"
+      ],
+      [
+        10.21,
+        "army=[-] pea=9 res(g,w,f)=[87, 4, 0] line=8 'get 3 peasant 1 footman' pop=9/9"
+      ],
+      [
+        10.38,
+        "army=[-] pea=9 res(g,w,f)=[89, 4, 0] line=8 'get 3 peasant 1 footman' pop=9/9"
+      ],
+      [
+        10.54,
+        "army=[-] pea=9 res(g,w,f)=[94, 4, 0] line=8 'get 3 peasant 1 footman' pop=9/9"
+      ],
+      [
+        10.71,
+        "army=[-] pea=9 res(g,w,f)=[97, 4, 0] line=8 'get 3 peasant 1 footman' pop=9/9"
+      ],
+      [
+        10.88,
+        "army=[-] pea=9 res(g,w,f)=[101, 4, 0] line=8 'get 3 peasant 1 footman' pop=9/9"
+      ],
+      [
+        11.05,
+        "army=[-] pea=9 res(g,w,f)=[102, 4, 0] line=8 'get 3 peasant 1 footman' pop=9/9"
+      ],
+      [
+        11.22,
+        "army=[-] pea=9 res(g,w,f)=[106, 4, 0] line=8 'get 3 peasant 1 footman' pop=9/9"
+      ],
+      [
+        11.39,
+        "army=[-] pea=9 res(g,w,f)=[107, 4, 0] line=8 'get 3 peasant 1 footman' pop=9/9"
+      ],
+      [
+        11.56,
+        "army=[-] pea=9 res(g,w,f)=[107, 4, 0] line=8 'get 3 peasant 1 footman' pop=9/9"
+      ],
+      [
+        11.73,
+        "army=[-] pea=9 res(g,w,f)=[103, 3, 0] line=8 'get 3 peasant 1 footman' pop=9/9"
+      ],
+      [
+        11.9,
+        "army=[-] pea=9 res(g,w,f)=[99, 0, 0] line=8 'get 3 peasant 1 footman' pop=9/9"
+      ],
+      [
+        12.07,
+        "army=[-] pea=9 res(g,w,f)=[102, 0, 0] line=8 'get 3 peasant 1 footman' pop=9/9"
+      ],
+      [
+        12.24,
+        "army=[-] pea=9 res(g,w,f)=[102, 0, 1] line=8 'get 3 peasant 1 footman' pop=9/9"
+      ],
+      [
+        12.41,
+        "army=[-] pea=9 res(g,w,f)=[102, 2, 3] line=8 'get 3 peasant 1 footman' pop=9/9"
+      ],
+      [
+        12.59,
+        "army=[-] pea=9 res(g,w,f)=[102, 2, 8] line=8 'get 3 peasant 1 footman' pop=9/9"
+      ],
+      [
+        12.76,
+        "army=[-] pea=9 res(g,w,f)=[102, 4, 10] line=8 'get 3 peasant 1 footman' pop=9/9"
+      ],
+      [
+        12.93,
+        "army=[-] pea=9 res(g,w,f)=[102, 4, 15] line=8 'get 3 peasant 1 footman' pop=9/9"
+      ],
+      [
+        13.1,
+        "army=[-] pea=9 res(g,w,f)=[102, 4, 17] line=8 'get 3 peasant 1 footman' pop=9/9"
+      ],
+      [
+        13.27,
+        "army=[-] pea=9 res(g,w,f)=[102, 4, 22] line=11 'label early_rush' pop=9/9"
+      ],
+      [
+        13.44,
+        "army=[-] pea=9 res(g,w,f)=[97, 1, 25] line=12 'get 4 peasant 5 footman' pop=9/9"
+      ],
+      [
+        13.61,
+        "army=[-] pea=9 res(g,w,f)=[97, 1, 26] line=12 'get 4 peasant 5 footman' pop=9/9"
+      ],
+      [
+        13.78,
+        "army=[-] pea=9 res(g,w,f)=[91, 1, 28] line=12 'get 4 peasant 5 footman' pop=11/17"
+      ],
+      [
+        13.95,
+        "army=[footman(m=1656.0)] pea=11 res(g,w,f)=[83, 1, 30] line=12 'get 4 peasant 5 footman' pop=14/17"
+      ],
+      [
+        14.12,
+        "army=[footman(m=1656.0) footman(m=1656.0)] pea=12 res(g,w,f)=[79, 3, 33] line=12 'get 4 peasant 5 footman' pop=15/17"
+      ],
+      [
+        14.29,
+        "army=[footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0)] pea=12 res(g,w,f)=[75, 3, 35] line=12 'get 4 peasant 5 footman' pop=16/17"
+      ],
+      [
+        14.46,
+        "army=[footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0)] pea=12 res(g,w,f)=[66, 2, 37] line=13 'attack' pop=17/17"
+      ],
+      [
+        14.62,
+        "army=[footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0)] pea=12 res(g,w,f)=[63, 1, 37] line=19 'get 9 peasant 15 archer' pop=17/17"
+      ],
+      [
+        14.79,
+        "army=[footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0)] pea=12 res(g,w,f)=[61, 3, 37] line=19 'get 9 peasant 15 archer' pop=17/17"
+      ],
+      [
+        14.96,
+        "army=[footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0)] pea=12 res(g,w,f)=[61, 7, 39] line=19 'get 9 peasant 15 archer' pop=17/17"
+      ],
+      [
+        15.13,
+        "army=[footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0)] pea=12 res(g,w,f)=[58, 6, 39] line=19 'get 9 peasant 15 archer' pop=18/25"
+      ],
+      [
+        15.3,
+        "army=[footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) archer(m=957)] pea=12 res(g,w,f)=[55, 5, 40] line=19 'get 9 peasant 15 archer' pop=19/25"
+      ],
+      [
+        15.47,
+        "army=[footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) archer(m=957) archer(m=957)] pea=12 res(g,w,f)=[50, 0, 40] line=19 'get 9 peasant 15 archer' pop=19/25"
+      ],
+      [
+        15.64,
+        "army=[footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) archer(m=957) archer(m=957)] pea=12 res(g,w,f)=[48, 3, 40] line=19 'get 9 peasant 15 archer' pop=20/25"
+      ],
+      [
+        15.81,
+        "army=[footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) archer(m=957) archer(m=957) archer(m=957)] pea=12 res(g,w,f)=[46, 2, 40] line=19 'get 9 peasant 15 archer' pop=21/25"
+      ],
+      [
+        15.98,
+        "army=[footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) archer(m=957) archer(m=957) archer(m=957) archer(m=957)] pea=12 res(g,w,f)=[43, 5, 40] line=19 'get 9 peasant 15 archer' pop=22/25"
+      ],
+      [
+        16.16,
+        "army=[footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957)] pea=12 res(g,w,f)=[42, 16, 40] line=19 'get 9 peasant 15 archer' pop=23/25"
+      ],
+      [
+        16.32,
+        "army=[footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957)] pea=12 res(g,w,f)=[32, 0, 40] line=19 'get 9 peasant 15 archer' pop=23/25"
+      ],
+      [
+        16.5,
+        "army=[footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957)] pea=12 res(g,w,f)=[29, 11, 40] line=19 'get 9 peasant 15 archer' pop=24/25"
+      ],
+      [
+        16.66,
+        "army=[footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957)] pea=12 res(g,w,f)=[21, 11, 40] line=19 'get 9 peasant 15 archer' pop=25/25"
+      ],
+      [
+        16.84,
+        "army=[footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957)] pea=12 res(g,w,f)=[21, 17, 40] line=19 'get 9 peasant 15 archer' pop=25/25"
+      ],
+      [
+        17.0,
+        "army=[footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957)] pea=12 res(g,w,f)=[18, 22, 40] line=19 'get 9 peasant 15 archer' pop=26/33"
+      ],
+      [
+        17.18,
+        "army=[footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957)] pea=12 res(g,w,f)=[2, 4, 40] line=19 'get 9 peasant 15 archer' pop=26/34"
+      ],
+      [
+        17.34,
+        "army=[footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957)] pea=12 res(g,w,f)=[6, 7, 40] line=19 'get 9 peasant 15 archer' pop=26/34"
+      ],
+      [
+        17.52,
+        "army=[footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957)] pea=12 res(g,w,f)=[5, 18, 40] line=19 'get 9 peasant 15 archer' pop=27/34"
+      ],
+      [
+        17.68,
+        "army=[footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957)] pea=12 res(g,w,f)=[2, 20, 40] line=19 'get 9 peasant 15 archer' pop=28/34"
+      ],
+      [
+        17.86,
+        "army=[footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957)] pea=12 res(g,w,f)=[3, 34, 40] line=19 'get 9 peasant 15 archer' pop=29/34"
+      ],
+      [
+        18.02,
+        "army=[footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957)] pea=12 res(g,w,f)=[4, 36, 40] line=19 'get 9 peasant 15 archer' pop=30/34"
+      ],
+      [
+        18.2,
+        "army=[footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957)] pea=12 res(g,w,f)=[4, 47, 40] line=19 'get 9 peasant 15 archer' pop=31/34"
+      ],
+      [
+        18.36,
+        "army=[footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957)] pea=12 res(g,w,f)=[5, 52, 40] line=19 'get 9 peasant 15 archer' pop=32/34"
+      ],
+      [
+        18.54,
+        "army=[footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957)] pea=12 res(g,w,f)=[8, 58, 40] line=19 'get 9 peasant 15 archer' pop=32/34"
+      ],
+      [
+        18.7,
+        "army=[footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957)] pea=12 res(g,w,f)=[2, 51, 40] line=21 'get 9 peasant 1 new_flying' pop=32/34"
+      ],
+      [
+        18.88,
+        "army=[footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957)] pea=12 res(g,w,f)=[6, 54, 40] line=21 'get 9 peasant 1 new_flying' pop=32/34"
+      ],
+      [
+        19.05,
+        "army=[footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957)] pea=12 res(g,w,f)=[6, 57, 40] line=21 'get 9 peasant 1 new_flying' pop=32/34"
+      ],
+      [
+        19.21,
+        "army=[footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957)] pea=12 res(g,w,f)=[9, 60, 40] line=21 'get 9 peasant 1 new_flying' pop=32/34"
+      ],
+      [
+        19.39,
+        "army=[footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957)] pea=12 res(g,w,f)=[8, 65, 40] line=21 'get 9 peasant 1 new_flying' pop=33/34"
+      ],
+      [
+        19.55,
+        "army=[footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957)] pea=12 res(g,w,f)=[9, 67, 40] line=21 'get 9 peasant 1 new_flying' pop=34/35"
+      ],
+      [
+        19.73,
+        "army=[footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) footman(m=1656.0) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957) archer(m=957)] pea=12 res(g,w,f)=[3, 57, 40] line=21 'get 9 peasant 1 new_flying' pop=34/35"
+      ],
+      [
+        19.89,
+        "army=[footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0)] pea=12 res(g,w,f)=[3, 56, 40] line=21 'get 9 peasant 1 new_flying' pop=35/35"
+      ],
+      [
+        20.07,
+        "army=[footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0)] pea=12 res(g,w,f)=[1, 51, 40] line=21 'get 9 peasant 1 new_flying' pop=35/35"
+      ],
+      [
+        20.23,
+        "army=[footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0)] pea=12 res(g,w,f)=[3, 51, 40] line=21 'get 9 peasant 1 new_flying' pop=35/35"
+      ],
+      [
+        20.41,
+        "army=[footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0)] pea=12 res(g,w,f)=[2, 50, 40] line=21 'get 9 peasant 1 new_flying' pop=36/43"
+      ],
+      [
+        20.57,
+        "army=[footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0)] pea=12 res(g,w,f)=[7, 50, 40] line=21 'get 9 peasant 1 new_flying' pop=36/44"
+      ],
+      [
+        20.75,
+        "army=[footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0)] pea=12 res(g,w,f)=[6, 49, 40] line=21 'get 9 peasant 1 new_flying' pop=37/44"
+      ],
+      [
+        20.91,
+        "army=[footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0)] pea=12 res(g,w,f)=[8, 48, 40] line=21 'get 9 peasant 1 new_flying' pop=38/44"
+      ],
+      [
+        21.09,
+        "army=[footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0)] pea=12 res(g,w,f)=[4, 32, 40] line=21 'get 9 peasant 1 new_flying' pop=39/44"
+      ],
+      [
+        21.25,
+        "army=[footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0)] pea=12 res(g,w,f)=[4, 31, 40] line=21 'get 9 peasant 1 new_flying' pop=40/44"
+      ],
+      [
+        21.43,
+        "army=[footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0)] pea=12 res(g,w,f)=[10, 31, 40] line=21 'get 9 peasant 1 new_flying' pop=40/44"
+      ],
+      [
+        21.59,
+        "army=[footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) workshop(m=0)] pea=12 res(g,w,f)=[3, 1, 40] line=21 'get 9 peasant 1 new_flying' pop=40/44"
+      ],
+      [
+        21.77,
+        "army=[footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) workshop(m=0)] pea=12 res(g,w,f)=[3, 0, 40] line=21 'get 9 peasant 1 new_flying' pop=41/44"
+      ],
+      [
+        21.93,
+        "army=[footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) workshop(m=0) archer(m=1728.0)] pea=12 res(g,w,f)=[8, 3, 40] line=21 'get 9 peasant 1 new_flying' pop=41/44"
+      ],
+      [
+        22.11,
+        "army=[footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) workshop(m=0) archer(m=1728.0)] pea=12 res(g,w,f)=[8, 2, 40] line=21 'get 9 peasant 1 new_flying' pop=42/44"
+      ],
+      [
+        22.27,
+        "army=[footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) workshop(m=0) archer(m=1728.0) archer(m=1728.0) new_flyingmachine(m=16000)] pea=12 res(g,w,f)=[8, 9, 40] line=21 'get 9 peasant 1 new_flying' pop=43/44"
+      ],
+      [
+        22.45,
+        "army=[footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) workshop(m=0) archer(m=1728.0) archer(m=1728.0) new_flyingmachine(m=16000) temple(m=0)] pea=12 res(g,w,f)=[10, 18, 40] line=21 'get 9 peasant 1 new_flying' pop=43/44"
+      ],
+      [
+        22.61,
+        "army=[footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) workshop(m=0) archer(m=1728.0) archer(m=1728.0) new_flyingmachine(m=16000) temple(m=0)] pea=12 res(g,w,f)=[4, 9, 40] line=21 'get 9 peasant 1 new_flying' pop=43/44"
+      ],
+      [
+        22.79,
+        "army=[footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) workshop(m=0) archer(m=1728.0) archer(m=1728.0) new_flyingmachine(m=16000) temple(m=0)] pea=12 res(g,w,f)=[5, 15, 40] line=21 'get 9 peasant 1 new_flying' pop=43/44"
+      ],
+      [
+        22.95,
+        "army=[footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) workshop(m=0) archer(m=1728.0) archer(m=1728.0) new_flyingmachine(m=16000) temple(m=0)] pea=12 res(g,w,f)=[5, 21, 40] line=21 'get 9 peasant 1 new_flying' pop=43/44"
+      ],
+      [
+        23.12,
+        "army=[footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) workshop(m=0) archer(m=1728.0) archer(m=1728.0) new_flyingmachine(m=16000) temple(m=0)] pea=12 res(g,w,f)=[2, 21, 40] line=21 'get 9 peasant 1 new_flying' pop=44/44"
+      ],
+      [
+        23.3,
+        "army=[footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) workshop(m=0) archer(m=1728.0) archer(m=1728.0) new_flyingmachine(m=16000) temple(m=0) archer(m=1728.0)] pea=12 res(g,w,f)=[3, 27, 40] line=21 'get 9 peasant 1 new_flying' pop=44/44"
+      ],
+      [
+        23.46,
+        "army=[footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) workshop(m=0) archer(m=1728.0) archer(m=1728.0) new_flyingmachine(m=16000) temple(m=0) archer(m=1728.0) gold_house(m=0)] pea=12 res(g,w,f)=[4, 33, 40] line=21 'get 9 peasant 1 new_flying' pop=44/52"
+      ],
+      [
+        23.64,
+        "army=[footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) workshop(m=0) archer(m=1728.0) archer(m=1728.0) new_flyingmachine(m=16000) temple(m=0) archer(m=1728.0) gold_house(m=0)] pea=12 res(g,w,f)=[4, 44, 40] line=21 'get 9 peasant 1 new_flying' pop=45/52"
+      ],
+      [
+        23.8,
+        "army=[footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) workshop(m=0) archer(m=1728.0) archer(m=1728.0) new_flyingmachine(m=16000) temple(m=0) archer(m=1728.0) gold_house(m=0) archer(m=1728.0)] pea=12 res(g,w,f)=[4, 49, 40] line=21 'get 9 peasant 1 new_flying' pop=46/52"
+      ],
+      [
+        23.98,
+        "army=[footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) workshop(m=0) archer(m=1728.0) archer(m=1728.0) new_flyingmachine(m=16000) temple(m=0) archer(m=1728.0) gold_house(m=0) archer(m=1728.0)] pea=12 res(g,w,f)=[10, 55, 40] line=21 'get 9 peasant 1 new_flying' pop=46/52"
+      ],
+      [
+        24.14,
+        "army=[footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) workshop(m=0) archer(m=1728.0) archer(m=1728.0) new_flyingmachine(m=16000) temple(m=0) archer(m=1728.0) gold_house(m=0) archer(m=1728.0) archer(m=1728.0)] pea=12 res(g,w,f)=[2, 45, 40] line=21 'get 9 peasant 1 new_flying' pop=47/52"
+      ],
+      [
+        24.32,
+        "army=[footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) workshop(m=0) archer(m=1728.0) archer(m=1728.0) new_flyingmachine(m=16000) temple(m=0) archer(m=1728.0) gold_house(m=0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0)] pea=12 res(g,w,f)=[6, 44, 40] line=21 'get 9 peasant 1 new_flying' pop=48/52"
+      ],
+      [
+        24.48,
+        "army=[footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) workshop(m=0) archer(m=1728.0) archer(m=1728.0) new_flyingmachine(m=16000) temple(m=0) archer(m=1728.0) gold_house(m=0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0)] pea=12 res(g,w,f)=[4, 29, 40] line=21 'get 9 peasant 1 new_flying' pop=48/52"
+      ],
+      [
+        24.66,
+        "army=[footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) workshop(m=0) archer(m=1728.0) archer(m=1728.0) new_flyingmachine(m=16000) temple(m=0) archer(m=1728.0) gold_house(m=0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) gold_mint(m=0)] pea=12 res(g,w,f)=[4, 29, 40] line=21 'get 9 peasant 1 new_flying' pop=48/52"
+      ],
+      [
+        24.82,
+        "army=[footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) workshop(m=0) archer(m=1728.0) archer(m=1728.0) new_flyingmachine(m=16000) temple(m=0) archer(m=1728.0) gold_house(m=0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) gold_mint(m=0)] pea=12 res(g,w,f)=[4, 28, 40] line=21 'get 9 peasant 1 new_flying' pop=49/52"
+      ],
+      [
+        25.0,
+        "army=[footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) footman(m=2390.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) workshop(m=0) archer(m=1728.0) archer(m=1728.0) new_flyingmachine(m=16000) temple(m=0) archer(m=1728.0) gold_house(m=0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) archer(m=1728.0) gold_mint(m=0) archer(m=1728.0)] pea=12 res(g,w,f)=[5, 27, 40] line=21 'get 9 peasant 1 new_flying' pop=50/52"
+      ]
+    ],
+    "power_log": [
+      [
+        13.85,
+        1,
+        1656.0,
+        0,
+        180,
+        true
+      ],
+      [
+        14.0,
+        2,
+        3312.0,
+        0,
+        180,
+        true
+      ],
+      [
+        14.05,
+        1,
+        1656.0,
+        0,
+        180,
+        true
+      ],
+      [
+        14.1,
+        1,
+        1656.0,
+        0,
+        180,
+        true
+      ],
+      [
+        14.15,
+        3,
+        4968.0,
+        0,
+        180,
+        true
+      ],
+      [
+        14.2,
+        2,
+        3312.0,
+        0,
+        180,
+        true
+      ],
+      [
+        14.25,
+        2,
+        3312.0,
+        0,
+        180,
+        true
+      ],
+      [
+        14.3,
+        4,
+        6624.0,
+        0,
+        180,
+        true
+      ],
+      [
+        14.35,
+        3,
+        4968.0,
+        0,
+        180,
+        true
+      ],
+      [
+        14.4,
+        3,
+        4968.0,
+        0,
+        180,
+        true
+      ],
+      [
+        14.45,
+        5,
+        8280.0,
+        0,
+        180,
+        true
+      ],
+      [
+        14.5,
+        4,
+        6624.0,
+        0,
+        180,
+        true
+      ],
+      [
+        14.55,
+        4,
+        6624.0,
+        0,
+        180,
+        true
+      ],
+      [
+        14.6,
+        5,
+        8280.0,
+        0,
+        180,
+        true
+      ],
+      [
+        14.65,
+        5,
+        8280.0,
+        0,
+        180,
+        true
+      ],
+      [
+        14.7,
+        5,
+        8280.0,
+        0,
+        180,
+        true
+      ],
+      [
+        14.75,
+        5,
+        8280.0,
+        0,
+        180,
+        true
+      ],
+      [
+        14.8,
+        5,
+        8280.0,
+        0,
+        180,
+        true
+      ],
+      [
+        14.85,
+        5,
+        8280.0,
+        0,
+        180,
+        true
+      ],
+      [
+        14.9,
+        5,
+        8280.0,
+        0,
+        180,
+        true
+      ],
+      [
+        14.95,
+        5,
+        8280.0,
+        0,
+        180,
+        true
+      ],
+      [
+        15.0,
+        5,
+        8280.0,
+        0,
+        180,
+        true
+      ],
+      [
+        15.05,
+        5,
+        8280.0,
+        0,
+        180,
+        true
+      ],
+      [
+        15.1,
+        5,
+        8280.0,
+        0,
+        180,
+        true
+      ],
+      [
+        15.15,
+        5,
+        8280.0,
+        0,
+        180,
+        true
+      ],
+      [
+        15.2,
+        5,
+        8280.0,
+        0,
+        180,
+        true
+      ],
+      [
+        15.25,
+        6,
+        9237.0,
+        0,
+        180,
+        true
+      ],
+      [
+        15.3,
+        5,
+        8280.0,
+        0,
+        180,
+        true
+      ],
+      [
+        15.35,
+        5,
+        8280.0,
+        0,
+        180,
+        true
+      ],
+      [
+        15.4,
+        6,
+        9237.0,
+        0,
+        180,
+        true
+      ],
+      [
+        15.45,
+        7,
+        10194.0,
+        0,
+        180,
+        true
+      ],
+      [
+        15.5,
+        6,
+        9237.0,
+        0,
+        180,
+        true
+      ],
+      [
+        15.55,
+        6,
+        9237.0,
+        0,
+        180,
+        true
+      ],
+      [
+        15.6,
+        7,
+        10194.0,
+        0,
+        180,
+        true
+      ],
+      [
+        15.65,
+        7,
+        10194.0,
+        0,
+        180,
+        true
+      ],
+      [
+        15.7,
+        8,
+        11151.0,
+        0,
+        180,
+        true
+      ],
+      [
+        15.75,
+        7,
+        10194.0,
+        0,
+        180,
+        true
+      ],
+      [
+        15.8,
+        7,
+        10194.0,
+        0,
+        180,
+        true
+      ],
+      [
+        15.85,
+        8,
+        11151.0,
+        0,
+        180,
+        true
+      ],
+      [
+        15.9,
+        9,
+        12108.0,
+        0,
+        180,
+        true
+      ],
+      [
+        15.95,
+        8,
+        11151.0,
+        0,
+        180,
+        true
+      ],
+      [
+        16.0,
+        8,
+        11151.0,
+        0,
+        180,
+        true
+      ],
+      [
+        16.05,
+        9,
+        12108.0,
+        0,
+        180,
+        true
+      ],
+      [
+        16.1,
+        10,
+        13065.0,
+        0,
+        180,
+        true
+      ],
+      [
+        16.15,
+        9,
+        12108.0,
+        0,
+        180,
+        true
+      ],
+      [
+        16.2,
+        9,
+        12108.0,
+        0,
+        180,
+        true
+      ],
+      [
+        16.25,
+        10,
+        13065.0,
+        0,
+        180,
+        true
+      ],
+      [
+        16.3,
+        11,
+        14022.0,
+        0,
+        180,
+        true
+      ],
+      [
+        16.35,
+        10,
+        13065.0,
+        0,
+        180,
+        true
+      ],
+      [
+        16.4,
+        10,
+        13065.0,
+        0,
+        180,
+        true
+      ],
+      [
+        16.45,
+        11,
+        14022.0,
+        0,
+        180,
+        true
+      ],
+      [
+        16.5,
+        11,
+        14022.0,
+        0,
+        180,
+        true
+      ],
+      [
+        16.55,
+        12,
+        14979.0,
+        0,
+        180,
+        true
+      ],
+      [
+        16.6,
+        11,
+        14022.0,
+        0,
+        180,
+        true
+      ],
+      [
+        16.65,
+        11,
+        14022.0,
+        0,
+        180,
+        true
+      ],
+      [
+        16.7,
+        12,
+        14979.0,
+        0,
+        180,
+        true
+      ],
+      [
+        16.75,
+        13,
+        15936.0,
+        0,
+        180,
+        true
+      ],
+      [
+        16.8,
+        12,
+        14979.0,
+        0,
+        180,
+        true
+      ],
+      [
+        16.85,
+        12,
+        14979.0,
+        0,
+        180,
+        true
+      ],
+      [
+        16.9,
+        13,
+        15936.0,
+        0,
+        180,
+        true
+      ],
+      [
+        16.95,
+        13,
+        15936.0,
+        0,
+        180,
+        true
+      ],
+      [
+        17.0,
+        13,
+        15936.0,
+        0,
+        180,
+        true
+      ],
+      [
+        17.05,
+        13,
+        15936.0,
+        0,
+        180,
+        true
+      ],
+      [
+        17.1,
+        13,
+        15936.0,
+        0,
+        180,
+        true
+      ],
+      [
+        17.15,
+        13,
+        15936.0,
+        0,
+        180,
+        true
+      ],
+      [
+        17.2,
+        14,
+        16893.0,
+        0,
+        180,
+        true
+      ],
+      [
+        17.25,
+        13,
+        15936.0,
+        0,
+        180,
+        true
+      ],
+      [
+        17.3,
+        13,
+        15936.0,
+        0,
+        180,
+        true
+      ],
+      [
+        17.35,
+        14,
+        16893.0,
+        0,
+        180,
+        true
+      ],
+      [
+        17.4,
+        14,
+        16893.0,
+        0,
+        180,
+        true
+      ],
+      [
+        17.45,
+        14,
+        16893.0,
+        0,
+        180,
+        true
+      ],
+      [
+        17.5,
+        14,
+        16893.0,
+        0,
+        180,
+        true
+      ],
+      [
+        17.55,
+        15,
+        17850.0,
+        0,
+        180,
+        true
+      ],
+      [
+        17.6,
+        14,
+        16893.0,
+        0,
+        180,
+        true
+      ],
+      [
+        17.65,
+        14,
+        16893.0,
+        0,
+        180,
+        true
+      ],
+      [
+        17.7,
+        15,
+        17850.0,
+        0,
+        180,
+        true
+      ],
+      [
+        17.75,
+        16,
+        18807.0,
+        0,
+        180,
+        true
+      ],
+      [
+        17.8,
+        15,
+        17850.0,
+        0,
+        180,
+        true
+      ],
+      [
+        17.85,
+        15,
+        17850.0,
+        0,
+        180,
+        true
+      ],
+      [
+        17.9,
+        16,
+        18807.0,
+        0,
+        180,
+        true
+      ],
+      [
+        17.95,
+        17,
+        19764.0,
+        0,
+        180,
+        true
+      ],
+      [
+        18.0,
+        16,
+        18807.0,
+        0,
+        180,
+        true
+      ],
+      [
+        18.05,
+        16,
+        18807.0,
+        0,
+        180,
+        true
+      ],
+      [
+        18.1,
+        17,
+        19764.0,
+        0,
+        180,
+        true
+      ],
+      [
+        18.15,
+        18,
+        20721.0,
+        0,
+        180,
+        true
+      ],
+      [
+        18.2,
+        17,
+        19764.0,
+        0,
+        180,
+        true
+      ],
+      [
+        18.25,
+        17,
+        19764.0,
+        0,
+        180,
+        true
+      ],
+      [
+        18.3,
+        18,
+        20721.0,
+        0,
+        180,
+        true
+      ],
+      [
+        18.35,
+        19,
+        21678.0,
+        0,
+        180,
+        true
+      ],
+      [
+        18.4,
+        18,
+        20721.0,
+        0,
+        180,
+        true
+      ],
+      [
+        18.45,
+        18,
+        20721.0,
+        0,
+        180,
+        true
+      ],
+      [
+        18.5,
+        19,
+        21678.0,
+        0,
+        180,
+        true
+      ],
+      [
+        18.55,
+        20,
+        22635.0,
+        0,
+        180,
+        true
+      ],
+      [
+        18.6,
+        19,
+        21678.0,
+        0,
+        180,
+        true
+      ],
+      [
+        18.65,
+        19,
+        21678.0,
+        0,
+        180,
+        true
+      ],
+      [
+        18.7,
+        20,
+        22635.0,
+        0,
+        180,
+        true
+      ],
+      [
+        18.75,
+        20,
+        22635.0,
+        0,
+        180,
+        true
+      ],
+      [
+        18.8,
+        20,
+        22635.0,
+        0,
+        180,
+        true
+      ],
+      [
+        18.85,
+        20,
+        22635.0,
+        0,
+        180,
+        true
+      ],
+      [
+        18.9,
+        20,
+        22635.0,
+        0,
+        180,
+        true
+      ],
+      [
+        18.95,
+        20,
+        22635.0,
+        0,
+        180,
+        true
+      ],
+      [
+        19.0,
+        20,
+        22635.0,
+        0,
+        180,
+        true
+      ],
+      [
+        19.05,
+        20,
+        22635.0,
+        0,
+        180,
+        true
+      ],
+      [
+        19.1,
+        20,
+        22635.0,
+        0,
+        180,
+        true
+      ],
+      [
+        19.15,
+        20,
+        22635.0,
+        0,
+        180,
+        true
+      ],
+      [
+        19.2,
+        20,
+        22635.0,
+        0,
+        180,
+        true
+      ],
+      [
+        19.25,
+        20,
+        22635.0,
+        0,
+        180,
+        true
+      ],
+      [
+        19.3,
+        20,
+        22635.0,
+        0,
+        180,
+        true
+      ],
+      [
+        19.35,
+        20,
+        22635.0,
+        0,
+        180,
+        true
+      ],
+      [
+        19.4,
+        20,
+        22635.0,
+        0,
+        180,
+        true
+      ],
+      [
+        19.45,
+        20,
+        22635.0,
+        0,
+        180,
+        true
+      ],
+      [
+        19.55,
+        1,
+        957,
+        0,
+        180,
+        true
+      ],
+      [
+        19.75,
+        1,
+        957,
+        0,
+        180,
+        true
+      ],
+      [
+        19.85,
+        1,
+        2390.0,
+        0,
+        180,
+        true
+      ],
+      [
+        19.85,
+        13,
+        24450.0,
+        96,
+        180,
+        true
+      ],
+      [
+        19.9,
+        1,
+        2390.0,
+        0,
+        180,
+        true
+      ],
+      [
+        19.9,
+        7,
+        12758.0,
+        96,
+        180,
+        true
+      ],
+      [
+        19.95,
+        1,
+        2390.0,
+        0,
+        180,
+        true
+      ],
+      [
+        20.0,
+        1,
+        2390.0,
+        0,
+        180,
+        true
+      ],
+      [
+        20.0,
+        1,
+        1728.0,
+        96,
+        180,
+        true
+      ],
+      [
+        20.05,
+        1,
+        2390.0,
+        0,
+        180,
+        true
+      ],
+      [
+        20.1,
+        1,
+        2390.0,
+        0,
+        180,
+        true
+      ],
+      [
+        20.1,
+        1,
+        1728.0,
+        96,
+        180,
+        true
+      ],
+      [
+        20.15,
+        1,
+        2390.0,
+        0,
+        180,
+        true
+      ],
+      [
+        20.2,
+        1,
+        2390.0,
+        0,
+        180,
+        true
+      ],
+      [
+        20.25,
+        1,
+        2390.0,
+        0,
+        180,
+        true
+      ],
+      [
+        20.3,
+        1,
+        2390.0,
+        0,
+        180,
+        true
+      ],
+      [
+        20.3,
+        21,
+        38936.0,
+        48,
+        180,
+        true
+      ],
+      [
+        20.35,
+        1,
+        2390.0,
+        0,
+        180,
+        true
+      ],
+      [
+        20.4,
+        1,
+        2390.0,
+        0,
+        180,
+        true
+      ],
+      [
+        20.45,
+        1,
+        2390.0,
+        0,
+        180,
+        true
+      ],
+      [
+        20.5,
+        1,
+        2390.0,
+        0,
+        180,
+        true
+      ],
+      [
+        20.5,
+        22,
+        40664.0,
+        96,
+        180,
+        true
+      ],
+      [
+        20.55,
+        22,
+        41326.0,
+        0,
+        180,
+        true
+      ],
+      [
+        20.6,
+        2,
+        4118.0,
+        0,
+        180,
+        true
+      ],
+      [
+        20.65,
+        1,
+        2390.0,
+        0,
+        180,
+        true
+      ],
+      [
+        20.7,
+        2,
+        4118.0,
+        0,
+        180,
+        true
+      ],
+      [
+        20.75,
+        2,
+        4118.0,
+        0,
+        180,
+        true
+      ],
+      [
+        20.8,
+        23,
+        43054.0,
+        0,
+        180,
+        true
+      ],
+      [
+        20.85,
+        22,
+        41326.0,
+        0,
+        180,
+        true
+      ],
+      [
+        20.9,
+        23,
+        43054.0,
+        0,
+        180,
+        true
+      ],
+      [
+        20.95,
+        24,
+        44782.0,
+        0,
+        180,
+        true
+      ],
+      [
+        21.0,
+        25,
+        46510.0,
+        0,
+        180,
+        true
+      ],
+      [
+        21.05,
+        24,
+        44782.0,
+        0,
+        180,
+        true
+      ],
+      [
+        21.1,
+        24,
+        44782.0,
+        0,
+        180,
+        true
+      ],
+      [
+        21.15,
+        25,
+        46510.0,
+        0,
+        180,
+        true
+      ],
+      [
+        21.2,
+        25,
+        46510.0,
+        0,
+        180,
+        true
+      ],
+      [
+        21.25,
+        26,
+        48238.0,
+        0,
+        180,
+        true
+      ],
+      [
+        21.3,
+        25,
+        46510.0,
+        0,
+        180,
+        true
+      ],
+      [
+        21.35,
+        26,
+        48238.0,
+        0,
+        180,
+        true
+      ],
+      [
+        21.4,
+        26,
+        48238.0,
+        0,
+        180,
+        true
+      ],
+      [
+        21.45,
+        27,
+        49966.0,
+        0,
+        180,
+        true
+      ],
+      [
+        21.5,
+        26,
+        48238.0,
+        0,
+        180,
+        true
+      ],
+      [
+        21.55,
+        26,
+        48238.0,
+        0,
+        180,
+        true
+      ],
+      [
+        21.6,
+        27,
+        49966.0,
+        0,
+        180,
+        true
+      ],
+      [
+        21.65,
+        27,
+        49966.0,
+        0,
+        180,
+        true
+      ],
+      [
+        21.7,
+        27,
+        49966.0,
+        0,
+        180,
+        true
+      ],
+      [
+        21.75,
+        27,
+        49966.0,
+        0,
+        180,
+        true
+      ],
+      [
+        21.8,
+        28,
+        51694.0,
+        0,
+        180,
+        true
+      ],
+      [
+        21.85,
+        28,
+        51694.0,
+        0,
+        180,
+        true
+      ],
+      [
+        21.9,
+        28,
+        51694.0,
+        0,
+        180,
+        true
+      ],
+      [
+        21.95,
+        29,
+        53422.0,
+        0,
+        180,
+        true
+      ],
+      [
+        22.0,
+        28,
+        51694.0,
+        0,
+        180,
+        true
+      ],
+      [
+        22.05,
+        28,
+        51694.0,
+        0,
+        180,
+        true
+      ],
+      [
+        22.1,
+        28,
+        51694.0,
+        0,
+        180,
+        true
+      ],
+      [
+        22.15,
+        29,
+        53422.0,
+        0,
+        180,
+        true
+      ],
+      [
+        22.2,
+        28,
+        51694.0,
+        0,
+        180,
+        true
+      ],
+      [
+        22.25,
+        28,
+        51694.0,
+        0,
+        180,
+        true
+      ],
+      [
+        22.3,
+        29,
+        53422.0,
+        0,
+        180,
+        true
+      ],
+      [
+        22.35,
+        29,
+        53422.0,
+        0,
+        180,
+        true
+      ],
+      [
+        22.4,
+        29,
+        53422.0,
+        0,
+        180,
+        true
+      ],
+      [
+        22.45,
+        29,
+        53422.0,
+        0,
+        180,
+        true
+      ],
+      [
+        22.5,
+        30,
+        55150.0,
+        0,
+        180,
+        true
+      ],
+      [
+        22.55,
+        30,
+        55150.0,
+        0,
+        180,
+        true
+      ],
+      [
+        22.6,
+        30,
+        55150.0,
+        0,
+        180,
+        true
+      ],
+      [
+        22.65,
+        30,
+        55150.0,
+        0,
+        180,
+        true
+      ],
+      [
+        22.7,
+        30,
+        55150.0,
+        0,
+        180,
+        true
+      ],
+      [
+        22.75,
+        30,
+        55150.0,
+        0,
+        180,
+        true
+      ],
+      [
+        22.8,
+        30,
+        55150.0,
+        0,
+        180,
+        true
+      ],
+      [
+        22.85,
+        30,
+        55150.0,
+        0,
+        180,
+        true
+      ],
+      [
+        22.9,
+        30,
+        55150.0,
+        0,
+        180,
+        true
+      ],
+      [
+        22.95,
+        30,
+        55150.0,
+        0,
+        180,
+        true
+      ],
+      [
+        23.0,
+        30,
+        55150.0,
+        0,
+        180,
+        true
+      ],
+      [
+        23.05,
+        30,
+        55150.0,
+        0,
+        180,
+        true
+      ],
+      [
+        23.1,
+        30,
+        55150.0,
+        0,
+        180,
+        true
+      ],
+      [
+        23.15,
+        30,
+        55150.0,
+        0,
+        180,
+        true
+      ],
+      [
+        23.2,
+        31,
+        56878.0,
+        0,
+        180,
+        true
+      ],
+      [
+        23.25,
+        30,
+        55150.0,
+        0,
+        180,
+        true
+      ],
+      [
+        23.3,
+        30,
+        55150.0,
+        0,
+        180,
+        true
+      ],
+      [
+        23.35,
+        30,
+        55150.0,
+        0,
+        180,
+        true
+      ],
+      [
+        23.4,
+        30,
+        55150.0,
+        0,
+        180,
+        true
+      ],
+      [
+        23.45,
+        30,
+        55150.0,
+        0,
+        180,
+        true
+      ],
+      [
+        23.5,
+        30,
+        55150.0,
+        0,
+        180,
+        true
+      ],
+      [
+        23.55,
+        31,
+        56878.0,
+        0,
+        180,
+        true
+      ],
+      [
+        23.6,
+        31,
+        56878.0,
+        0,
+        180,
+        true
+      ],
+      [
+        23.65,
+        31,
+        56878.0,
+        0,
+        180,
+        true
+      ],
+      [
+        23.7,
+        31,
+        56878.0,
+        0,
+        180,
+        true
+      ],
+      [
+        23.75,
+        32,
+        58606.0,
+        0,
+        180,
+        true
+      ],
+      [
+        23.8,
+        31,
+        56878.0,
+        0,
+        180,
+        true
+      ],
+      [
+        23.85,
+        31,
+        56878.0,
+        0,
+        180,
+        true
+      ],
+      [
+        23.9,
+        31,
+        56878.0,
+        0,
+        180,
+        true
+      ],
+      [
+        23.95,
+        31,
+        56878.0,
+        0,
+        180,
+        true
+      ],
+      [
+        24.0,
+        32,
+        58606.0,
+        0,
+        180,
+        true
+      ],
+      [
+        24.05,
+        31,
+        56878.0,
+        0,
+        180,
+        true
+      ],
+      [
+        24.1,
+        32,
+        58606.0,
+        0,
+        180,
+        true
+      ],
+      [
+        24.15,
+        32,
+        58606.0,
+        0,
+        180,
+        true
+      ],
+      [
+        24.2,
+        32,
+        58606.0,
+        0,
+        180,
+        true
+      ],
+      [
+        24.25,
+        33,
+        60334.0,
+        0,
+        180,
+        true
+      ],
+      [
+        24.3,
+        32,
+        58606.0,
+        0,
+        180,
+        true
+      ],
+      [
+        24.35,
+        33,
+        60334.0,
+        0,
+        180,
+        true
+      ],
+      [
+        24.4,
+        33,
+        60334.0,
+        0,
+        180,
+        true
+      ],
+      [
+        24.45,
+        34,
+        62062.0,
+        0,
+        180,
+        true
+      ],
+      [
+        24.5,
+        33,
+        60334.0,
+        0,
+        180,
+        true
+      ],
+      [
+        24.55,
+        33,
+        60334.0,
+        0,
+        180,
+        true
+      ],
+      [
+        24.6,
+        34,
+        62062.0,
+        0,
+        180,
+        true
+      ],
+      [
+        24.65,
+        34,
+        62062.0,
+        0,
+        180,
+        true
+      ],
+      [
+        24.7,
+        34,
+        62062.0,
+        0,
+        180,
+        true
+      ],
+      [
+        24.75,
+        34,
+        62062.0,
+        0,
+        180,
+        true
+      ],
+      [
+        24.8,
+        35,
+        63790.0,
+        0,
+        180,
+        true
+      ],
+      [
+        24.85,
+        35,
+        63790.0,
+        0,
+        180,
+        true
+      ],
+      [
+        24.9,
+        36,
+        65518.0,
+        0,
+        180,
+        true
+      ],
+      [
+        24.95,
+        35,
+        63790.0,
+        0,
+        180,
+        true
+      ]
+    ]
+  }
+]
