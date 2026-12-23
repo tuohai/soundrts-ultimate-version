@@ -134,6 +134,15 @@ class DamageCalculationMixin:
         damage = self._compute_damage_vs_with_formation(
             "mdg", "mdg_vs", target, self._py_get_melee_damage_vs
         )
+        pct_table = getattr(self, "mdg_vs_pct", None) or {}
+        pct = _vs_lookup(pct_table, target.type_name, target.expanded_is_a)
+        if pct:
+            damage += damage * int(pct) // 100
+        cap = int(getattr(self, "hp_loss_damage_max", 0) or 0)
+        if cap > 0:
+            hp_max = int(getattr(self, "hp_max", 0) or 0)
+            if hp_max > 0:
+                damage += cap * max(0, hp_max - int(getattr(self, "hp", hp_max))) // hp_max
         terrain_mod = 0
         on_terrain = self.mdg_on_terrain
         if on_terrain:
@@ -191,6 +200,10 @@ class DamageCalculationMixin:
         damage = self._compute_damage_vs_with_formation(
             "rdg", "rdg_vs", target, self._py_get_ranged_damage_vs
         )
+        pct_table = getattr(self, "rdg_vs_pct", None) or {}
+        pct = _vs_lookup(pct_table, target.type_name, target.expanded_is_a)
+        if pct:
+            damage += damage * int(pct) // 100
         terrain_mod = 0
         on_terrain = self.rdg_on_terrain
         if on_terrain:
@@ -453,8 +466,10 @@ class DamageCalculationMixin:
                 actual_damage = forced_damage
             return actual_damage
 
-        # 获取防御值
         defense = self._get_total_melee_defense_vs(attacker) if is_melee else self._get_total_ranged_defense_vs(attacker)
+        ignore_flag = "mdg_ignore_armor" if is_melee else "rdg_ignore_armor"
+        if int(getattr(attacker, ignore_flag, 0) or 0):
+            defense = 0
 
         # 算术外包给 combat_fast.calc_actual_damage（含 max/clamp/forced 覆盖）
         if _cf is not None:

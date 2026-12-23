@@ -173,12 +173,13 @@
 8328 Umocniony mur
 8329 Opevnená brána
 8319 Strażnica
-5544 Donjon
+9221 Donjon
 8314 Młyn
 8315 Kopalnia
 8316 Rynek
 8317 Cud
 8318 Kameňolom
+8640 Relikvia
 8320 Krík s bobuľami
 8321 Jeleň
 8322 Ovca
@@ -756,6 +757,134 @@
   Scorpions attack +33% faster; Galley-line +2 attack
   Militia-line, Knight-line, and Centurions train +50% faster and receive a charge attack
   Bonus tímu: Scorpions minimum range reduced.
+8570 Unikátna jednotka: Ratha.
+  Unikátne technológie: Paiks a Mahayana.
+  Town Centers spawn 2 Villagers when the next Age is reached
+  Cavalry +2 attack vs. Skirmishers
+  Elephant Units receive -25% bonus damage and are more resistant to conversion
+  Monks +3 melee/+3 pierce armor
+  Ships regenerate 15 HP per minute
+  Rathas and Elephant Units attack +20% faster
+  Villagers and Monks take -10% population space
+  Bonus tímu: Trade Units generate +10% food in addition to gold.
+8571 Unikátna jednotka: Urumi Swordsman, Thirisadai.
+  Unikátne technológie: Medical Corps a Wootz Steel.
+  Fishermen and Fishing Ships carry +15
+  Receive +200 wood when advancing to the next Age
+  Skirmishers and Elephant Archers attack +25% faster
+  Barracks technologies cost -50%
+  Siege Weapons cost -33% wood
+  Elephant Units regenerate 30 HP per minute
+  Infantry and Cavalry attacks ignore armor
+  Bonus tímu: Docks provide +5 population space.
+8572 Unikátna jednotka: Chakram Thrower, Shrivamsha Rider, Camel Scout.
+  Unikátne technológie: Kshatriyas a Frontier Guards.
+  Start with 2 Forage Bushes
+  Can garrison livestock in Mills to passively produce food
+  Mounted Units deal +20/30/40% bonus damage in Feudal/Castle/Imperial Age
+  Military Units cost -25% food
+  Camel Riders and Elephant Archers +4 melee armor
+  Bonus tímu: Camel and Elephant Units train +25% faster.
+8573 Unikátna jednotka: Iron Pagoda, Grenadier.
+  Unikátne technológie: Fortified Bastions a Thunderclap Bombs.
+  Meat of hunted and livestock animals doesn't decay
+  Mounted Units and Fire Lancers attack +25% faster starting in Feudal Age
+  Siege Engineers available in Castle Age
+  Siege and Fortification upgrades cost -75% wood and research +100% faster
+  Units receive -50% friendly fire damage
+  Fortifications regenerate 500 HP per minute
+  Rocket Carts, Grenadiers and Lou Chuans detonate when defeated; projectiles produce additional explosions
+  Bonus tímu: Gunpowder Units +2 line of sight.
+8574 Unikátna jednotka: Liao Dao, Mounted Trebuchet.
+  Unikátne technológie: Lamellar Armor a Ordo Cavalry.
+  Pastures replace Farms
+  Melee attack upgrade effects are doubled
+  Skirmishers, Spearman-, and Scout Cavalry-line train and upgrade +15% faster
+  Heavy Cavalry Archer upgrade available in Castle Age and costs -50%
+  Infantry and Skirmishers reflect 25% melee damage back to the attacker
+  Cavalry regenerates HP in combat
+  Bonus tímu: Infantry +2 attack vs. Ranged Soldiers.
+8575 Unikátna jednotka: White Feather Guard, War Chariot, Liu Bei.
+  Unikátne technológie: Coiled Serpent Array a Bolt Magazine.
+  Lumberjacks generate food in addition to wood
+  Archery Unit technologies at the Archery Range and Blacksmith cost -25%
+  Siege Weapons and Siege Warships move +10/15% faster in Castle/Imperial Age
+  Spearman-line and White Feather Guards gain additional HP when near each other
+  Archer-line, War Chariots and Lou Chuans fire additional projectiles
+  Bonus tímu: Foot Archers +2 line of sight.
+8576 Unikátna jednotka: Tiger Cavalry, Xianbei Raider, Cao Cao.
+  Unikátne technológie: Tuntian a Ming Guang Armor.
+  Receive one free Villager for each economic upgrade researched
+  Hei Guang Cavalry and Xianbei Raider +20/30% HP in Castle/Imperial Age
+  Traction Trebuchets and Lou Chuans cost -25%
+  Soldiers passively produce food
+  Mounted Units +4 melee armor
+  Bonus tímu: Cavalry +2 attack vs. Siege Weapons.
+8577 Unikátna jednotka: Fire Archer, Jian Swordsman, Sun Jian.
+  Unikátne technológie: Red Cliffs Tactics a Sitting Tiger.
+  Military production buildings and Docks provide +55 food when built
+  Infantry regenerates 10/15/30 HP per minute in Feudal/Castle/Imperial Age
+  Jian Swordsmen and Hei Guang Cavalry +2 attack in Imperial Age
+  Careening, Dry Dock free
+  Demolition Ships and Fire Archers deal fire damage to ships and buildings
+  Traction Trebuchets and Lou Chuan trebuchet weapons fire additional projectiles
+  Bonus tímu: Houses built +100% faster.
+8578 Unikátna jednotka: Kona, Bolas Rider.
+  Unikátne technológie: Malon a Butalmapu.
+  Foragers drop off +25% food
+  Settlements can train Spearman-line and Skirmishers
+  Infantry, Slingers and Skirmishers +5/10/15 HP in Feudal/Castle/Imperial Age
+  Mounted Units generate +3 gold when defeating military units
+  Enemy Castles are revealed on the map
+  Bolas Riders, Slingers, and Skirmishers deal pass through damage
+  Team Castle Unique Units and Bolas Riders cost -15%
+  Bonus tímu: Spearman-line and Skirmishers +2 line of sight.
+8579 Unikátna jednotka: Guecha Warrior, Temple Guard.
+  Unikátne technológie: Herbalism a Huaracas.
+  Advancing to the next Age costs -50% gold
+  Settlements cost -33% and heal nearby units
+  Champi Warriors and Archery Range Units +1/2/3 melee armor in Feudal/Castle/Imperial Age
+  Monks regain faith +50% faster
+  Caravan, Guilds free
+  Archer-line and Champi Warriors move +15% faster
+  Slingers +1 range; train +50% faster
+  Bonus tímu: Natural gold sources last +15% longer.
+8580 Unikátna jednotka: Blackwood Archer, Ibirapema Warrior.
+  Unikátne technológie: Caciques a Curare.
+  Start with +25 of each resource
+  Villagers can garrison in Settlements
+  Fallen units return 15% of their cost
+  Archery Range and Barracks upgrades cost -50% food
+  Champi Warriors and Slingers attack +25% faster
+  Foot Archers and Fortifications deal poison damage
+  Bonus tímu: Towers and Castles provide +10 population space.
+8581 Unikátna jednotka: Jomsviking.
+  Unikátne technológie: Hamask a Northmen's Fury.
+  Fishing Ships and Villagers drop off +5% food
+  Loot 25% of the resource cost of each destroyed building
+  Barracks and Siege Workshop upgrades cost -66% gold
+  Varangian Guards and Longships move +10% faster
+  Infantry deal more damage as they lose HP
+  Mangonel-line and Catapult Galleons +1 range; Siege Weapons and Siege Warships +40% attack vs buildings
+  Bonus tímu: Siege Weapons +2 line of sight.
+8582 Unikátna jednotka: Hearth Troop.
+  Unikátne technológie: Clerical Recruitment a Shield Wall.
+  Mills, Lumber- and Mining Camps provide +35 food and +10 stone when built
+  Foot Soldiers cost -5% per Town Center or Castle controlled (maximum -20%)
+  Towers and Castles fire +100% base arrows starting in Castle Age
+  Longships and Catapult Galleons +20% HP
+  Monks +1 conversion range; train +33% faster
+  Infantry gain additional armor when massed
+  Bonus tímu: Repairers work +25% faster.
+8583 Unikátna jednotka: Jarl.
+  Unikátne technológie: Vendel Legacy a Gothikon.
+  Shepherding, fishing, and hunting also generate gold
+  Bloodlines and Caravan effects +50%
+  Varangian Guards attack +25% faster and generate +50% gold
+  Longships and Catapult Galleons attack +15% faster
+  Knight-line deals trample damage
+  Varangian Guards throw axes periodically
+  Bonus tímu: Knight-line +1 attack vs. Infantry.
 
 ; New unique unit titles (9029-9039)
 9029 Konnik
@@ -876,3 +1005,114 @@
 9129 Warrior Priest
 9130 Dragon Ship
 9131 Savar
+
+8331 pasture
+9132 Arrowslits
+9133 Bombard Tower
+9134 Incendiaries
+9135 Ratha
+9136 Elite Ratha
+9137 Urumi Swordsman
+9138 Elite Urumi Swordsman
+9139 Thirisadai
+9140 Chakram Thrower
+9141 Elite Chakram Thrower
+9142 Shrivamsha Rider
+9143 Elite Shrivamsha Rider
+9144 Camel Scout
+9145 Iron Pagoda
+9146 Elite Iron Pagoda
+9147 Grenadier
+9148 Liao Dao
+9149 Elite Liao Dao
+9150 Mounted Trebuchet
+9151 White Feather Guard
+9152 Elite White Feather Guard
+9153 War Chariot
+9154 Tiger Cavalry
+9155 Elite Tiger Cavalry
+9156 Xianbei Raider
+9157 Jian Swordsman
+9158 Fire Archer
+9159 Elite Fire Archer
+9160 Kona
+9161 Elite Kona
+9162 Bolas Rider
+9163 Elite Bolas Rider
+9164 Temple Guard
+9165 Elite Temple Guard
+9166 Guecha Warrior
+9167 Elite Guecha Warrior
+9168 Ibirapema Warrior
+9169 Elite Ibirapema Warrior
+9170 Blackwood Archer
+9171 Elite Blackwood Archer
+9172 Jomsviking
+9173 Elite Jomsviking
+9174 Hearth Troop
+9175 Elite Hearth Troop
+9176 Jarl
+9177 Elite Jarl
+9178 Hei Guang Cavalry
+9179 Elite Hei Guang Cavalry
+9180 Traction Trebuchet
+9181 Lou Chuan
+9182 Fire Lancer
+9183 Elite Fire Lancer
+9184 Rocket Cart
+9185 Elite Rocket Cart
+9186 Catapult Galleon
+9187 Champi Scout
+9188 Champi Runner
+9189 Champi Warrior
+9190 Elite Champi Warrior
+9191 Varangian Guard
+9192 Elite Varangian Guard
+9193 Liu Bei
+9194 Cao Cao
+9195 Sun Jian
+9196 Paiks
+9197 Mahayana
+9198 Medical Corps
+9199 Wootz Steel
+9200 Kshatriyas
+9201 Frontier Guards
+9202 Fortified Bastions
+9203 Thunderclap Bombs
+9204 Lamellar Armor
+9205 Ordo Cavalry
+9206 Coiled Serpent Array
+9207 Bolt Magazine
+9208 Tuntian
+9209 Ming Kuang Armor
+9210 Red Cliff Tactics
+9211 Sitting Tiger
+9212 Malon
+9213 Butalmapu
+9214 Herbalism
+9215 Huaracas
+9216 Caciques
+9217 Curare
+9218 Hamask
+9219 Northmen S Fury
+9220 Clerical Recruitment
+9222 Vendel Legacy
+9223 Gothikon
+; >>> 14 DLC civilizations (generated by _gen14.py)
+8730 Bengalis
+8731 Dravidians
+8732 Gurjaras
+8733 Jurchens
+8734 Khitans
+8735 Shu
+8736 Wei
+8737 Wu
+8738 Mapuche
+8739 Muisca
+8740 Tupi
+8741 Danes
+8742 Saxons
+8743 Varangians
+; <<< 14 DLC civilizations
+9224 Donjon
+9225 Khitan ťažký jazdný lukostrelec

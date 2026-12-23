@@ -91,10 +91,19 @@ def aura_target_types(building):
 
 
 def is_aura_building(unit) -> bool:
-    """True when *unit* declares an aura (``aura_radius`` > 0)."""
+    """True when *unit* declares an aura (``aura_radius`` > 0).
+
+    Also true for proximity-HP providers (``aura_hp_bonus`` > 0 with
+    ``aura_hp_radius`` > 0) so they enter the same registry.
+    """
     if unit is None:
         return False
-    return int(getattr(unit, "aura_radius", 0) or 0) > 0
+    if int(getattr(unit, "aura_radius", 0) or 0) > 0:
+        return True
+    return (
+        int(getattr(unit, "aura_hp_bonus", 0) or 0) > 0
+        and int(getattr(unit, "aura_hp_radius", 0) or 0) > 0
+    )
 
 
 def register_aura_building(unit) -> None:
@@ -233,6 +242,89 @@ def _aura_buildings_near(unit):
         if _within(other, cx, cy, radius):
             out.append(other)
     return out
+
+
+def _hp_aura_radius_mm(unit) -> int:
+    """Proximity HP aura radius (``aura_hp_radius`` is in TILES)."""
+    tiles = int(getattr(unit, "aura_hp_radius", 0) or 0)
+    if tiles <= 0:
+        return 0
+    return tiles * _tile_units(getattr(unit, "world", None)) * PRECISION
+
+
+def aura_hp_bonus(unit) -> int:
+    """Extra HP granted to *unit* by nearby proximity-HP providers.
+
+    蜀 Coiled Serpent Array: Spearman-line and White Feather Guards gain
+    HP while near each other.  Providers and targets both declare their
+    types in ``aura_hp_target_types``; the bonus is applied once per
+    target as an in-combat HP bonus (see ``apply_hp_aura``).
+    """
+    if unit is None:
+        return 0
+    world = getattr(unit, "world", None)
+    if world is None or not aura_buildings(world):
+        return 0
+    cache = getattr(unit, "_aura_hp_cache", None)
+    now = int(getattr(world, "time", 0) or 0)
+    if cache is not None and now - cache[0] < AURA_CACHE_MS:
+        return cache[1]
+    best = 0
+    try:
+        cx, cy = unit.x, unit.y
+        for provider in aura_buildings(world).values():
+            if provider is unit:
+                continue
+            radius = _hp_aura_radius_mm(provider)
+            if radius <= 0 or not _within(provider, cx, cy, radius):
+                continue
+            if not _matches_targets(unit, _hp_aura_targets(provider)):
+                continue
+            best = max(best, int(getattr(provider, "aura_hp_bonus", 0) or 0))
+    except Exception as exc:  # pragma: no cover - defensive
+        warning("hp aura failed: %s", exc)
+        best = 0
+    try:
+        unit._aura_hp_cache = (now, best)
+    except Exception:
+        pass
+    return best
+
+
+def _hp_aura_targets(provider):
+    raw = getattr(provider, "aura_hp_target_types", ()) or ()
+    if isinstance(raw, str):
+        raw = raw.split()
+    return tuple(str(t) for t in raw if t)
+
+
+def apply_hp_aura(unit) -> int:
+    """Maintain the proximity HP bonus on *unit*; returns the current bonus.
+
+    The bonus is stored in ``_aura_hp_applied`` (PRECISION HP) so it can be
+    removed cleanly when the unit leaves the aura.  It is capped by
+    ``hp_max`` and never resurrects a dead unit.
+    """
+    if unit is None:
+        return 0
+    bonus_hp = aura_hp_bonus(unit)
+    applied = int(getattr(unit, "_aura_hp_applied", 0) or 0)
+    if bonus_hp == applied:
+        return bonus_hp // PRECISION if PRECISION else bonus_hp
+    try:
+        hp_max = int(getattr(unit, "hp_max", 0) or 0)
+        hp = int(getattr(unit, "hp", 0) or 0)
+        if hp <= 0 or hp_max <= 0:
+            return 0
+        delta = bonus_hp - applied
+        if delta > 0:
+            unit.hp = min(hp_max, hp + delta)
+        else:
+            unit.hp = max(1, hp + delta)
+        unit._aura_hp_applied = bonus_hp
+    except Exception:
+        return 0
+    return bonus_hp // PRECISION if PRECISION else bonus_hp
 
 
 def aura_speed_bonus_pct(unit) -> int:

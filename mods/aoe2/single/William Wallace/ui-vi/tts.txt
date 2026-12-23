@@ -12,6 +12,9 @@
 8607 Kết minh
 8608 Trận Falkirk
 
+8617 Trước khi Scotland có thể đối đầu với Anh, nó phải học cách đứng vững. William Wallace tập hợp người dân Lanark và chuẩn bị cho chiến tranh.
+8618 Sân khấu đã sẵn sàng. Huấn luyện quân đội, thu thập tài nguyên và chuẩn bị cho những trận chiến sắp tới.
+
 8610 Đưa dân binh về phía đông tới làng Scotland. Chọn đơn vị rồi ra lệnh đến ô có cờ.
 8611 Thu thập thức ăn, gỗ và vàng. Xây nông trại nếu cần thêm thức ăn. Đạt 50 mỗi loại.
 8612 Xây doanh trại nếu cần, rồi huấn luyện bốn dân binh.
@@ -34,4 +37,4 @@
 8632 Chiến trường Stirling
 8633 Thị trấn đồng minh Scotland
 8634 Falkirk
-8640 Thánh vật
+8599 Thánh vật

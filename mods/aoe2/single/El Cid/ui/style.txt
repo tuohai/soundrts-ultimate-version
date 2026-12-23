@@ -22,13 +22,13 @@
 ; ---------------------------------------------------------------------------
 ;
 ; TTS id blocks used here:
-;   9140-9143  campaign title / synopsis / intro sequence
-;   9160-9165  chapter titles (ch. 1 - ch. 6)
-;   9170-9175  chapter intros
-;   9180-9205  chapter objectives
-;   9210-9248  place names (map square_name labels)
-;   9250-9270  cut_scene narration lines
-;   9280-9295  the named people of the campaign (heroes, kings, villains)
+;   9840-9843  campaign title / synopsis / intro sequence
+;   9860-9865  chapter titles (ch. 1 - ch. 6)
+;   9870-9875  chapter intros
+;   9880-9905  chapter objectives
+;   9910-9948  place names (map square_name labels)
+;   9950-9970  cut_scene narration lines
+;   9980-9995  the named people of the campaign (heroes, kings, villains)
 ;
 ; Every one of these ids is defined in the campaign's ui/tts.txt and in
 ; all 12 localised ui-* folders.
@@ -50,7 +50,7 @@
 ; never charges.
 def npc_cid
 is_a militia
-title 9280
+title 9980
 
 ; npc_cid_mounted -- El Cid Campeador, mounted on Babieca.
 ;
@@ -60,20 +60,20 @@ title 9280
 ; drag in the infantry footstep again.
 def npc_cid_mounted
 is_a aoe_knight
-title 9281
+title 9981
 
 ; npc_cid_body -- the dead El Cid, propped on Babieca in front of the
 ; castle of Valencia (chapter 6).  It is a KEY unit: if it dies the
 ; garrison loses heart and the chapter is lost.
 def npc_cid_body
 is_a npc_cid_mounted
-title 9282
+title 9982
 
 ; npc_ximena -- Ximena Díaz, the Cid's widow, who commands the garrison
 ; of Valencia in the last chapter.
 def npc_ximena
 is_a monk
-title 9283
+title 9983
 
 ; npc_alfonso -- King Alfonso VI of León and Castile.  A ruler, not a
 ; soldier: the rules file gives him zero damage so he never fights.
@@ -81,47 +81,47 @@ title 9283
 ; would have no artwork at all in the AoE2 mod).
 def npc_alfonso
 is_a monk
-title 9284
+title 9984
 
 ; npc_sancho -- King Sancho II of Castile, who hosts the tournament in
 ; chapter 1 and receives the captured Alfonso at the end of it.
 def npc_sancho
 is_a monk
-title 9285
+title 9985
 
 ; npc_imam -- the Imam of Toledo, who receives the four relics in
 ; chapter 2.
 def npc_imam
 is_a monk
-title 9286
+title 9986
 
 ; npc_motamid -- Motamid of Zaragoza, the Moorish taifa king the Cid
 ; serves during his exile (chapters 3 and 5).
 def npc_motamid
 is_a monk
-title 9287
+title 9987
 
 ; npc_berenguer -- Count Berenguer of Barcelona, the Cid's great rival.
 ; A real combat unit, so it keeps the knight class and its artwork.
 def npc_berenguer
 is_a aoe_knight
-title 9288
+title 9988
 
 ; npc_yusuf -- Yusuf ibn Tashfin, the Almoravid sultan.
 ; Inherits the mameluke so it has the camel-rider artwork and sound set.
 def npc_yusuf
 is_a mameluke
-title 9289
+title 9989
 
 ; The wandering knights and camel riders of Lérida who change sides in
 ; chapter 5.  They are ordinary soldiers, so they keep their own class.
 def npc_lerida_knight
 is_a aoe_knight
-title 9290
+title 9990
 
 def npc_lerida_camel
 is_a camel_rider
-title 9291
+title 9991
 
 ; ---------------------------------------------------------------------------
 ; Named places and special buildings
@@ -141,23 +141,23 @@ title 9291
 ; would be drawn as a plain rectangle.
 def npc_wonder
 is_a wonder keep
-title 9292
+title 9992
 
 ; The city of Toledo, whose rebels the player pacifies in chapter 2.
 ; ``is_a monastery`` gives it the monastery artwork (a bare
 ; ``class building`` has no sprite in the AoE2 mod).
 def npc_toledo
 is_a monastery
-title 9293
+title 9993
 
 ; The Black Guard mosque in chapter 4 — the optional objective.
 def npc_mosque
 is_a monastery
-title 9294
+title 9994
 
 ; The castle of Valencia, in front of which the dead Cid is set up in
 ; chapter 6.  ``is_a aoe_castle`` keeps the castle artwork and its
 ; garrison behaviours.
 def npc_castillo_valencia
 is_a aoe_castle
-title 9295
+title 9995

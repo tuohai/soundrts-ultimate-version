@@ -12,6 +12,9 @@
 8607 Forjar uma aliança
 8608 A batalha de Falkirk
 
+8617 Antes que a Escócia pudesse enfrentar a Inglaterra, ela precisava aprender a ficar de pé. William Wallace reuniu o povo de Lanark e se preparou para a guerra.
+8618 O cenário está pronto. Treine suas tropas, colete recursos e prepare-se para as batalhas que virão.
+
 8610 Mova sua milícia para o leste até a aldeia escocesa. Selecione as unidades e ordene que vão ao quadrado marcado.
 8611 Colete comida, madeira e ouro. Construa fazendas se precisar de mais comida. Alcance 50 de cada.
 8612 Construa um quartel se precisar e então treine quatro milícias.
@@ -34,4 +37,4 @@
 8632 Campo de Stirling
 8633 Cidade aliada escocesa
 8634 Falkirk
-8640 Relíquia
+8599 Relíquia

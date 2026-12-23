@@ -1,0 +1,58 @@
+; ---------------------------------------------------------------------------
+; Montezuma campaign — TTS block 9700-9799
+;   9700 campaign title / 9701 synopsis / 9702-9703 intro
+;   9710-9715 chapter titles
+;   9720-9725 chapter intros
+;   9730-9741 objectives
+;   9750-9755 places
+;   9760-9767 cutscenes
+;   9790-9795 named characters
+; ---------------------------------------------------------------------------
+9700 Montezuma
+9701 Can the Aztec emperor hold his empire together when the old gods demand blood and strangers arrive from the sea? Montezuma faces both.
+9702 The story of Montezuma is told beside the great temple of Tenochtitlan, where priests read the will of the gods in smoke and fire.
+9703 He was ruler of the world his people knew. Then the horizon brought men who would not kneel.
+9710 The Aztec Empire
+9711 The Tribute of Tenochtitlan
+9712 The Great Temple
+9713 The Warrior's Flower
+9714 The Arrival of the Spaniards
+9715 La Noche Triste
+9720 The Valley of Mexico, 1300s. The Aztecs are still a people among peoples. Unite the valley under the sun god before rival cities do.
+9721 Tenochtitlan, 1400s. Tribute from subject cities feeds the capital. Break the caravan that refuses the emperor's due.
+9722 Tenochtitlan, 1481. The Great Temple rises over the city. Silence the high priest who blocks Montezuma's coronation.
+9723 The lake country, early 1500s. The warrior orders defend the empire. Defeat the lord of Chapultepec and prove the flower of war still blooms.
+9724 The Gulf coast, 1519. Ships not seen before reach the shore. Destroy the Spanish camp before its news reaches the capital.
+9725 Tenochtitlan, 1520. The Spaniards hold the palace and the city turns against its ruler. Fight out of the causeway and destroy the occupiers.
+9730 Defeat the Mayan and Incan rivals.
+9731 Unite the Mexican valley under Aztec rule.
+9732 Stop the rogue tribute caravan.
+9733 Destroy the rebel fortress.
+9734 Defeat the high priest's guardians.
+9735 Capture the Great Temple.
+9736 Defeat the lord of Chapultepec.
+9737 Destroy the rival war band.
+9738 Destroy the Spanish castle.
+9739 Defeat Cortes and his conquistadors.
+9740 Break the Spanish occupation of the palace.
+9741 Destroy the last enemy army in the city.
+9750 The Valley of Mexico
+9751 Tenochtitlan
+9752 The Great Temple
+9753 Chapultepec
+9754 The Gulf Coast
+9755 The Causeways
+9760 Montezuma: The gods have given us a city of gold. They will not take it from us.
+9761 The high priest: Blood on the steps keeps the sun moving. Who are you to ask for patience?
+9762 The envoy: They came from the water in houses with wings, and their leader asks to see our king.
+9763 Cortes: We are few. That is why we must be feared.
+9764 The narrator: The Aztecs took the Spaniards for guests, then for prisoners, and finally for enemies inside their own capital.
+9765 Montezuma: I have seen the omens. I know how this story ends, and still I wear the crown.
+9766 Cuauhtemoc: The emperor is a prisoner. The city is not.
+9767 The chronicler: On the sad night the lake took back the treasure and the empire began to die.
+9790 Montezuma II
+9791 Tribute Caravan
+9792 The High Priest
+9793 Lord of Chapultepec
+9794 Hernan Cortes
+9795 Cuauhtemoc

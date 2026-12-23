@@ -1,0 +1,25 @@
+; coding: utf-8
+; Genghis Khan campaign local story-unit titles.
+def npc_temujin
+is_a mangudai
+title 9490
+
+def npc_genghis
+is_a elite_mangudai
+title 9490
+
+def npc_jamukha
+is_a steppe_lancer
+title 9491
+
+def npc_borte
+is_a monk
+title 9492
+
+def npc_ogedei
+is_a mangudai
+title 9493
+
+def npc_shah
+is_a camel_rider
+title 9494

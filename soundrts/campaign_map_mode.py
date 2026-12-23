@@ -33,6 +33,30 @@ def is_coop_authored_map(definition: str) -> bool:
     return COOP_MARKER in definition or "nb_players_max 2" in definition
 
 
+def _is_generated_coop_alliance_block(lines: list[str], i: int) -> bool:
+    """Return True when lines[i:i+3] is the generator's co-op alliance block.
+
+    The co-op map generator emits exactly three opening alliance triggers::
+
+        trigger player1 (timer 0) (alliance 1)
+        trigger player2 (timer 0) (alliance 1)
+        trigger computers (timer 0) (alliance 2)
+
+    Hand-authored AoE2 chapters also use ``trigger player1 (timer 0)
+    (alliance 1)`` for the human slot while placing *objectives* in the same
+    trigger list.  Deleting it unconditionally removed the objective block in
+    Attila the Hun ch. 1 and several other campaigns, so solo play showed no
+    objectives on F9.  Only the complete generated block may be stripped.
+    """
+    return (
+        i + 2 < len(lines)
+        and all(lines[i + j].strip() in ALLIANCE_TRIGGERS for j in range(3))
+        and {lines[i + j].strip() for j in range(3)} == ALLIANCE_TRIGGERS
+    )
+
+
+
+
 def _is_grid_ref(token: str) -> bool:
     return bool(GRID_REF_RE.match(token.strip()))
 
@@ -108,61 +132,93 @@ def _restore_resource_amount(line: str) -> str:
 
 
 def adapt_definition_for_solo(definition: str) -> str:
-    """Strip co-op-only map edits so solo uses baseline layout/enemy counts."""
+    """Strip co-op-only map edits so solo uses baseline layout/enemy counts.
+
+    Only maps produced by the Raynor co-op generator carry the numeric
+    multipliers (player start values x1.6, resource amounts x1.75, enemy
+    garrisons x1.5) that the ``_restore_*`` helpers below reverse.  A map
+    that merely declares ``nb_players_max 2`` (e.g. a hand-authored AoE2
+    campaign chapter with an added partner slot) must keep its numbers
+    verbatim: dividing them would corrupt the solo chapter.
+    """
     if not is_coop_authored_map(definition):
         return definition
 
+    generated = COOP_MARKER in definition
     lines = definition.splitlines()
     out: list[str] = []
     player_kept = False
     skip_partner_block = False
 
-    for line in lines:
+    i = 0
+    while i < len(lines):
+        line = lines[i]
         stripped = line.strip()
 
         if stripped.startswith("nb_players_min ") or stripped.startswith("nb_players_max "):
+            i += 1
             continue
-        if stripped.startswith("random_starts "):
+        # Only generated co-op maps randomise starts; hand-authored campaign
+        # chapters use ``random_starts 0`` to pin the player to ``a1``.
+        # Removing it here sends the player to the partner slot with the
+        # faction's generic fallback army (3 peasants + scout), which is
+        # militarily meaningless in scenarios like Attila ch. 1.
+        if generated and stripped.startswith("random_starts "):
+            i += 1
             continue
-        if stripped in ALLIANCE_TRIGGERS:
+        if _is_generated_coop_alliance_block(lines, i):
+            i += 3
             continue
         if stripped.startswith("; co-op duo version;"):
+            i += 1
             continue
         if stripped == COOP_MARKER:
+            i += 1
             continue
         if stripped.startswith("; co-op alliances at start"):
+            i += 1
             continue
 
         if stripped == PARTNER_ECONOMY_MARKER:
             skip_partner_block = True
+            i += 1
             continue
         if skip_partner_block:
             if stripped.startswith("; ") or stripped.startswith("player "):
                 skip_partner_block = False
             elif stripped.startswith("woods ") or stripped.startswith("additional_meadows "):
+                i += 1
                 continue
             else:
                 skip_partner_block = False
 
         if stripped.startswith("trigger player2 ("):
+            i += 1
             continue
 
         if stripped.startswith("player "):
             if player_kept:
+                i += 1
                 continue
             player_kept = True
-            out.append(_restore_player_start_values(line))
+            out.append(_restore_player_start_values(line) if generated else line)
+            i += 1
             continue
 
         if stripped.startswith("computer_only "):
-            out.append(_deintensify_computer_only_line(line))
+            out.append(
+                _deintensify_computer_only_line(line) if generated else line
+            )
+            i += 1
             continue
 
         if stripped.startswith("goldmines ") or stripped.startswith("woods "):
-            out.append(_restore_resource_amount(line))
+            out.append(_restore_resource_amount(line) if generated else line)
+            i += 1
             continue
 
         out.append(line)
+        i += 1
 
     result = "\n".join(out)
     if definition.endswith("\n"):

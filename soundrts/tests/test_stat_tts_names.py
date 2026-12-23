@@ -11,7 +11,27 @@ from soundrts.attributes.utils import get_stat_tts_name
 from soundrts.level_up_stats import LEVEL_UP_STAT_ATTRS
 
 
+def _reset_base_style():
+    """Reload base rules/style so deposit titles are order-independent.
+
+    Several modules load a mod (notably StarCraft) into the global style
+    singleton without restoring every title used by the base game.  The
+    gather-title tests must read res/ui/style.txt, not a mod override.
+    """
+    from soundrts import config
+    from soundrts.lib.resource import res
+
+    old_mods = getattr(config, "mods", "")
+    try:
+        config.mods = ""
+        res.set_mods("")
+        res.load_style()
+    finally:
+        config.mods = old_mods
+
+
 def test_gather_time_orchard_uses_deposit_title():
+    _reset_base_style()
     name = get_stat_tts_name("gather_time_orchard")
     assert mp.GATHER_TIME[0] in name
     assert "_" in name
@@ -102,6 +122,7 @@ def test_all_msgparts_vs_constants_resolve_without_raw_keys():
 
 
 def test_gather_time_food_carcass_uses_deposit_title():
+    _reset_base_style()
     name = get_stat_tts_name("gather_time_food_carcass")
     assert mp.GATHER_TIME[0] in name
     assert 4932 in name  # food_carcass title
@@ -115,6 +136,7 @@ def test_gather_time_unknown_deposit_falls_back_to_type_name():
 
 
 def test_gather_qty_food_carcass_uses_deposit_title():
+    _reset_base_style()
     name = get_stat_tts_name("gather_qty_food_carcass")
     assert mp.GATHER_QTY[0] in name
     assert 4932 in name
@@ -122,6 +144,7 @@ def test_gather_qty_food_carcass_uses_deposit_title():
 
 
 def test_food_deposit_qty_uses_resource3_and_deposit_qty_suffix():
+    _reset_base_style()
     name = get_stat_tts_name("food_deposit_qty")
     assert 137 in name  # resource3 title (food)
     assert mp.FOOD_DEPOSIT_QTY[0] in name

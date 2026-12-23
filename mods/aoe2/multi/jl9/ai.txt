@@ -1,8 +1,8 @@
 ; a defensive AI, never attacking first, but retaliating if attacked
 def easy
-get 8 peasant 5 stone_golem 15 archer
+get 8 peasant 5 man_at_arms 15 archer
 ;get 9 peasant 3 guardtower 1 cannontower
-get 9 peasant 10 knight 30 archer 5 catapult 1 new_flyingmachine 5 priest 10 mage 1 darkarcher 10 dragon 10 flyingmachine
+get 9 peasant 10 knight 30 archer 5 catapult 1 trebuchet 5 monk 10 mage 1 darkarcher 10 dragon 10 bombard_cannon
 get 9 peasant 20 knight 60 archer
 goto -1
 
@@ -18,26 +18,26 @@ label phase1
 goto_random very_early_rush early_rush rush phase2
 
 label very_early_rush
-get 3 peasant 1 stone_golem
+get 3 peasant 1 man_at_arms
 attack
 goto_random early_rush phase2
 
 label early_rush
-get 4 peasant 5 stone_golem
+get 4 peasant 5 man_at_arms
 attack
 goto_random rush phase2
 
 label rush
-get 9 peasant 5 stone_golem 8 knight
+get 9 peasant 5 man_at_arms 8 knight
 attack
 
 label phase2
-get 9 peasant 15 archer 1 new_flyingmachine 5 knight 5 priest
+get 9 peasant 15 archer 1 trebuchet 5 knight 5 monk
 goto_random basic_defense darkarchers dragons knights footmen archers
 
 label basic_defense
-get 9 peasant 30 archer 1 new_flyingmachine 10 catapult
-get 9 peasant 60 archer 1 new_flyingmachine 20 catapult
+get 9 peasant 30 archer 1 trebuchet 10 catapult
+get 9 peasant 60 archer 1 trebuchet 20 catapult
 get 10 guardtower 5 cannontower
 goto phase3
 
@@ -59,7 +59,7 @@ attack
 goto phase3
 
 label footmen
-get 9 peasant 20 stone_golem
+get 9 peasant 20 man_at_arms
 attack
 goto phase3
 

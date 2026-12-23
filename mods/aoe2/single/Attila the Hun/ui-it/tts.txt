@@ -1,0 +1,50 @@
+; coding: utf-8
+; Attila l'Unno — TTS 9600-9699
+9600 Attila l'Unno
+9601 Può un sovrano unire la steppa e spezzare il mondo romano? Attila emerge da clan rivali per guidare gli Unni contro gli imperi che un tempo serviva.
+9602 Uno storico di corte romano racconta l'ascesa di Attila, il sovrano che alleati e nemici chiamavano il Flagello di Dio.
+9603 Non prese mai Roma, ma il suo nome sopravvisse all'impero che lo temeva. Questa è la storia dell'Unno che fece pagare agli imperatori la pace.
+9610 Il Flagello di Dio
+9611 La grande cavalcata
+9612 Le mura di Costantinopoli
+9613 Un fidanzamento barbaro
+9614 I Campi Catalaunici
+9615 La caduta di Roma
+9620 La steppa, 434. Un sovrano deve sottomettere i clan unni rivali prima di sfidare i regni oltre la prateria.
+9621 I Balcani, 441. Cavalca verso est attraverso il territorio romano, espugna le fortezze e costringi la corte imperiale a rispondere con oro o acciaio.
+9622 La Tracia, 447. Le mura teodosiane hanno respinto ogni esercito. Trova un altro modo per spezzare l'orgoglio di Costantinopoli.
+9623 Ravenna, 450. La sorella dell'imperatore propone uno strano accordo: matrimonio, tesori e un trono per il re degli Unni.
+9624 La Gallia, 451. Aezio ha radunato i Romani d'Occidente e i loro alleati goti. Affrontali nei Campi Catalaunici e decidi chi governerà la Gallia.
+9625 L'Italia, 452. Con gli eserciti campali d'Occidente scomparsi, Attila è davanti alle porte di Roma, e dietro di esse sta il vecchio ordine.
+9630 Sconfiggi i signori franchi e goti rivali.
+9631 Distruggi l'ultimo insediamento unno indipendente.
+9632 Sconfiggi l'esercito romano nei Balcani.
+9633 Porta Attila al confine orientale.
+9634 Distruggi le mura teodosiane.
+9635 Cattura la fortezza imperiale.
+9636 Scorta l'inviato unno alla corte imperiale.
+9637 Rompi il fidanzamento sconfiggendo la guardia di Onoria.
+9638 Sconfiggi Aezio e il re goto.
+9639 Distruggi l'esercito campale romano.
+9640 Cattura l'imperatore romano d'Occidente.
+9641 Distruggi l'ultimo castello imperiale.
+9650 La steppa
+9651 I Balcani
+9652 Costantinopoli
+9653 Ravenna
+9654 La Gallia
+9655 Roma
+9660 Attila: Un sovrano vale più di dieci capi che litigano.
+9661 L'inviato: Ho visto le loro mura. Sono alte, ma i loro sovrani sono deboli.
+9662 Onoria: Preferisco sposare un re che essere venduta a un senatore.
+9663 Aezio: Siamo in minoranza. Allora dobbiamo essere migliori.
+9664 Teodorico: I Goti non si inchinano a un Unno, vivo o morto.
+9665 Il narratore: Attila cavalcò fino alle porte di Roma e si voltò indietro. La città sopravvisse; l'impero no.
+9666 Attila: Non voglio Roma. Voglio che il mondo sappia che Roma non può negarmi nulla.
+9667 Lo storico di corte: Il suo nome divenne una maledizione in ogni casa dalla Britannia all'Eufrate.
+9690 Attila
+9691 Prisco
+9692 Onoria
+9693 Aezio
+9694 Teodorico
+9695 Romolo Augustolo

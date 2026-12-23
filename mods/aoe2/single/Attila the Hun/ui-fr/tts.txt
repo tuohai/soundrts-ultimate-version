@@ -1,0 +1,50 @@
+; coding: utf-8
+; Attila le Hun — TTS 9600-9699
+9600 Attila le Hun
+9601 Un souverain peut-il unir la steppe et briser le monde romain ? Attila émerge de clans rivaux pour mener les Huns contre les empires qu'il servait autrefois.
+9602 Un historien de la cour romaine raconte l'ascension d'Attila, ce souverain qu'alliés et ennemis appelaient le Fléau de Dieu.
+9603 Il ne prit jamais Rome, mais son nom survécut à l'empire qui le craignait. Voici l'histoire du Hun qui fit payer aux empereurs la paix.
+9610 Le Fléau de Dieu
+9611 La grande chevauchée
+9612 Les murs de Constantinople
+9613 Des noces barbares
+9614 Les Champs Catalauniques
+9615 La chute de Rome
+9620 La steppe, 434. Un souverain doit soumettre les clans huns rivaux avant de défier les royaumes au-delà des prairies.
+9621 Les Balkans, 441. Chevauchez vers l'est à travers le territoire romain, prenez les forteresses et forcez la cour impériale à répondre par l'or ou l'acier.
+9622 La Thrace, 447. Les murs théodosiens ont repoussé toutes les armées. Trouvez un autre moyen de briser l'orgueil de Constantinople.
+9623 Ravenne, 450. La sœur de l'empereur propose un marché étrange : mariage, trésors et un trône pour le roi des Huns.
+9624 La Gaule, 451. Aetius a rassemblé les Romains d'Occident et leurs alliés goths. Affrontez-les aux Champs Catalauniques et décidez qui régnera sur la Gaule.
+9625 L'Italie, 452. Les armées de campagne d'Occident ont disparu, et Attila se tient devant les portes de Rome, derrière lesquelles se tient l'ancien ordre.
+9630 Vainquez les seigneurs francs et goths rivaux.
+9631 Détruisez le dernier établissement hun indépendant.
+9632 Battez l'armée romaine dans les Balkans.
+9633 Conduisez Attila à la frontière orientale.
+9634 Détruisez les murs théodosiens.
+9635 Prenez la forteresse impériale.
+9636 Escortez l'envoyé hun à la cour impériale.
+9637 Rompez les fiançailles en battant la garde d'Honoria.
+9638 Vainquez Aetius et le roi goth.
+9639 Détruisez l'armée de campagne romaine.
+9640 Capturez l'empereur romain d'Occident.
+9641 Détruisez le dernier château impérial.
+9650 La steppe
+9651 Les Balkans
+9652 Constantinople
+9653 Ravenne
+9654 La Gaule
+9655 Rome
+9660 Attila : Un souverain vaut mieux que dix chefs qui se querellent.
+9661 L'envoyé : J'ai vu leurs murs. Ils sont hauts, mais leurs souverains sont faibles.
+9662 Honoria : Je préfère épouser un roi que d'être vendue à un sénateur.
+9663 Aetius : Nous sommes moins nombreux. Alors nous devons être meilleurs.
+9664 Théodoric : Les Goths ne s'inclinent devant un Hun, vivant ou mort.
+9665 Le narrateur : Attila chevaucha jusqu'aux portes de Rome et se détourna. La ville survécut ; l'empire non.
+9666 Attila : Je ne veux pas Rome. Je veux que le monde sache que Rome ne peut rien me refuser.
+9667 L'historien de la cour : Son nom devint une malédiction dans chaque maison, de la Bretagne à l'Euphrate.
+9690 Attila
+9691 Priscus
+9692 Honoria
+9693 Aetius
+9694 Théodoric
+9695 Romulus Augustule

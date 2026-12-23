@@ -15,7 +15,17 @@ sections in `AGENTS.md`.
 
 ---
 
-## 🚨 ALWAYS USE cx_Freeze, NEVER PyInstaller (RULE 10)
+## 🚨 RULE 11 — RELEASE COMMITS CONTAIN ONLY SHIPPABLE SOURCE
+
+**Never use `git add -A` for a release.** Stage explicitly from the known tracked source tree and add only genuinely new game resources, game source modules, tests, documentation and release tooling.
+
+Never commit benchmark scripts or their reports/logs, profiling output, temporary/debug scripts, reconnaissance or extracted/decompiled sources, cached web pages, local plans, audit reports, scratch markdown, picked `.pkl` / `.tmp` / `.out` files, or any other non-shippable artifact. These stay local and are covered by `.gitignore`.
+
+Before committing a release, inspect `git diff --cached --name-only` and verify every path belongs to the shippable source/resource/test/documentation set. If a broad untracked worktree exists, do not recommend including it merely because the user approved "all changes"; ask for an explicit path-by-path decision.
+
+---
+
+## 🚨 RULE 10 — ALWAYS USE cx_Freeze, NEVER PyInstaller
 
 **Every time a release build is requested, use cx_Freeze via `setup.py`.**
 

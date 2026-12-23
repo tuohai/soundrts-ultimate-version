@@ -388,7 +388,6 @@ class _Definitions:
                         # Units: ``effect_bonus_targets`` (aliases kept).
                         from .worldupgrade.effect_bonus_parse import split_effect_bonus_args
                         from .lib.log import warning as _warn
-
                         bonus_tokens, stray = split_effect_bonus_args(words[2:])
                         if stray:
                             _warn(
@@ -1047,6 +1046,11 @@ _precision_properties = {
     "decay",
     "corpse_decay",
     "deposit_decay",  # 矿床/狩猎尸体生成后多久消失（秒；0=永不消失）
+    # --- Rules-driven gameplay knobs (5 DLC civs: Jurchens/Khitans/Shu/Wei/Wu) ---
+    # HP-scale values (PRECISION-scaled like hp_max / mdg):
+    "aura_hp_bonus",  # proximity aura: HP granted while near a provider
+    "death_explosion_damage",  # HP damage of the on-death blast
+    "rdg_explosion_damage",  # extra blast damage on a ranged hit
     "item_decay",  # 掉在地上的物品多久消失（秒；0=永不消失）
     "respawn_time",  # 单位/建筑被摧毁后多久刷新（秒；0=永不刷新）
     "qty",
@@ -1565,6 +1569,24 @@ class Rules(_Definitions):
         # settlement math (``amount * (1 + bonus / 100)``) treats it as a
         # plain percent, so it must not be multiplied by PRECISION.
         "trade_reward_bonus_pct",
+        # --- Rules-driven gameplay knobs (5 DLC civs) ---
+        # Plain percentages / counters, NOT PRECISION-scaled:
+        "reflect_percent",  # 25 = reflect 25% of melee damage to attacker
+        "friendly_fire_damage_taken_pct",  # 50 = take half damage from allies
+        "hp_regen_in_combat_only",  # 1 = hp_regen only while in combat
+        "melee_upgrade_multiplier",  # 2 = blacksmith melee attack upgrades x2
+        "repair_cost_free",  # 1 = repairs cost no resources
+        "team_repair_speed_pct",  # 25 = repair work 25% faster (Saxons team bonus)
+        "food_deposit_no_decay",  # 1 = hunt/livestock carcasses never decay
+        "aura_hp_radius",  # proximity aura radius in TILES
+        "death_explosion_radius",  # blast radius in TILES
+        "flame_damage_duration",  # burning seconds applied on a hit
+        "passive_production_rates",  # per-second passive resource output
+        "on_build_reward_resource",  # resource granted when a building finishes
+        "on_research_grant_unit",  # unit granted when a tech is researched
+        "flame_damage_vs",  # target types that catch fire on a hit
+        "poison_damage_vs",  # target types poisoned on a hit
+        "poison_damage_duration",  # poison seconds applied on a hit
         "collision",
         "corpse",
         "population_cost",
@@ -1678,6 +1700,10 @@ class Rules(_Definitions):
         # world_civ_bonuses.team_repair_cost_pct(player) and applied to the
         # per-turn repair cost of buildings.
         "team_repair_cost_pct",
+        # Saxons: "Repairers work +25% faster". Read by
+        # world_civ_bonuses.team_repair_speed_pct(player) and applied to the
+        # per-tick repair/construction progress of buildings.
+        "team_repair_speed_pct",
         # NOTE: ``team_military_building_pop`` is NOT an int property — its
         # row mixes the bonus headroom with building type-names, so it is
         # parsed by its own branch in read() (list-of-lists).
@@ -1796,6 +1822,9 @@ class Rules(_Definitions):
         "resource_regen",
         "mdg_piercing",
         "rdg_piercing",
+        "mdg_ignore_armor",
+        "rdg_ignore_armor",
+        "hp_loss_damage_max",  # plain damage cap; not PRECISION-scaled
         "mdg_crit_rate", # 近战触发率，百分比（0-100）
         "rdg_crit_rate", # 远程触发率，百分比（0-100）
         "mdf_piercing",
@@ -1961,6 +1990,8 @@ class Rules(_Definitions):
         "dodge_vs",
         "mdg_vs",
         "rdg_vs",
+        "mdg_vs_pct",
+        "rdg_vs_pct",
         "mdg_cd_vs",
         "rdg_cd_vs",
         "menace_vs",
@@ -1968,6 +1999,9 @@ class Rules(_Definitions):
         # AoE2 DE Caravanserai aura: the type names of the units affected
         # (resolved through the ``is_a`` chain at runtime).
         "aura_target_types",
+        # Proximity aura (蜀 Coiled Serpent Array): units that gain
+        # ``aura_hp_bonus`` HP while near a unit carrying this type list.
+        "aura_hp_target_types",
     }
 
     @classmethod

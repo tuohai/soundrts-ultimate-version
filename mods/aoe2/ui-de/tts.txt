@@ -173,12 +173,13 @@
 8328 Befestigter Wall
 8329 Befestigtes Tor
 8319 Außenposten
-5544 Donjon
+9221 Donjon
 8314 Mühle
 8315 Bergarbeiter-lager
 8316 Marktplatz
 8317 Weltwunder
 8318 Steinmine
+8640 Reliquie
 8320 Beerenstrauch
 8321 Hirsch
 8322 Schaf
@@ -756,6 +757,134 @@
   Skorpione greifen um +33 % schneller an, +2 Angriffsstärke für Galeeren
   Milizsoldaten-Linie, Ritter-Linie und Zenturionen werden um +50 % schnellere ausgebildet und erhalten zusätzliche Sturmangriff
   Team: Mindestreichweite der Skorpione reduziert.
+8570 Einheit: Ratha.
+  Unique Techs: Paiks und Mahayana.
+  Dorfzentren bringen beim Erreichen des nächsten Zeitalters 2 Dorfbewohner hervor
+  Die Kavallerie bekommt +2 Angriffsstärke gegen Plänkler
+  Elefanteneinheiten erleiden –25 % Bonusschaden und sind widerstandsfähiger gegen Bekehrung
+  Mönche erhalten +3 Punkte für Nahkampf/Durchschlagspanzerung
+  Schiffe regenerieren 15 LP pro Minute
+  Rathas und Elefanteneinheiten greifen um 20 % schneller an
+  Dorfbewohner und Mönche benötigen 10 % weniger Platz für Bevölkerungseinheiten
+  Team: Handelseinheiten erzeugen neben Gold auch +10 % Nahrung.
+8571 Einheit: Urumi-Schwertkämpfer, Thirisadai.
+  Unique Techs: Medizintruppen und Wootz-Stahl.
+  Fischer und Fischkutter tragen +15
+  Erhalten Sie +200 Holz beim Voranschreiten zum nächsten Zeitalter
+  Plänkler und Elefantenbogenschützen greifen +25 % schneller an
+  Kasernen-Technologien kosten -50 % weniger
+  Belagerungswaffen kosten -33 % weniger Holz
+  Elefanteneinheiten stellen pro Minute 30 LP wieder her
+  Infanterie- und Kavallerieangriffe ignorieren Rüstung
+  Team: Häfen liefern +5 Platz für Bevölkerung.
+8572 Einheit: Chakramwerfer, Shrivamsha-Reiter, Kamelspäher.
+  Unique Techs: Kshatriyas und Grenzwachen.
+  Beginn mit 2 Beerensträuchern
+  Kann Vieh in Mühlen einquartieren, um passiv Nahrung zu produzieren
+  Berittene Einheiten verursachen in der Feudal-/Ritter-/Imperialzeit +20/30/40 % Bonusschaden
+  Militäreinheiten kosten -25 % Nahrung
+  Kamelreiter und Elefantenbogenschützen verfügen über +4 Nahkampfrüstung
+  Team: Kamel- und Elefanteneinheiten werden um 25 % schneller ausgebildet.
+8573 Einheit: Eiserne Pagode, Grenadier.
+  Unique Techs: Befestigte Bastionen und Donnerschlag-Bomben.
+  Fleisch von erlegten Tieren und von Vieh verfällt nicht.
+  Berittene Einheiten und Feuer-Lanzenreiter greifen ab der Feudalzeit um 25 % schneller an.
+  In der Ritterzeit sind Belagerungsingenieure verfügbar.
+  Weiterentwicklungen für Belagerungen und Befestigungen kosten -75 % Holz und lassen sich um 100 % schneller entwickeln.
+  Einheiten erhalten -50 % Schaden durch eigene Einheiten.
+  Befestigungen regenerieren 500 LP pro Minute.
+  Raketenkarren, Grenadiere und Lou-Chuans detonieren, wenn sie besiegt werden. Geschosse bewirken zusätzliche Explosionen.
+  Team: Schießpulvereinheiten erhalten +2 Sichtweite.
+8574 Einheit: Lio Dao, berittener Tribok.
+  Unique Techs: Lamellenrüstung und Kavallerie von Ordo.
+  Weiden ersetzen Felder
+  Effekte von Nahkampfangriff-Weiterentwicklungen verdoppeln sich
+  Plänkler, Speerkämpfer und berittene Späher werden um +15 % schneller ausgebildet und weiterentwickelt
+  Weiterentwicklung für schwere berittene Bogenschützen in der Ritterzeit verfügbar und kosten -50 %
+  Infanterieeinheiten und Plänkler werfen 25 % des Nahkampfschadens auf den Angreifer zurück
+  Kavallerie regeneriert LP im Kampf
+  Team: Infanterieeinheiten +2 Angriffsstärke gegen Fernkampfsoldaten.
+8575 Einheit: Wächter der weißen Feder, Kriegswagen, Liu Bei.
+  Unique Techs: Schlangenaufstellung und Bolzenmagazin.
+  Holzfäller erzeugen neben Holz auch Nahrung
+  Technologien für Bogenschützeneinheiten kosten am Schießstand und in der Schmiede -25 % weniger
+  Belagerungswaffen und Belagerungskriegsschiffe bewegen sich in der Ritter-/Imperialzeit um +10/15 % schneller
+  Speerkämpfer und Wächter der weißen Feder erhalten zusätzliche LP, wenn sich beide nahe sind
+  Armbrustschützen, Kriegswagen und Lou Chuans feuern zusätzliche Geschosse ab
+  Team: +2 Sichtweite für einfache Bogenschützen.
+8576 Einheit: Tiger-Kavallerie, Xianbei-Räuber, Cao Cao.
+  Unique Techs: Tuntian und Ming-Guang-Rüstung.
+  Sie erhalten für jede Wirtschaftsweiterentwicklung einen kostenlosen Dorfbewohner
+  Hei-Guang-Kavallerie und Xianbei-Räuber +20/30 % LP in Ritter-/Imperialzeit
+  Zug-Trebuchet und Lou Chuans kosten -25 %
+  Soldaten produzieren passiv Nahrung
+  berittene Einheiten +4 Nahkampfrüstung
+  Team: Kavallerie +2 Angriffsstärke gegen Belagerungswaffen.
+8577 Einheit: Feuer-Bogenschütze, Jian-Schwertkämpfer, Dun Jian.
+  Unique Techs: Taktiken des Roten Felsen und Hockender Tiger.
+  Militärische Produktionsgebäude und Häfen liefern nach ihrer Errichtung +55 Nahrung
+  Die Infanterieeinheit regeneriert in der Feudal-/Ritter-/Imperialzeit 10/15/30 LP pro Minute
+  Jian-Schwertkämpfer und Hei-Guang-Kavallerie verfügen in der Imperialzeit über +2 Angriffsstärke
+  Kielholen und Trockendock kostenlos
+  Brander und Feuer-Bogenschützen fügen Schiffen und Gebäuden Feuerschaden zu
+  Zug-Trebuchets und Lou-Chuan-Trebuchets feuern zusätzliche Projektile ab
+  Team: Häuser werden um 100 % schneller errichtet.
+8578 Einheit: Kona, Bolasreiter.
+  Unique Techs: Malón und Butalmapu.
+  Sammler liefern +25 % Nahrung ab.
+  Siedlungen können Speerkämpfer-Einheiten und Plänkler ausbilden.
+  Infanterieeinheiten, Schleuderer und Plänkler erhalten in der Feudal-/Ritter-/Imperialzeit +5/10/15 LP.
+  Berittene Einheiten erzeugen +3 Gold, wenn sie Militäreinheiten besiegen.
+  Feindliche Burgen werden auf der Karte enthüllt.
+  Bolasreiter, Schleuderer und Plänkler verursachen Durchschlagschaden.
+  Spezialeinheiten des Burgteams und Bolasreiter kosten -15 %.
+  Team: Speerkämpferlinie und Plänkler erhalten +2 Sichtweite.
+8579 Einheit: Guecha-Krieger, Tempelwächter.
+  Unique Techs: Kräuterkunde und Huaracas.
+  Voranschreiten ins nächste Zeitalter kostet -50 % Gold
+  Siedlungen kosten -33 % und heilen Einheiten in der Nähe
+  Champi-Krieger und Schießstand-Einheiten +1/2/3 Punkte Nahkampfrüstung in Feudal-/Ritter-/Imperialzeit
+  Mönche erhalten Glauben +50 % schneller zurück
+  Karawane, Gilden kostenlos
+  Bogenschützeneinheiten und Champi-Krieger bewegen sich um 15 % schneller
+  Schleuderer +1 Reichweite; werden um 50 % schneller ausgebildet
+  Team: Natürliche Goldquellen halten 15 % länger.
+8580 Einheit: Schwarzholz-Bogenschütze, Ibirapema-Krieger.
+  Unique Techs: Caciques und Kurare.
+  Beginnt mit +25 von jedem Rohstoff
+  Dorfbewohner können in Siedlungen in Garnison gelegt werden
+  Gefallene Einheiten geben 15 % ihrer Kosten zurück
+  Schießstand- und Kasernen-Weiterentwicklungen kosten -50 % Nahrung
+  Champi-Krieger und Schleuderer greifen +25 % schneller an
+  einfache Bogenschützen und Befestigungsanlagen verursachen Giftschaden
+  Team: Türme und Burgen bieten +10 Platz in der Bevölkerung.
+8581 Einheit: Jomswikinger.
+  Unique Techs: Hamask und Nordmannenzorn.
+  Fischkutter und Dorfbewohner liefern +5 % Nahrung ab
+  Beutegut beträgt 25 % der Rohstoffkosten jedes zerstörten Gebäudes
+  Aufwertungen von Kasernen und Belagerungswerkstatt kosten -66 % Gold
+  Warägergarde und Langschiffe bewegen sich um 10 % schneller
+  Infanterie verursacht bei LP-Verlust mehr Schaden
+  Mangonellinie und Katapultgaleonen haben +1 Reichweite; Belagerungswaffen und Belagerungskriegsschiffe verfügen über +40 % Angriffsstärke gegen Gebäude
+  Team: Belagerungswaffen verfügen über +2 Sichtweite.
+8582 Einheit: Hausmacht.
+  Unique Techs: Klerikerrekrutierung und Schildmauer.
+  Mühlen, Holzfäller- und Bergarbeiterlager liefern bei Bau +50 Nahrung und +10 Steine
+  Fußsoldaten kosten -5 % pro Dorfzentrum oder Burg unter Ihrer Kontrolle (maximal - 20 %)
+  Türme und Burgen feuern mit Beginn der Ritterzeit +100 % Basispfeile ab
+  Langschiffe und Katapultgaleonen +20 % LP
+  Mönche +1 Bekehrungsreichweite; werden um 33 % schneller ausgebildet
+  zusammengedrängte Infanterie erhält zusätzliche Rüstung
+  Team: Handwerker arbeiten um 25 % schneller.
+8583 Einheit: Jarl.
+  Unique Techs: Vendelvermächtnis und Gothikon.
+  Schafzucht, Fischfang und Jagd erzeugen auch Gold
+  Zuchtauswahl- und Karawaneeffekte +50 %
+  Warägergarde greift um 25 % schneller an und erzeugt +50 % Gold
+  Langschiffe und Katapultgaleonen greifen um 15 % schneller an
+  Ritterlinie verursacht Trampelschaden
+  Warägergarde wirft regelmäßig Äxte
+  Team: Ritterlinie +1 Angriff gegen Infanterie.
 
 ; New unique unit titles (9029-9039)
 9029 Konnik
@@ -876,3 +1005,114 @@
 9129 Kriegerpriester
 9130 Drachenboot
 9131 Savar
+
+8331 pasture
+9132 Arrowslits
+9133 Bombard Tower
+9134 Incendiaries
+9135 Ratha
+9136 Elite Ratha
+9137 Urumi Swordsman
+9138 Elite Urumi Swordsman
+9139 Thirisadai
+9140 Chakram Thrower
+9141 Elite Chakram Thrower
+9142 Shrivamsha Rider
+9143 Elite Shrivamsha Rider
+9144 Camel Scout
+9145 Iron Pagoda
+9146 Elite Iron Pagoda
+9147 Grenadier
+9148 Liao Dao
+9149 Elite Liao Dao
+9150 Mounted Trebuchet
+9151 White Feather Guard
+9152 Elite White Feather Guard
+9153 War Chariot
+9154 Tiger Cavalry
+9155 Elite Tiger Cavalry
+9156 Xianbei Raider
+9157 Jian Swordsman
+9158 Fire Archer
+9159 Elite Fire Archer
+9160 Kona
+9161 Elite Kona
+9162 Bolas Rider
+9163 Elite Bolas Rider
+9164 Temple Guard
+9165 Elite Temple Guard
+9166 Guecha Warrior
+9167 Elite Guecha Warrior
+9168 Ibirapema Warrior
+9169 Elite Ibirapema Warrior
+9170 Blackwood Archer
+9171 Elite Blackwood Archer
+9172 Jomsviking
+9173 Elite Jomsviking
+9174 Hearth Troop
+9175 Elite Hearth Troop
+9176 Jarl
+9177 Elite Jarl
+9178 Hei Guang Cavalry
+9179 Elite Hei Guang Cavalry
+9180 Traction Trebuchet
+9181 Lou Chuan
+9182 Fire Lancer
+9183 Elite Fire Lancer
+9184 Rocket Cart
+9185 Elite Rocket Cart
+9186 Catapult Galleon
+9187 Champi Scout
+9188 Champi Runner
+9189 Champi Warrior
+9190 Elite Champi Warrior
+9191 Varangian Guard
+9192 Elite Varangian Guard
+9193 Liu Bei
+9194 Cao Cao
+9195 Sun Jian
+9196 Paiks
+9197 Mahayana
+9198 Medical Corps
+9199 Wootz Steel
+9200 Kshatriyas
+9201 Frontier Guards
+9202 Fortified Bastions
+9203 Thunderclap Bombs
+9204 Lamellar Armor
+9205 Ordo Cavalry
+9206 Coiled Serpent Array
+9207 Bolt Magazine
+9208 Tuntian
+9209 Ming Kuang Armor
+9210 Red Cliff Tactics
+9211 Sitting Tiger
+9212 Malon
+9213 Butalmapu
+9214 Herbalism
+9215 Huaracas
+9216 Caciques
+9217 Curare
+9218 Hamask
+9219 Northmen S Fury
+9220 Clerical Recruitment
+9222 Vendel Legacy
+9223 Gothikon
+; >>> 14 DLC civilizations (generated by _gen14.py)
+8730 Bengalen
+8731 Draviden
+8732 Gurjara
+8733 Jurchen
+8734 Kitan
+8735 Shu
+8736 Wei
+8737 Wu
+8738 Mapuche
+8739 Muisca
+8740 Tupi
+8741 Dänen
+8742 Sachsen
+8743 Waräger
+; <<< 14 DLC civilizations
+9224 Donjon
+9225 Khitan-Schwere Bogenschützen

@@ -1,0 +1,50 @@
+; coding: utf-8
+; Atila, o Huno — TTS 9600-9699
+9600 Atila, o Huno
+9601 Um governante pode unir a estepe e quebrar o mundo romano? Atila emerge de clãs rivais para liderar os hunos contra os impérios que antes serviu.
+9602 Um historiador da corte romana narra a ascensão de Atila, o governante que aliados e inimigos chamavam de Flagelo de Deus.
+9603 Ele nunca tomou Roma, mas seu nome sobreviveu ao império que o temia. Esta é a história do huno que fez imperadores pagarem pela paz.
+9610 O Flagelo de Deus
+9611 A grande cavalgada
+9612 Os muros de Constantinopla
+9613 Um casamento bárbaro
+9614 Os Campos Cataláunicos
+9615 A queda de Roma
+9620 A estepe, 434. Um governante deve subjugar os clãs hunos rivais antes de desafiar os reinos além da pradaria.
+9621 Os Bálcãs, 441. Cavalgue para o leste pelo território romano, tome fortalezas e force a corte imperial a responder com ouro ou aço.
+9622 A Trácia, 447. Os muros teodosianos repeliram todos os exércitos. Encontre outro modo de quebrar o orgulho de Constantinopla.
+9623 Ravena, 450. A irmã do imperador propõe um negócio estranho: casamento, tesouros e um trono para o rei dos hunos.
+9624 A Gália, 451. Aécio reuniu os romanos ocidentais e seus aliados godos. Enfrente-os nos Campos Cataláunicos e decida quem governará a Gália.
+9625 A Itália, 452. Com os exércitos de campo do Ocidente desaparecidos, Atila está diante dos portões de Roma, e a velha ordem está atrás deles.
+9630 Derrote os senhores francos e godos rivais.
+9631 Destrua o último assentamento huno independente.
+9632 Derrote o exército romano nos Bálcãs.
+9633 Leve Atila até a fronteira oriental.
+9634 Destrua os muros teodosianos.
+9635 Capture a fortaleza imperial.
+9636 Escorte o enviado huno até a corte imperial.
+9637 Rompa o noivado derrotando a guarda de Honória.
+9638 Derrote Aécio e o rei godo.
+9639 Destrua o exército de campo romano.
+9640 Capture o imperador romano do Ocidente.
+9641 Destrua o último castelo imperial.
+9650 A estepe
+9651 Os Bálcãs
+9652 Constantinopla
+9653 Ravena
+9654 A Gália
+9655 Roma
+9660 Atila: Um governante vale mais que dez chefes que discutem.
+9661 O enviado: Vi seus muros. São altos, mas seus governantes são fracos.
+9662 Honória: Prefiro me casar com um rei do que ser vendida a um senador.
+9663 Aécio: Somos menos. Então teremos que ser melhores.
+9664 Teodorico: Os godos não se ajoelham diante de um huno, vivo ou morto.
+9665 O narrador: Atila cavalgou até os portões de Roma e virou-se de volta. A cidade sobreviveu; o império, não.
+9666 Atila: Eu não quero Roma. Quero que o mundo saiba que Roma não pode me negar nada.
+9667 O historiador da corte: Seu nome se tornou uma maldição em cada casa, da Bretanha ao Eufrates.
+9690 Atila
+9691 Prisco
+9692 Honória
+9693 Aécio
+9694 Teodorico
+9695 Rômulo Augusto

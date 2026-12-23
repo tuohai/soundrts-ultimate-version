@@ -2,12 +2,14 @@
 
 ## Primary (requested)
 
-1. **Bilibili AoE2 DE Wiki** — https://wiki.biligame.com/aoe2de/首页  
+1. **Bilibili AoE2 DE Wiki** — https://wiki.biligame.com/aoe2de/首页
    Used for: Chinese simplified names, civilization bonuses, unique unit/tech tables.
 
-2. **aoetw** — http://aoetw.com/  
-   Traditional-Chinese DE database (use **http**, HTTPS is broken).  
+2. **aoetw** — https://aoe2.tw.com/
+   Traditional-Chinese DE database (the site was unreachable during part of the build; HTTPS is preferred in `rules.txt`).
    Confirms armor icons and armor-class pages.
+
+Unit/building name terminology used throughout the mod:
 
 民兵→剑士→长剑士→双手剑士→冠军剑士；步弓手→弩手→劲弩手；
 长矛兵→长枪兵→长戟兵；骑士→重装骑士→游侠；
@@ -16,46 +18,56 @@
 
 ## Cross-check
 
-3. **SiegeEngineers aoe2techtree** — https://github.com/SiegeEngineers/aoe2techtree  
+3. **SiegeEngineers aoe2techtree** — https://github.com/SiegeEngineers/aoe2techtree
    Used for: per-civ available Unit/Tech IDs (what each civ can research/train), unit HP/attack/range/cost numbers;
    **and** official DE UI strings under `data/locales/*` for mod translations.
 
-4.**liquipedia** — https://liquipedia.net/ageofempires
+4. **Liquipedia** — https://liquipedia.net/ageofempires
+
+5. **Age of Empires Series Wiki (Fandom)** — https://ageofempires.fandom.com
+   Used for: civilization bonus cross-checks and story-campaign references (notably El Cid and Joan of Arc chapter notes).
+
+6. **aoe2db** — https://aoe2db.com
+   Used for: unit/technology summaries and building work-rate figures, including the Conscription target alignment checks.
+
+7. **Official DE string tables and tech trees** — `_de_strings/<locale>.json`, `_de_trees/<civ>.json`, and the aoe2techtree-derived DE data files
+   Used for: localized civilization blurbs, unique unit/technology names, and the 14 DLC civilizations. Generators include `_gen_civ_intros.py`, `_gen14.py`, `_build_de_civ_data.py`, and `_gen_aoe2_locales.py`.
 
 ## UI languages (`ui` / `ui-*`)
 
 | Folder | Language | Source |
 |--------|----------|--------|
 | `ui` | English | hand-maintained |
-| `ui-zh` | 简体中文 | biligame wiki |
-| `ui-de` / `ui-es` / `ui-fr` / `ui-it` / `ui-pt-BR` / `ui-pl` / `ui-ru` / `ui-vi` | DE locales | aoe2techtree `strings.json` (regenerate: `_gen_aoe2_locales.py`) |
+| `ui-zh` | 简体中文 | biligame wiki and official DE strings |
+| `ui-de` / `ui-es` / `ui-fr` / `ui-it` / `ui-pt-BR` / `ui-pl` / `ui-ru` / `ui-vi` | DE locales | aoe2techtree `strings.json` / official DE strings (`_gen_aoe2_locales.py`); Spanish also includes hand-filled ES names |
 | `ui-be` | Беларуская | Russian DE names + hand blurbs |
 | `ui-cs` / `ui-sk` | Čeština / Slovenčina | Polish DE names temporarily + hand blurbs (replace with proper CS/SK when available) |
 
 Matches `res` language folders so the options menu language list stays complete when the aoe2 mod is enabled.
 Custom attribute blurbs (`8510`–`8515`) and market verbs are hand-translated in the generator.
 
-**William Wallace campaign** (`single/William Wallace/ui-*`): full mission titles / intros / objectives for the same language set; regenerate with `_gen_wallace_locales.py`.
+**Campaign localization:** all 8 campaign directories under `single/` ship the same 13 UI folders (`ui`, `ui-zh`, `ui-be`, `ui-cs`, `ui-de`, `ui-es`, `ui-fr`, `ui-it`, `ui-pl`, `ui-pt-BR`, `ui-ru`, `ui-sk`, `ui-vi`). William Wallace was originally regenerated with `_gen_wallace_locales.py`, and the remaining campaigns use the same language set.
 
-## Civ pages used
+Note: the locale generators currently hardcode an older absolute workspace path; update their `ROOT` before using them from this checkout.
 
-| Civ | biligame |
-|-----|----------|
-| 不列颠 | https://wiki.biligame.com/aoe2de/不列颠 |
-| 法兰克 | https://wiki.biligame.com/aoe2de/法兰克 |
-| 中国 | https://wiki.biligame.com/aoe2de/中国 |
-| 蒙古 | https://wiki.biligame.com/aoe2de/蒙古 |
-| 拜占庭 | https://wiki.biligame.com/aoe2de/拜占庭 |
-| 日本 | https://wiki.biligame.com/aoe2de/日本 |
-| 条顿 | https://wiki.biligame.com/aoe2de/条顿 |
-| 维京 | https://wiki.biligame.com/aoe2de/维京 |
-| 越南 | https://wiki.biligame.com/aoe2de/越南 |
-| 葡萄牙 | https://wiki.biligame.com/aoe2de/葡萄牙 |
-| 阿兹特克 | https://wiki.biligame.com/aoe2de/阿兹特克 |
-| 凯尔特 | https://wiki.biligame.com/aoe2de/凯尔特 |
-| 马里 | https://wiki.biligame.com/aoe2de/马里 |
+## Campaigns
 
-Unique units: 长弓兵 / 掷斧兵 / 诸葛弩 / 蒙古突骑 / 甲胄骑兵 / 武士 / 条顿骑士 / 狂战士 / 藤甲弓兵 / 风琴炮 / 美洲豹武士 / 靛蓝突袭者 / 女卫兵
+| Campaign | Playable chapters | Co-op | Source notes |
+|----------|-------------------:|-------|--------------|
+| Attila the Hun | 6 | yes | campaign scenario references not yet documented per chapter |
+| Barbarossa | 6 | yes | campaign scenario references not yet documented per chapter |
+| El Cid | 6 | yes | chapters 1–6 cite Age of Empires Series Wiki pages |
+| Genghis Khan | 6 | yes | campaign scenario references not yet documented per chapter |
+| Joan of Arc | 6 | yes | chapters 2 and 4 cite Fandom / standardof.net / AoK Heavengames |
+| Montezuma | 6 | yes | campaign scenario references not yet documented per chapter |
+| Saladin | 6 | yes | campaign scenario references not yet documented per chapter |
+| William Wallace | 7 | yes | campaign scenario references not yet documented per chapter |
+
+Total: 49 playable chapters plus 8 chapter-0 cut scenes; all 8 campaigns are co-op enabled.
+
+## Civ pages used (original 13)
+
+The original 13 biligame-sourced pages are listed below. The remaining 43 civilizations are generated from official DE tech trees/string tables and cross-checked against the sources above; their Chinese names are available in `ui-zh/tts.txt` (ids 8700–8743).
 
 ## SoundRTS adaptations
 

@@ -1,0 +1,45 @@
+; Saladin 5 — Jihad!
+title 9314
+intro 9324
+
+player_faction saracens
+square_width 12
+nb_columns 6
+nb_lines 5
+nb_players_min 1
+nb_players_max 2
+random_starts 0
+starting_squares a1 b1 d4
+square_name 9362 6,4 9363 1,1
+
+west_east_paths a1 b1 c1 d1 e1
+west_east_paths a2 b2 c2 d2 e2
+west_east_paths a3 b3 c3 d3 e3
+west_east_paths a4 b4 c4 d4 e4
+south_north_paths a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 d1 d2 d3 d4 e1 e2 e3 e4
+
+goldmines 350 a1 b1
+woods 450 a1 b1
+orchard 300 a1
+nb_meadows_by_square 2
+
+player 450 350 300 300 a1 1 4 peasant town_center 1 aoe_castle 12 pikeman 8 skirmisher 6 camel_rider 2 monk 1 npc_saladin
+player 450 350 300 300 b1 1 4 peasant town_center 10 pikeman 6 skirmisher 4 camel_rider 2 monk
+computer_only 0 0 0 0 non_neutral faction britons d4 1 town_center 1 aoe_castle 12 man_at_arms 8 crossbowman 4 knight
+computer_only 0 0 0 0 non_neutral faction britons e5 10 man_at_arms 6 crossbowman 2 knight 1 npc_reynald
+
+timer_coefficient 40
+trigger player1 (timer 0) (alliance 1)
+trigger player2 (timer 0) (alliance 1)
+trigger computer1 (timer 0) (alliance 2)
+trigger computer2 (timer 0) (alliance 2)
+trigger computer1 (timer 0) (ai intermediate)
+trigger computer2 (timer 0) (ai intermediate)
+trigger player1 (timer 0) (register_objective 1 2)
+trigger player1 (timer 0) (add_objective 1 9340)
+trigger player1 (timer 0) (add_objective 2 9335)
+trigger player1 (enemy_building_destroyed aoe_castle) (objective_complete 1)
+trigger player1 (enemy_building_destroyed town_center) (do (objective_complete 2) (victory))
+trigger player1 (key_unit_killed npc_saladin) (defeat)
+trigger player1 (building_lost town_center) (defeat)
+trigger player2 (building_lost town_center) (defeat)

@@ -1,0 +1,50 @@
+; coding: utf-8
+; Attila Hun — TTS 9600-9699
+9600 Attila Hun
+9601 Dokáže vládca zjednotiť step a zlomiť rímsky svet? Attila vstáva zo súperiacich klanov, aby viedol Hunov proti ríšam, ktorým kedysi slúžil.
+9602 Rímsky dvor historik rozpráva o vzostupe Attilu, vládcu, ktorého spojenci aj nepriatelia nazývali Bič Boží.
+9603 Nikdy nedobyl Rím, ale jeho meno prežilo ríšu, ktorá sa ho bála. Toto je príbeh Huna, ktorý prinútil cisárov platiť za mier.
+9610 Bič Boží
+9611 Veľká jazda
+9612 Múry Konštantínopolu
+9613 Barbarický sobáš
+9614 Katalánske polia
+9615 Pád Ríma
+9620 Step, 434. Vládca musí podrobiť súperiace hunské kmene, skôr než vyzve kráľovstvá za stepou.
+9621 Balkán, 441. Jazdite na východ cez rímske územie, dobývajte pevnosti a núťte cisársky dvor odpovedať zlatom alebo oceľou.
+9622 Trácia, 447. Theodosiove múry odrazili každé vojsko. Nájdite iný spôsob, ako zlomiť pýchu Konštantínopolu.
+9623 Ravenna, 450. Cisárova sestra ponúka zvláštny obchod: svadbu, poklady a trón pre kráľa Hunov.
+9624 Galia, 451. Aetius zhromaždil západných Rímanov a ich gotských spojencov. Stretnite sa s nimi na Katalánskych poliach a rozhodnite, kto bude vládnuť Galii.
+9625 Taliansko, 452. Poľné armády Západu zmizli a Attila stojí pred bránami Ríma, za ktorými stojí starý poriadok.
+9630 Porazte súperiace franské a gotské kniežatá.
+9631 Zničte posledné nezávislé hunske osídlenie.
+9632 Porazte rímsku armádu na Balkáne.
+9633 Priveďte Attilu k východnej hranici.
+9634 Zbúrte Theodosiove múry.
+9635 Zoberte cisársku pevnosť.
+9636 Sprevádzajte hunskeho posla na cisársky dvor.
+9637 Zrušte zasnúbenie porážkou Honoriinej ochrany.
+9638 Porazte Aetia a gotského kráľa.
+9639 Zničte rímsku poľnú armádu.
+9640 Chyťte západného rímskeho cisára.
+9641 Zničte posledný cisársky hrad.
+9650 Step
+9651 Balkán
+9652 Konštantínopol
+9653 Ravenna
+9654 Galia
+9655 Rím
+9660 Attila: Jeden vládca je viac ako desať hádajúcich sa vodcov.
+9661 Posol: Videl som ich múry. Sú vysoké, ale ich vládcovia sú slabí.
+9662 Honoria: Radšej sa vydám za kráľa, než byť predaná senátorovi.
+9663 Aetius: Je nás menej. Tak musíme byť lepší.
+9664 Theodorich: Góti sa nepokoria Hunu, živému ani mŕtvemu.
+9665 Rozprávač: Attila došiel k bránam Ríma a odvrátil sa. Mesto prežilo, ríša nie.
+9666 Attila: Nechcem Rím. Chcem, aby svet vedel, že Rím mi nemôže odmietnuť.
+9667 Dvorný historik: Jeho meno sa stalo kliatbou v každom dome od Británie po Eufrat.
+9690 Attila
+9691 Priskos
+9692 Honoria
+9693 Aetius
+9694 Theodorich
+9695 Romulus Augustulus

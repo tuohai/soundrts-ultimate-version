@@ -130,10 +130,13 @@ def _isolate_resource_mods():
     from soundrts import config
     from soundrts.lib.resource import res
 
+    from soundrts.definitions import style
+
     saved_mods = res.mods
     saved_config_mods = getattr(config, "mods", "")
     saved_map = res._map
     saved_campaign = res._campaign
+    saved_style = dict(style._dict)
     yield
     if getattr(config, "mods", "") != saved_config_mods:
         config.mods = saved_config_mods
@@ -143,3 +146,9 @@ def _isolate_resource_mods():
         res.set_campaign(saved_campaign)
     if res.mods != saved_mods:
         res.set_mods(saved_mods)
+    # A mod load can rewrite ``style`` even when ``res.mods`` looks unchanged
+    # (e.g. a module sets mods to the value it already had, or another module
+    # loaded the mod first).  Restoring the dict unconditionally makes the
+    # isolation independent of the order the modules ran in.
+    if dict(style._dict) != saved_style:
+        style._dict = saved_style

@@ -42,6 +42,42 @@ def test_map_for_solo_campaign_returns_adapted_copy():
     assert solo_map.nb_players_max == 1
 
 
+def test_generated_alliance_block_is_stripped_without_player1_objectives():
+    definition = "\n".join(
+        [
+            "nb_players_max 2",
+            "trigger player1 (timer 0) (alliance 1)",
+            "trigger player2 (timer 0) (alliance 1)",
+            "trigger computers (timer 0) (alliance 2)",
+            "trigger player1 (timer 0) (add_objective 1 9630)",
+        ]
+    )
+    solo = adapt_definition_for_solo(definition)
+    assert "alliance 1" not in solo
+    assert "alliance 2" not in solo
+    assert "trigger player1 (timer 0) (add_objective 1 9630)" in solo
+
+
+def test_hand_authored_player1_ally_trigger_and_random_starts_are_kept():
+    definition = "\n".join(
+        [
+            "nb_players_max 2",
+            "random_starts 0",
+            "trigger player1 (timer 0) (alliance 1)",
+            "trigger player1 (timer 0) (register_objective 1 2)",
+            "trigger player1 (timer 0) (add_objective 1 9630)",
+            "trigger player2 (timer 0) (alliance 1)",
+        ]
+    )
+    solo = adapt_definition_for_solo(definition)
+    assert "nb_players_max" not in solo
+    assert "random_starts 0" in solo
+    assert "trigger player1 (timer 0) (alliance 1)" in solo
+    assert "trigger player1 (timer 0) (register_objective 1 2)" in solo
+    assert "trigger player1 (timer 0) (add_objective 1 9630)" in solo
+    assert "trigger player2 (" not in solo
+
+
 def test_coop_difficulty_defaults_to_moderate_independent_of_solo(tmp_path, monkeypatch):
     ini_path = tmp_path / "campaigns.ini"
     monkeypatch.setattr("soundrts.campaign.CAMPAIGNS_CONFIG_PATH", str(ini_path))

@@ -12,6 +12,9 @@
 8607 Uzavrieť spojenectvo
 8608 Bitka pri Falkirku
 
+8617 Skôr než sa Škótsko mohlo postaviť Anglicku, muselo sa naučiť stáť. William Wallace zhromaždil ľudí z Lanarku a pripravil sa na vojnu.
+8618 Scéna je pripravená. Cvičte vojská, zbierajte suroviny a pripravte sa na nadchádzajúce bitvy.
+
 8610 Presuňte milíciu na východ k škótskej dedine. Vyberte jednotky a pošlite ich na označené pole.
 8611 Zbierajte jedlo, drevo a zlato. Stavajte farmy, ak potrebujete viac jedla. Dosiahnite 50 od každej suroviny.
 8612 Ak treba, postavte kasárne a vycvičte štyroch milicionárov.
@@ -34,4 +37,4 @@
 8632 Stirlingské pole
 8633 Škótske spojenecké mesto
 8634 Falkirk
-8640 Relikvia
+8599 Relikvia

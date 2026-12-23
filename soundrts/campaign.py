@@ -536,6 +536,19 @@ class Campaign:
         c.set(self._id(), "coop_difficulty", normalize_level(level))
         self._write_config(c)
 
+    def _is_coop_menu_chapter(self, chapter) -> bool:
+        """该章节是否会出现在合作战役菜单里（序章白名单或精选任务）。
+
+        没有显式精选列表（``coop_intro`` / ``coop_missions`` 皆空）时退回旧行为：
+        所有任务章节都可玩，过场章节不出现在菜单里。
+        """
+        if not getattr(self, "coop_missions", None) and not getattr(self, "coop_intro", None):
+            return not isinstance(chapter, CutSceneChapter)
+        mission_numbers = {ch.number for ch in self.coop_mission_chapters()}
+        if isinstance(chapter, CutSceneChapter):
+            return chapter.number in self.coop_intro
+        return chapter.number in mission_numbers
+
     def unlock_next_coop(self, chapter):
         # 合作战役进度：记录"下一个可玩章节"的编号（章节号，不是列表下标）。
         #
@@ -546,16 +559,20 @@ class Campaign:
         # 所以书签必须指向"下一个该打的章节"。之前这里存的是刚完成章节的
         # 列表下标，于是播完序章（number 0）后书签仍是 0，第一个合作关卡
         # 永远显示为"未解锁"，玩家无法开始。
+        #
+        # 精选合作章节允许不连续（例如只开放 1、3、5 关）：推进时必须跳到
+        # 下一个真正列入合作菜单的章节，否则书签停在一个不在菜单里的编号上，
+        # 后续章节会永远锁死。
         try:
             index = self.chapters.index(chapter)
         except ValueError:
             return
         for next_chapter in self.chapters[index + 1:]:
-            if isinstance(next_chapter, CutSceneChapter):
+            if not self._is_coop_menu_chapter(next_chapter):
                 continue
             self._set_coop_bookmark(next_chapter.number)
             return
-        # 没有后续关卡了：保持最后一个已完成章节的编号。
+        # 没有后续章节了：保持最后一个已完成章节的编号。
         self._set_coop_bookmark(chapter.number)
 
     def run(self):

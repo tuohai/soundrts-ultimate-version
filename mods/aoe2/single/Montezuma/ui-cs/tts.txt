@@ -1,0 +1,50 @@
+; coding: utf-8
+; Montezuma — TTS 9700-9799
+9700 Montezuma
+9701 Dokáže aztécký císař udržet svou říši, když starí bohové žádají krev a z moře přicházejí cizinci? Montezuma čelí oběma.
+9702 Příběh Montezumy se vypráví u Velkého chrámu v Tenochtitlanu, kde kněží čtou vůli bohů v kouři a ohni.
+9703 Byl vládcem světa, který jeho lid znal. Pak obzor přinesl muže, kteří se nechtěli poklonit.
+9710 Aztécká říše
+9711 Pocta Tenochtitlanu
+9712 Velký chrám
+9713 Květ války
+9714 Příchod Španělů
+9715 Smutná noc
+9720 Mexické údolí, 14. století. Aztékové jsou jedním z národů mezi mnohými. Sjednoťte údolí pod vládou boha slunce, dřív tak učiní soupeřící města.
+9721 Tenochtitlan, 15. století. Pocta z poddaných měst živí hlavní město. Zastavte karavanu, která odmítá císaři zaplatit.
+9722 Tenochtitlan, 1481. Velký chrám se tyčí nad městem. Umylčete velekněze, který brání Montezumově korunovaci.
+9723 Jezerní krajina, začátek 16. století. Válečné řády chrání říši. Poraťte pána z Chapultepecu a ukážte, že květ války stále kvete.
+9724 Pobřeží zálivu, 1519. Dosud neviděné lodě dosahují břehu. Zničte španělský tábor, dřív než zpráva dojde do hlavního města.
+9725 Tenochtitlan, 1520. Španělé drží palác a město se obrací proti svému vládci. Prorazte přes hráz a zničte okupanty.
+9730 Poraťte soupeřící Maye a Inky.
+9731 Sjednoťte mexické údolí pod aztéckou vládou.
+9732 Zastavte karavanu s poctou, která odmítla zaplatit.
+9733 Zničte povstaleckou pevnost.
+9734 Poraťte strážce velekněze.
+9735 Získejte Velký chrám.
+9736 Poraťte pána z Chapultepecu.
+9737 Zničte nepřátelskou válečnou družinu.
+9738 Zničte španělský hrad.
+9739 Poraťte Cortése a jeho conquistadory.
+9740 Ukončete španělskou okupaci paláce.
+9741 Zničte poslední nepřátelskou armádu ve městě.
+9750 Mexické údolí
+9751 Tenochtitlan
+9752 Velký chrám
+9753 Chapultepec
+9754 Pobřeží zálivu
+9755 Hráze
+9760 Montezuma: Bohové nám dali město zlata. Neberou nám ho.
+9761 Velekněz: Krev na schodech žene slunce. Kdo jste, abyste žádali trpělivost?
+9762 Vyslanec: Přišli z moře v domech s křídly a jejich vůdce chce vidět našeho krále.
+9763 Cortés: Je nás málo. Proto musíme být obávaní.
+9764 Vypravěč: Aztékové považovali Španěly za hosty, pak za vězně a nakonec za nepřítele ve vlastním hlavním městě.
+9765 Montezuma: Viděl jsem znamení. Vím, jak tento příběh skončí, a přesto nosím korunu.
+9766 Cuauhtémoc: Císař je vězeň. Město není.
+9767 Kronikář: V smutnou noc jezero vrátilo poklady a říše začala umírat.
+9790 Montezuma II
+9791 Karavana s poctou
+9792 Velekněz
+9793 Pán z Chapultepecu
+9794 Hernán Cortés
+9795 Cuauhtémoc

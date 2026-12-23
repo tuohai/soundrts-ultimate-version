@@ -471,6 +471,9 @@ def test_conscription_does_not_enumerate_units(
         "-armored_elephant",
         "-houfnice",
         "-flaming_camel",
+        # DE trains these at the Siege Workshop (excluded from Conscription)
+        "-war_chariot",
+        "-mounted_trebuchet",
     }
     for target in conscription_targets:
         if target.startswith("-"):

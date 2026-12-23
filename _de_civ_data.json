@@ -66,6 +66,39 @@
     "Garland Wars": 4
    }
   },
+  "bengalis": {
+   "blurb_id": 120190,
+   "type": "Elephant and Naval civilization",
+   "bonuses": [
+    "Town Centers spawn 2 Villagers when the next Age is reached",
+    "Cavalry +2 attack vs. Skirmishers",
+    "Elephant Units receive -25% bonus damage and are more resistant to conversion",
+    "Monks +3 melee/+3 pierce armor",
+    "Ships regenerate 15 HP per minute"
+   ],
+   "uu_names": [
+    "Ratha"
+   ],
+   "techs": [
+    {
+     "name": "Paiks",
+     "effect": "Rathas and Elephant Units attack +20% faster"
+    },
+    {
+     "name": "Mahayana",
+     "effect": "Villagers and Monks take -10% population space"
+    }
+   ],
+   "tech_names": [
+    "Paiks",
+    "Mahayana"
+   ],
+   "team": "Trade Units generate +10% food in addition to gold",
+   "tech_ages": {
+    "Paiks": 3,
+    "Mahayana": 4
+   }
+  },
   "berbers": {
    "blurb_id": 120176,
    "type": "Cavalry and Naval civilization",
@@ -390,6 +423,72 @@
     "Cuman Mercenaries": 4
    }
   },
+  "danes": {
+   "blurb_id": 120211,
+   "type": "Infantry and Siege civilization",
+   "bonuses": [
+    "Fishing Ships and Villagers drop off +5% food",
+    "Loot 25% of the resource cost of each destroyed building",
+    "Barracks and Siege Workshop upgrades cost -66% gold",
+    "Varangian Guards and Longships move +10% faster"
+   ],
+   "uu_names": [
+    "Jomsviking"
+   ],
+   "techs": [
+    {
+     "name": "Hamask",
+     "effect": "Infantry deal more damage as they lose HP"
+    },
+    {
+     "name": "Northmen's Fury",
+     "effect": "Mangonel-line and Catapult Galleons +1 range; Siege Weapons and Siege Warships +40% attack vs buildings"
+    }
+   ],
+   "tech_names": [
+    "Hamask",
+    "Northmen's Fury"
+   ],
+   "team": "Siege Weapons +2 line of sight",
+   "tech_ages": {
+    "Hamask": 3,
+    "Northmen's Fury": 4
+   }
+  },
+  "dravidians": {
+   "blurb_id": 120189,
+   "type": "Infantry and Naval civilization",
+   "bonuses": [
+    "Fishermen and Fishing Ships carry +15",
+    "Receive +200 wood when advancing to the next Age",
+    "Skirmishers and Elephant Archers attack +25% faster",
+    "Barracks technologies cost -50%",
+    "Siege Weapons cost -33% wood"
+   ],
+   "uu_names": [
+    "Urumi Swordsman",
+    "Thirisadai"
+   ],
+   "techs": [
+    {
+     "name": "Medical Corps",
+     "effect": "Elephant Units regenerate 30 HP per minute"
+    },
+    {
+     "name": "Wootz Steel",
+     "effect": "Infantry and Cavalry attacks ignore armor"
+    }
+   ],
+   "tech_names": [
+    "Medical Corps",
+    "Wootz Steel"
+   ],
+   "team": "Docks provide +5 population space",
+   "tech_ages": {
+    "Medical Corps": 3,
+    "Wootz Steel": 4
+   }
+  },
   "ethiopians": {
    "blurb_id": 120174,
    "type": "Archer civilization",
@@ -516,6 +615,39 @@
    "tech_ages": {
     "Anarchy": 3,
     "Perfusion": 4
+   }
+  },
+  "gurjaras": {
+   "blurb_id": 120191,
+   "type": "Cavalry and Camel civilization",
+   "bonuses": [
+    "Start with 2 Forage Bushes",
+    "Can garrison livestock in Mills to passively produce food",
+    "Mounted Units deal +20/30/40% bonus damage in Feudal/Castle/Imperial Age"
+   ],
+   "uu_names": [
+    "Chakram Thrower",
+    "Shrivamsha Rider",
+    "Camel Scout"
+   ],
+   "techs": [
+    {
+     "name": "Kshatriyas",
+     "effect": "Military Units cost -25% food"
+    },
+    {
+     "name": "Frontier Guards",
+     "effect": "Camel Riders and Elephant Archers +4 melee armor"
+    }
+   ],
+   "tech_names": [
+    "Kshatriyas",
+    "Frontier Guards"
+   ],
+   "team": "Camel and Elephant Units train +25% faster",
+   "tech_ages": {
+    "Kshatriyas": 3,
+    "Frontier Guards": 4
    }
   },
   "hindustanis": {
@@ -679,6 +811,73 @@
    "tech_ages": {
     "Yasama": 3,
     "Kataparuto": 4
+   }
+  },
+  "jurchens": {
+   "blurb_id": 120201,
+   "type": "Cavalry and Gunpowder civilization",
+   "bonuses": [
+    "Meat of hunted and livestock animals doesn't decay",
+    "Mounted Units and Fire Lancers attack +25% faster starting in Feudal Age",
+    "Siege Engineers available in Castle Age",
+    "Siege and Fortification upgrades cost -75% wood and research +100% faster",
+    "Units receive -50% friendly fire damage"
+   ],
+   "uu_names": [
+    "Iron Pagoda",
+    "Grenadier"
+   ],
+   "techs": [
+    {
+     "name": "Fortified Bastions",
+     "effect": "Fortifications regenerate 500 HP per minute"
+    },
+    {
+     "name": "Thunderclap Bombs",
+     "effect": "Rocket Carts, Grenadiers and Lou Chuans detonate when defeated; projectiles produce additional explosions"
+    }
+   ],
+   "tech_names": [
+    "Fortified Bastions",
+    "Thunderclap Bombs"
+   ],
+   "team": "Gunpowder Units +2 line of sight",
+   "tech_ages": {
+    "Fortified Bastions": 3,
+    "Thunderclap Bombs": 4
+   }
+  },
+  "khitans": {
+   "blurb_id": 120202,
+   "type": "Infantry and Cavalry civilization",
+   "bonuses": [
+    "Pastures replace Farms",
+    "Melee attack upgrade effects are doubled",
+    "Skirmishers, Spearman-, and Scout Cavalry-line train and upgrade +15% faster",
+    "Heavy Cavalry Archer upgrade available in Castle Age and costs -50%"
+   ],
+   "uu_names": [
+    "Liao Dao",
+    "Mounted Trebuchet"
+   ],
+   "techs": [
+    {
+     "name": "Lamellar Armor",
+     "effect": "Infantry and Skirmishers reflect 25% melee damage back to the attacker"
+    },
+    {
+     "name": "Ordo Cavalry",
+     "effect": "Cavalry regenerates HP in combat"
+    }
+   ],
+   "tech_names": [
+    "Lamellar Armor",
+    "Ordo Cavalry"
+   ],
+   "team": "Infantry +2 attack vs. Ranged Soldiers",
+   "tech_ages": {
+    "Lamellar Armor": 3,
+    "Ordo Cavalry": 4
    }
   },
   "khmer": {
@@ -872,6 +1071,40 @@
     "Farimba": 4
    }
   },
+  "mapuche": {
+   "blurb_id": 120207,
+   "type": "Cavalry and Counter-Units civilization",
+   "bonuses": [
+    "Foragers drop off +25% food",
+    "Settlements can train Spearman-line and Skirmishers",
+    "Infantry, Slingers and Skirmishers +5/10/15 HP in Feudal/Castle/Imperial Age",
+    "Mounted Units generate +3 gold when defeating military units",
+    "Enemy Castles are revealed on the map"
+   ],
+   "uu_names": [
+    "Kona",
+    "Bolas Rider"
+   ],
+   "techs": [
+    {
+     "name": "Malon",
+     "effect": "Bolas Riders, Slingers, and Skirmishers deal pass through damage"
+    },
+    {
+     "name": "Butalmapu",
+     "effect": "Team Castle Unique Units and Bolas Riders cost -15%"
+    }
+   ],
+   "tech_names": [
+    "Malon",
+    "Butalmapu"
+   ],
+   "team": "Spearman-line and Skirmishers +2 line of sight",
+   "tech_ages": {
+    "Malon": 3,
+    "Butalmapu": 4
+   }
+  },
   "maya": {
    "blurb_id": 120165,
    "type": "Archer civilization",
@@ -932,6 +1165,40 @@
    "tech_ages": {
     "Nomads": 3,
     "Drill": 4
+   }
+  },
+  "muisca": {
+   "blurb_id": 120206,
+   "type": "Archer and Monk civilization",
+   "bonuses": [
+    "Advancing to the next Age costs -50% gold",
+    "Settlements cost -33% and heal nearby units",
+    "Champi Warriors and Archery Range Units +1/2/3 melee armor in Feudal/Castle/Imperial Age",
+    "Monks regain faith +50% faster",
+    "Caravan, Guilds free"
+   ],
+   "uu_names": [
+    "Guecha Warrior",
+    "Temple Guard"
+   ],
+   "techs": [
+    {
+     "name": "Herbalism",
+     "effect": "Archer-line and Champi Warriors move +15% faster"
+    },
+    {
+     "name": "Huaracas",
+     "effect": "Slingers +1 range; train +50% faster"
+    }
+   ],
+   "tech_names": [
+    "Herbalism",
+    "Huaracas"
+   ],
+   "team": "Natural gold sources last +15% longer",
+   "tech_ages": {
+    "Herbalism": 3,
+    "Huaracas": 4
    }
   },
   "persians": {
@@ -1096,6 +1363,71 @@
    "tech_ages": {
     "Bimaristan": 3,
     "Counterweights": 4
+   }
+  },
+  "saxons": {
+   "blurb_id": 120209,
+   "type": "Infantry and Defensive civilization",
+   "bonuses": [
+    "Mills, Lumber- and Mining Camps provide +35 food and +10 stone when built",
+    "Foot Soldiers cost -5% per Town Center or Castle controlled (maximum -20%)",
+    "Towers and Castles fire +100% base arrows starting in Castle Age",
+    "Longships and Catapult Galleons +20% HP"
+   ],
+   "uu_names": [
+    "Hearth Troop"
+   ],
+   "techs": [
+    {
+     "name": "Clerical Recruitment",
+     "effect": "Monks +1 conversion range; train +33% faster"
+    },
+    {
+     "name": "Shield Wall",
+     "effect": "Infantry gain additional armor when massed"
+    }
+   ],
+   "tech_names": [
+    "Clerical Recruitment",
+    "Shield Wall"
+   ],
+   "team": "Repairers work +25% faster",
+   "tech_ages": {
+    "Clerical Recruitment": 3,
+    "Shield Wall": 4
+   }
+  },
+  "shu": {
+   "blurb_id": 120198,
+   "type": "Archer and Siege civilization",
+   "bonuses": [
+    "Lumberjacks generate food in addition to wood",
+    "Archery Unit technologies at the Archery Range and Blacksmith cost -25%",
+    "Siege Weapons and Siege Warships move +10/15% faster in Castle/Imperial Age"
+   ],
+   "uu_names": [
+    "White Feather Guard",
+    "War Chariot",
+    "Liu Bei"
+   ],
+   "techs": [
+    {
+     "name": "Coiled Serpent Array",
+     "effect": "Spearman-line and White Feather Guards gain additional HP when near each other"
+    },
+    {
+     "name": "Bolt Magazine",
+     "effect": "Archer-line, War Chariots and Lou Chuans fire additional projectiles"
+    }
+   ],
+   "tech_names": [
+    "Coiled Serpent Array",
+    "Bolt Magazine"
+   ],
+   "team": "Foot Archers +2 line of sight",
+   "tech_ages": {
+    "Coiled Serpent Array": 3,
+    "Bolt Magazine": 4
    }
   },
   "sicilians": {
@@ -1263,6 +1595,39 @@
     "Crenellations": 4
    }
   },
+  "tupi": {
+   "blurb_id": 120208,
+   "type": "Archer and Infantry civilization",
+   "bonuses": [
+    "Start with +25 of each resource",
+    "Villagers can garrison in Settlements",
+    "Fallen units return 15% of their cost",
+    "Archery Range and Barracks upgrades cost -50% food"
+   ],
+   "uu_names": [
+    "Blackwood Archer",
+    "Ibirapema Warrior"
+   ],
+   "techs": [
+    {
+     "name": "Caciques",
+     "effect": "Champi Warriors and Slingers attack +25% faster"
+    },
+    {
+     "name": "Curare",
+     "effect": "Foot Archers and Fortifications deal poison damage"
+    }
+   ],
+   "tech_names": [
+    "Caciques",
+    "Curare"
+   ],
+   "team": "Towers and Castles provide +10 population space",
+   "tech_ages": {
+    "Caciques": 3,
+    "Curare": 4
+   }
+  },
   "turks": {
    "blurb_id": 120159,
    "type": "Gunpowder civilization",
@@ -1293,6 +1658,38 @@
    "tech_ages": {
     "Sipahi": 3,
     "Artillery": 4
+   }
+  },
+  "varangians": {
+   "blurb_id": 120210,
+   "type": "Cavalry and Naval civilization",
+   "bonuses": [
+    "Shepherding, fishing, and hunting also generate gold",
+    "Bloodlines and Caravan effects +50%",
+    "Varangian Guards attack +25% faster and generate +50% gold",
+    "Longships and Catapult Galleons attack +15% faster"
+   ],
+   "uu_names": [
+    "Jarl"
+   ],
+   "techs": [
+    {
+     "name": "Vendel Legacy",
+     "effect": "Knight-line deals trample damage"
+    },
+    {
+     "name": "Gothikon",
+     "effect": "Varangian Guards throw axes periodically"
+    }
+   ],
+   "tech_names": [
+    "Vendel Legacy",
+    "Gothikon"
+   ],
+   "team": "Knight-line +1 attack vs. Infantry",
+   "tech_ages": {
+    "Vendel Legacy": 3,
+    "Gothikon": 4
    }
   },
   "vietnamese": {
@@ -1357,6 +1754,73 @@
    "tech_ages": {
     "Chieftains": 3,
     "Bogsveigar": 4
+   }
+  },
+  "wei": {
+   "blurb_id": 120200,
+   "type": "Cavalry civilization",
+   "bonuses": [
+    "Receive one free Villager for each economic upgrade researched",
+    "Hei Guang Cavalry and Xianbei Raider +20/30% HP in Castle/Imperial Age",
+    "Traction Trebuchets and Lou Chuans cost -25%"
+   ],
+   "uu_names": [
+    "Tiger Cavalry",
+    "Xianbei Raider",
+    "Cao Cao"
+   ],
+   "techs": [
+    {
+     "name": "Tuntian",
+     "effect": "Soldiers passively produce food"
+    },
+    {
+     "name": "Ming Guang Armor",
+     "effect": "Mounted Units +4 melee armor"
+    }
+   ],
+   "tech_names": [
+    "Tuntian",
+    "Ming Guang Armor"
+   ],
+   "team": "Cavalry +2 attack vs. Siege Weapons",
+   "tech_ages": {
+    "Tuntian": 3,
+    "Ming-Kuang Armor": 4
+   }
+  },
+  "wu": {
+   "blurb_id": 120199,
+   "type": "Infantry and Naval civilization",
+   "bonuses": [
+    "Military production buildings and Docks provide +55 food when built",
+    "Infantry regenerates 10/15/30 HP per minute in Feudal/Castle/Imperial Age",
+    "Jian Swordsmen and Hei Guang Cavalry +2 attack in Imperial Age",
+    "Careening, Dry Dock free"
+   ],
+   "uu_names": [
+    "Fire Archer",
+    "Jian Swordsman",
+    "Sun Jian"
+   ],
+   "techs": [
+    {
+     "name": "Red Cliffs Tactics",
+     "effect": "Demolition Ships and Fire Archers deal fire damage to ships and buildings"
+    },
+    {
+     "name": "Sitting Tiger",
+     "effect": "Traction Trebuchets and Lou Chuan trebuchet weapons fire additional projectiles"
+    }
+   ],
+   "tech_names": [
+    "Red Cliffs Tactics",
+    "Sitting Tiger"
+   ],
+   "team": "Houses built +100% faster",
+   "tech_ages": {
+    "Red Cliff Tactics": 3,
+    "Sitting Tiger": 4
    }
   }
  },
@@ -1425,6 +1889,39 @@
    "tech_ages": {
     "Atlatl": 3,
     "Garland Wars": 4
+   }
+  },
+  "bengalis": {
+   "blurb_id": 120190,
+   "type": "象兵和海军文明",
+   "bonuses": [
+    "到达下一时代时，城镇中心产生 2 个村民",
+    "骑兵对掷矛手的攻击力 +2",
+    "象兵单位受到的额外伤害 -25% 并提升该单位抵抗招降的能力",
+    "僧侣近战护甲 +3/远程护甲 +3",
+    "船舰每分钟恢复 15 生命值"
+   ],
+   "uu_names": [
+    "战车"
+   ],
+   "techs": [
+    {
+     "name": "派",
+     "effect": "战车和象兵单位的攻击速度 +20%"
+    },
+    {
+     "name": "大乘佛教",
+     "effect": "村民和僧侣所占人口空间 -10%"
+    }
+   ],
+   "tech_names": [
+    "派",
+    "大乘佛教"
+   ],
+   "team": "贸易单位不仅能产生黄金，还能额外产生 10% 的食物",
+   "tech_ages": {
+    "Paiks": 3,
+    "Mahayana": 4
    }
   },
   "berbers": {
@@ -1747,6 +2244,71 @@
     "Cuman Mercenaries": 4
    }
   },
+  "danes": {
+   "blurb_id": 120211,
+   "type": "步兵和攻城文明",
+   "bonuses": [
+    "捕鱼船和村民存放的食物 +5%",
+    "每摧毁一座建筑，抢掠其 25% 的资源费用",
+    "兵营和攻城武器厂升级花费的黄金 -66%",
+    "瓦兰吉卫队和维京长船的移动速度 +10%"
+   ],
+   "uu_names": [
+    "约姆斯维京"
+   ],
+   "techs": [
+    {
+     "name": "哈马思克",
+     "effect": "步兵失去生命值时，造成更多伤害"
+    },
+    {
+     "name": "北方人之怒",
+     "effect": "投石车系和大型投石战舰的射程 +1；攻城武器和攻城战船对建筑的攻击 +40%"
+    }
+   ],
+   "tech_names": [
+    "哈马思克",
+    "北方人之怒"
+   ],
+   "team": "攻城武器的视野 +2",
+   "tech_ages": {
+    "Hamask": 3,
+    "Northmen's Fury": 4
+   }
+  },
+  "dravidians": {
+   "blurb_id": 120189,
+   "type": "步兵和海军文明",
+   "bonuses": [
+    "渔夫和捕鱼船的携带资源量 +15",
+    "升级到下一时代时获得的木材 +200",
+    "掷矛手和骑象弓兵的攻击速度 +25%",
+    "兵营科技费用 -50%",
+    "攻城武器的木材费用 -33%"
+   ],
+   "uu_names": [
+    "乌鲁米剑士 、楼船"
+   ],
+   "techs": [
+    {
+     "name": "医疗部队",
+     "effect": "象兵单位每分钟恢复 30 生命值"
+    },
+    {
+     "name": "乌兹钢",
+     "effect": "步兵和骑兵的攻击无视护甲"
+    }
+   ],
+   "tech_names": [
+    "医疗部队",
+    "乌兹钢"
+   ],
+   "team": "码头提供的人口空间 +5",
+   "tech_ages": {
+    "Medical Corps": 3,
+    "Wootz Steel": 4
+   }
+  },
   "ethiopians": {
    "blurb_id": 120174,
    "type": "弓兵文明",
@@ -1873,6 +2435,37 @@
    "tech_ages": {
     "Anarchy": 3,
     "Perfusion": 4
+   }
+  },
+  "gurjaras": {
+   "blurb_id": 120191,
+   "type": "骑兵和骆驼文明",
+   "bonuses": [
+    "开局时拥有 2 片果树丛",
+    "可将牲畜驻扎于磨坊以被动生产食物",
+    "骑兵单位在封建/城堡/帝王时代造成的额外伤害 +20/30/40%"
+   ],
+   "uu_names": [
+    "飞轮刃投掷手 、施里瓦姆沙骑手 、骆驼斥候"
+   ],
+   "techs": [
+    {
+     "name": "刹帝利",
+     "effect": "军事单位的食物费用 -25%"
+    },
+    {
+     "name": "边防部队",
+     "effect": "骆驼骑兵和骑象弓兵的近战护甲 +4"
+    }
+   ],
+   "tech_names": [
+    "刹帝利",
+    "边防部队"
+   ],
+   "team": "骆驼和象兵单位的训练速度 +25%",
+   "tech_ages": {
+    "Kshatriyas": 3,
+    "Frontier Guards": 4
    }
   },
   "hindustanis": {
@@ -2035,6 +2628,71 @@
    "tech_ages": {
     "Yasama": 3,
     "Kataparuto": 4
+   }
+  },
+  "jurchens": {
+   "blurb_id": 120201,
+   "type": "骑兵和火药文明",
+   "bonuses": [
+    "猎物和牲畜动物的肉不会腐烂",
+    "从封建时代开始，骑乘单位和火枪骑兵的攻击速度 +25%",
+    "攻城工程技师在城堡时代可用",
+    "攻城和防御工事升级木材费用 -75%，研究速度 +100%",
+    "单位受到友军误伤伤害 -50%"
+   ],
+   "uu_names": [
+    "铁宝塔 、掷弹兵"
+   ],
+   "techs": [
+    {
+     "name": "加固堡垒",
+     "effect": "防御工事每分钟恢复 500 生命值"
+    },
+    {
+     "name": "霹雳炸弹",
+     "effect": "火箭推车、掷弹兵和楼船在被击败时爆炸；炮弹会产生额外爆炸"
+    }
+   ],
+   "tech_names": [
+    "加固堡垒",
+    "霹雳炸弹"
+   ],
+   "team": "火药单位视野 +2",
+   "tech_ages": {
+    "Fortified Bastions": 3,
+    "Thunderclap Bombs": 4
+   }
+  },
+  "khitans": {
+   "blurb_id": 120202,
+   "type": "步兵和骑兵文明",
+   "bonuses": [
+    "牧场取代农田",
+    "近战攻击升级效果翻倍",
+    "掷矛手、长矛兵和斥候骑兵系训练和升级速度 +15%",
+    "重装骑射手可在城堡时代升级，成本 -50%"
+   ],
+   "uu_names": [
+    "辽刀兵 、骑乘巨型投石机"
+   ],
+   "techs": [
+    {
+     "name": "札甲",
+     "effect": "步兵和掷矛手可反弹 25% 近战伤害给攻击者"
+    },
+    {
+     "name": "斡鲁朵骑兵",
+     "effect": "骑兵在战斗中恢复生命值"
+    }
+   ],
+   "tech_names": [
+    "札甲",
+    "斡鲁朵骑兵"
+   ],
+   "team": "步兵对远程士兵的攻击力 +2",
+   "tech_ages": {
+    "Lamellar Armor": 3,
+    "Ordo Cavalry": 4
    }
   },
   "khmer": {
@@ -2227,6 +2885,39 @@
     "Farimba": 4
    }
   },
+  "mapuche": {
+   "blurb_id": 120207,
+   "type": "骑兵与反制单位文明",
+   "bonuses": [
+    "采果工存放的食物 +25%",
+    "聚落可以训练长矛兵系和掷矛手",
+    "步兵、投石手和掷矛手在封建/城堡/帝王时代的生命值 +5/10/15",
+    "骑兵单位击败敌军时生成的黄金 +3",
+    "敌方城堡位置在地图上始终可见"
+   ],
+   "uu_names": [
+    "科那 、掷石绳骑兵"
+   ],
+   "techs": [
+    {
+     "name": "Malon",
+     "effect": "突袭 (掷石绳骑兵、投石手和掷矛手可可造成穿透伤害)•"
+    },
+    {
+     "name": "布图马普",
+     "effect": "团队城堡独特单位及掷石绳骑兵成本 -15%"
+    }
+   ],
+   "tech_names": [
+    "Malon",
+    "布图马普"
+   ],
+   "team": "长矛兵系和掷矛手视野 +2",
+   "tech_ages": {
+    "Malon": 3,
+    "Butalmapu": 4
+   }
+  },
   "maya": {
    "blurb_id": 120165,
    "type": "弓兵文明",
@@ -2287,6 +2978,39 @@
    "tech_ages": {
     "Nomads": 3,
     "Drill": 4
+   }
+  },
+  "muisca": {
+   "blurb_id": 120206,
+   "type": "弓兵与僧侣文明",
+   "bonuses": [
+    "进入下一个时代所需黄金成本 -50%",
+    "聚落成本 -33%，并治疗附近单位",
+    "蔷琵战士和靶场单位在封建/城堡/帝王时代的近战护甲 +1/2/3",
+    "僧侣信仰的恢复速度 +50%",
+    "篷车、行会免费"
+   ],
+   "uu_names": [
+    "格查战士 、神庙护卫"
+   ],
+   "techs": [
+    {
+     "name": "草药医学",
+     "effect": "弓兵系和蔷琵战士的移动速度 +15%"
+    },
+    {
+     "name": "瓦拉卡斯",
+     "effect": "投石手射程 +1；训练速度 +50%"
+    }
+   ],
+   "tech_names": [
+    "草药医学",
+    "瓦拉卡斯"
+   ],
+   "team": "天然黄金资源持续时间 +15%",
+   "tech_ages": {
+    "Herbalism": 3,
+    "Huaracas": 4
    }
   },
   "persians": {
@@ -2449,6 +3173,71 @@
    "tech_ages": {
     "Bimaristan": 3,
     "Counterweights": 4
+   }
+  },
+  "saxons": {
+   "blurb_id": 120209,
+   "type": "步兵和防御文明",
+   "bonuses": [
+    "磨坊、木料和采矿场建成后，提供的食物 +50、石料 +10",
+    "每控制一个城镇中心或城堡，步兵花费 -5% (最多 -20%)",
+    "塔和城堡从城堡时代开始，发射的基础箭矢 +100%",
+    "维京长船和大型投石战舰的生命值 +20%"
+   ],
+   "uu_names": [
+    "扈从部队"
+   ],
+   "techs": [
+    {
+     "name": "神职人员招募",
+     "effect": "僧侣的招降距离 +1；训练速度 +33%"
+    },
+    {
+     "name": "盾墙",
+     "effect": "步兵成群时获得额外的护甲"
+    }
+   ],
+   "tech_names": [
+    "神职人员招募",
+    "盾墙"
+   ],
+   "team": "修理工的工作速度 +25%",
+   "tech_ages": {
+    "Clerical Recruitment": 3,
+    "Shield Wall": 4
+   }
+  },
+  "shu": {
+   "blurb_id": 120198,
+   "type": "弓兵和攻城文明",
+   "bonuses": [
+    "伐木工不仅能产生木材，还能产生食物",
+    "弓兵单位在靶场和铁匠铺的科技费用 -25%",
+    "攻城武器和攻城战船在城堡/帝王时代的移动速度 +10/15%"
+   ],
+   "uu_names": [
+    "白毦卫",
+    "战车",
+    "刘备"
+   ],
+   "techs": [
+    {
+     "name": "盘蛇阵",
+     "effect": "长矛兵系和白毦卫彼此靠近时获得额外的生命值"
+    },
+    {
+     "name": "弩箭匣",
+     "effect": "弓兵系、战车和楼船可发射更多弩箭"
+    }
+   ],
+   "tech_names": [
+    "盘蛇阵",
+    "弩箭匣"
+   ],
+   "team": "步弓手视野 +2",
+   "tech_ages": {
+    "Coiled Serpent Array": 3,
+    "Bolt Magazine": 4
    }
   },
   "sicilians": {
@@ -2615,6 +3404,38 @@
     "Crenellations": 4
    }
   },
+  "tupi": {
+   "blurb_id": 120208,
+   "type": "弓兵与步兵文明",
+   "bonuses": [
+    "开始游戏时，每种资源 +25",
+    "村民可以在聚落驻扎",
+    "战败单位返还 15% 的成本",
+    "靶场与兵营升级消耗食物 -50%"
+   ],
+   "uu_names": [
+    "黑檀木步弓手 、伊比拉贝玛战士"
+   ],
+   "techs": [
+    {
+     "name": "卡西克",
+     "effect": "蔷琵战士与投石手的攻击速度 +25%"
+    },
+    {
+     "name": "箭毒",
+     "effect": "步弓手与防御工事可造成中毒伤害"
+    }
+   ],
+   "tech_names": [
+    "卡西克",
+    "箭毒"
+   ],
+   "team": "塔楼和城堡提供的人口空间 +10",
+   "tech_ages": {
+    "Caciques": 3,
+    "Curare": 4
+   }
+  },
   "turks": {
    "blurb_id": 120159,
    "type": "火药文明",
@@ -2645,6 +3466,38 @@
    "tech_ages": {
     "Sipahi": 3,
     "Artillery": 4
+   }
+  },
+  "varangians": {
+   "blurb_id": 120210,
+   "type": "骑兵和海军文明",
+   "bonuses": [
+    "牧羊、捕鱼和狩猎也能产生黄金",
+    "血统和篷车的效果 +50%",
+    "瓦兰吉卫队的攻击速度 +25%，产生的黄金 +50%",
+    "维京长船和大型投石战舰的攻击速度 +15%"
+   ],
+   "uu_names": [
+    "首领"
+   ],
+   "techs": [
+    {
+     "name": "文德尔之遗",
+     "effect": "骑士系可造成践踏伤害"
+    },
+    {
+     "name": "哥瑟砍",
+     "effect": "瓦兰吉卫队定期投掷斧头"
+    }
+   ],
+   "tech_names": [
+    "文德尔之遗",
+    "哥瑟砍"
+   ],
+   "team": "骑士系对步兵的攻击 +1",
+   "tech_ages": {
+    "Vendel Legacy": 3,
+    "Gothikon": 4
    }
   },
   "vietnamese": {
@@ -2708,6 +3561,73 @@
    "tech_ages": {
     "Chieftains": 3,
     "Bogsveigar": 4
+   }
+  },
+  "wei": {
+   "blurb_id": 120200,
+   "type": "骑兵文明",
+   "bonuses": [
+    "每研究一次经济升级，可免费获得一位村民",
+    "黑光铠骑兵和鲜卑掠骑兵在城堡/帝王时代的生命值 +20/30%",
+    "牵引抛石机和楼船费用 -25%"
+   ],
+   "uu_names": [
+    "虎骑兵",
+    "鲜卑掠骑兵",
+    "曹操"
+   ],
+   "techs": [
+    {
+     "name": "屯田",
+     "effect": "士兵被动地生产食物"
+    },
+    {
+     "name": "明光铠",
+     "effect": "骑兵单位近战护甲 +4"
+    }
+   ],
+   "tech_names": [
+    "屯田",
+    "明光铠"
+   ],
+   "team": "骑兵对攻城武器的攻击力 +2",
+   "tech_ages": {
+    "Tuntian": 3,
+    "Ming-Kuang Armor": 4
+   }
+  },
+  "wu": {
+   "blurb_id": 120199,
+   "type": "步兵和海军文明",
+   "bonuses": [
+    "军事生产建筑和码头建成后，提供的食物 +55",
+    "步兵在封建/城堡/帝王时代每分钟可恢复 10/15/30 生命值",
+    "剑士和黑光铠骑兵在帝王时代的攻击力 +2",
+    "修船厂、干船坞免费"
+   ],
+   "uu_names": [
+    "火焰弓箭手",
+    "剑士",
+    "孙坚"
+   ],
+   "techs": [
+    {
+     "name": "赤壁战术",
+     "effect": "爆破船和火焰弓箭手对船只和建筑造成火焰伤害"
+    },
+    {
+     "name": "卧虎",
+     "effect": "牵引抛石机和楼船巨型投石机武器发射更多弹药"
+    }
+   ],
+   "tech_names": [
+    "赤壁战术",
+    "卧虎"
+   ],
+   "team": "房屋建造速度 +100%",
+   "tech_ages": {
+    "Red Cliff Tactics": 3,
+    "Sitting Tiger": 4
    }
   }
  },
@@ -2777,6 +3697,39 @@
    "tech_ages": {
     "Atlatl": 3,
     "Garland Wars": 4
+   }
+  },
+  "bengalis": {
+   "blurb_id": 120190,
+   "type": "Цивилизация флота и слонов",
+   "bonuses": [
+    "Городские советы создают 2 поселенцев при переходе в новую эпоху.",
+    "Всадники получают +2 к атаке против застрельщиков.",
+    "Слоны получают на 25% меньше дополнительного урона и становятся более устойчивы к обращению.",
+    "Монахи получают +3 к защите в ближнем бою и +3 к защите от стрел.",
+    "Корабли восстанавливают 15 ед. прочности в минуту."
+   ],
+   "uu_names": [
+    "Ратха"
+   ],
+   "techs": [
+    {
+     "name": "Пайки",
+     "effect": "ратхи и слоны атакуют на 20% быстрее"
+    },
+    {
+     "name": "Махаяна",
+     "effect": "монахи и поселенцы занимают на 10% меньше ячеек населения"
+    }
+   ],
+   "tech_names": [
+    "Пайки",
+    "Махаяна"
+   ],
+   "team": "Торговые юниты приносят +10% пищи в дополнение к золоту.",
+   "tech_ages": {
+    "Paiks": 3,
+    "Mahayana": 4
    }
   },
   "berbers": {
@@ -3103,6 +4056,72 @@
     "Cuman Mercenaries": 4
    }
   },
+  "danes": {
+   "blurb_id": 120211,
+   "type": "Цивилизация пехоты и осады.",
+   "bonuses": [
+    "Рыбацкие суда и поселенцы приносят на 5% больше пищи.",
+    "За каждую разрушенную постройку вы получаете 25% от ее стоимости.",
+    "Улучшения казарм и инженерных мастерских требуют на 66% меньше золота.",
+    "Варяжская гвардия и драккары передвигаются на 10% быстрее."
+   ],
+   "uu_names": [
+    "Йомсвикинг"
+   ],
+   "techs": [
+    {
+     "name": "Хамаск",
+     "effect": "пехота наносит больше урона по мере потери ею очков здоровья"
+    },
+    {
+     "name": "Ярость северян",
+     "effect": "все виды мангонелей и галеоны с катапультами получают +1 к радиусу атаки; осадные орудия и осадные военные корабли получают +40% к атаке против построек"
+    }
+   ],
+   "tech_names": [
+    "Хамаск",
+    "Ярость северян"
+   ],
+   "team": "Осадные орудия получают +2 к радиусу обзора.",
+   "tech_ages": {
+    "Hamask": 3,
+    "Northmen's Fury": 4
+   }
+  },
+  "dravidians": {
+   "blurb_id": 120189,
+   "type": "Цивилизация пехоты и флота",
+   "bonuses": [
+    "+15 к грузоподъемности рыбаков и рыбацких судов.",
+    "+200 ед. древесины при переходе в следующую эпоху.",
+    "Застрельщики и лучники на слонах атакуют на 25% быстрее.",
+    "Технологии, изучаемые в казарме, обходятся на 50% дешевле.",
+    "Осадные орудия требуют на 33% меньше древесины."
+   ],
+   "uu_names": [
+    "Мечник уруми",
+    "тирисадай"
+   ],
+   "techs": [
+    {
+     "name": "Медицинская служба",
+     "effect": "слоны восстанавливают 30 ед. здоровья в минуту"
+    },
+    {
+     "name": "Булатная сталь",
+     "effect": "атаки пехоты и всадников пробивают защиту противника"
+    }
+   ],
+   "tech_names": [
+    "Медицинская служба",
+    "Булатная сталь"
+   ],
+   "team": "Пристани дают 5 дополнительных ячеек населения.",
+   "tech_ages": {
+    "Medical Corps": 3,
+    "Wootz Steel": 4
+   }
+  },
   "ethiopians": {
    "blurb_id": 120174,
    "type": "Цивилизация стрелков",
@@ -3229,6 +4248,39 @@
    "tech_ages": {
     "Anarchy": 3,
     "Perfusion": 4
+   }
+  },
+  "gurjaras": {
+   "blurb_id": 120191,
+   "type": "Цивилизация кавалерии и верблюдов",
+   "bonuses": [
+    "2 ягодных куста в начале игры.",
+    "Можно размещать скот в мельницах для производства дополнительной пищи.",
+    "В феодальную эпоху всадники наносят на 20% больше дополнительного урона, в замковую — на 30%, а в имперскую — на 40%."
+   ],
+   "uu_names": [
+    "Метатель чакрамов",
+    "всадник на шривамша",
+    "разведчик-мехарист"
+   ],
+   "techs": [
+    {
+     "name": "Кшатрии",
+     "effect": "военные юниты требуют на 25% меньше пищи"
+    },
+    {
+     "name": "Стража пограничья",
+     "effect": "мехаристы и лучники на слонах получают +4 к защите в ближнем бою"
+    }
+   ],
+   "tech_names": [
+    "Кшатрии",
+    "Стража пограничья"
+   ],
+   "team": "Всадники на верблюдах и слонах создаются на 25% быстрее.",
+   "tech_ages": {
+    "Kshatriyas": 3,
+    "Frontier Guards": 4
    }
   },
   "hindustanis": {
@@ -3392,6 +4444,73 @@
    "tech_ages": {
     "Yasama": 3,
     "Kataparuto": 4
+   }
+  },
+  "jurchens": {
+   "blurb_id": 120201,
+   "type": "Цивилизация кавалерии и пороха",
+   "bonuses": [
+    "Мясо домашнего скота и убитых на охоте животных не портится.",
+    "Начиная с феодальной эпохи конные юниты и огненные копейщики атакуют на +25% быстрее.",
+    "Технология «Осадная инженерия» доступна в замковую эпоху.",
+    "Для улучшений осадных юнитов и укреплений требуется на 75% меньше древесины; эти технологии изучаются на +100% быстрее.",
+    "Юниты получают на 50% меньше урона от огня по своим."
+   ],
+   "uu_names": [
+    "железная пагода",
+    "гренадер"
+   ],
+   "techs": [
+    {
+     "name": "Укрепленные бастионы",
+     "effect": "укрепления восстанавливают 500 ед. прочности в минуту"
+    },
+    {
+     "name": "Громовые бомбы",
+     "effect": "ракетные повозки, гренадеры и лоучуани взрываются при уничтожении; снаряды производят дополнительные взрывы"
+    }
+   ],
+   "tech_names": [
+    "Укрепленные бастионы",
+    "Громовые бомбы"
+   ],
+   "team": "+2 к радиусу обзора юнитов с огнестрельным оружием.",
+   "tech_ages": {
+    "Fortified Bastions": 3,
+    "Thunderclap Bombs": 4
+   }
+  },
+  "khitans": {
+   "blurb_id": 120202,
+   "type": "Цивилизация пехоты и кавалерии",
+   "bonuses": [
+    "Строят пастбища вместо пашен.",
+    "Эффекты улучшения атаки ближнего боя удваиваются.",
+    "Застрельщики, все виды копейщиков и все виды конных разведчиков обучаются и улучшаются на 15% быстрее.",
+    "Улучшение до тяжелого конного лучника доступно в замковую эпоху и стоит на 50% дешевле."
+   ],
+   "uu_names": [
+    "Мечник с ляо-дао",
+    "конный требюше"
+   ],
+   "techs": [
+    {
+     "name": "Ламеллярный доспех",
+     "effect": "когда противник атакует вашу пехоту и застрельщиков в ближнем бою, они наносят ему 25% полученного урона"
+    },
+    {
+     "name": "Ордосские всадники",
+     "effect": "всадники восстанавливают здоровье во время боя"
+    }
+   ],
+   "tech_names": [
+    "Ламеллярный доспех",
+    "Ордосские всадники"
+   ],
+   "team": "+2 к атаке пехоты против стрелков.",
+   "tech_ages": {
+    "Lamellar Armor": 3,
+    "Ordo Cavalry": 4
    }
   },
   "khmer": {
@@ -3585,6 +4704,40 @@
     "Farimba": 4
    }
   },
+  "mapuche": {
+   "blurb_id": 120207,
+   "type": "Цивилизация кавалерии и юнитов для контратаки",
+   "bonuses": [
+    "Заготовители приносят на 25% больше пищи.",
+    "В поселениях можно обучать застрельщиков и все виды копейщиков.",
+    "Пехота, пращники и застрельщики получают +5 к здоровью в феодальную эпоху, +10 — в замковую, +15 — в имперскую.",
+    "Всадники производят +3 золота после победы над военными юнитами.",
+    "Вражеские замки видны на карте."
+   ],
+   "uu_names": [
+    "Кона",
+    "всадник с бола"
+   ],
+   "techs": [
+    {
+     "name": "Малон",
+     "effect": "всадники с бола, пращники и застрельщики наносят проникающий урон"
+    },
+    {
+     "name": "Буталмапу",
+     "effect": "уникальные командые юниты замка и всадники с бола стоят на 15% дешевле"
+    }
+   ],
+   "tech_names": [
+    "Малон",
+    "Буталмапу"
+   ],
+   "team": "Застрельщики и все виды копейщиков получают +2 к радису обзора.",
+   "tech_ages": {
+    "Malon": 3,
+    "Butalmapu": 4
+   }
+  },
   "maya": {
    "blurb_id": 120165,
    "type": "Цивилизация стрелков",
@@ -3645,6 +4798,40 @@
    "tech_ages": {
     "Nomads": 3,
     "Drill": 4
+   }
+  },
+  "muisca": {
+   "blurb_id": 120206,
+   "type": "Цивилизация лучников и монахов",
+   "bonuses": [
+    "Переход в новую эпоху на 50% дешевле.",
+    "Поселения стоят на 33% дешевле и восстанавливают здоровье юнитов поблизости.",
+    "Воины чампи и войска на стрельбище получают +1 к защите в ближнем бою в феодальную эпоху, +2 — в замковую, +3 — в имперскую.",
+    "Монахи восстанавливают веру на 50% быстрее.",
+    "Караваны и гильдии бесплатны."
+   ],
+   "uu_names": [
+    "Воин гуэча",
+    "храмовая стража"
+   ],
+   "techs": [
+    {
+     "name": "Траволечение",
+     "effect": "воины чампи и все виды лучников передвигаются на 15% быстрее"
+    },
+    {
+     "name": "Праща",
+     "effect": "пращники получают +1 к радиусу атаки и тренируются на 50% быстрее"
+    }
+   ],
+   "tech_names": [
+    "Траволечение",
+    "Праща"
+   ],
+   "team": "Естественные источники золота действуют на 15% дольше.",
+   "tech_ages": {
+    "Herbalism": 3,
+    "Huaracas": 4
    }
   },
   "persians": {
@@ -3809,6 +4996,71 @@
    "tech_ages": {
     "Bimaristan": 3,
     "Counterweights": 4
+   }
+  },
+  "saxons": {
+   "blurb_id": 120209,
+   "type": "Цивилизация пехоты и обороны",
+   "bonuses": [
+    "Мельницы, лесопилки и рудники дают +50 пищи и +10 камня после постройки.",
+    "За каждый городской совет или замок под вашим контролем стоимость пехотинцев снижается на 5% (максимум на 20%).",
+    "С началом замковой эпохи башни и замки выпускают вдвое больше обычных стрел.",
+    "Прочность драккаров и галеонов с катапультами повышается на 20%."
+   ],
+   "uu_names": [
+    "Домашняя стража"
+   ],
+   "techs": [
+    {
+     "name": "Церковная вербовка",
+     "effect": "монахи получают +1 к радиусу обращения и обучаются на 33% быстрее"
+    },
+    {
+     "name": "Стена щитов",
+     "effect": "пехота получает дополнительную защиту в больших группах"
+    }
+   ],
+   "tech_names": [
+    "Церковная вербовка",
+    "Стена щитов"
+   ],
+   "team": "Ремонтники работают на 25% быстрее.",
+   "tech_ages": {
+    "Clerical Recruitment": 3,
+    "Shield Wall": 4
+   }
+  },
+  "shu": {
+   "blurb_id": 120198,
+   "type": "Цивилизация лучников и осадных мастеров",
+   "bonuses": [
+    "Лесорубы собирают пищу во время добычи древесины.",
+    "Стоимость технологий для лучников на стрельбище и в кузнице снижена на 25%.",
+    "Осадные орудия и осадные военные корабли перемещаются на 10% быстрее в замковую эпоху и на 15% — в имперскую."
+   ],
+   "uu_names": [
+    "страж Белого пера",
+    "боевая колесница",
+    "Лю Бэй"
+   ],
+   "techs": [
+    {
+     "name": "Строй свернутой змеи",
+     "effect": "стражи Белого пера, копейщики и их улучшения получают дополнительное здоровье, когда находятся рядом друг с другом"
+    },
+    {
+     "name": "Обойма болтов",
+     "effect": "боевые колесницы, лоучуани, а также лучники и их улучшения выпускают дополнительные снаряды"
+    }
+   ],
+   "tech_names": [
+    "Строй свернутой змеи",
+    "Обойма болтов"
+   ],
+   "team": "+2 к радиусу обзора пеших лучников.",
+   "tech_ages": {
+    "Coiled Serpent Array": 3,
+    "Bolt Magazine": 4
    }
   },
   "sicilians": {
@@ -3976,6 +5228,39 @@
     "Crenellations": 4
    }
   },
+  "tupi": {
+   "blurb_id": 120208,
+   "type": "Цивилизация лучников и пехоты",
+   "bonuses": [
+    "+25% каждого ресурса в начале игры.",
+    "Внутри поселений можно размещать поселенцев.",
+    "Павшие юниты возвращают 15% стоимости.",
+    "Улучшения стрельбищ и казарм стоят на 50% дешевле."
+   ],
+   "uu_names": [
+    "Тупи-чернолучник",
+    "воин ибирапема"
+   ],
+   "techs": [
+    {
+     "name": "Касики",
+     "effect": "воины чампи и пращники атакуют на 25% быстрее"
+    },
+    {
+     "name": "Кураре",
+     "effect": "пешие стрелки и укрепления наносят урон ядом"
+    }
+   ],
+   "tech_names": [
+    "Касики",
+    "Кураре"
+   ],
+   "team": "Башни и замки приносят +10 ячеек населения.",
+   "tech_ages": {
+    "Caciques": 3,
+    "Curare": 4
+   }
+  },
   "turks": {
    "blurb_id": 120159,
    "type": "Цивилизация пороха",
@@ -4006,6 +5291,38 @@
    "tech_ages": {
     "Sipahi": 3,
     "Artillery": 4
+   }
+  },
+  "varangians": {
+   "blurb_id": 120210,
+   "type": "Цивилизация флота и всадников",
+   "bonuses": [
+    "Пастушество, рыболовство и охота также приносят золото.",
+    "Технологии «Чистокровные скакуны» и «Караван» на 50% эффективнее.",
+    "Варяжская гвардия атакует на 25% быстрее и приносит на 50% больше золота.",
+    "Драккары и галеоны с катапультами атакуют на 15% быстрее."
+   ],
+   "uu_names": [
+    "Ярл"
+   ],
+   "techs": [
+    {
+     "name": "Наследие вандалов",
+     "effect": "все виды латников могут затаптывать противника"
+    },
+    {
+     "name": "Готикон",
+     "effect": "варяжская гвардия время от времени метает топоры"
+    }
+   ],
+   "tech_names": [
+    "Наследие вандалов",
+    "Готикон"
+   ],
+   "team": "Все виды латников получают +1 к атаке против пехоты.",
+   "tech_ages": {
+    "Vendel Legacy": 3,
+    "Gothikon": 4
    }
   },
   "vietnamese": {
@@ -4070,6 +5387,72 @@
    "tech_ages": {
     "Chieftains": 3,
     "Bogsveigar": 4
+   }
+  },
+  "wei": {
+   "blurb_id": 120200,
+   "type": "Цивилизация всадников",
+   "bonuses": [
+    "Один бесплатный житель за каждое изученное усовершенствование экономики. +20% здоровья кавалерии Хэйгуан и разбойникам сяньби в замковую эпоху, +30% — в имперскую.",
+    "Стоимость тяговых требюше и лоучуаней снижена на 25%."
+   ],
+   "uu_names": [
+    "Тигровая кавалерия",
+    "разбойник сяньби",
+    "Цао Цао"
+   ],
+   "techs": [
+    {
+     "name": "Тунтянь",
+     "effect": "солдаты пассивно производят пищу"
+    },
+    {
+     "name": "Доспехи Мин Гуан",
+     "effect": "+4 ед. к броне ближнего боя всадникам"
+    }
+   ],
+   "tech_names": [
+    "Тунтянь",
+    "Доспехи Мин Гуан"
+   ],
+   "team": "+2 к атаке кавалерии против осадных орудий.",
+   "tech_ages": {
+    "Tuntian": 3,
+    "Ming-Kuang Armor": 4
+   }
+  },
+  "wu": {
+   "blurb_id": 120199,
+   "type": "Цивилизация пехоты и флота",
+   "bonuses": [
+    "Военные постройки и пристани при постройке дают +55 ед. пищи.",
+    "Каждую минуту пехота восстанавливает 10 ед. здоровья в феодальную эпоху, 15 ед. — в замковую, 30 ед. — в имперскую.",
+    "+2 к атаке мечникам Цзянь и кавалерии Хэйгуан в имперскую эпоху.",
+    "Килевание и сухой док доступны бесплатно."
+   ],
+   "uu_names": [
+    "Огненный лучник",
+    "мечник Цзянь",
+    "Сунь Цзянь"
+   ],
+   "techs": [
+    {
+     "name": "Тактика «Красных скал»",
+     "effect": "брандеры и огненные лучники наносят урон кораблям и постройкам"
+    },
+    {
+     "name": "Тактика сидящего тигра",
+     "effect": "требюше и лоучуани выпускают дополнительные снаряды"
+    }
+   ],
+   "tech_names": [
+    "Тактика «Красных скал»",
+    "Тактика сидящего тигра"
+   ],
+   "team": "Дома строятся на 100% быстрее.",
+   "tech_ages": {
+    "Red Cliff Tactics": 3,
+    "Sitting Tiger": 4
    }
   }
  },
@@ -4138,6 +5521,39 @@
    "tech_ages": {
     "Atlatl": 3,
     "Garland Wars": 4
+   }
+  },
+  "bengalis": {
+   "blurb_id": 120190,
+   "type": "Elephant and Naval civilization",
+   "bonuses": [
+    "Town Centers spawn 2 Villagers when the next Age is reached",
+    "Cavalry +2 attack vs. Skirmishers",
+    "Elephant Units receive -25% bonus damage and are more resistant to conversion",
+    "Monks +3 melee/+3 pierce armor",
+    "Ships regenerate 15 HP per minute"
+   ],
+   "uu_names": [
+    "Ratha"
+   ],
+   "techs": [
+    {
+     "name": "Paiks",
+     "effect": "Rathas and Elephant Units attack +20% faster"
+    },
+    {
+     "name": "Mahayana",
+     "effect": "Villagers and Monks take -10% population space"
+    }
+   ],
+   "tech_names": [
+    "Paiks",
+    "Mahayana"
+   ],
+   "team": "Trade Units generate +10% food in addition to gold",
+   "tech_ages": {
+    "Paiks": 3,
+    "Mahayana": 4
    }
   },
   "berbers": {
@@ -4464,6 +5880,72 @@
     "Cuman Mercenaries": 4
    }
   },
+  "danes": {
+   "blurb_id": 120211,
+   "type": "Infantry and Siege civilization",
+   "bonuses": [
+    "Fishing Ships and Villagers drop off +5% food",
+    "Loot 25% of the resource cost of each destroyed building",
+    "Barracks and Siege Workshop upgrades cost -66% gold",
+    "Varangian Guards and Longships move +10% faster"
+   ],
+   "uu_names": [
+    "Jomsviking"
+   ],
+   "techs": [
+    {
+     "name": "Hamask",
+     "effect": "Infantry deal more damage as they lose HP"
+    },
+    {
+     "name": "Northmen's Fury",
+     "effect": "Mangonel-line and Catapult Galleons +1 range; Siege Weapons and Siege Warships +40% attack vs buildings"
+    }
+   ],
+   "tech_names": [
+    "Hamask",
+    "Northmen's Fury"
+   ],
+   "team": "Siege Weapons +2 line of sight",
+   "tech_ages": {
+    "Hamask": 3,
+    "Northmen's Fury": 4
+   }
+  },
+  "dravidians": {
+   "blurb_id": 120189,
+   "type": "Infantry and Naval civilization",
+   "bonuses": [
+    "Fishermen and Fishing Ships carry +15",
+    "Receive +200 wood when advancing to the next Age",
+    "Skirmishers and Elephant Archers attack +25% faster",
+    "Barracks technologies cost -50%",
+    "Siege Weapons cost -33% wood"
+   ],
+   "uu_names": [
+    "Urumi Swordsman",
+    "Thirisadai"
+   ],
+   "techs": [
+    {
+     "name": "Medical Corps",
+     "effect": "Elephant Units regenerate 30 HP per minute"
+    },
+    {
+     "name": "Wootz Steel",
+     "effect": "Infantry and Cavalry attacks ignore armor"
+    }
+   ],
+   "tech_names": [
+    "Medical Corps",
+    "Wootz Steel"
+   ],
+   "team": "Docks provide +5 population space",
+   "tech_ages": {
+    "Medical Corps": 3,
+    "Wootz Steel": 4
+   }
+  },
   "ethiopians": {
    "blurb_id": 120174,
    "type": "Archer civilization",
@@ -4590,6 +6072,39 @@
    "tech_ages": {
     "Anarchy": 3,
     "Perfusion": 4
+   }
+  },
+  "gurjaras": {
+   "blurb_id": 120191,
+   "type": "Cavalry and Camel civilization",
+   "bonuses": [
+    "Start with 2 Forage Bushes",
+    "Can garrison livestock in Mills to passively produce food",
+    "Mounted Units deal +20/30/40% bonus damage in Feudal/Castle/Imperial Age"
+   ],
+   "uu_names": [
+    "Chakram Thrower",
+    "Shrivamsha Rider",
+    "Camel Scout"
+   ],
+   "techs": [
+    {
+     "name": "Kshatriyas",
+     "effect": "Military Units cost -25% food"
+    },
+    {
+     "name": "Frontier Guards",
+     "effect": "Camel Riders and Elephant Archers +4 melee armor"
+    }
+   ],
+   "tech_names": [
+    "Kshatriyas",
+    "Frontier Guards"
+   ],
+   "team": "Camel and Elephant Units train +25% faster",
+   "tech_ages": {
+    "Kshatriyas": 3,
+    "Frontier Guards": 4
    }
   },
   "hindustanis": {
@@ -4753,6 +6268,73 @@
    "tech_ages": {
     "Yasama": 3,
     "Kataparuto": 4
+   }
+  },
+  "jurchens": {
+   "blurb_id": 120201,
+   "type": "Cavalry and Gunpowder civilization",
+   "bonuses": [
+    "Meat of hunted and livestock animals doesn't decay",
+    "Mounted Units and Fire Lancers attack +25% faster starting in Feudal Age",
+    "Siege Engineers available in Castle Age",
+    "Siege and Fortification upgrades cost -75% wood and research +100% faster",
+    "Units receive -50% friendly fire damage"
+   ],
+   "uu_names": [
+    "Iron Pagoda",
+    "Grenadier"
+   ],
+   "techs": [
+    {
+     "name": "Fortified Bastions",
+     "effect": "Fortifications regenerate 500 HP per minute"
+    },
+    {
+     "name": "Thunderclap Bombs",
+     "effect": "Rocket Carts, Grenadiers and Lou Chuans detonate when defeated; projectiles produce additional explosions"
+    }
+   ],
+   "tech_names": [
+    "Fortified Bastions",
+    "Thunderclap Bombs"
+   ],
+   "team": "Gunpowder Units +2 line of sight",
+   "tech_ages": {
+    "Fortified Bastions": 3,
+    "Thunderclap Bombs": 4
+   }
+  },
+  "khitans": {
+   "blurb_id": 120202,
+   "type": "Infantry and Cavalry civilization",
+   "bonuses": [
+    "Pastures replace Farms",
+    "Melee attack upgrade effects are doubled",
+    "Skirmishers, Spearman-, and Scout Cavalry-line train and upgrade +15% faster",
+    "Heavy Cavalry Archer upgrade available in Castle Age and costs -50%"
+   ],
+   "uu_names": [
+    "Liao Dao",
+    "Mounted Trebuchet"
+   ],
+   "techs": [
+    {
+     "name": "Lamellar Armor",
+     "effect": "Infantry and Skirmishers reflect 25% melee damage back to the attacker"
+    },
+    {
+     "name": "Ordo Cavalry",
+     "effect": "Cavalry regenerates HP in combat"
+    }
+   ],
+   "tech_names": [
+    "Lamellar Armor",
+    "Ordo Cavalry"
+   ],
+   "team": "Infantry +2 attack vs. Ranged Soldiers",
+   "tech_ages": {
+    "Lamellar Armor": 3,
+    "Ordo Cavalry": 4
    }
   },
   "khmer": {
@@ -4946,6 +6528,40 @@
     "Farimba": 4
    }
   },
+  "mapuche": {
+   "blurb_id": 120207,
+   "type": "Cavalry and Counter-Units civilization",
+   "bonuses": [
+    "Foragers drop off +25% food",
+    "Settlements can train Spearman-line and Skirmishers",
+    "Infantry, Slingers and Skirmishers +5/10/15 HP in Feudal/Castle/Imperial Age",
+    "Mounted Units generate +3 gold when defeating military units",
+    "Enemy Castles are revealed on the map"
+   ],
+   "uu_names": [
+    "Kona",
+    "Bolas Rider"
+   ],
+   "techs": [
+    {
+     "name": "Malon",
+     "effect": "Bolas Riders, Slingers, and Skirmishers deal pass through damage"
+    },
+    {
+     "name": "Butalmapu",
+     "effect": "Team Castle Unique Units and Bolas Riders cost -15%"
+    }
+   ],
+   "tech_names": [
+    "Malon",
+    "Butalmapu"
+   ],
+   "team": "Spearman-line and Skirmishers +2 line of sight",
+   "tech_ages": {
+    "Malon": 3,
+    "Butalmapu": 4
+   }
+  },
   "maya": {
    "blurb_id": 120165,
    "type": "Archer civilization",
@@ -5006,6 +6622,40 @@
    "tech_ages": {
     "Nomads": 3,
     "Drill": 4
+   }
+  },
+  "muisca": {
+   "blurb_id": 120206,
+   "type": "Archer and Monk civilization",
+   "bonuses": [
+    "Advancing to the next Age costs -50% gold",
+    "Settlements cost -33% and heal nearby units",
+    "Champi Warriors and Archery Range Units +1/2/3 melee armor in Feudal/Castle/Imperial Age",
+    "Monks regain faith +50% faster",
+    "Caravan, Guilds free"
+   ],
+   "uu_names": [
+    "Guecha Warrior",
+    "Temple Guard"
+   ],
+   "techs": [
+    {
+     "name": "Herbalism",
+     "effect": "Archer-line and Champi Warriors move +15% faster"
+    },
+    {
+     "name": "Huaracas",
+     "effect": "Slingers +1 range; train +50% faster"
+    }
+   ],
+   "tech_names": [
+    "Herbalism",
+    "Huaracas"
+   ],
+   "team": "Natural gold sources last +15% longer",
+   "tech_ages": {
+    "Herbalism": 3,
+    "Huaracas": 4
    }
   },
   "persians": {
@@ -5170,6 +6820,71 @@
    "tech_ages": {
     "Bimaristan": 3,
     "Counterweights": 4
+   }
+  },
+  "saxons": {
+   "blurb_id": 120209,
+   "type": "Infantry and Defensive civilization",
+   "bonuses": [
+    "Mills, Lumber- and Mining Camps provide +35 food and +10 stone when built",
+    "Foot Soldiers cost -5% per Town Center or Castle controlled (maximum -20%)",
+    "Towers and Castles fire +100% base arrows starting in Castle Age",
+    "Longships and Catapult Galleons +20% HP"
+   ],
+   "uu_names": [
+    "Hearth Troop"
+   ],
+   "techs": [
+    {
+     "name": "Clerical Recruitment",
+     "effect": "Monks +1 conversion range; train +33% faster"
+    },
+    {
+     "name": "Shield Wall",
+     "effect": "Infantry gain additional armor when massed"
+    }
+   ],
+   "tech_names": [
+    "Clerical Recruitment",
+    "Shield Wall"
+   ],
+   "team": "Repairers work +25% faster",
+   "tech_ages": {
+    "Clerical Recruitment": 3,
+    "Shield Wall": 4
+   }
+  },
+  "shu": {
+   "blurb_id": 120198,
+   "type": "Archer and Siege civilization",
+   "bonuses": [
+    "Lumberjacks generate food in addition to wood",
+    "Archery Unit technologies at the Archery Range and Blacksmith cost -25%",
+    "Siege Weapons and Siege Warships move +10/15% faster in Castle/Imperial Age"
+   ],
+   "uu_names": [
+    "White Feather Guard",
+    "War Chariot",
+    "Liu Bei"
+   ],
+   "techs": [
+    {
+     "name": "Coiled Serpent Array",
+     "effect": "Spearman-line and White Feather Guards gain additional HP when near each other"
+    },
+    {
+     "name": "Bolt Magazine",
+     "effect": "Archer-line, War Chariots and Lou Chuans fire additional projectiles"
+    }
+   ],
+   "tech_names": [
+    "Coiled Serpent Array",
+    "Bolt Magazine"
+   ],
+   "team": "Foot Archers +2 line of sight",
+   "tech_ages": {
+    "Coiled Serpent Array": 3,
+    "Bolt Magazine": 4
    }
   },
   "sicilians": {
@@ -5337,6 +7052,39 @@
     "Crenellations": 4
    }
   },
+  "tupi": {
+   "blurb_id": 120208,
+   "type": "Archer and Infantry civilization",
+   "bonuses": [
+    "Start with +25 of each resource",
+    "Villagers can garrison in Settlements",
+    "Fallen units return 15% of their cost",
+    "Archery Range and Barracks upgrades cost -50% food"
+   ],
+   "uu_names": [
+    "Blackwood Archer",
+    "Ibirapema Warrior"
+   ],
+   "techs": [
+    {
+     "name": "Caciques",
+     "effect": "Champi Warriors and Slingers attack +25% faster"
+    },
+    {
+     "name": "Curare",
+     "effect": "Foot Archers and Fortifications deal poison damage"
+    }
+   ],
+   "tech_names": [
+    "Caciques",
+    "Curare"
+   ],
+   "team": "Towers and Castles provide +10 population space",
+   "tech_ages": {
+    "Caciques": 3,
+    "Curare": 4
+   }
+  },
   "turks": {
    "blurb_id": 120159,
    "type": "Gunpowder civilization",
@@ -5367,6 +7115,38 @@
    "tech_ages": {
     "Sipahi": 3,
     "Artillery": 4
+   }
+  },
+  "varangians": {
+   "blurb_id": 120210,
+   "type": "Cavalry and Naval civilization",
+   "bonuses": [
+    "Shepherding, fishing, and hunting also generate gold",
+    "Bloodlines and Caravan effects +50%",
+    "Varangian Guards attack +25% faster and generate +50% gold",
+    "Longships and Catapult Galleons attack +15% faster"
+   ],
+   "uu_names": [
+    "Jarl"
+   ],
+   "techs": [
+    {
+     "name": "Vendel Legacy",
+     "effect": "Knight-line deals trample damage"
+    },
+    {
+     "name": "Gothikon",
+     "effect": "Varangian Guards throw axes periodically"
+    }
+   ],
+   "tech_names": [
+    "Vendel Legacy",
+    "Gothikon"
+   ],
+   "team": "Knight-line +1 attack vs. Infantry",
+   "tech_ages": {
+    "Vendel Legacy": 3,
+    "Gothikon": 4
    }
   },
   "vietnamese": {
@@ -5431,6 +7211,73 @@
    "tech_ages": {
     "Chieftains": 3,
     "Bogsveigar": 4
+   }
+  },
+  "wei": {
+   "blurb_id": 120200,
+   "type": "Cavalry civilization",
+   "bonuses": [
+    "Receive one free Villager for each economic upgrade researched",
+    "Hei Guang Cavalry and Xianbei Raider +20/30% HP in Castle/Imperial Age",
+    "Traction Trebuchets and Lou Chuans cost -25%"
+   ],
+   "uu_names": [
+    "Tiger Cavalry",
+    "Xianbei Raider",
+    "Cao Cao"
+   ],
+   "techs": [
+    {
+     "name": "Tuntian",
+     "effect": "Soldiers passively produce food"
+    },
+    {
+     "name": "Ming Guang Armor",
+     "effect": "Mounted Units +4 melee armor"
+    }
+   ],
+   "tech_names": [
+    "Tuntian",
+    "Ming Guang Armor"
+   ],
+   "team": "Cavalry +2 attack vs. Siege Weapons",
+   "tech_ages": {
+    "Tuntian": 3,
+    "Ming-Kuang Armor": 4
+   }
+  },
+  "wu": {
+   "blurb_id": 120199,
+   "type": "Infantry and Naval civilization",
+   "bonuses": [
+    "Military production buildings and Docks provide +55 food when built",
+    "Infantry regenerates 10/15/30 HP per minute in Feudal/Castle/Imperial Age",
+    "Jian Swordsmen and Hei Guang Cavalry +2 attack in Imperial Age",
+    "Careening, Dry Dock free"
+   ],
+   "uu_names": [
+    "Fire Archer",
+    "Jian Swordsman",
+    "Sun Jian"
+   ],
+   "techs": [
+    {
+     "name": "Red Cliffs Tactics",
+     "effect": "Demolition Ships and Fire Archers deal fire damage to ships and buildings"
+    },
+    {
+     "name": "Sitting Tiger",
+     "effect": "Traction Trebuchets and Lou Chuan trebuchet weapons fire additional projectiles"
+    }
+   ],
+   "tech_names": [
+    "Red Cliffs Tactics",
+    "Sitting Tiger"
+   ],
+   "team": "Houses built +100% faster",
+   "tech_ages": {
+    "Red Cliff Tactics": 3,
+    "Sitting Tiger": 4
    }
   }
  },
@@ -5499,6 +7346,39 @@
    "tech_ages": {
     "Atlatl": 3,
     "Garland Wars": 4
+   }
+  },
+  "bengalis": {
+   "blurb_id": 120190,
+   "type": "Elefanten- und Seefahrer-Zivilisation",
+   "bonuses": [
+    "Dorfzentren bringen beim Erreichen des nächsten Zeitalters 2 Dorfbewohner hervor",
+    "Die Kavallerie bekommt +2 Angriffsstärke gegen Plänkler",
+    "Elefanteneinheiten erleiden –25 % Bonusschaden und sind widerstandsfähiger gegen Bekehrung",
+    "Mönche erhalten +3 Punkte für Nahkampf/Durchschlagspanzerung",
+    "Schiffe regenerieren 15 LP pro Minute"
+   ],
+   "uu_names": [
+    "Ratha"
+   ],
+   "techs": [
+    {
+     "name": "Paiks",
+     "effect": "Rathas und Elefanteneinheiten greifen um 20 % schneller an"
+    },
+    {
+     "name": "Mahayana",
+     "effect": "Dorfbewohner und Mönche benötigen 10 % weniger Platz für Bevölkerungseinheiten"
+    }
+   ],
+   "tech_names": [
+    "Paiks",
+    "Mahayana"
+   ],
+   "team": "Handelseinheiten erzeugen neben Gold auch +10 % Nahrung",
+   "tech_ages": {
+    "Paiks": 3,
+    "Mahayana": 4
    }
   },
   "berbers": {
@@ -5825,6 +7705,72 @@
     "Cuman Mercenaries": 4
    }
   },
+  "danes": {
+   "blurb_id": 120211,
+   "type": "Infanterie- und Belagerungszivilisation",
+   "bonuses": [
+    "Fischkutter und Dorfbewohner liefern +5 % Nahrung ab",
+    "Beutegut beträgt 25 % der Rohstoffkosten jedes zerstörten Gebäudes",
+    "Aufwertungen von Kasernen und Belagerungswerkstatt kosten -66 % Gold",
+    "Warägergarde und Langschiffe bewegen sich um 10 % schneller"
+   ],
+   "uu_names": [
+    "Jomswikinger"
+   ],
+   "techs": [
+    {
+     "name": "Hamask",
+     "effect": "Infanterie verursacht bei LP-Verlust mehr Schaden"
+    },
+    {
+     "name": "Nordmannenzorn",
+     "effect": "Mangonellinie und Katapultgaleonen haben +1 Reichweite; Belagerungswaffen und Belagerungskriegsschiffe verfügen über +40 % Angriffsstärke gegen Gebäude"
+    }
+   ],
+   "tech_names": [
+    "Hamask",
+    "Nordmannenzorn"
+   ],
+   "team": "Belagerungswaffen verfügen über +2 Sichtweite",
+   "tech_ages": {
+    "Hamask": 3,
+    "Northmen's Fury": 4
+   }
+  },
+  "dravidians": {
+   "blurb_id": 120189,
+   "type": "Infanterie- und Seefahrer-Zivilisation",
+   "bonuses": [
+    "Fischer und Fischkutter tragen +15",
+    "Erhalten Sie +200 Holz beim Voranschreiten zum nächsten Zeitalter",
+    "Plänkler und Elefantenbogenschützen greifen +25 % schneller an",
+    "Kasernen-Technologien kosten -50 % weniger",
+    "Belagerungswaffen kosten -33 % weniger Holz"
+   ],
+   "uu_names": [
+    "Urumi-Schwertkämpfer",
+    "Thirisadai"
+   ],
+   "techs": [
+    {
+     "name": "Medizintruppen",
+     "effect": "Elefanteneinheiten stellen pro Minute 30 LP wieder her"
+    },
+    {
+     "name": "Wootz-Stahl",
+     "effect": "Infanterie- und Kavallerieangriffe ignorieren Rüstung"
+    }
+   ],
+   "tech_names": [
+    "Medizintruppen",
+    "Wootz-Stahl"
+   ],
+   "team": "Häfen liefern +5 Platz für Bevölkerung",
+   "tech_ages": {
+    "Medical Corps": 3,
+    "Wootz Steel": 4
+   }
+  },
   "ethiopians": {
    "blurb_id": 120174,
    "type": "Bogenschützen-Zivilisation",
@@ -5951,6 +7897,39 @@
    "tech_ages": {
     "Anarchy": 3,
     "Perfusion": 4
+   }
+  },
+  "gurjaras": {
+   "blurb_id": 120191,
+   "type": "Kavallerie- und Kamelzivilisation",
+   "bonuses": [
+    "Beginn mit 2 Beerensträuchern",
+    "Kann Vieh in Mühlen einquartieren, um passiv Nahrung zu produzieren",
+    "Berittene Einheiten verursachen in der Feudal-/Ritter-/Imperialzeit +20/30/40 % Bonusschaden"
+   ],
+   "uu_names": [
+    "Chakramwerfer",
+    "Shrivamsha-Reiter",
+    "Kamelspäher"
+   ],
+   "techs": [
+    {
+     "name": "Kshatriyas",
+     "effect": "Militäreinheiten kosten -25 % Nahrung"
+    },
+    {
+     "name": "Grenzwachen",
+     "effect": "Kamelreiter und Elefantenbogenschützen verfügen über +4 Nahkampfrüstung"
+    }
+   ],
+   "tech_names": [
+    "Kshatriyas",
+    "Grenzwachen"
+   ],
+   "team": "Kamel- und Elefanteneinheiten werden um 25 % schneller ausgebildet",
+   "tech_ages": {
+    "Kshatriyas": 3,
+    "Frontier Guards": 4
    }
   },
   "hindustanis": {
@@ -6114,6 +8093,73 @@
    "tech_ages": {
     "Yasama": 3,
     "Kataparuto": 4
+   }
+  },
+  "jurchens": {
+   "blurb_id": 120201,
+   "type": "Zivilisation mit Kavallerie und Schießpulver",
+   "bonuses": [
+    "Fleisch von erlegten Tieren und von Vieh verfällt nicht.",
+    "Berittene Einheiten und Feuer-Lanzenreiter greifen ab der Feudalzeit um 25 % schneller an.",
+    "In der Ritterzeit sind Belagerungsingenieure verfügbar.",
+    "Weiterentwicklungen für Belagerungen und Befestigungen kosten -75 % Holz und lassen sich um 100 % schneller entwickeln.",
+    "Einheiten erhalten -50 % Schaden durch eigene Einheiten."
+   ],
+   "uu_names": [
+    "Eiserne Pagode",
+    "Grenadier"
+   ],
+   "techs": [
+    {
+     "name": "Befestigte Bastionen",
+     "effect": "Befestigungen regenerieren 500 LP pro Minute."
+    },
+    {
+     "name": "Donnerschlag-Bomben",
+     "effect": "Raketenkarren, Grenadiere und Lou-Chuans detonieren, wenn sie besiegt werden. Geschosse bewirken zusätzliche Explosionen."
+    }
+   ],
+   "tech_names": [
+    "Befestigte Bastionen",
+    "Donnerschlag-Bomben"
+   ],
+   "team": "Schießpulvereinheiten erhalten +2 Sichtweite.",
+   "tech_ages": {
+    "Fortified Bastions": 3,
+    "Thunderclap Bombs": 4
+   }
+  },
+  "khitans": {
+   "blurb_id": 120202,
+   "type": "Volk mit Infanterieeinheiten und Kavallerie",
+   "bonuses": [
+    "Weiden ersetzen Felder",
+    "Effekte von Nahkampfangriff-Weiterentwicklungen verdoppeln sich",
+    "Plänkler, Speerkämpfer und berittene Späher werden um +15 % schneller ausgebildet und weiterentwickelt",
+    "Weiterentwicklung für schwere berittene Bogenschützen in der Ritterzeit verfügbar und kosten -50 %"
+   ],
+   "uu_names": [
+    "Lio Dao",
+    "berittener Tribok"
+   ],
+   "techs": [
+    {
+     "name": "Lamellenrüstung",
+     "effect": "Infanterieeinheiten und Plänkler werfen 25 % des Nahkampfschadens auf den Angreifer zurück"
+    },
+    {
+     "name": "Kavallerie von Ordo",
+     "effect": "Kavallerie regeneriert LP im Kampf"
+    }
+   ],
+   "tech_names": [
+    "Lamellenrüstung",
+    "Kavallerie von Ordo"
+   ],
+   "team": "Infanterieeinheiten +2 Angriffsstärke gegen Fernkampfsoldaten",
+   "tech_ages": {
+    "Lamellar Armor": 3,
+    "Ordo Cavalry": 4
    }
   },
   "khmer": {
@@ -6307,6 +8353,40 @@
     "Farimba": 4
    }
   },
+  "mapuche": {
+   "blurb_id": 120207,
+   "type": "Berittenes Volk mit Konter-Einheiten",
+   "bonuses": [
+    "Sammler liefern +25 % Nahrung ab.",
+    "Siedlungen können Speerkämpfer-Einheiten und Plänkler ausbilden.",
+    "Infanterieeinheiten, Schleuderer und Plänkler erhalten in der Feudal-/Ritter-/Imperialzeit +5/10/15 LP.",
+    "Berittene Einheiten erzeugen +3 Gold, wenn sie Militäreinheiten besiegen.",
+    "Feindliche Burgen werden auf der Karte enthüllt."
+   ],
+   "uu_names": [
+    "Kona",
+    "Bolasreiter"
+   ],
+   "techs": [
+    {
+     "name": "Malón",
+     "effect": "Bolasreiter, Schleuderer und Plänkler verursachen Durchschlagschaden."
+    },
+    {
+     "name": "Butalmapu",
+     "effect": "Spezialeinheiten des Burgteams und Bolasreiter kosten -15 %."
+    }
+   ],
+   "tech_names": [
+    "Malón",
+    "Butalmapu"
+   ],
+   "team": "Speerkämpferlinie und Plänkler erhalten +2 Sichtweite.",
+   "tech_ages": {
+    "Malon": 3,
+    "Butalmapu": 4
+   }
+  },
   "maya": {
    "blurb_id": 120165,
    "type": "Volk berittener Bogenschützen",
@@ -6367,6 +8447,40 @@
    "tech_ages": {
     "Nomads": 3,
     "Drill": 4
+   }
+  },
+  "muisca": {
+   "blurb_id": 120206,
+   "type": "Volk von Bogenschützen und Mönchen",
+   "bonuses": [
+    "Voranschreiten ins nächste Zeitalter kostet -50 % Gold",
+    "Siedlungen kosten -33 % und heilen Einheiten in der Nähe",
+    "Champi-Krieger und Schießstand-Einheiten +1/2/3 Punkte Nahkampfrüstung in Feudal-/Ritter-/Imperialzeit",
+    "Mönche erhalten Glauben +50 % schneller zurück",
+    "Karawane, Gilden kostenlos"
+   ],
+   "uu_names": [
+    "Guecha-Krieger",
+    "Tempelwächter"
+   ],
+   "techs": [
+    {
+     "name": "Kräuterkunde",
+     "effect": "Bogenschützeneinheiten und Champi-Krieger bewegen sich um 15 % schneller"
+    },
+    {
+     "name": "Huaracas",
+     "effect": "Schleuderer +1 Reichweite; werden um 50 % schneller ausgebildet"
+    }
+   ],
+   "tech_names": [
+    "Kräuterkunde",
+    "Huaracas"
+   ],
+   "team": "Natürliche Goldquellen halten 15 % länger",
+   "tech_ages": {
+    "Herbalism": 3,
+    "Huaracas": 4
    }
   },
   "persians": {
@@ -6531,6 +8645,71 @@
    "tech_ages": {
     "Bimaristan": 3,
     "Counterweights": 4
+   }
+  },
+  "saxons": {
+   "blurb_id": 120209,
+   "type": "Infanterie- und Defensivzivilisation",
+   "bonuses": [
+    "Mühlen, Holzfäller- und Bergarbeiterlager liefern bei Bau +50 Nahrung und +10 Steine",
+    "Fußsoldaten kosten -5 % pro Dorfzentrum oder Burg unter Ihrer Kontrolle (maximal - 20 %)",
+    "Türme und Burgen feuern mit Beginn der Ritterzeit +100 % Basispfeile ab",
+    "Langschiffe und Katapultgaleonen +20 % LP"
+   ],
+   "uu_names": [
+    "Hausmacht"
+   ],
+   "techs": [
+    {
+     "name": "Klerikerrekrutierung",
+     "effect": "Mönche +1 Bekehrungsreichweite; werden um 33 % schneller ausgebildet"
+    },
+    {
+     "name": "Schildmauer",
+     "effect": "zusammengedrängte Infanterie erhält zusätzliche Rüstung"
+    }
+   ],
+   "tech_names": [
+    "Klerikerrekrutierung",
+    "Schildmauer"
+   ],
+   "team": "Handwerker arbeiten um 25 % schneller",
+   "tech_ages": {
+    "Clerical Recruitment": 3,
+    "Shield Wall": 4
+   }
+  },
+  "shu": {
+   "blurb_id": 120198,
+   "type": "Zivilisation mit Bogenschützen und Belagerung",
+   "bonuses": [
+    "Holzfäller erzeugen neben Holz auch Nahrung",
+    "Technologien für Bogenschützeneinheiten kosten am Schießstand und in der Schmiede -25 % weniger",
+    "Belagerungswaffen und Belagerungskriegsschiffe bewegen sich in der Ritter-/Imperialzeit um +10/15 % schneller"
+   ],
+   "uu_names": [
+    "Wächter der weißen Feder",
+    "Kriegswagen",
+    "Liu Bei"
+   ],
+   "techs": [
+    {
+     "name": "Schlangenaufstellung",
+     "effect": "Speerkämpfer und Wächter der weißen Feder erhalten zusätzliche LP, wenn sich beide nahe sind"
+    },
+    {
+     "name": "Bolzenmagazin",
+     "effect": "Armbrustschützen, Kriegswagen und Lou Chuans feuern zusätzliche Geschosse ab"
+    }
+   ],
+   "tech_names": [
+    "Schlangenaufstellung",
+    "Bolzenmagazin"
+   ],
+   "team": "+2 Sichtweite für einfache Bogenschützen",
+   "tech_ages": {
+    "Coiled Serpent Array": 3,
+    "Bolt Magazine": 4
    }
   },
   "sicilians": {
@@ -6698,6 +8877,39 @@
     "Crenellations": 4
    }
   },
+  "tupi": {
+   "blurb_id": 120208,
+   "type": "Unberittenes Volk von Bogenschützen",
+   "bonuses": [
+    "Beginnt mit +25 von jedem Rohstoff",
+    "Dorfbewohner können in Siedlungen in Garnison gelegt werden",
+    "Gefallene Einheiten geben 15 % ihrer Kosten zurück",
+    "Schießstand- und Kasernen-Weiterentwicklungen kosten -50 % Nahrung"
+   ],
+   "uu_names": [
+    "Schwarzholz-Bogenschütze",
+    "Ibirapema-Krieger"
+   ],
+   "techs": [
+    {
+     "name": "Caciques",
+     "effect": "Champi-Krieger und Schleuderer greifen +25 % schneller an"
+    },
+    {
+     "name": "Kurare",
+     "effect": "einfache Bogenschützen und Befestigungsanlagen verursachen Giftschaden"
+    }
+   ],
+   "tech_names": [
+    "Caciques",
+    "Kurare"
+   ],
+   "team": "Türme und Burgen bieten +10 Platz in der Bevölkerung",
+   "tech_ages": {
+    "Caciques": 3,
+    "Curare": 4
+   }
+  },
   "turks": {
    "blurb_id": 120159,
    "type": "Zivilisation mit Schießpulver",
@@ -6728,6 +8940,38 @@
    "tech_ages": {
     "Sipahi": 3,
     "Artillery": 4
+   }
+  },
+  "varangians": {
+   "blurb_id": 120210,
+   "type": "Kavallerie- und Marinezivilisation",
+   "bonuses": [
+    "Schafzucht, Fischfang und Jagd erzeugen auch Gold",
+    "Zuchtauswahl- und Karawaneeffekte +50 %",
+    "Warägergarde greift um 25 % schneller an und erzeugt +50 % Gold",
+    "Langschiffe und Katapultgaleonen greifen um 15 % schneller an"
+   ],
+   "uu_names": [
+    "Jarl"
+   ],
+   "techs": [
+    {
+     "name": "Vendelvermächtnis",
+     "effect": "Ritterlinie verursacht Trampelschaden"
+    },
+    {
+     "name": "Gothikon",
+     "effect": "Warägergarde wirft regelmäßig Äxte"
+    }
+   ],
+   "tech_names": [
+    "Vendelvermächtnis",
+    "Gothikon"
+   ],
+   "team": "Ritterlinie +1 Angriff gegen Infanterie",
+   "tech_ages": {
+    "Vendel Legacy": 3,
+    "Gothikon": 4
    }
   },
   "vietnamese": {
@@ -6792,6 +9036,73 @@
    "tech_ages": {
     "Chieftains": 3,
     "Bogsveigar": 4
+   }
+  },
+  "wei": {
+   "blurb_id": 120200,
+   "type": "Berittenes Volk",
+   "bonuses": [
+    "Sie erhalten für jede Wirtschaftsweiterentwicklung einen kostenlosen Dorfbewohner",
+    "Hei-Guang-Kavallerie und Xianbei-Räuber +20/30 % LP in Ritter-/Imperialzeit",
+    "Zug-Trebuchet und Lou Chuans kosten -25 %"
+   ],
+   "uu_names": [
+    "Tiger-Kavallerie",
+    "Xianbei-Räuber",
+    "Cao Cao"
+   ],
+   "techs": [
+    {
+     "name": "Tuntian",
+     "effect": "Soldaten produzieren passiv Nahrung"
+    },
+    {
+     "name": "Ming-Guang-Rüstung",
+     "effect": "berittene Einheiten +4 Nahkampfrüstung"
+    }
+   ],
+   "tech_names": [
+    "Tuntian",
+    "Ming-Guang-Rüstung"
+   ],
+   "team": "Kavallerie +2 Angriffsstärke gegen Belagerungswaffen",
+   "tech_ages": {
+    "Tuntian": 3,
+    "Ming-Kuang Armor": 4
+   }
+  },
+  "wu": {
+   "blurb_id": 120199,
+   "type": "Unberittenes Volk von Seefahrern",
+   "bonuses": [
+    "Militärische Produktionsgebäude und Häfen liefern nach ihrer Errichtung +55 Nahrung",
+    "Die Infanterieeinheit regeneriert in der Feudal-/Ritter-/Imperialzeit 10/15/30 LP pro Minute",
+    "Jian-Schwertkämpfer und Hei-Guang-Kavallerie verfügen in der Imperialzeit über +2 Angriffsstärke",
+    "Kielholen und Trockendock kostenlos"
+   ],
+   "uu_names": [
+    "Feuer-Bogenschütze",
+    "Jian-Schwertkämpfer",
+    "Dun Jian"
+   ],
+   "techs": [
+    {
+     "name": "Taktiken des Roten Felsen",
+     "effect": "Brander und Feuer-Bogenschützen fügen Schiffen und Gebäuden Feuerschaden zu"
+    },
+    {
+     "name": "Hockender Tiger",
+     "effect": "Zug-Trebuchets und Lou-Chuan-Trebuchets feuern zusätzliche Projektile ab"
+    }
+   ],
+   "tech_names": [
+    "Taktiken des Roten Felsen",
+    "Hockender Tiger"
+   ],
+   "team": "Häuser werden um 100 % schneller errichtet",
+   "tech_ages": {
+    "Red Cliff Tactics": 3,
+    "Sitting Tiger": 4
    }
   }
  },
@@ -6860,6 +9171,39 @@
    "tech_ages": {
     "Atlatl": 3,
     "Garland Wars": 4
+   }
+  },
+  "bengalis": {
+   "blurb_id": 120190,
+   "type": "Civilización naval y de elefantes",
+   "bonuses": [
+    "Los centros urbanos generan 2 aldeanos cuando se avanza a la siguiente edad",
+    "La caballería cuenta con +2 de ataque contra los guerrilleros",
+    "Las unidades en elefante reciben un 25 % menos de daño adicional y son más resistentes a la conversión",
+    "Los monjes obtienen +3 de armadura cuerpo a cuerpo/+3 de armadura antiperforación",
+    "Los barcos regeneran 15 PR por minuto"
+   ],
+   "uu_names": [
+    "Ratha"
+   ],
+   "techs": [
+    {
+     "name": "Paiks",
+     "effect": "los rathas y las unidades en elefante atacan un 20 % más rápido"
+    },
+    {
+     "name": "Mahāyāna",
+     "effect": "los aldeanos y los monjes ocupan un 10 % menos de espacio de población"
+    }
+   ],
+   "tech_names": [
+    "Paiks",
+    "Mahāyāna"
+   ],
+   "team": "Las unidades de comercio generan un 10 % de comida además de oro",
+   "tech_ages": {
+    "Paiks": 3,
+    "Mahayana": 4
    }
   },
   "berbers": {
@@ -7185,6 +9529,72 @@
     "Cuman Mercenaries": 4
    }
   },
+  "danes": {
+   "blurb_id": 120211,
+   "type": "Civilización de infantería y asedio",
+   "bonuses": [
+    "Los buques de pesca y los aldeanos dejan un 5 % más de comida",
+    "Se obtiene un botín equivalente al 25 % del coste en recursos de cada edificio destruido",
+    "Las mejoras del cuartel y el taller de maquinaria de asedio cuestan un 66 % menos de oro",
+    "Los guardias varegos y los drakkars se mueven un 10 % más rápido"
+   ],
+   "uu_names": [
+    "Vikingo de Jomsborg"
+   ],
+   "techs": [
+    {
+     "name": "Hamask",
+     "effect": "la infantería inflige más daño a medida que pierden PR"
+    },
+    {
+     "name": "Furia nórdica",
+     "effect": "línea de mangoneles y galeones con catapulta: +1 de alcance; armas de asedio y barcos de guerra de asedio: +40 % de ataque contra edificios"
+    }
+   ],
+   "tech_names": [
+    "Hamask",
+    "Furia nórdica"
+   ],
+   "team": "Las armas de asedio: +2 de campo de visión",
+   "tech_ages": {
+    "Hamask": 3,
+    "Northmen's Fury": 4
+   }
+  },
+  "dravidians": {
+   "blurb_id": 120189,
+   "type": "Civilización naval y de infantería",
+   "bonuses": [
+    "Los pescadores y buques de pesca pueden transportar +15",
+    "Recibes +200 de madera al avanzar a la siguiente edad",
+    "Los guerrilleros y los arqueros sobre elefantes atacan un 25 % más rápido",
+    "Las tecnologías de los cuarteles cuestan un 50 % menos",
+    "Las armas de asedio cuestan un 33 % menos de madera"
+   ],
+   "uu_names": [
+    "Espadachín urumi",
+    "Thirisadai"
+   ],
+   "techs": [
+    {
+     "name": "Cuerpo de médicos",
+     "effect": "las unidades en elefante regeneran 30 PR por minuto"
+    },
+    {
+     "name": "Acero wootz",
+     "effect": "los ataques de infantería y caballería ignoran la armadura"
+    }
+   ],
+   "tech_names": [
+    "Cuerpo de médicos",
+    "Acero wootz"
+   ],
+   "team": "Cada muelle proporciona +5 de espacio de población",
+   "tech_ages": {
+    "Medical Corps": 3,
+    "Wootz Steel": 4
+   }
+  },
   "ethiopians": {
    "blurb_id": 120174,
    "type": "Civilización de arqueros",
@@ -7311,6 +9721,39 @@
    "tech_ages": {
     "Anarchy": 3,
     "Perfusion": 4
+   }
+  },
+  "gurjaras": {
+   "blurb_id": 120191,
+   "type": "Civilización de camellos y caballería",
+   "bonuses": [
+    "Empieza con 2 arbustos",
+    "Se puede guarnecer ganado en el molino para producir comida de forma pasiva",
+    "Las unidades montadas infligen un 20/30/40 % más de daño en las edades Feudal/de los Castillos/Imperial"
+   ],
+   "uu_names": [
+    "Lanzador de chakrams",
+    "jinete de shrivamsha",
+    "explorador a camello"
+   ],
+   "techs": [
+    {
+     "name": "Chatrias",
+     "effect": "las unidades militares cuestan un 25 % menos de comida"
+    },
+    {
+     "name": "Guardas fronterizos",
+     "effect": "+4 de armadura cuerpo a cuerpo a los jinetes de camello y arqueros sobre elefante"
+    }
+   ],
+   "tech_names": [
+    "Chatrias",
+    "Guardas fronterizos"
+   ],
+   "team": "Las unidades del camello y el elefante entrenan un 25 % más rápido",
+   "tech_ages": {
+    "Kshatriyas": 3,
+    "Frontier Guards": 4
    }
   },
   "hindustanis": {
@@ -7474,6 +9917,73 @@
    "tech_ages": {
     "Yasama": 3,
     "Kataparuto": 4
+   }
+  },
+  "jurchens": {
+   "blurb_id": 120201,
+   "type": "Civilización de caballería y pólvora",
+   "bonuses": [
+    "La carne de los animales que caces y del ganado no se descompone",
+    "Las unidades montadas y los lanceros incendiarios atacan un 25 % más rápido a partir de la Edad Feudal",
+    "Los ingenieros de asedio están disponibles en la Edad de los Castillos",
+    "Las mejoras de asedio y fortificación cuestan un 75 % menos de madera y se investigan un 100 % más rápido",
+    "Las unidades reciben un 50 % menos de daño por fuego amigo"
+   ],
+   "uu_names": [
+    "Pagoda de hierro",
+    "granadero"
+   ],
+   "techs": [
+    {
+     "name": "Bastiones fortificados",
+     "effect": "las fortificaciones regeneran 500 puntos de resistencia por minuto"
+    },
+    {
+     "name": "Bombas trueno",
+     "effect": "los carros de cohetes, los granaderos y los Lou Chuan detonan al ser derrotados; los proyectiles producen explosiones adicionales"
+    }
+   ],
+   "tech_names": [
+    "Bastiones fortificados",
+    "Bombas trueno"
+   ],
+   "team": "Las unidades de pólvora obtienen 2 de campo de visión",
+   "tech_ages": {
+    "Fortified Bastions": 3,
+    "Thunderclap Bombs": 4
+   }
+  },
+  "khitans": {
+   "blurb_id": 120202,
+   "type": "Civilización de infantería y caballería",
+   "bonuses": [
+    "Las pasturas reemplazan a las granjas",
+    "Los efectos de mejora de los ataques cuerpo a cuerpo se duplican",
+    "Los guerrilleros, lanceros y caballería de exploración entrenan y se mejoran un +15 % más rápido",
+    "Mejora del arquero de caballería pesada disponible en la Edad de los Castillos y cuesta un 50 % menos"
+   ],
+   "uu_names": [
+    "Liao Dao",
+    "trebuchet montado"
+   ],
+   "techs": [
+    {
+     "name": "Armadura laminada",
+     "effect": "la infantería y los guerrilleros devuelven un 25 % del daño cuerpo a cuerpo al atacante"
+    },
+    {
+     "name": "Caballería ordo",
+     "effect": "la caballería regenera puntos de resistencia en combate"
+    }
+   ],
+   "tech_names": [
+    "Armadura laminada",
+    "Caballería ordo"
+   ],
+   "team": "La infantería obtiene +2 de ataque contra soldados a distancia",
+   "tech_ages": {
+    "Lamellar Armor": 3,
+    "Ordo Cavalry": 4
    }
   },
   "khmer": {
@@ -7667,6 +10177,40 @@
     "Farimba": 4
    }
   },
+  "mapuche": {
+   "blurb_id": 120207,
+   "type": "Civilización de caballería y unidades de contraataque",
+   "bonuses": [
+    "Los recolectores entregan un 25 % más de comida",
+    "Los asentamientos pueden entrenar líneas de lanceros y guerrilleros",
+    "La infantería, los soldados con honda y los guerrilleros reciben 5/10/15 PS en la Edad Feudal/de los Castillos/Imperial",
+    "Las unidades montadas generan +3 de oro al derrotar a unidades militares",
+    "Los castillos enemigos se muestran en el mapa"
+   ],
+   "uu_names": [
+    "Kona",
+    "jinete con boleadoras"
+   ],
+   "techs": [
+    {
+     "name": "Malón",
+     "effect": "los jinetes con boleadoras, los soldados con honda y los guerrilleros infligen daño perforante"
+    },
+    {
+     "name": "Butalmapu",
+     "effect": "las unidades únicas de equipo del castillo y los jinetes con boleadoras cuestan un 15 % menos"
+    }
+   ],
+   "tech_names": [
+    "Malón",
+    "Butalmapu"
+   ],
+   "team": "Línea de lanceros y guerrilleros: +2 al campo de visión",
+   "tech_ages": {
+    "Malon": 3,
+    "Butalmapu": 4
+   }
+  },
   "maya": {
    "blurb_id": 120165,
    "type": "Civilización de arqueros",
@@ -7727,6 +10271,40 @@
    "tech_ages": {
     "Nomads": 3,
     "Drill": 4
+   }
+  },
+  "muisca": {
+   "blurb_id": 120206,
+   "type": "Civilización de arqueros y monjes",
+   "bonuses": [
+    "Avanzar a la siguiente edad cuesta -50 % de oro",
+    "Los asentamientos cuestan -33 % y curan a las unidades cercanas",
+    "Los guerreros champi y las unidades de la galería de tiro con arco reciben +1/2/3 de armadura cuerpo a cuerpo en la Edad Feudal/de los Castillos/Imperial",
+    "Los monjes recuperan fe un 50 % más rápido",
+    "Las caravanas y los gremios son gratis"
+   ],
+   "uu_names": [
+    "Guerrero guecha",
+    "guardia del templo"
+   ],
+   "techs": [
+    {
+     "name": "Herbología",
+     "effect": "la línea de arqueros y los guerreros champi se mueven un 15 % más rápido"
+    },
+    {
+     "name": "Huaracas",
+     "effect": "los soldados con honda añaden 1 al alcance; entrenan un 50 % más rápido"
+    }
+   ],
+   "tech_names": [
+    "Herbología",
+    "Huaracas"
+   ],
+   "team": "Las fuentes de oro naturales duran un 15 % más",
+   "tech_ages": {
+    "Herbalism": 3,
+    "Huaracas": 4
    }
   },
   "persians": {
@@ -7890,6 +10468,71 @@
    "tech_ages": {
     "Bimaristan": 3,
     "Counterweights": 4
+   }
+  },
+  "saxons": {
+   "blurb_id": 120209,
+   "type": "Civilización de infantería y defensa",
+   "bonuses": [
+    "Los molinos, los campamentos madereros y los campamentos mineros proporcionan +50 de comida y +10 de piedra al construirlos",
+    "La infantería cuesta un 5 % menos por cada centro urbano o castillo que controles (hasta un máximo de un 20 % menos)",
+    "Las torres y los castillos disparan un 100 % más de flechas básicas a partir de la Edad de los Castillos",
+    "Drakkars y galeones con catapulta: 20 % más de PR"
+   ],
+   "uu_names": [
+    "Tropas del hogar"
+   ],
+   "techs": [
+    {
+     "name": "Reclutamiento administrativo",
+     "effect": "monjes: +1 de alcance de conversión; entrenan un 33 % más rápido"
+    },
+    {
+     "name": "Muralla escudo",
+     "effect": "la infantería obtiene armadura adicional cuando se agrupa"
+    }
+   ],
+   "tech_names": [
+    "Reclutamiento administrativo",
+    "Muralla escudo"
+   ],
+   "team": "Los reparadores trabajan un 25 % más rápido",
+   "tech_ages": {
+    "Clerical Recruitment": 3,
+    "Shield Wall": 4
+   }
+  },
+  "shu": {
+   "blurb_id": 120198,
+   "type": "Civilización de arqueros y asedio",
+   "bonuses": [
+    "Los leñadores generan comida adicional, además de madera",
+    "Las tecnologías de los arqueros de la galería de tiro con arco y del herrero cuestan un 25 % menos",
+    "Las armas de asedio y los barcos de guerra de asedio se mueven un 10 % o 15 % más rápido en la Edad de los Castillos o la Edad Imperial"
+   ],
+   "uu_names": [
+    "Guardia de la pluma blanca",
+    "carro de guerra",
+    "Liu Bei"
+   ],
+   "techs": [
+    {
+     "name": "Arsenal de la serpiente enroscada",
+     "effect": "la línea de lanceros y los guardias de la pluma blanca obtienen PR adicionales cuando están cerca los unos de los otros"
+    },
+    {
+     "name": "Cargador",
+     "effect": "la línea de arqueros, los carros de guerra y las unidades de Lou Chuan disparan proyectiles adicionales"
+    }
+   ],
+   "tech_names": [
+    "Arsenal de la serpiente enroscada",
+    "Cargador"
+   ],
+   "team": "Los arqueros a pie obtienen +2 de campo de visión",
+   "tech_ages": {
+    "Coiled Serpent Array": 3,
+    "Bolt Magazine": 4
    }
   },
   "sicilians": {
@@ -8057,6 +10700,39 @@
     "Crenellations": 4
    }
   },
+  "tupi": {
+   "blurb_id": 120208,
+   "type": "Civilización de arqueros e infantería",
+   "bonuses": [
+    "Comienza con 25 más de cada recurso",
+    "Los aldeanos pueden guarnecerse en asentamientos",
+    "Las unidades muertas devuelven un 15 % de su coste",
+    "Las mejoras Galería de tiro con arco y Cuarteles cuestan un 50 % menos de comida"
+   ],
+   "uu_names": [
+    "Arquero de los bosques",
+    "guerrero ibirapema"
+   ],
+   "techs": [
+    {
+     "name": "Caciques",
+     "effect": "los guerreros champi y los soldados con honda atacan un 25 % más rápido"
+    },
+    {
+     "name": "Curare",
+     "effect": "los arqueros a pie y las fortificaciones infligen daño de veneno"
+    }
+   ],
+   "tech_names": [
+    "Caciques",
+    "Curare"
+   ],
+   "team": "Las torres y los castillos proporcionan +10 de espacio de población",
+   "tech_ages": {
+    "Caciques": 3,
+    "Curare": 4
+   }
+  },
   "turks": {
    "blurb_id": 120159,
    "type": "Civilización de pólvora",
@@ -8087,6 +10763,38 @@
    "tech_ages": {
     "Sipahi": 3,
     "Artillery": 4
+   }
+  },
+  "varangians": {
+   "blurb_id": 120210,
+   "type": "Civilización de caballería y naval",
+   "bonuses": [
+    "El pastoreo, la pesca y la caza también generan oro",
+    "Efectos de pureza de sangre y caravanas: +50 %",
+    "Los guardias varegos atacan un 25 % más rápido y generan un 50 % más de oro",
+    "Los drakkars y los galeones con catapulta atacan un 15 % más rápido"
+   ],
+   "uu_names": [
+    "Jarl"
+   ],
+   "techs": [
+    {
+     "name": "Legado de Vendel",
+     "effect": "la línea de caballeros inflige daño de arrollamiento"
+    },
+    {
+     "name": "Gothikon",
+     "effect": "los guardias varegos lanzan hachas periódicamente"
+    }
+   ],
+   "tech_names": [
+    "Legado de Vendel",
+    "Gothikon"
+   ],
+   "team": "Línea de caballeros: +1 de ataque contra infantería",
+   "tech_ages": {
+    "Vendel Legacy": 3,
+    "Gothikon": 4
    }
   },
   "vietnamese": {
@@ -8151,6 +10859,73 @@
    "tech_ages": {
     "Chieftains": 3,
     "Bogsveigar": 4
+   }
+  },
+  "wei": {
+   "blurb_id": 120200,
+   "type": "Civilización de caballería",
+   "bonuses": [
+    "Recibe un aldeano gratis por cada mejora de cada economía investigada",
+    "La caballería de Hei Guang y el saqueador xianbei obtienen un 20/30 % más de PR en la Edad de los Castillos y la Edad Imperial, respectivamente",
+    "Los mangoneles y las unidades de Lou Chuan cuestan un 25 % menos"
+   ],
+   "uu_names": [
+    "Caballería tigresa",
+    "saqueador xianbei",
+    "Cao Cao"
+   ],
+   "techs": [
+    {
+     "name": "Tuntian",
+     "effect": "los soldados producen alimentos de forma pasiva"
+    },
+    {
+     "name": "Armadura de Ming Guang",
+     "effect": "las unidades montadas obtienen +4 de armadura cuerpo a cuerpo"
+    }
+   ],
+   "tech_names": [
+    "Tuntian",
+    "Armadura de Ming Guang"
+   ],
+   "team": "La caballería obtiene +2 de ataque contra armas de asedio",
+   "tech_ages": {
+    "Tuntian": 3,
+    "Ming-Kuang Armor": 4
+   }
+  },
+  "wu": {
+   "blurb_id": 120199,
+   "type": "Civilización de infantería y naval",
+   "bonuses": [
+    "Los muelles y los edificios de producción militar proporcionan +55 de comida al construirlos.",
+    "La infantería se regenera 10/15/30 PR por minuto en la Edad Feudal, de los Castillos o Imperial.",
+    "Los espadachines de Jian y la caballería de Hei Guang obtienen +2 de ataque en la Edad Imperial.",
+    "Carenado y Dique seco son gratis"
+   ],
+   "uu_names": [
+    "Arquero de fuego",
+    "espadachín de Jian",
+    "Sun Jian"
+   ],
+   "techs": [
+    {
+     "name": "Tácticas de los Acantilados Rojos",
+     "effect": "los barcos de demolición y los arqueros de fuego infligen daño por fuego a los barcos y edificios"
+    },
+    {
+     "name": "Tigre sentado",
+     "effect": "los mangoneles y los trebuchets de Lou Chuan disparan proyectiles adicionales"
+    }
+   ],
+   "tech_names": [
+    "Tácticas de los Acantilados Rojos",
+    "Tigre sentado"
+   ],
+   "team": "Las casas se construyen un +100 % más rápido.",
+   "tech_ages": {
+    "Red Cliff Tactics": 3,
+    "Sitting Tiger": 4
    }
   }
  },
@@ -8219,6 +10994,38 @@
    "tech_ages": {
     "Atlatl": 3,
     "Garland Wars": 4
+   }
+  },
+  "bengalis": {
+   "blurb_id": 120190,
+   "type": "Civilisation d'éléphants et navale",
+   "bonuses": [
+    "2 villageois apparaissent près des forums quand vous avez atteint l'âge suivant - Cavalerie +2 attaque contre les escarmoucheurs",
+    "Les éléphants subissent 25 % de dégâts en moins et résistent plus à la conversion",
+    "+ 3 d'armure au corps à corps et d'armure de perçage pour les moines",
+    "Les navires régénèrent 15 PV par minute"
+   ],
+   "uu_names": [
+    "Ratha"
+   ],
+   "techs": [
+    {
+     "name": "Païks",
+     "effect": "vitesse d'attaque des rathas et des éléphants +20 %"
+    },
+    {
+     "name": "Mahayana",
+     "effect": "les villageois occupent 10 % d'espace de population en moins"
+    }
+   ],
+   "tech_names": [
+    "Païks",
+    "Mahayana"
+   ],
+   "team": "Les unités de commerce génèrent 10 % de nourriture en plus de l'or",
+   "tech_ages": {
+    "Paiks": 3,
+    "Mahayana": 4
    }
   },
   "berbers": {
@@ -8545,6 +11352,72 @@
     "Cuman Mercenaries": 4
    }
   },
+  "danes": {
+   "blurb_id": 120211,
+   "type": "Civilisation d'infanterie et de siège",
+   "bonuses": [
+    "Les navires de pêche et les villageois déposent 5 % plus de nourriture",
+    "Le pillage rapporte 25 % du coût en ressources de chaque bâtiment détruit",
+    "Les améliorations de la caserne et de l'atelier de siège coûtent 66 % d'or en moins",
+    "Les gardes varègues et les drakkars se déplacent 10 % plus rapidement"
+   ],
+   "uu_names": [
+    "Jomsviking"
+   ],
+   "techs": [
+    {
+     "name": "Hamask",
+     "effect": "l'infanterie inflige davantage de dégâts à mesure qu'elle perd des PV"
+    },
+    {
+     "name": "Furie nordique",
+     "effect": "mangonneaux et galions à catapulte : +1 de portée ; armes de siège et navires de guerre de siège : +40 % d'attaque contre les bâtiments"
+    }
+   ],
+   "tech_names": [
+    "Hamask",
+    "Furie nordique"
+   ],
+   "team": "Les armes de siège gagnent +2 de ligne de mire",
+   "tech_ages": {
+    "Hamask": 3,
+    "Northmen's Fury": 4
+   }
+  },
+  "dravidians": {
+   "blurb_id": 120189,
+   "type": "Civilisation d'infanterie et navale",
+   "bonuses": [
+    "Les pêcheurs et navires de pêche portent 15 unités de plus",
+    "+200 de bois en progressant vers l'âge suivant",
+    "Vitesse d'attaque des tirailleurs et des archers sur éléphant +25 %",
+    "Coût des technologies associées aux casernes -50 %",
+    "Les armes de siège coûtent -33 % de bois"
+   ],
+   "uu_names": [
+    "Épéiste urumi",
+    "Thirisadai"
+   ],
+   "techs": [
+    {
+     "name": "Corps médical",
+     "effect": "les éléphants régénèrent 30 PV par minute"
+    },
+    {
+     "name": "Acier wootz",
+     "effect": "les attaques de l'infanterie et de la cavalerie ignorent l'armure"
+    }
+   ],
+   "tech_names": [
+    "Corps médical",
+    "Acier wootz"
+   ],
+   "team": "Espace de population +5 pour les ports",
+   "tech_ages": {
+    "Medical Corps": 3,
+    "Wootz Steel": 4
+   }
+  },
   "ethiopians": {
    "blurb_id": 120174,
    "type": "Civilisation d'archers",
@@ -8671,6 +11544,39 @@
    "tech_ages": {
     "Anarchy": 3,
     "Perfusion": 4
+   }
+  },
+  "gurjaras": {
+   "blurb_id": 120191,
+   "type": "Civilisation de cavalerie et de chameaux",
+   "bonuses": [
+    "Commencez avec 2 buissons",
+    "Possibilité de placer du bétail en garnison dans les moulins pour une production passive de nourriture",
+    "Les unités montées infligent +20/30/40 % de dégâts supplémentaires à l'Âge féodal/des châteaux/impérial"
+   ],
+   "uu_names": [
+    "Lanceur de chakrams",
+    "cavalier Shrivamsha",
+    "éclaireur de chamellerie"
+   ],
+   "techs": [
+    {
+     "name": "Kshatriyas",
+     "effect": "les unités militaires coûtent -25 % de nourriture"
+    },
+    {
+     "name": "Gardes-frontières",
+     "effect": "chameliers et archers sur éléphant +4 d'armure de corps à corps"
+    }
+   ],
+   "tech_names": [
+    "Kshatriyas",
+    "Gardes-frontières"
+   ],
+   "team": "Les unités chamelières et éléphantines se forment +25 % plus vite",
+   "tech_ages": {
+    "Kshatriyas": 3,
+    "Frontier Guards": 4
    }
   },
   "hindustanis": {
@@ -8834,6 +11740,73 @@
    "tech_ages": {
     "Yasama": 3,
     "Kataparuto": 4
+   }
+  },
+  "jurchens": {
+   "blurb_id": 120201,
+   "type": "Civilisation de cavalerie et de poudre à canon.",
+   "bonuses": [
+    "La viande des animaux chassés et du bétail ne se décompose pas",
+    "Les unités montées et les lanciers de feu attaquent +25 % plus rapidement à partir de l'Âge féodal",
+    "Les experts de siège sont disponibles à l'Âge des châteaux",
+    "Les améliorations de siège et de muraille fortifiée coûtent 75 % de bois en moins et se développent +100 % plus vite",
+    "Les unités reçoivent 50 % de dégâts de feu des alliés en moins"
+   ],
+   "uu_names": [
+    "Pagode de fer",
+    "grenadier"
+   ],
+   "techs": [
+    {
+     "name": "Bastions fortifiés",
+     "effect": "les fortifications régénèrent 500 PV par minute"
+    },
+    {
+     "name": "Bombes à effet de tonnerre",
+     "effect": "les chariots-fusées, les grenadiers et les lou chuans explosent une fois vaincus ; les projectiles produisent des explosions supplémentaires"
+    }
+   ],
+   "tech_names": [
+    "Bastions fortifiés",
+    "Bombes à effet de tonnerre"
+   ],
+   "team": "+2 de ligne de mire pour les unités de poudre à canon",
+   "tech_ages": {
+    "Fortified Bastions": 3,
+    "Thunderclap Bombs": 4
+   }
+  },
+  "khitans": {
+   "blurb_id": 120202,
+   "type": "Civilisation de l’infanterie et de la cavalerie",
+   "bonuses": [
+    "Les pâturages remplacent les fermes",
+    "Les effets d’amélioration des attaques au corps à corps sont doublés",
+    "Les escarmoucheurs, les lanciers et les cavaliers éclaireurs se forment et s’améliorent 15 % plus rapidement",
+    "L’amélioration Archer de cavalerie lourde est disponible à l’âge des châteaux et coûte -50 %"
+   ],
+   "uu_names": [
+    "Liao dao",
+    "trébuchet monté"
+   ],
+   "techs": [
+    {
+     "name": "Armure lamellaire",
+     "effect": "l’infanterie et les escarmoucheurs renvoient 25 % des dégâts de corps à corps à l’attaquant"
+    },
+    {
+     "name": "Cavalerie des Ordos",
+     "effect": "la cavalerie régénère des PV en combat"
+    }
+   ],
+   "tech_names": [
+    "Armure lamellaire",
+    "Cavalerie des Ordos"
+   ],
+   "team": "+2 d’attaque pour l’infanterie face à des soldats à distance",
+   "tech_ages": {
+    "Lamellar Armor": 3,
+    "Ordo Cavalry": 4
    }
   },
   "khmer": {
@@ -9027,6 +12000,40 @@
     "Farimba": 4
    }
   },
+  "mapuche": {
+   "blurb_id": 120207,
+   "type": "Civilisation de cavalerie et d'unités de défense",
+   "bonuses": [
+    "Les cueilleurs déposent +25 % de nourriture",
+    "Les établissements peuvent former des lanciers et des tirailleurs",
+    "L'infanterie, les frondeurs et les tirailleurs bénéficient de +5/10/15 PV à l'Âge féodal/des châteaux/impérial",
+    "Les unités montées génèrent +3 pièces d'or lorsqu'elles éliminent des unités militaires",
+    "Les châteaux ennemis sont révélés sur la carte"
+   ],
+   "uu_names": [
+    "Kona",
+    "Cavalier bolas"
+   ],
+   "techs": [
+    {
+     "name": "Malon",
+     "effect": "les cavaliers bolas, les frondeurs et les tirailleurs infligent des dégâts perforants"
+    },
+    {
+     "name": "Butalmapu",
+     "effect": "le coût des cavaliers bolas et des unités uniques de château de l'équipe est réduit de 15 %"
+    }
+   ],
+   "tech_names": [
+    "Malon",
+    "Butalmapu"
+   ],
+   "team": "Les lanciers et les tirailleurs bénéficient de +2 de ligne de mire",
+   "tech_ages": {
+    "Malon": 3,
+    "Butalmapu": 4
+   }
+  },
   "maya": {
    "blurb_id": 120165,
    "type": "Civilisation d'archers",
@@ -9087,6 +12094,40 @@
    "tech_ages": {
     "Nomads": 3,
     "Drill": 4
+   }
+  },
+  "muisca": {
+   "blurb_id": 120206,
+   "type": "Civilisation d'archers et de moines",
+   "bonuses": [
+    "Passer à l'âge suivant coûte 50 % d'or en moins",
+    "Les colonies coûtent -33 % et soignent les unités proches",
+    "Les guerriers Champi et unités du camp de tir à l'arc bénéficient de +1/2/3 d'armure de corps-à-corps à l'âge féodal/des châteaux/impérial",
+    "Les moines retrouvent la foi 50 % plus rapidement",
+    "Les caravanes et les guildes sont gratuites"
+   ],
+   "uu_names": [
+    "Guerrier Guecha",
+    "Garde de temple"
+   ],
+   "techs": [
+    {
+     "name": "Herboristerie",
+     "effect": "les guerriers Champi et les archers se déplacent 15 % plus rapidement"
+    },
+    {
+     "name": "Huaracas",
+     "effect": "les frondeurs bénéficient de +1 de portée et de +50 % de vitesse de formation"
+    }
+   ],
+   "tech_names": [
+    "Herboristerie",
+    "Huaracas"
+   ],
+   "team": "Les sources d'or naturelles durent 15 % plus longtemps",
+   "tech_ages": {
+    "Herbalism": 3,
+    "Huaracas": 4
    }
   },
   "persians": {
@@ -9251,6 +12292,71 @@
    "tech_ages": {
     "Bimaristan": 3,
     "Counterweights": 4
+   }
+  },
+  "saxons": {
+   "blurb_id": 120209,
+   "type": "Civilisation d'infanterie et de défense",
+   "bonuses": [
+    "Les moulins, camps de bûcherons et camps de mineurs fournissent +50 unités de nourriture et +10 unités de pierre une fois construits",
+    "Les fantassins coûtent -5 % par forum ou château contrôlé (jusqu'à un maximum de -20 %)",
+    "À partir de l'Âge des châteaux, les tours et les châteaux tirent 100 % de flèches de base supplémentaires",
+    "Les drakkars et les galions à catapulte bénéficient de +20 % de points de vie"
+   ],
+   "uu_names": [
+    "Troupe du Foyer"
+   ],
+   "techs": [
+    {
+     "name": "Recrutement ecclésiastique",
+     "effect": "les moines gagnent +1 de portée de conversion et sont formés 33 % plus rapidement"
+    },
+    {
+     "name": "Mur de boucliers",
+     "effect": "l'infanterie gagne de l'armure supplémentaire lorsqu'elle est regroupée"
+    }
+   ],
+   "tech_names": [
+    "Recrutement ecclésiastique",
+    "Mur de boucliers"
+   ],
+   "team": "Les réparateurs travaillent 25 % plus vite.",
+   "tech_ages": {
+    "Clerical Recruitment": 3,
+    "Shield Wall": 4
+   }
+  },
+  "shu": {
+   "blurb_id": 120198,
+   "type": "Civilisation d'archers et de siège",
+   "bonuses": [
+    "Les bûcherons génèrent de la nourriture en plus du bois",
+    "Les technologies des unités archères au camp de tir à l'arc et à la forge coûtent -25 %",
+    "Les armes de siège et les navires de guerre de siège se déplacent 10/15 % plus vite à l'âge des châteaux/impérial"
+   ],
+   "uu_names": [
+    "Garde de la plume blanche",
+    "char de guerre",
+    "Liu Bei"
+   ],
+   "techs": [
+    {
+     "name": "Éventail de serpents torsadés",
+     "effect": "les lanciers et les gardes de la plume blanche bénéficient de PV supplémentaires lorsqu'ils se trouvent l'un à côté de l'autre"
+    },
+    {
+     "name": "Arsenal à carreaux",
+     "effect": "les lignes d'archers, les chars de guerre et les lou chuans tirent des projectiles supplémentaires"
+    }
+   ],
+   "tech_names": [
+    "Éventail de serpents torsadés",
+    "Arsenal à carreaux"
+   ],
+   "team": "Archers à pied +2 de ligne de mire",
+   "tech_ages": {
+    "Coiled Serpent Array": 3,
+    "Bolt Magazine": 4
    }
   },
   "sicilians": {
@@ -9418,6 +12524,39 @@
     "Crenellations": 4
    }
   },
+  "tupi": {
+   "blurb_id": 120208,
+   "type": "Civilisation d'archers et d'infanterie",
+   "bonuses": [
+    "Vous commencez avec +25 de chaque ressource",
+    "Les villageois peuvent êtres placés en garnison dans les établissements",
+    "Les unités tombées rendent 15 % de leur coût",
+    "Les améliorations du camp de tir à l'arc et de la caserne coûtent 50 % de nourriture en moins"
+   ],
+   "uu_names": [
+    "Archer Bois noir",
+    "Guerrier Ibirapema"
+   ],
+   "techs": [
+    {
+     "name": "Caciques",
+     "effect": "les frondeurs et les guerriers Champi attaquent 25 % plus rapidement"
+    },
+    {
+     "name": "Curare",
+     "effect": "les archers à pied et les murailles fortifiées infligent des dégâts de poison"
+    }
+   ],
+   "tech_names": [
+    "Caciques",
+    "Curare"
+   ],
+   "team": "Les tours et les châteaux confèrent +10 d'espace de population",
+   "tech_ages": {
+    "Caciques": 3,
+    "Curare": 4
+   }
+  },
   "turks": {
    "blurb_id": 120159,
    "type": "Civilisation d'unités de poudre à canon",
@@ -9448,6 +12587,38 @@
    "tech_ages": {
     "Sipahi": 3,
     "Artillery": 4
+   }
+  },
+  "varangians": {
+   "blurb_id": 120210,
+   "type": "Civilisation de cavalerie et navale",
+   "bonuses": [
+    "L'élevage, la pêche et la chasse génèrent également de l'or",
+    "Les effets de Lignes de sang et de Caravane sont augmentés de 50 %",
+    "Les gardes varègues attaquent 25 % plus vite et génèrent 50 % d'or supplémentaire",
+    "Les drakkars et les galions à catapulte attaquent 15 % plus rapidement"
+   ],
+   "uu_names": [
+    "Jarl"
+   ],
+   "techs": [
+    {
+     "name": "Héritage de Vendel",
+     "effect": "les chevaliers infligent des dégâts de piétinement"
+    },
+    {
+     "name": "Gothikon",
+     "effect": "les gardes varègues lancent périodiquement des haches"
+    }
+   ],
+   "tech_names": [
+    "Héritage de Vendel",
+    "Gothikon"
+   ],
+   "team": "Les chevaliers gagnent +1 d'attaque contre l'infanterie",
+   "tech_ages": {
+    "Vendel Legacy": 3,
+    "Gothikon": 4
    }
   },
   "vietnamese": {
@@ -9512,6 +12683,73 @@
    "tech_ages": {
     "Chieftains": 3,
     "Bogsveigar": 4
+   }
+  },
+  "wei": {
+   "blurb_id": 120200,
+   "type": "Civilisation de cavalerie",
+   "bonuses": [
+    "Recevez un villageois gratuit par amélioration économique développée",
+    "La cavalerie Hei Guang et les cavaliers Xianbei reçoivent +20/30 % de PV à l'âge des châteaux/impérial",
+    "Les trébuchets à traction et les lou chuans coûtent -25 %"
+   ],
+   "uu_names": [
+    "Cavalerie du tigre",
+    "cavalier Xianbei",
+    "Cao Cao"
+   ],
+   "techs": [
+    {
+     "name": "Tuntian",
+     "effect": "les soldats produisent passivement de la nourriture"
+    },
+    {
+     "name": "Armure Ming Guang",
+     "effect": "les unités montées bénéficient de +4 d'armure de corps à corps"
+    }
+   ],
+   "tech_names": [
+    "Tuntian",
+    "Armure Ming Guang"
+   ],
+   "team": "La cavalerie bénéficie de +2 d'attaque contre les armes de siège",
+   "tech_ages": {
+    "Tuntian": 3,
+    "Ming-Kuang Armor": 4
+   }
+  },
+  "wu": {
+   "blurb_id": 120199,
+   "type": "Civilisation d'infanterie et navale",
+   "bonuses": [
+    "Les bâtiments de production militaires et les ports fournissent +55 de nourriture une fois construits",
+    "L'infanterie régénère 10/15/30 PV par minute à l'Âge féodal/des châteaux/impérial",
+    "Les épéistes Jian et la cavalerie Hei Guang bénéficient de +2 d'attaque à l'Âge impérial",
+    "Technologies Carénage et Cale sèche gratuites"
+   ],
+   "uu_names": [
+    "Archer de feu",
+    "épéiste Jian",
+    "Sun Jian"
+   ],
+   "techs": [
+    {
+     "name": "Tactiques de la bataille de la Falaise rouge",
+     "effect": "les navires de démolition et les archers de feu infligent des dégâts de feu aux navires et aux bâtiments"
+    },
+    {
+     "name": "Tigre assis",
+     "effect": "les trébuchets à traction et les trébuchets lou chuan tirent des projectiles supplémentaires"
+    }
+   ],
+   "tech_names": [
+    "Tactiques de la bataille de la Falaise rouge",
+    "Tigre assis"
+   ],
+   "team": "Les habitations sont construites 100 % plus rapidement",
+   "tech_ages": {
+    "Red Cliff Tactics": 3,
+    "Sitting Tiger": 4
    }
   }
  },
@@ -9580,6 +12818,39 @@
    "tech_ages": {
     "Atlatl": 3,
     "Garland Wars": 4
+   }
+  },
+  "bengalis": {
+   "blurb_id": 120190,
+   "type": "Civiltà nota per gli elefanti e le navi",
+   "bonuses": [
+    "I centri città generano 2 abitanti del villaggio quando viene raggiunta l'età successiva",
+    "Cavalleria: +2 attacco contro la fanteria leggera",
+    "Le unità su elefante subiscono il 25% in meno di danni bonus e sono più resistenti alla conversione",
+    "Monaci: +3 corazza da corpo a corpo/+3 corazza per armi da lancio",
+    "Le navi rigenerano 15 punti di resistenza ai colpi al minuto"
+   ],
+   "uu_names": [
+    "Ratha"
+   ],
+   "techs": [
+    {
+     "name": "Paik",
+     "effect": "velocità di attacco di ratha e unità su elefante: +20%"
+    },
+    {
+     "name": "Mahayana",
+     "effect": "spazi popolazione occupati dagli abitanti del villaggio e dai monaci: -10%"
+    }
+   ],
+   "tech_names": [
+    "Paik",
+    "Mahayana"
+   ],
+   "team": "Oltre all'oro, le unità commerciali producono il 10% in più di cibo",
+   "tech_ages": {
+    "Paiks": 3,
+    "Mahayana": 4
    }
   },
   "berbers": {
@@ -9906,6 +13177,72 @@
     "Cuman Mercenaries": 4
    }
   },
+  "danes": {
+   "blurb_id": 120211,
+   "type": "Civiltà nota per la fanteria e le unità d'assedio",
+   "bonuses": [
+    "Navi da pesca e abitanti del villaggio depositano il 5% di cibo in più",
+    "Ottieni il 25% del costo in risorse di ogni costruzione distrutta",
+    "I miglioramenti di alloggiamenti e laboratorio d'assedio hanno un costo in oro ridotto (-66%)",
+    "Le guardie variaghe e le barcacce hanno +10% velocità di movimento"
+   ],
+   "uu_names": [
+    "Jómsvíking"
+   ],
+   "techs": [
+    {
+     "name": "Hamask",
+     "effect": "la fanteria infligge più danni quando perde punti di resistenza ai colpi"
+    },
+    {
+     "name": "Furia nordica",
+     "effect": "la linea dei mangani e i galeoni con catapulta hanno +1 gittata; armi d'assedio e navi da guerra d'assedio hanno +40% attacco contro le costruzioni"
+    }
+   ],
+   "tech_names": [
+    "Hamask",
+    "Furia nordica"
+   ],
+   "team": "Le armi d'assedio hanno +2 campo visivo",
+   "tech_ages": {
+    "Hamask": 3,
+    "Northmen's Fury": 4
+   }
+  },
+  "dravidians": {
+   "blurb_id": 120189,
+   "type": "Civiltà nota per la fanteria e le navi",
+   "bonuses": [
+    "Trasporto pescatori e navi da pesca: +15",
+    "Ricevi +200 unità di legname quando passi all'età successiva",
+    "Velocità d'attacco di fanteria leggera e arcieri su elefante: +25%",
+    "Costo tecnologie degli alloggiamenti: -50%",
+    "Le armi d'assedio costano -33% legname"
+   ],
+   "uu_names": [
+    "Spadaccino urumi",
+    "thirisadai"
+   ],
+   "techs": [
+    {
+     "name": "Corpo medico",
+     "effect": "le unità su elefante rigenerano 30 punti di resistenza ai colpi al minuto"
+    },
+    {
+     "name": "Acciaio wootz",
+     "effect": "gli attacchi di fanteria e cavalleria ignorano la corazza"
+    }
+   ],
+   "tech_names": [
+    "Corpo medico",
+    "Acciaio wootz"
+   ],
+   "team": "I moli forniscono +5 spazi popolazione",
+   "tech_ages": {
+    "Medical Corps": 3,
+    "Wootz Steel": 4
+   }
+  },
   "ethiopians": {
    "blurb_id": 120174,
    "type": "Civiltà nota per gli arcieri",
@@ -10032,6 +13369,39 @@
    "tech_ages": {
     "Anarchy": 3,
     "Perfusion": 4
+   }
+  },
+  "gurjaras": {
+   "blurb_id": 120191,
+   "type": "Civiltà nota per la cavalleria e i cammelli",
+   "bonuses": [
+    "Inizia con 2 aree di raccolta",
+    "Può mettere il bestiame a presidio nei mulini per produrre cibo passivamente",
+    "Le unità a cavallo infliggono +20 danni bonus nell'età feudale, +30 nell'età dei castelli, +40 nell'età imperiale"
+   ],
+   "uu_names": [
+    "Lanciatore di chakram",
+    "cavaliere con shrivamsha",
+    "esploratore con cammello"
+   ],
+   "techs": [
+    {
+     "name": "Kshatriya",
+     "effect": "costo in cibo delle unità militari: -25%"
+    },
+    {
+     "name": "Guardie di frontiera",
+     "effect": "corazza corpo a corpo di cammellieri e arcieri su elefante: +4"
+    }
+   ],
+   "tech_names": [
+    "Kshatriya",
+    "Guardie di frontiera"
+   ],
+   "team": "Velocità di addestramento di unità con cammelli ed elefanti: +25%",
+   "tech_ages": {
+    "Kshatriyas": 3,
+    "Frontier Guards": 4
    }
   },
   "hindustanis": {
@@ -10195,6 +13565,73 @@
    "tech_ages": {
     "Yasama": 3,
     "Kataparuto": 4
+   }
+  },
+  "jurchens": {
+   "blurb_id": 120201,
+   "type": "Civiltà nota per la cavalleria e la polvere da sparo",
+   "bonuses": [
+    "La carne degli animali cacciati e del bestiame non deperisce",
+    "Le unità a cavallo e i lancieri da fuoco attaccano il 25% più velocemente a partire dall'età feudale",
+    "I genieri d'assedio sono disponibili a partire dall'età dei castelli",
+    "I potenziamenti per unità d'assedio e fortificazioni costano il 75% in meno e vengono sviluppati il 100% più velocemente",
+    "Le unità subiscono il 50% di danni da fuoco amico in meno"
+   ],
+   "uu_names": [
+    "Pagoda di ferro",
+    "granatiere"
+   ],
+   "techs": [
+    {
+     "name": "Bastioni fortificati",
+     "effect": "le fortificazioni rigenerano 500 punti di resistenza ai colpi al minuto"
+    },
+    {
+     "name": "Bombe tonanti",
+     "effect": "carri con razzi, granatieri e lou chuan esplodono quando vengono sconfitti; i proiettili provocano esplosioni aggiuntive"
+    }
+   ],
+   "tech_names": [
+    "Bastioni fortificati",
+    "Bombe tonanti"
+   ],
+   "team": "Le unità dotate di polvere da sparo ottengono +2 campo visivo.",
+   "tech_ages": {
+    "Fortified Bastions": 3,
+    "Thunderclap Bombs": 4
+   }
+  },
+  "khitans": {
+   "blurb_id": 120202,
+   "type": "Civiltà nota per la fanteria e la cavalleria",
+   "bonuses": [
+    "I pascoli sostituiscono le fattorie",
+    "Effetti dei potenziamenti agli attacchi corpo a corpo raddoppiati",
+    "L'addestramento e il potenziamento di fanteria leggera, lancieri ed esploratori a cavallo avviene il 15% più velocemente",
+    "Il potenziamento degli arcieri corazzati a cavallo è disponibile a partire dall'età dei castelli e ha un costo ridotto del 50%"
+   ],
+   "uu_names": [
+    "liao dao",
+    "trabucco con cavalcatura"
+   ],
+   "techs": [
+    {
+     "name": "Armatura lamellare",
+     "effect": "Corazza lamellare: unità di fanteria e fanteria leggera restituiscono il 25% dei danni corpo a corpo subiti agli aggressori"
+    },
+    {
+     "name": "Cavalleria ordo",
+     "effect": "Cavalleria ordo: la cavalleria recupera resistenza ai colpi durante il combattimento"
+    }
+   ],
+   "tech_names": [
+    "Armatura lamellare",
+    "Cavalleria ordo"
+   ],
+   "team": "la fanteria ottiene +2 attacco contro i soldati a distanza",
+   "tech_ages": {
+    "Lamellar Armor": 3,
+    "Ordo Cavalry": 4
    }
   },
   "khmer": {
@@ -10388,6 +13825,40 @@
     "Farimba": 4
    }
   },
+  "mapuche": {
+   "blurb_id": 120207,
+   "type": "Civiltà nota per la cavalleria e le unità di contrasto",
+   "bonuses": [
+    "I raccoglitori depositano più cibo (+25%)",
+    "Gli insediamenti possono addestrare fanteria leggera e linea dei lancieri",
+    "Fanteria, frombolieri e fanteria leggera: +5/10/15 resistenza ai colpi nell'età feudale/dei castelli/imperiale",
+    "Le unità a cavallo generano +3 unità di oro quando sconfiggono unità militari",
+    "I castelli nemici vengono rivelati sulla mappa"
+   ],
+   "uu_names": [
+    "Kona",
+    "cavaliere con bolas"
+   ],
+   "techs": [
+    {
+     "name": "Malon",
+     "effect": "cavalieri con bolas, frombolieri e fanteria leggera infliggono danni perforanti"
+    },
+    {
+     "name": "Butalmapu",
+     "effect": "costo delle unità riservate del castello e dei cavalieri con bolas della squadra: -15%"
+    }
+   ],
+   "tech_names": [
+    "Malon",
+    "Butalmapu"
+   ],
+   "team": "Campo visivo delle linee di lancieri e fanteria leggera: +2",
+   "tech_ages": {
+    "Malon": 3,
+    "Butalmapu": 4
+   }
+  },
   "maya": {
    "blurb_id": 120165,
    "type": "Civiltà nota per gli arcieri",
@@ -10448,6 +13919,40 @@
    "tech_ages": {
     "Nomads": 3,
     "Drill": 4
+   }
+  },
+  "muisca": {
+   "blurb_id": 120206,
+   "type": "Civiltà nota per arcieri e monaci",
+   "bonuses": [
+    "Costo di avanzamento di età: -50% oro",
+    "Gli insediamenti costano meno (-33%) e guariscono le unità nelle vicinanze",
+    "Guerrieri champi e unità dell'area di tiro con l'arco: +1/2/3 corazza corpo a corpo nell'età feudale/dei castelli/imperiale",
+    "I monaci recuperano la fede il 50% più velocemente",
+    "Carovana e Gilde gratuite"
+   ],
+   "uu_names": [
+    "Guerriero guecha",
+    "Guardia del Tempio"
+   ],
+   "techs": [
+    {
+     "name": "Erboristeria",
+     "effect": "linee di arcieri e guerrieri champi: +15% velocità di movimento"
+    },
+    {
+     "name": "Huaracas",
+     "effect": "frombolieri: +1 gittata; +50% velocità di addestramento"
+    }
+   ],
+   "tech_names": [
+    "Erboristeria",
+    "Huaracas"
+   ],
+   "team": "Le fonti naturali di oro durano il 15% in più",
+   "tech_ages": {
+    "Herbalism": 3,
+    "Huaracas": 4
    }
   },
   "persians": {
@@ -10612,6 +14117,71 @@
    "tech_ages": {
     "Bimaristan": 3,
     "Counterweights": 4
+   }
+  },
+  "saxons": {
+   "blurb_id": 120209,
+   "type": "Civiltà difensiva nota per la fanteria",
+   "bonuses": [
+    "Mulini, falegnamerie e aree minerarie forniscono +50 unità di cibo e +10 unità di pietra una volta costruiti",
+    "Costo soldati di fanteria: -5% per ogni centro città o castello controllato (massimo -20% )",
+    "Torri e castelli tirano il 100% di frecce base in più a partire dall'età dei castelli",
+    "Barcacce e galeoni con catapulta hanno +20% resistenza ai colpi"
+   ],
+   "uu_names": [
+    "Fanteria domestica"
+   ],
+   "techs": [
+    {
+     "name": "Reclutamento religioso",
+     "effect": "+1 raggio di conversione e +33% velocità di addestramento dei monaci"
+    },
+    {
+     "name": "Muro di scudi",
+     "effect": "la fanteria ottiene corazza aggiuntiva quando viene ammassata"
+    }
+   ],
+   "tech_names": [
+    "Reclutamento religioso",
+    "Muro di scudi"
+   ],
+   "team": "I riparatori lavorano il 25% più velocemente",
+   "tech_ages": {
+    "Clerical Recruitment": 3,
+    "Shield Wall": 4
+   }
+  },
+  "shu": {
+   "blurb_id": 120198,
+   "type": "Civiltà nota per gli arcieri e le unità d'assedio",
+   "bonuses": [
+    "I taglialegna generano cibo in aggiunta al legname",
+    "Le tecnologie per gli arcieri presso l'area di tiro con l'arco e il fabbro costano il 25% in meno",
+    "Le armi d'assedio e le navi da guerra d'assedio si muovono il 10/15% più velocemente nell'età dei castelli/imperiale"
+   ],
+   "uu_names": [
+    "Guardia alata bianca",
+    "carro da guerra",
+    "Liu Bei"
+   ],
+   "techs": [
+    {
+     "name": "Schiera della serpe avviluppata",
+     "effect": "la linea dei lancieri e le guardie alate bianche guadagnano resistenza ai colpi aggiuntiva quando sono vicini tra loro"
+    },
+    {
+     "name": "Caricatore di dardi",
+     "effect": "linea degli arcieri, carri da guerra e lou chuan scagliano proiettili aggiuntivi"
+    }
+   ],
+   "tech_names": [
+    "Schiera della serpe avviluppata",
+    "Caricatore di dardi"
+   ],
+   "team": "Campo visivo degli arcieri a piedi: +2",
+   "tech_ages": {
+    "Coiled Serpent Array": 3,
+    "Bolt Magazine": 4
    }
   },
   "sicilians": {
@@ -10779,6 +14349,39 @@
     "Crenellations": 4
    }
   },
+  "tupi": {
+   "blurb_id": 120208,
+   "type": "Civiltà nota per fanteria e arcieri",
+   "bonuses": [
+    "Inizia con +25 di ogni risorsa",
+    "Gli abitanti del villaggio possono presidiare gli insediamenti",
+    "Le unità eliminate restituiscono il 15% del loro costo",
+    "Potenziamento dell'area di tiro con l'arco e degli alloggiamenti: -50% unità di cibo"
+   ],
+   "uu_names": [
+    "Arciere ebano",
+    "guerriero ibirapema"
+   ],
+   "techs": [
+    {
+     "name": "Cacicco",
+     "effect": "velocità di attacco di guerrieri champi e frombolieri: +25%"
+    },
+    {
+     "name": "Curaro",
+     "effect": "gli arcieri a piedi e le fortificazioni infliggono danni da avvelenamento"
+    }
+   ],
+   "tech_names": [
+    "Cacicco",
+    "Curaro"
+   ],
+   "team": "Le torri e i castelli forniscono +10 spazi popolazione",
+   "tech_ages": {
+    "Caciques": 3,
+    "Curare": 4
+   }
+  },
   "turks": {
    "blurb_id": 120159,
    "type": "Civiltà nota per la polvere da sparo",
@@ -10809,6 +14412,38 @@
    "tech_ages": {
     "Sipahi": 3,
     "Artillery": 4
+   }
+  },
+  "varangians": {
+   "blurb_id": 120210,
+   "type": "Civiltà nota per la cavalleria e le navi",
+   "bonuses": [
+    "La pastorizia, la pesca e la caccia generano anche oro",
+    "Gli effetti di Purosangue e Carovana sono aumentati del 50%",
+    "Le guardie variaghe hanno +25% velocità d'attacco e generano +50% di oro",
+    "La velocità d'attacco di barcacce e galeoni con catapulta è aumentata del 15%"
+   ],
+   "uu_names": [
+    "Jarl"
+   ],
+   "techs": [
+    {
+     "name": "Eredità di Vendel",
+     "effect": "la linea dei cavalieri infligge danni da travolgimento"
+    },
+    {
+     "name": "Gothikon",
+     "effect": "le guardie variaghe lanciano periodicamente delle asce"
+    }
+   ],
+   "tech_names": [
+    "Eredità di Vendel",
+    "Gothikon"
+   ],
+   "team": "La linea dei cavalieri ha +1 attacco contro la fanteria",
+   "tech_ages": {
+    "Vendel Legacy": 3,
+    "Gothikon": 4
    }
   },
   "vietnamese": {
@@ -10873,6 +14508,73 @@
    "tech_ages": {
     "Chieftains": 3,
     "Bogsveigar": 4
+   }
+  },
+  "wei": {
+   "blurb_id": 120200,
+   "type": "Civiltà nota per la cavalleria",
+   "bonuses": [
+    "Ricevi un abitante del villaggio gratuito per ogni miglioramento economico sviluppato",
+    "Cavalleria in cotta di maglia e predoni xianbei hanno il 20% di resistenza ai colpi in più nell'età dei castelli e il 30% di resistenza ai colpi in più nell'età imperiale",
+    "Manganelle e lou chuan costano il 25% in meno"
+   ],
+   "uu_names": [
+    "Cavalleria della tigre",
+    "predone xianbei",
+    "Cao Cao"
+   ],
+   "techs": [
+    {
+     "name": "Tuntiana",
+     "effect": "i soldati producono passivamente cibo"
+    },
+    {
+     "name": "Corazza Ming Guang",
+     "effect": "le unità con cavalcatura hanno +4 corazza corpo a corpo"
+    }
+   ],
+   "tech_names": [
+    "Tuntiana",
+    "Corazza Ming Guang"
+   ],
+   "team": "Attacco della cavalleria contro le armi d'assedio: +2",
+   "tech_ages": {
+    "Tuntian": 3,
+    "Ming-Kuang Armor": 4
+   }
+  },
+  "wu": {
+   "blurb_id": 120199,
+   "type": "Civiltà nota per la fanteria e le navi",
+   "bonuses": [
+    "Le costruzioni di produzione militare e i moli forniscono +55 unità di cibo quando costruiti",
+    "Le unità di fanteria rigenerano 10 punti di resistenza ai colpi al minuto nell'età feudale, 15 punti nell'età dei castelli e 30 punti nell'età imperiale",
+    "Spadaccini Jian e cavalleria in cotta di maglia hanno +2 attacco nell'età imperiale",
+    "Carenaggio e bacino di carenaggio gratuiti"
+   ],
+   "uu_names": [
+    "Arciere con frecce infuocate",
+    "spadaccino Jian",
+    "Sun Jian"
+   ],
+   "techs": [
+    {
+     "name": "Tattiche delle Scogliere Rosse",
+     "effect": "le navi da demolizione e gli arcieri con frecce infuocate infliggono danni da fuoco a navi e costruzioni"
+    },
+    {
+     "name": "Tigre seduta",
+     "effect": "le manganelle e i trabucchi delle lou chuan scagliano proiettili aggiuntivi"
+    }
+   ],
+   "tech_names": [
+    "Tattiche delle Scogliere Rosse",
+    "Tigre seduta"
+   ],
+   "team": "Velocità di costruzione delle case: +100%",
+   "tech_ages": {
+    "Red Cliff Tactics": 3,
+    "Sitting Tiger": 4
    }
   }
  },
@@ -10941,6 +14643,39 @@
    "tech_ages": {
     "Atlatl": 3,
     "Garland Wars": 4
+   }
+  },
+  "bengalis": {
+   "blurb_id": 120190,
+   "type": "Cywilizacja słoni i marynarki",
+   "bonuses": [
+    "Centra miast tworzą 2 mieszkańców po przejściu do następnej ery",
+    "Kawaleria ma +2 pkt. ataku przeciwko oszczepnikom",
+    "Jednostki na słoniach otrzymują o 25% mniej dodatkowych obrażeń i są bardziej odporne na nawrócenie",
+    "Mnisi +3 pkt. pancerza do walki wręcz / +3 pkt. pancerza dystansowego",
+    "Statki regenerują 15 PW na minutę"
+   ],
+   "uu_names": [
+    "Wóz ratha"
+   ],
+   "techs": [
+    {
+     "name": "Paika",
+     "effect": "wozy ratha i jednostki na słoniach atakują o 20% szybciej"
+    },
+    {
+     "name": "Mahajana",
+     "effect": "mieszkańcy i mnisi zajmują o 10% mniej miejsca w populacji"
+    }
+   ],
+   "tech_names": [
+    "Paika",
+    "Mahajana"
+   ],
+   "team": "Handel oprócz złota zapewnia +10% żywności",
+   "tech_ages": {
+    "Paiks": 3,
+    "Mahayana": 4
    }
   },
   "berbers": {
@@ -11267,6 +15002,72 @@
     "Cuman Mercenaries": 4
    }
   },
+  "danes": {
+   "blurb_id": 120211,
+   "type": "Cywilizacja piechoty i machin wojennych",
+   "bonuses": [
+    "Łodzie rybackie i mieszkańcy przynoszą o 5% więcej żywności",
+    "Otrzymujesz 25% kosztu surowców z każdego zniszczonego budynku",
+    "Ulepszenia w koszarach i zakładach artyleryjskich kosztują o 66% mniej złota",
+    "Gwardia wareska i langskipy poruszają się o 10% szybciej"
+   ],
+   "uu_names": [
+    "Jomswiking"
+   ],
+   "techs": [
+    {
+     "name": "Hamask",
+     "effect": "piechota zadaje większe obrażenia wraz z utratą PW"
+    },
+    {
+     "name": "Gniew Nordów",
+     "effect": "jednostki pochodne od mangoneli i oraz galeony z katapultami mają +1 pkt. do zasięgu; machiny wojenne i okręty oblężnicze mają +40% ataku przeciwko budynkom"
+    }
+   ],
+   "tech_names": [
+    "Hamask",
+    "Gniew Nordów"
+   ],
+   "team": "+2 pkt. do pola widzenia dla machin wojennych",
+   "tech_ages": {
+    "Hamask": 3,
+    "Northmen's Fury": 4
+   }
+  },
+  "dravidians": {
+   "blurb_id": 120189,
+   "type": "Cywilizacja piechoty i marynarki",
+   "bonuses": [
+    "Pojemność rybaków i łodzi rybackich zwiększona o 15",
+    "Otrzymujesz +200 szt. drewna po przejściu do kolejnej ery",
+    "Oszczepnicy i łucznicy na słoniach atakują o 25% szybciej",
+    "Technologie w koszarach są o 50% tańsze",
+    "Machiny oblężnicze kosztują o 33% mniej drewna"
+   ],
+   "uu_names": [
+    "Zbrojni urumi",
+    "thirisadai"
+   ],
+   "techs": [
+    {
+     "name": "Korpus medyczny",
+     "effect": "jednostki na słoniach regenerują 30 PW na minutę"
+    },
+    {
+     "name": "Stal wootz",
+     "effect": "ataki piechoty i kawalerii ignorują pancerz"
+    }
+   ],
+   "tech_names": [
+    "Korpus medyczny",
+    "Stal wootz"
+   ],
+   "team": "Porty zapewniają +5 miejsc populacji",
+   "tech_ages": {
+    "Medical Corps": 3,
+    "Wootz Steel": 4
+   }
+  },
   "ethiopians": {
    "blurb_id": 120174,
    "type": "Cywilizacja łuczników",
@@ -11393,6 +15194,39 @@
    "tech_ages": {
     "Anarchy": 3,
     "Perfusion": 4
+   }
+  },
+  "gurjaras": {
+   "blurb_id": 120191,
+   "type": "Cywilizacja kawalerii i wielbłądów",
+   "bonuses": [
+    "Zaczynasz z dwoma krzewami owocowymi",
+    "Możesz umieszczać bydło w młynach, aby pasywnie generować żywność",
+    "Jednostki kawalerii zadają +20/30/40% dodatkowych obrażeń w Erze Feudalnej/Zamków/Imperiów"
+   ],
+   "uu_names": [
+    "Miotacz czakramów",
+    "jeździec śriwamśa",
+    "zwiadowca na wielbłądzie"
+   ],
+   "techs": [
+    {
+     "name": "Kszatrijowie",
+     "effect": "jednostki wojskowe kosztują o 25% mniej żywności"
+    },
+    {
+     "name": "Strażnicy graniczni",
+     "effect": "jeźdźcy na wielbłądach i łucznicy na słoniach mają +4 pkt. pancerza do walki w zwarciu"
+    }
+   ],
+   "tech_names": [
+    "Kszatrijowie",
+    "Strażnicy graniczni"
+   ],
+   "team": "Jednostki na wielbłądach i słoniach szkolą się o 25% szybciej",
+   "tech_ages": {
+    "Kshatriyas": 3,
+    "Frontier Guards": 4
    }
   },
   "hindustanis": {
@@ -11556,6 +15390,73 @@
    "tech_ages": {
     "Yasama": 3,
     "Kataparuto": 4
+   }
+  },
+  "jurchens": {
+   "blurb_id": 120201,
+   "type": "Cywilizacja kawalerii i prochu strzelniczego",
+   "bonuses": [
+    "Mięso zwierząt łownych i hodowlanych nie ulega rozkładowi",
+    "Jednostki jazdy i lansjerzy ogniści atakują o 25% szybciej od Ery Feudalnej",
+    "Inżynierowie oblężniczy są dostępni w Erze Zamków",
+    "Ulepszenia oblężnicze i fortyfikacji kosztują o 75% mniej drewna i badane są o 100% szybciej",
+    "Jednostki otrzymują o 50% mniej obrażeń od ognia sojuszniczego"
+   ],
+   "uu_names": [
+    "Żelazna pagoda",
+    "grenadier"
+   ],
+   "techs": [
+    {
+     "name": "Ufortyfikowane bastiony",
+     "effect": "fortyfikacje regenerują 500 PW na minutę"
+    },
+    {
+     "name": "Bomby grzmotowe",
+     "effect": "wozy rakietowe, grenadierzy i Lou Chuany wybuchają po pokonaniu; pociski wywołują dodatkowe eksplozje"
+    }
+   ],
+   "tech_names": [
+    "Ufortyfikowane bastiony",
+    "Bomby grzmotowe"
+   ],
+   "team": "Jednostki używające prochu zyskują 2 pkt. pola widzenia.",
+   "tech_ages": {
+    "Fortified Bastions": 3,
+    "Thunderclap Bombs": 4
+   }
+  },
+  "khitans": {
+   "blurb_id": 120202,
+   "type": "Cywilizacja piechoty i kawalerii",
+   "bonuses": [
+    "Pastwiska zastępują farmy",
+    "Efekty ulepszeń ataków w zwarciu są podwojone",
+    "Oszczepnicy oraz jednostki pochodne od włóczników i kawalerii zwiadowczej szkolą i ulepszają się o +15% szybciej",
+    "Ulepszenie ciężkiej kawalerii z łukiem jest dostępne w Erze Zamków i kosztuje o 50% mniej"
+   ],
+   "uu_names": [
+    "Liao Dao",
+    "zaprzęgnięty trebusz"
+   ],
+   "techs": [
+    {
+     "name": "Zbroja lamelkowa",
+     "effect": "piechota i lekka piechota odbijają 25% obrażeń w walce wręcz z powrotem na atakującego"
+    },
+    {
+     "name": "Kawaleria Ordo",
+     "effect": "kawaleria regeneruje PW w walce"
+    }
+   ],
+   "tech_names": [
+    "Zbroja lamelkowa",
+    "Kawaleria Ordo"
+   ],
+   "team": "Piechota zyskuje +2 pkt. ataku przeciwko żołnierzom walczącym z dystansu",
+   "tech_ages": {
+    "Lamellar Armor": 3,
+    "Ordo Cavalry": 4
    }
   },
   "khmer": {
@@ -11749,6 +15650,40 @@
     "Farimba": 4
    }
   },
+  "mapuche": {
+   "blurb_id": 120207,
+   "type": "Cywilizacja kawalerii i jednostek kontrujących",
+   "bonuses": [
+    "Zbieracze przynoszą o 25% więcej żywności",
+    "W osadach można szkolić jednostki pochodne od włóczników i oszczepników",
+    "Piechota, procarze i oszczepnicy otrzymują w erze Feudalnej/Zamków/Imperiów odpowiednio +5/10/15 PW",
+    "Jednostki konne generują +3 szt. złota po pokonaniu jednostek wojskowych",
+    "Na mapie ujawnione zostają wrogie zamki"
+   ],
+   "uu_names": [
+    "Kona",
+    "jeździec z bolasem"
+   ],
+   "techs": [
+    {
+     "name": "Malon",
+     "effect": "jeźdźcy z bolasem, procarze i oszczepnicy zadają obrażenia przelotowe"
+    },
+    {
+     "name": "Butalmapu",
+     "effect": "w ramach drużyny unikalne jednostki z zamku i jeźdźcy z bolasem są o 15% tańsze"
+    }
+   ],
+   "tech_names": [
+    "Malon",
+    "Butalmapu"
+   ],
+   "team": "Jednostki pochodne od włóczników i oszczepnicy otrzymują +2 pkt. do pola widzenia",
+   "tech_ages": {
+    "Malon": 3,
+    "Butalmapu": 4
+   }
+  },
   "maya": {
    "blurb_id": 120165,
    "type": "Cywilizacja łuczników",
@@ -11809,6 +15744,40 @@
    "tech_ages": {
     "Nomads": 3,
     "Drill": 4
+   }
+  },
+  "muisca": {
+   "blurb_id": 120206,
+   "type": "Cywilizacja łuczników i mnichów",
+   "bonuses": [
+    "Przejście do kolejnej ery kosztuje o 50% mniej złota",
+    "Osady kosztują o 33% mniej i leczą pobliskie jednostki",
+    "Wojownicy Champi i jednostki ze strzelnicy otrzymują w erze Feudalnej/Zamków/Imperiów odpowiednio +1/2/3 pkt. pancerza do walki w zwarciu",
+    "Mnisi odzyskują wiarę o 50% szybciej",
+    "Wózek i Gildie są darmowe"
+   ],
+   "uu_names": [
+    "Wojownik Guecha",
+    "strażnik świątynny"
+   ],
+   "techs": [
+    {
+     "name": "Ziołolecznictwo",
+     "effect": "jednostki pochodne od łuczników i wojownicy Champi poruszają się o 15% szybciej"
+    },
+    {
+     "name": "Huaracas",
+     "effect": "procarze otrzymują 1 pkt. zasięgu i szkolą się o 50% szybciej"
+    }
+   ],
+   "tech_names": [
+    "Ziołolecznictwo",
+    "Huaracas"
+   ],
+   "team": "Naturalne źródła złota zapewniają o 15% więcej zasobów",
+   "tech_ages": {
+    "Herbalism": 3,
+    "Huaracas": 4
    }
   },
   "persians": {
@@ -11973,6 +15942,71 @@
    "tech_ages": {
     "Bimaristan": 3,
     "Counterweights": 4
+   }
+  },
+  "saxons": {
+   "blurb_id": 120209,
+   "type": "Cywilizacja piechoty i obrony",
+   "bonuses": [
+    "Młyny, składy drewna i kopalnie dają +50 szt. żywności i 10 szt. kamienia po zbudowaniu",
+    "Piechurzy kosztują o 5% mniej za każde kontrolowane centrum miasta lub kontrolowany zamek (maks. -20%)",
+    "Wieże i zamki wystrzeliwują bazowo o 100% większą liczbę strzał od Ery Zamków",
+    "Langskipy i galeony z katapultami mają +20% PW"
+   ],
+   "uu_names": [
+    "Saski huskarl"
+   ],
+   "techs": [
+    {
+     "name": "Rekrutacja duchownych",
+     "effect": "mnisi zyskują +1 pkt. do zasięgu nawracania i są szkoleni o 33% szybciej"
+    },
+    {
+     "name": "Mur tarcz",
+     "effect": "piechota uzyskuje dodatkowy pancerz w dużych grupach"
+    }
+   ],
+   "tech_names": [
+    "Rekrutacja duchownych",
+    "Mur tarcz"
+   ],
+   "team": "Naprawiacze pracują o 25% szybciej",
+   "tech_ages": {
+    "Clerical Recruitment": 3,
+    "Shield Wall": 4
+   }
+  },
+  "shu": {
+   "blurb_id": 120198,
+   "type": "Cywilizacja łuczników i machin wojennych",
+   "bonuses": [
+    "Drwale, oprócz drewna, wytwarzają żywność",
+    "Technologie jednostek łuczniczych w strzelnicy i kuźni są o 25% tańsze",
+    "Machiny wojenne i okręty wojenne poruszają się o 10/15% szybciej w Erze Zamków/Imperiów"
+   ],
+   "uu_names": [
+    "Straż białych piór",
+    "rydwan wojenny",
+    "Liu Bei"
+   ],
+   "techs": [
+    {
+     "name": "Szyk zwiniętego węża",
+     "effect": "jednostki pochodne od włóczników i straż białych piór zyskują dodatkowe PW, gdy znajdują się blisko siebie"
+    },
+    {
+     "name": "Magazynek na bełty",
+     "effect": "jednostki pochodne od łuczników, rydwany wojenne i Lou Chuany wystrzeliwują dodatkowe pociski"
+    }
+   ],
+   "tech_names": [
+    "Szyk zwiniętego węża",
+    "Magazynek na bełty"
+   ],
+   "team": "Piesi łucznicy +2 pkt. pola widzenia",
+   "tech_ages": {
+    "Coiled Serpent Array": 3,
+    "Bolt Magazine": 4
    }
   },
   "sicilians": {
@@ -12140,6 +16174,39 @@
     "Crenellations": 4
    }
   },
+  "tupi": {
+   "blurb_id": 120208,
+   "type": "Cywilizacja łuczników i piechoty",
+   "bonuses": [
+    "Na początku rozgrywki masz dodatkowe 25 szt. każdego z zasobów",
+    "Mieszkańcy mogą stacjonować w osadach",
+    "Poległe jednostki zwracają 15% swojego kosztu",
+    "Ulepszenia w strzelnicy i koszar kosztują o 50% mniej żywności"
+   ],
+   "uu_names": [
+    "Leśny łucznik",
+    "wojownik Ibirapema"
+   ],
+   "techs": [
+    {
+     "name": "Cacique",
+     "effect": "wojownicy Champi i procarze atakują o 25% szybciej"
+    },
+    {
+     "name": "Kurara",
+     "effect": "piesi łucznicy i fortyfikacje zadają obrażenia od trucizny"
+    }
+   ],
+   "tech_names": [
+    "Cacique",
+    "Kurara"
+   ],
+   "team": "Wieże i zamki zapewniają 10 miejsc w populacji",
+   "tech_ages": {
+    "Caciques": 3,
+    "Curare": 4
+   }
+  },
   "turks": {
    "blurb_id": 120159,
    "type": "Cywilizacja prochu",
@@ -12170,6 +16237,38 @@
    "tech_ages": {
     "Sipahi": 3,
     "Artillery": 4
+   }
+  },
+  "varangians": {
+   "blurb_id": 120210,
+   "type": "Cywilizacja kawalerii i marynarki",
+   "bonuses": [
+    "Pozyskiwanie żywności z owiec, ryb i zwierzyny łownej generuje również złoto",
+    "Efekt technologii Rodowodów oraz Wózka +50%",
+    "Gwardia wareska atakuje o 25% szybciej i generuje o 50% więcej złota",
+    "Langskipy i galeony z katapultami atakują o 15% szybciej"
+   ],
+   "uu_names": [
+    "Jarl"
+   ],
+   "techs": [
+    {
+     "name": "Dziedzictwo Vendel",
+     "effect": "jednostki pochodne od rycerzy zadają obrażenia od stratowania"
+    },
+    {
+     "name": "Gothikon",
+     "effect": "gwardia wareska co jakiś czas rzuca toporami"
+    }
+   ],
+   "tech_names": [
+    "Dziedzictwo Vendel",
+    "Gothikon"
+   ],
+   "team": "Jednostki pochodne od rycerzy mają +1 pkt. ataku przeciwko piechocie",
+   "tech_ages": {
+    "Vendel Legacy": 3,
+    "Gothikon": 4
    }
   },
   "vietnamese": {
@@ -12234,6 +16333,73 @@
    "tech_ages": {
     "Chieftains": 3,
     "Bogsveigar": 4
+   }
+  },
+  "wei": {
+   "blurb_id": 120200,
+   "type": "Cywilizacja kawalerii",
+   "bonuses": [
+    "Otrzymujesz jednego darmowego mieszkańca za każdą zbadaną technologię gospodarczą",
+    "Kawaleria Hei Guang i najeźdźca Xianbei mają +20/30% PW w erze Zamków/Imperiów",
+    "Trebusze ciągnione i Lou Chuany są o 25% tańsze"
+   ],
+   "uu_names": [
+    "Tygrysia kawaleria",
+    "najeźdźca Xianbei",
+    "Cao Cao"
+   ],
+   "techs": [
+    {
+     "name": "Tuntian",
+     "effect": "żołnierze pasywnie produkują żywność"
+    },
+    {
+     "name": "Pancerz Ming Guang",
+     "effect": "jednostki konne mają +4 pkt. pancerza do walki w zwarciu"
+    }
+   ],
+   "tech_names": [
+    "Tuntian",
+    "Pancerz Ming Guang"
+   ],
+   "team": "Kawaleria ma +2 pkt. do ataku przeciwko machinom wojennym",
+   "tech_ages": {
+    "Tuntian": 3,
+    "Ming-Kuang Armor": 4
+   }
+  },
+  "wu": {
+   "blurb_id": 120199,
+   "type": "Cywilizacja piechoty i morska",
+   "bonuses": [
+    "Budynki produkcji wojskowej i porty zapewniają +55 szt. żywności po zbudowaniu",
+    "Piechota regeneruje 10/15/30 PW na minutę w erze Feudalnej/Zamków/Imperiów",
+    "Szermierze Jian i kawaleria Hei Guang mają +2 pkt. ataku w Erze Imperiów",
+    "Karenaż i Suchy dok są bezpłatne"
+   ],
+   "uu_names": [
+    "Łucznik z płonącymi strzałami",
+    "szermierz Jian",
+    "Sun Jian"
+   ],
+   "techs": [
+    {
+     "name": "Taktyka Czerwonych Klifów",
+     "effect": "wybuchowe statki i łucznicy z płonącymi strzałami zadają obrażenia od ognia statkom i budynkom"
+    },
+    {
+     "name": "Siedzący tygrys",
+     "effect": "trebusze ciągnione i trebusz Lou Chuan wystrzeliwują dodatkowe pociski"
+    }
+   ],
+   "tech_names": [
+    "Taktyka Czerwonych Klifów",
+    "Siedzący tygrys"
+   ],
+   "team": "Domy budują się o +100% szybciej",
+   "tech_ages": {
+    "Red Cliff Tactics": 3,
+    "Sitting Tiger": 4
    }
   }
  },
@@ -12302,6 +16468,39 @@
    "tech_ages": {
     "Atlatl": 3,
     "Garland Wars": 4
+   }
+  },
+  "bengalis": {
+   "blurb_id": 120190,
+   "type": "Civilização Naval e de Elefantes",
+   "bonuses": [
+    "Centros Urbanos geram 2 Aldeões quando a Era seguinte é alcançada",
+    "Cavalaria tem +2 de ataque contra Escaramuçadores",
+    "Unidades de Elefante recebem -25% de dano de bônus e são mais resistentes à conversão",
+    "Monges +3/+3 de armadura antiprojétil",
+    "Navios recuperam 15 PV por minuto"
+   ],
+   "uu_names": [
+    "Ratha"
+   ],
+   "techs": [
+    {
+     "name": "Paiks",
+     "effect": "Rathas e Unidades de Elefante atacam +20% mais rápido"
+    },
+    {
+     "name": "Maaiana",
+     "effect": "Aldeões e Monges ocupam -10% a menos de espaço para a população"
+    }
+   ],
+   "tech_names": [
+    "Paiks",
+    "Maaiana"
+   ],
+   "team": "Além de ouro, as unidades comerciais rendem +10% de comida",
+   "tech_ages": {
+    "Paiks": 3,
+    "Mahayana": 4
    }
   },
   "berbers": {
@@ -12629,6 +16828,72 @@
     "Cuman Mercenaries": 4
    }
   },
+  "danes": {
+   "blurb_id": 120211,
+   "type": "Civilização de Infantaria e Cerco",
+   "bonuses": [
+    "Barcos de Pesca e Aldeões fornecem +5% de comida",
+    "Saqueie 25% do custo de recursos de cada construção destruída",
+    "Melhorias de Quartéis e Oficinas de Cerco custam -66% de ouro",
+    "Guardas Varegues e Dracares se movem +10% mais rápido"
+   ],
+   "uu_names": [
+    "Viquingues de Jomsburgo"
+   ],
+   "techs": [
+    {
+     "name": "Hamask",
+     "effect": "Infantaria causa mais dano conforme perde PV"
+    },
+    {
+     "name": "Fúria dos Nórdicos",
+     "effect": "Linha de Manganela e Galeões com Catapulta têm +1 de alcance; Armas de Cerco e Navios de Guerra de Cerco têm +40% de ataque contra construções"
+    }
+   ],
+   "tech_names": [
+    "Hamask",
+    "Fúria dos Nórdicos"
+   ],
+   "team": "Armas de Cerco +2 de linha de visão",
+   "tech_ages": {
+    "Hamask": 3,
+    "Northmen's Fury": 4
+   }
+  },
+  "dravidians": {
+   "blurb_id": 120189,
+   "type": "Civilização Naval e de Infantaria",
+   "bonuses": [
+    "Pescadores e Barcos de Pesca carregam +15",
+    "Receba +200 de madeira ao avançar para a próxima Era",
+    "Escaramuçadores e Arqueiros a Elefante atacam +25% mais rápido",
+    "Tecnologias de Quartel custam -50%",
+    "Armas de Cerco custam -33% de madeira"
+   ],
+   "uu_names": [
+    "Espadachim Urumi",
+    "Thirisadai"
+   ],
+   "techs": [
+    {
+     "name": "Corpo Médico",
+     "effect": "unidades de Elefante recuperam 30 PV por minuto"
+    },
+    {
+     "name": "Aço Wootz",
+     "effect": "ataques de infantaria e cavalaria ignoram armaduras"
+    }
+   ],
+   "tech_names": [
+    "Corpo Médico",
+    "Aço Wootz"
+   ],
+   "team": "Docas fornecem +5 de espaço para a população",
+   "tech_ages": {
+    "Medical Corps": 3,
+    "Wootz Steel": 4
+   }
+  },
   "ethiopians": {
    "blurb_id": 120174,
    "type": "Civilização dos Arqueiros",
@@ -12755,6 +17020,39 @@
    "tech_ages": {
     "Anarchy": 3,
     "Perfusion": 4
+   }
+  },
+  "gurjaras": {
+   "blurb_id": 120191,
+   "type": "Civilização de Cavalaria e Camelo",
+   "bonuses": [
+    "Comece com 2 Arbustos de Coleta",
+    "Pode guarnecer gado em moinhos para produzir comida passivamente",
+    "Unidades Montadas causam +20/30/40% de dano bônus na Era Feudal/Castelos/Imperial"
+   ],
+   "uu_names": [
+    "Atirador Chakram",
+    "Cavaleiro Shrivamsha",
+    "Cameleiros"
+   ],
+   "techs": [
+    {
+     "name": "Kshatriyas",
+     "effect": "Unidades Militares custam -25% de comida"
+    },
+    {
+     "name": "Guardas de Fronteira",
+     "effect": "Cameleiros e Arqueiros a Elefante +4 armadura corpo a corpo"
+    }
+   ],
+   "tech_names": [
+    "Kshatriyas",
+    "Guardas de Fronteira"
+   ],
+   "team": "Unidades de Camelo e Elefante treinam +25% mais rápido",
+   "tech_ages": {
+    "Kshatriyas": 3,
+    "Frontier Guards": 4
    }
   },
   "hindustanis": {
@@ -12918,6 +17216,73 @@
    "tech_ages": {
     "Yasama": 3,
     "Kataparuto": 4
+   }
+  },
+  "jurchens": {
+   "blurb_id": 120201,
+   "type": "Civilização de Cavalaria e Pólvora",
+   "bonuses": [
+    "Carne de animais caçados e de criação não apodrece",
+    "Unidades Montadas e Lanceiros de Fogo atacam +25% mais rápido a partir da Era Feudal",
+    "Engenheiros de Cerco disponíveis na Era dos Castelos",
+    "Aprimoramentos de Cerco e Fortificação custam -75% de madeira e pesquisam +100% mais rápido",
+    "As unidades recebem -50% de dano de fogo amigo"
+   ],
+   "uu_names": [
+    "Pagode de Ferro",
+    "Granadeiro"
+   ],
+   "techs": [
+    {
+     "name": "Bastiões Fortificados",
+     "effect": "Fortificações regeneram 500 PV por minuto"
+    },
+    {
+     "name": "Bombas Trovejantes",
+     "effect": "Carroças de Foguete, Granadeiros e Lou Chuans detonam quando derrotados; projéteis produzem explosões adicionais"
+    }
+   ],
+   "tech_names": [
+    "Bastiões Fortificados",
+    "Bombas Trovejantes"
+   ],
+   "team": "Unidades de Pólvora +2 linha de visão",
+   "tech_ages": {
+    "Fortified Bastions": 3,
+    "Thunderclap Bombs": 4
+   }
+  },
+  "khitans": {
+   "blurb_id": 120202,
+   "type": "Civilização de infantaria e cavalaria",
+   "bonuses": [
+    "Substitui Fazendas com Pastos",
+    "Efeitos de aprimoramento de ataque corpo a corpo são dobrados",
+    "Escaramuçadores, Lanceiros e Batedores da Cavalaria treinam e aprimoram +15% mais rápido",
+    "Melhoria de Arqueiro Pesado de Cavalaria disponível na Era dos Castelos e custa -50%"
+   ],
+   "uu_names": [
+    "Liao Dao",
+    "Trabuco Montado"
+   ],
+   "techs": [
+    {
+     "name": "Armadura Lamelar",
+     "effect": "Infantaria e Escaramuçadores refletem 25% de dano corpo a corpo de volta ao atacante"
+    },
+    {
+     "name": "Cavalaria Ordo",
+     "effect": "Cavalaria regenera PV em combate"
+    }
+   ],
+   "tech_names": [
+    "Armadura Lamelar",
+    "Cavalaria Ordo"
+   ],
+   "team": "Infantaria +2 de ataque contra Soldados de Longo Alcance",
+   "tech_ages": {
+    "Lamellar Armor": 3,
+    "Ordo Cavalry": 4
    }
   },
   "khmer": {
@@ -13111,6 +17476,40 @@
     "Farimba": 4
    }
   },
+  "mapuche": {
+   "blurb_id": 120207,
+   "type": "Civilização de Cavalaria e Unidades de Contra-Ataque",
+   "bonuses": [
+    "Forrageadores entregam +25% de comida",
+    "Assentamentos podem treinar unidades da linha de Lanceiros e Escaramuçadores",
+    "Infantaria, Fundeiros e Escaramuçadores recebem +5/10/15 de vida nas Eras Feudal/Castelos/Imperial",
+    "Unidades Montadas geram +3 de ouro ao derrotar unidades militares",
+    "Castelos Inimigos são revelados no mapa"
+   ],
+   "uu_names": [
+    "Kona",
+    "Cavaleiro Boleador"
+   ],
+   "techs": [
+    {
+     "name": "Malon",
+     "effect": "Cavaleiros Boleadores, Fundeiros e Escaramuçadores causam dano transpassante"
+    },
+    {
+     "name": "Butalmapu",
+     "effect": "Unidades Exclusivas de Castelo de Equipe e Cavaleiros Boleadores custam -15%"
+    }
+   ],
+   "tech_names": [
+    "Malon",
+    "Butalmapu"
+   ],
+   "team": "Linha de Lanceiros e Escaramuçadores +2 de linha de visão",
+   "tech_ages": {
+    "Malon": 3,
+    "Butalmapu": 4
+   }
+  },
   "maya": {
    "blurb_id": 120165,
    "type": "Civilização Arqueira",
@@ -13171,6 +17570,40 @@
    "tech_ages": {
     "Nomads": 3,
     "Drill": 4
+   }
+  },
+  "muisca": {
+   "blurb_id": 120206,
+   "type": "Civilização de Arqueiros e Monges",
+   "bonuses": [
+    "Avançar para a próxima Era custa -50% de ouro",
+    "Assentamentos custam -33% e curam unidades próximas",
+    "Guerreiros Champi e unidades de Campo de Arqueiros recebem +1/2/3 de armadura corpo a corpo nas Eras Feudal/dos Castelos/Imperial",
+    "Monges recuperam fé +50% mais rápido",
+    "Caravanas e Guildas grátis"
+   ],
+   "uu_names": [
+    "Guerreiro Guecha",
+    "Guarda do Templo"
+   ],
+   "techs": [
+    {
+     "name": "Herbalismo",
+     "effect": "linha de Arqueiros e Guerreiros Champi movem-se +15% mais rápido"
+    },
+    {
+     "name": "Huaracas",
+     "effect": "Fundeiros +1 de alcance; treinamento +50% mais rápido"
+    }
+   ],
+   "tech_names": [
+    "Herbalismo",
+    "Huaracas"
+   ],
+   "team": "Fontes naturais de ouro duram +15% mais tempo",
+   "tech_ages": {
+    "Herbalism": 3,
+    "Huaracas": 4
    }
   },
   "persians": {
@@ -13337,6 +17770,71 @@
     "Counterweights": 4
    }
   },
+  "saxons": {
+   "blurb_id": 120209,
+   "type": "Infantaria e Civilização Defensiva",
+   "bonuses": [
+    "Moinhos, Campos de Lenha e Mineração fornecem +50 de comida e +10 de pedra quando construídos",
+    "Soldados de Infantaria custam -5% por Centro Urbano ou Castelo controlado (máximo -20%)",
+    "Torres e Castelos disparam +100% de flechas base a partir da Era dos Castelos",
+    "Dracares e Galeões Catapulta possuem +20% de PV"
+   ],
+   "uu_names": [
+    "Tropa da Forja"
+   ],
+   "techs": [
+    {
+     "name": "Recrutamento Clerical",
+     "effect": "Monges +1 de alcance de conversão; treinam +33% mais rápido"
+    },
+    {
+     "name": "Parede de Escudos",
+     "effect": "Infantaria ganha armadura adicional quando agrupada"
+    }
+   ],
+   "tech_names": [
+    "Recrutamento Clerical",
+    "Parede de Escudos"
+   ],
+   "team": "Reparadores trabalham +25% mais rápido",
+   "tech_ages": {
+    "Clerical Recruitment": 3,
+    "Shield Wall": 4
+   }
+  },
+  "shu": {
+   "blurb_id": 120198,
+   "type": "Civilização de Arqueiros e Cerco",
+   "bonuses": [
+    "Lenhadores geram comida além de madeira",
+    "Tecnologias de Unidades de Arqueiros no Campo de Arqueiros e na Ferraria custam -25%",
+    "Armas de Cerco e Navios de Guerra de Cerco movem-se +10/15% mais rápido nas Eras dos Castelos e Imperial"
+   ],
+   "uu_names": [
+    "Guarda da Pluma Branca",
+    "Carruagem de Guerra",
+    "Liu Bei"
+   ],
+   "techs": [
+    {
+     "name": "Formação da Serpente Enrolada",
+     "effect": "linha de Lanceiros e Guardas da Pluma Branca ganham PV adicional quando estão próximos uns dos outros"
+    },
+    {
+     "name": "Carregador de Virotes",
+     "effect": "Linha de Arqueiros, Bigas de Guerra e Lou Chuans disparam projéteis adicionais"
+    }
+   ],
+   "tech_names": [
+    "Formação da Serpente Enrolada",
+    "Carregador de Virotes"
+   ],
+   "team": "Arqueiros a Pé +2 de linha de visão",
+   "tech_ages": {
+    "Coiled Serpent Array": 3,
+    "Bolt Magazine": 4
+   }
+  },
   "sicilians": {
    "blurb_id": 120186,
    "type": "Civilização de Infantaria e Cavalaria",
@@ -13501,6 +17999,39 @@
     "Crenellations": 4
    }
   },
+  "tupi": {
+   "blurb_id": 120208,
+   "type": "Civilização de Arqueiros e Infantaria",
+   "bonuses": [
+    "Começa com +25 de cada recurso",
+    "Aldeões podem se abrigar em Assentamentos",
+    "Unidades caídas retornam 15% de seu custo",
+    "Aprimoramentos do Campo de Arqueiros e Quartéis custam -50% de comida"
+   ],
+   "uu_names": [
+    "Arqueiro Tupi",
+    "Guerreiro Ibirapema"
+   ],
+   "techs": [
+    {
+     "name": "Caciques",
+     "effect": "Guerreiros Champi e Fundeiros atacam +25% mais rápido"
+    },
+    {
+     "name": "Curare",
+     "effect": "Arqueiros a Pé e Fortificações causam dano de veneno"
+    }
+   ],
+   "tech_names": [
+    "Caciques",
+    "Curare"
+   ],
+   "team": "Torres e Castelos fornecem +10 de espaço populacional",
+   "tech_ages": {
+    "Caciques": 3,
+    "Curare": 4
+   }
+  },
   "turks": {
    "blurb_id": 120159,
    "type": "Civilização de pólvora",
@@ -13531,6 +18062,38 @@
    "tech_ages": {
     "Sipahi": 3,
     "Artillery": 4
+   }
+  },
+  "varangians": {
+   "blurb_id": 120210,
+   "type": "Cavalaria e Civilização Naval",
+   "bonuses": [
+    "Pastoreio, pesca e caça também geram ouro",
+    "Linhagens e efeitos de Caravana +50%",
+    "Guardas Varegues atacam +25% mais rápido e geram +50% ouro",
+    "Dracares e Galeões Catapulta atacam +15% mais rápido"
+   ],
+   "uu_names": [
+    "Jarl"
+   ],
+   "techs": [
+    {
+     "name": "Legado Vendel",
+     "effect": "linha de cavaleiros causa dano por pisoteio"
+    },
+    {
+     "name": "Gothikon",
+     "effect": "Guardas Varegues lançam machados periodicamente"
+    }
+   ],
+   "tech_names": [
+    "Legado Vendel",
+    "Gothikon"
+   ],
+   "team": "Ataque em linha de cavalaria +1 vs. Infantaria",
+   "tech_ages": {
+    "Vendel Legacy": 3,
+    "Gothikon": 4
    }
   },
   "vietnamese": {
@@ -13595,6 +18158,73 @@
    "tech_ages": {
     "Chieftains": 3,
     "Bogsveigar": 4
+   }
+  },
+  "wei": {
+   "blurb_id": 120200,
+   "type": "Civilização de Cavalaria",
+   "bonuses": [
+    "Receba um Aldeão grátis para cada melhoria econômica pesquisada",
+    "Cavalaria Hei Guang e Invasor Xianbei +20/30% de PV nas Eras dos Castelos e Imperial",
+    "Manganelas e Lou Chuans custam -25%"
+   ],
+   "uu_names": [
+    "Cavalaria Tigre",
+    "Invasor Xianbei",
+    "Cao Cao"
+   ],
+   "techs": [
+    {
+     "name": "Tuntian",
+     "effect": "Soldados produzem comida passivamente"
+    },
+    {
+     "name": "Armadura Ming Guang",
+     "effect": "Unidades Montadas +4 de armadura corpo a corpo"
+    }
+   ],
+   "tech_names": [
+    "Tuntian",
+    "Armadura Ming Guang"
+   ],
+   "team": "Cavalaria +2 de ataque contra Armas de Cerco",
+   "tech_ages": {
+    "Tuntian": 3,
+    "Ming-Kuang Armor": 4
+   }
+  },
+  "wu": {
+   "blurb_id": 120199,
+   "type": "Civilização de Infantaria e Naval",
+   "bonuses": [
+    "Construções de produção militar e Docas fornecem +55 de comida quando concluídas",
+    "A infantaria regenera 10/15/30 PV por minuto nas Eras Feudal/Castelos/Imperial",
+    "Espadachins de Jian e Cavalaria Hei Guang +2 de ataque na Era Imperial",
+    "Carenagem, Doca Seca gratuita"
+   ],
+   "uu_names": [
+    "Arqueiro de Fogo",
+    "Espadachim de Jian",
+    "Sun Jian"
+   ],
+   "techs": [
+    {
+     "name": "Tática dos Penhascos Vermelhos",
+     "effect": "Navios de Demolição e Arqueiros de Fogo causam dano de fogo a navios e construções"
+    },
+    {
+     "name": "Tigre Sentado",
+     "effect": "Manganelas e armas de trabuco Lou Chuan disparam projéteis adicionais"
+    }
+   ],
+   "tech_names": [
+    "Tática dos Penhascos Vermelhos",
+    "Tigre Sentado"
+   ],
+   "team": "Casas construídas +100% mais rápido",
+   "tech_ages": {
+    "Red Cliff Tactics": 3,
+    "Sitting Tiger": 4
    }
   }
  },
@@ -13664,6 +18294,39 @@
    "tech_ages": {
     "Atlatl": 3,
     "Garland Wars": 4
+   }
+  },
+  "bengalis": {
+   "blurb_id": 120190,
+   "type": "Цивилизация флота и слонов",
+   "bonuses": [
+    "Городские советы создают 2 поселенцев при переходе в новую эпоху.",
+    "Всадники получают +2 к атаке против застрельщиков.",
+    "Слоны получают на 25% меньше дополнительного урона и становятся более устойчивы к обращению.",
+    "Монахи получают +3 к защите в ближнем бою и +3 к защите от стрел.",
+    "Корабли восстанавливают 15 ед. прочности в минуту."
+   ],
+   "uu_names": [
+    "Ратха"
+   ],
+   "techs": [
+    {
+     "name": "Пайки",
+     "effect": "ратхи и слоны атакуют на 20% быстрее"
+    },
+    {
+     "name": "Махаяна",
+     "effect": "монахи и поселенцы занимают на 10% меньше ячеек населения"
+    }
+   ],
+   "tech_names": [
+    "Пайки",
+    "Махаяна"
+   ],
+   "team": "Торговые юниты приносят +10% пищи в дополнение к золоту.",
+   "tech_ages": {
+    "Paiks": 3,
+    "Mahayana": 4
    }
   },
   "berbers": {
@@ -13990,6 +18653,72 @@
     "Cuman Mercenaries": 4
    }
   },
+  "danes": {
+   "blurb_id": 120211,
+   "type": "Цивилизация пехоты и осады.",
+   "bonuses": [
+    "Рыбацкие суда и поселенцы приносят на 5% больше пищи.",
+    "За каждую разрушенную постройку вы получаете 25% от ее стоимости.",
+    "Улучшения казарм и инженерных мастерских требуют на 66% меньше золота.",
+    "Варяжская гвардия и драккары передвигаются на 10% быстрее."
+   ],
+   "uu_names": [
+    "Йомсвикинг"
+   ],
+   "techs": [
+    {
+     "name": "Хамаск",
+     "effect": "пехота наносит больше урона по мере потери ею очков здоровья"
+    },
+    {
+     "name": "Ярость северян",
+     "effect": "все виды мангонелей и галеоны с катапультами получают +1 к радиусу атаки; осадные орудия и осадные военные корабли получают +40% к атаке против построек"
+    }
+   ],
+   "tech_names": [
+    "Хамаск",
+    "Ярость северян"
+   ],
+   "team": "Осадные орудия получают +2 к радиусу обзора.",
+   "tech_ages": {
+    "Hamask": 3,
+    "Northmen's Fury": 4
+   }
+  },
+  "dravidians": {
+   "blurb_id": 120189,
+   "type": "Цивилизация пехоты и флота",
+   "bonuses": [
+    "+15 к грузоподъемности рыбаков и рыбацких судов.",
+    "+200 ед. древесины при переходе в следующую эпоху.",
+    "Застрельщики и лучники на слонах атакуют на 25% быстрее.",
+    "Технологии, изучаемые в казарме, обходятся на 50% дешевле.",
+    "Осадные орудия требуют на 33% меньше древесины."
+   ],
+   "uu_names": [
+    "Мечник уруми",
+    "тирисадай"
+   ],
+   "techs": [
+    {
+     "name": "Медицинская служба",
+     "effect": "слоны восстанавливают 30 ед. здоровья в минуту"
+    },
+    {
+     "name": "Булатная сталь",
+     "effect": "атаки пехоты и всадников пробивают защиту противника"
+    }
+   ],
+   "tech_names": [
+    "Медицинская служба",
+    "Булатная сталь"
+   ],
+   "team": "Пристани дают 5 дополнительных ячеек населения.",
+   "tech_ages": {
+    "Medical Corps": 3,
+    "Wootz Steel": 4
+   }
+  },
   "ethiopians": {
    "blurb_id": 120174,
    "type": "Цивилизация стрелков",
@@ -14116,6 +18845,39 @@
    "tech_ages": {
     "Anarchy": 3,
     "Perfusion": 4
+   }
+  },
+  "gurjaras": {
+   "blurb_id": 120191,
+   "type": "Цивилизация кавалерии и верблюдов",
+   "bonuses": [
+    "2 ягодных куста в начале игры.",
+    "Можно размещать скот в мельницах для производства дополнительной пищи.",
+    "В феодальную эпоху всадники наносят на 20% больше дополнительного урона, в замковую — на 30%, а в имперскую — на 40%."
+   ],
+   "uu_names": [
+    "Метатель чакрамов",
+    "всадник на шривамша",
+    "разведчик-мехарист"
+   ],
+   "techs": [
+    {
+     "name": "Кшатрии",
+     "effect": "военные юниты требуют на 25% меньше пищи"
+    },
+    {
+     "name": "Стража пограничья",
+     "effect": "мехаристы и лучники на слонах получают +4 к защите в ближнем бою"
+    }
+   ],
+   "tech_names": [
+    "Кшатрии",
+    "Стража пограничья"
+   ],
+   "team": "Всадники на верблюдах и слонах создаются на 25% быстрее.",
+   "tech_ages": {
+    "Kshatriyas": 3,
+    "Frontier Guards": 4
    }
   },
   "hindustanis": {
@@ -14279,6 +19041,73 @@
    "tech_ages": {
     "Yasama": 3,
     "Kataparuto": 4
+   }
+  },
+  "jurchens": {
+   "blurb_id": 120201,
+   "type": "Цивилизация кавалерии и пороха",
+   "bonuses": [
+    "Мясо домашнего скота и убитых на охоте животных не портится.",
+    "Начиная с феодальной эпохи конные юниты и огненные копейщики атакуют на +25% быстрее.",
+    "Технология «Осадная инженерия» доступна в замковую эпоху.",
+    "Для улучшений осадных юнитов и укреплений требуется на 75% меньше древесины; эти технологии изучаются на +100% быстрее.",
+    "Юниты получают на 50% меньше урона от огня по своим."
+   ],
+   "uu_names": [
+    "железная пагода",
+    "гренадер"
+   ],
+   "techs": [
+    {
+     "name": "Укрепленные бастионы",
+     "effect": "укрепления восстанавливают 500 ед. прочности в минуту"
+    },
+    {
+     "name": "Громовые бомбы",
+     "effect": "ракетные повозки, гренадеры и лоучуани взрываются при уничтожении; снаряды производят дополнительные взрывы"
+    }
+   ],
+   "tech_names": [
+    "Укрепленные бастионы",
+    "Громовые бомбы"
+   ],
+   "team": "+2 к радиусу обзора юнитов с огнестрельным оружием.",
+   "tech_ages": {
+    "Fortified Bastions": 3,
+    "Thunderclap Bombs": 4
+   }
+  },
+  "khitans": {
+   "blurb_id": 120202,
+   "type": "Цивилизация пехоты и кавалерии",
+   "bonuses": [
+    "Строят пастбища вместо пашен.",
+    "Эффекты улучшения атаки ближнего боя удваиваются.",
+    "Застрельщики, все виды копейщиков и все виды конных разведчиков обучаются и улучшаются на 15% быстрее.",
+    "Улучшение до тяжелого конного лучника доступно в замковую эпоху и стоит на 50% дешевле."
+   ],
+   "uu_names": [
+    "Мечник с ляо-дао",
+    "конный требюше"
+   ],
+   "techs": [
+    {
+     "name": "Ламеллярный доспех",
+     "effect": "когда противник атакует вашу пехоту и застрельщиков в ближнем бою, они наносят ему 25% полученного урона"
+    },
+    {
+     "name": "Ордосские всадники",
+     "effect": "всадники восстанавливают здоровье во время боя"
+    }
+   ],
+   "tech_names": [
+    "Ламеллярный доспех",
+    "Ордосские всадники"
+   ],
+   "team": "+2 к атаке пехоты против стрелков.",
+   "tech_ages": {
+    "Lamellar Armor": 3,
+    "Ordo Cavalry": 4
    }
   },
   "khmer": {
@@ -14472,6 +19301,40 @@
     "Farimba": 4
    }
   },
+  "mapuche": {
+   "blurb_id": 120207,
+   "type": "Цивилизация кавалерии и юнитов для контратаки",
+   "bonuses": [
+    "Заготовители приносят на 25% больше пищи.",
+    "В поселениях можно обучать застрельщиков и все виды копейщиков.",
+    "Пехота, пращники и застрельщики получают +5 к здоровью в феодальную эпоху, +10 — в замковую, +15 — в имперскую.",
+    "Всадники производят +3 золота после победы над военными юнитами.",
+    "Вражеские замки видны на карте."
+   ],
+   "uu_names": [
+    "Кона",
+    "всадник с бола"
+   ],
+   "techs": [
+    {
+     "name": "Малон",
+     "effect": "всадники с бола, пращники и застрельщики наносят проникающий урон"
+    },
+    {
+     "name": "Буталмапу",
+     "effect": "уникальные командые юниты замка и всадники с бола стоят на 15% дешевле"
+    }
+   ],
+   "tech_names": [
+    "Малон",
+    "Буталмапу"
+   ],
+   "team": "Застрельщики и все виды копейщиков получают +2 к радису обзора.",
+   "tech_ages": {
+    "Malon": 3,
+    "Butalmapu": 4
+   }
+  },
   "maya": {
    "blurb_id": 120165,
    "type": "Цивилизация стрелков",
@@ -14532,6 +19395,40 @@
    "tech_ages": {
     "Nomads": 3,
     "Drill": 4
+   }
+  },
+  "muisca": {
+   "blurb_id": 120206,
+   "type": "Цивилизация лучников и монахов",
+   "bonuses": [
+    "Переход в новую эпоху на 50% дешевле.",
+    "Поселения стоят на 33% дешевле и восстанавливают здоровье юнитов поблизости.",
+    "Воины чампи и войска на стрельбище получают +1 к защите в ближнем бою в феодальную эпоху, +2 — в замковую, +3 — в имперскую.",
+    "Монахи восстанавливают веру на 50% быстрее.",
+    "Караваны и гильдии бесплатны."
+   ],
+   "uu_names": [
+    "Воин гуэча",
+    "храмовая стража"
+   ],
+   "techs": [
+    {
+     "name": "Траволечение",
+     "effect": "воины чампи и все виды лучников передвигаются на 15% быстрее"
+    },
+    {
+     "name": "Праща",
+     "effect": "пращники получают +1 к радиусу атаки и тренируются на 50% быстрее"
+    }
+   ],
+   "tech_names": [
+    "Траволечение",
+    "Праща"
+   ],
+   "team": "Естественные источники золота действуют на 15% дольше.",
+   "tech_ages": {
+    "Herbalism": 3,
+    "Huaracas": 4
    }
   },
   "persians": {
@@ -14696,6 +19593,71 @@
    "tech_ages": {
     "Bimaristan": 3,
     "Counterweights": 4
+   }
+  },
+  "saxons": {
+   "blurb_id": 120209,
+   "type": "Цивилизация пехоты и обороны",
+   "bonuses": [
+    "Мельницы, лесопилки и рудники дают +50 пищи и +10 камня после постройки.",
+    "За каждый городской совет или замок под вашим контролем стоимость пехотинцев снижается на 5% (максимум на 20%).",
+    "С началом замковой эпохи башни и замки выпускают вдвое больше обычных стрел.",
+    "Прочность драккаров и галеонов с катапультами повышается на 20%."
+   ],
+   "uu_names": [
+    "Домашняя стража"
+   ],
+   "techs": [
+    {
+     "name": "Церковная вербовка",
+     "effect": "монахи получают +1 к радиусу обращения и обучаются на 33% быстрее"
+    },
+    {
+     "name": "Стена щитов",
+     "effect": "пехота получает дополнительную защиту в больших группах"
+    }
+   ],
+   "tech_names": [
+    "Церковная вербовка",
+    "Стена щитов"
+   ],
+   "team": "Ремонтники работают на 25% быстрее.",
+   "tech_ages": {
+    "Clerical Recruitment": 3,
+    "Shield Wall": 4
+   }
+  },
+  "shu": {
+   "blurb_id": 120198,
+   "type": "Цивилизация лучников и осадных мастеров",
+   "bonuses": [
+    "Лесорубы собирают пищу во время добычи древесины.",
+    "Стоимость технологий для лучников на стрельбище и в кузнице снижена на 25%.",
+    "Осадные орудия и осадные военные корабли перемещаются на 10% быстрее в замковую эпоху и на 15% — в имперскую."
+   ],
+   "uu_names": [
+    "страж Белого пера",
+    "боевая колесница",
+    "Лю Бэй"
+   ],
+   "techs": [
+    {
+     "name": "Строй свернутой змеи",
+     "effect": "стражи Белого пера, копейщики и их улучшения получают дополнительное здоровье, когда находятся рядом друг с другом"
+    },
+    {
+     "name": "Обойма болтов",
+     "effect": "боевые колесницы, лоучуани, а также лучники и их улучшения выпускают дополнительные снаряды"
+    }
+   ],
+   "tech_names": [
+    "Строй свернутой змеи",
+    "Обойма болтов"
+   ],
+   "team": "+2 к радиусу обзора пеших лучников.",
+   "tech_ages": {
+    "Coiled Serpent Array": 3,
+    "Bolt Magazine": 4
    }
   },
   "sicilians": {
@@ -14863,6 +19825,39 @@
     "Crenellations": 4
    }
   },
+  "tupi": {
+   "blurb_id": 120208,
+   "type": "Цивилизация лучников и пехоты",
+   "bonuses": [
+    "+25% каждого ресурса в начале игры.",
+    "Внутри поселений можно размещать поселенцев.",
+    "Павшие юниты возвращают 15% стоимости.",
+    "Улучшения стрельбищ и казарм стоят на 50% дешевле."
+   ],
+   "uu_names": [
+    "Тупи-чернолучник",
+    "воин ибирапема"
+   ],
+   "techs": [
+    {
+     "name": "Касики",
+     "effect": "воины чампи и пращники атакуют на 25% быстрее"
+    },
+    {
+     "name": "Кураре",
+     "effect": "пешие стрелки и укрепления наносят урон ядом"
+    }
+   ],
+   "tech_names": [
+    "Касики",
+    "Кураре"
+   ],
+   "team": "Башни и замки приносят +10 ячеек населения.",
+   "tech_ages": {
+    "Caciques": 3,
+    "Curare": 4
+   }
+  },
   "turks": {
    "blurb_id": 120159,
    "type": "Цивилизация пороха",
@@ -14893,6 +19888,38 @@
    "tech_ages": {
     "Sipahi": 3,
     "Artillery": 4
+   }
+  },
+  "varangians": {
+   "blurb_id": 120210,
+   "type": "Цивилизация флота и всадников",
+   "bonuses": [
+    "Пастушество, рыболовство и охота также приносят золото.",
+    "Технологии «Чистокровные скакуны» и «Караван» на 50% эффективнее.",
+    "Варяжская гвардия атакует на 25% быстрее и приносит на 50% больше золота.",
+    "Драккары и галеоны с катапультами атакуют на 15% быстрее."
+   ],
+   "uu_names": [
+    "Ярл"
+   ],
+   "techs": [
+    {
+     "name": "Наследие вандалов",
+     "effect": "все виды латников могут затаптывать противника"
+    },
+    {
+     "name": "Готикон",
+     "effect": "варяжская гвардия время от времени метает топоры"
+    }
+   ],
+   "tech_names": [
+    "Наследие вандалов",
+    "Готикон"
+   ],
+   "team": "Все виды латников получают +1 к атаке против пехоты.",
+   "tech_ages": {
+    "Vendel Legacy": 3,
+    "Gothikon": 4
    }
   },
   "vietnamese": {
@@ -14957,6 +19984,72 @@
    "tech_ages": {
     "Chieftains": 3,
     "Bogsveigar": 4
+   }
+  },
+  "wei": {
+   "blurb_id": 120200,
+   "type": "Цивилизация всадников",
+   "bonuses": [
+    "Один бесплатный житель за каждое изученное усовершенствование экономики. +20% здоровья кавалерии Хэйгуан и разбойникам сяньби в замковую эпоху, +30% — в имперскую.",
+    "Стоимость тяговых требюше и лоучуаней снижена на 25%."
+   ],
+   "uu_names": [
+    "Тигровая кавалерия",
+    "разбойник сяньби",
+    "Цао Цао"
+   ],
+   "techs": [
+    {
+     "name": "Тунтянь",
+     "effect": "солдаты пассивно производят пищу"
+    },
+    {
+     "name": "Доспехи Мин Гуан",
+     "effect": "+4 ед. к броне ближнего боя всадникам"
+    }
+   ],
+   "tech_names": [
+    "Тунтянь",
+    "Доспехи Мин Гуан"
+   ],
+   "team": "+2 к атаке кавалерии против осадных орудий.",
+   "tech_ages": {
+    "Tuntian": 3,
+    "Ming-Kuang Armor": 4
+   }
+  },
+  "wu": {
+   "blurb_id": 120199,
+   "type": "Цивилизация пехоты и флота",
+   "bonuses": [
+    "Военные постройки и пристани при постройке дают +55 ед. пищи.",
+    "Каждую минуту пехота восстанавливает 10 ед. здоровья в феодальную эпоху, 15 ед. — в замковую, 30 ед. — в имперскую.",
+    "+2 к атаке мечникам Цзянь и кавалерии Хэйгуан в имперскую эпоху.",
+    "Килевание и сухой док доступны бесплатно."
+   ],
+   "uu_names": [
+    "Огненный лучник",
+    "мечник Цзянь",
+    "Сунь Цзянь"
+   ],
+   "techs": [
+    {
+     "name": "Тактика «Красных скал»",
+     "effect": "брандеры и огненные лучники наносят урон кораблям и постройкам"
+    },
+    {
+     "name": "Тактика сидящего тигра",
+     "effect": "требюше и лоучуани выпускают дополнительные снаряды"
+    }
+   ],
+   "tech_names": [
+    "Тактика «Красных скал»",
+    "Тактика сидящего тигра"
+   ],
+   "team": "Дома строятся на 100% быстрее.",
+   "tech_ages": {
+    "Red Cliff Tactics": 3,
+    "Sitting Tiger": 4
    }
   }
  },
@@ -15025,6 +20118,39 @@
    "tech_ages": {
     "Atlatl": 3,
     "Garland Wars": 4
+   }
+  },
+  "bengalis": {
+   "blurb_id": 120190,
+   "type": "Elephant and Naval civilization",
+   "bonuses": [
+    "Town Centers spawn 2 Villagers when the next Age is reached",
+    "Cavalry +2 attack vs. Skirmishers",
+    "Elephant Units receive -25% bonus damage and are more resistant to conversion",
+    "Monks +3 melee/+3 pierce armor",
+    "Ships regenerate 15 HP per minute"
+   ],
+   "uu_names": [
+    "Ratha"
+   ],
+   "techs": [
+    {
+     "name": "Paiks",
+     "effect": "Rathas and Elephant Units attack +20% faster"
+    },
+    {
+     "name": "Mahayana",
+     "effect": "Villagers and Monks take -10% population space"
+    }
+   ],
+   "tech_names": [
+    "Paiks",
+    "Mahayana"
+   ],
+   "team": "Trade Units generate +10% food in addition to gold",
+   "tech_ages": {
+    "Paiks": 3,
+    "Mahayana": 4
    }
   },
   "berbers": {
@@ -15351,6 +20477,72 @@
     "Cuman Mercenaries": 4
    }
   },
+  "danes": {
+   "blurb_id": 120211,
+   "type": "Infantry and Siege civilization",
+   "bonuses": [
+    "Fishing Ships and Villagers drop off +5% food",
+    "Loot 25% of the resource cost of each destroyed building",
+    "Barracks and Siege Workshop upgrades cost -66% gold",
+    "Varangian Guards and Longships move +10% faster"
+   ],
+   "uu_names": [
+    "Jomsviking"
+   ],
+   "techs": [
+    {
+     "name": "Hamask",
+     "effect": "Infantry deal more damage as they lose HP"
+    },
+    {
+     "name": "Northmen's Fury",
+     "effect": "Mangonel-line and Catapult Galleons +1 range; Siege Weapons and Siege Warships +40% attack vs buildings"
+    }
+   ],
+   "tech_names": [
+    "Hamask",
+    "Northmen's Fury"
+   ],
+   "team": "Siege Weapons +2 line of sight",
+   "tech_ages": {
+    "Hamask": 3,
+    "Northmen's Fury": 4
+   }
+  },
+  "dravidians": {
+   "blurb_id": 120189,
+   "type": "Infantry and Naval civilization",
+   "bonuses": [
+    "Fishermen and Fishing Ships carry +15",
+    "Receive +200 wood when advancing to the next Age",
+    "Skirmishers and Elephant Archers attack +25% faster",
+    "Barracks technologies cost -50%",
+    "Siege Weapons cost -33% wood"
+   ],
+   "uu_names": [
+    "Urumi Swordsman",
+    "Thirisadai"
+   ],
+   "techs": [
+    {
+     "name": "Medical Corps",
+     "effect": "Elephant Units regenerate 30 HP per minute"
+    },
+    {
+     "name": "Wootz Steel",
+     "effect": "Infantry and Cavalry attacks ignore armor"
+    }
+   ],
+   "tech_names": [
+    "Medical Corps",
+    "Wootz Steel"
+   ],
+   "team": "Docks provide +5 population space",
+   "tech_ages": {
+    "Medical Corps": 3,
+    "Wootz Steel": 4
+   }
+  },
   "ethiopians": {
    "blurb_id": 120174,
    "type": "Archer civilization",
@@ -15477,6 +20669,39 @@
    "tech_ages": {
     "Anarchy": 3,
     "Perfusion": 4
+   }
+  },
+  "gurjaras": {
+   "blurb_id": 120191,
+   "type": "Cavalry and Camel civilization",
+   "bonuses": [
+    "Start with 2 Forage Bushes",
+    "Can garrison livestock in Mills to passively produce food",
+    "Mounted Units deal +20/30/40% bonus damage in Feudal/Castle/Imperial Age"
+   ],
+   "uu_names": [
+    "Chakram Thrower",
+    "Shrivamsha Rider",
+    "Camel Scout"
+   ],
+   "techs": [
+    {
+     "name": "Kshatriyas",
+     "effect": "Military Units cost -25% food"
+    },
+    {
+     "name": "Frontier Guards",
+     "effect": "Camel Riders and Elephant Archers +4 melee armor"
+    }
+   ],
+   "tech_names": [
+    "Kshatriyas",
+    "Frontier Guards"
+   ],
+   "team": "Camel and Elephant Units train +25% faster",
+   "tech_ages": {
+    "Kshatriyas": 3,
+    "Frontier Guards": 4
    }
   },
   "hindustanis": {
@@ -15640,6 +20865,73 @@
    "tech_ages": {
     "Yasama": 3,
     "Kataparuto": 4
+   }
+  },
+  "jurchens": {
+   "blurb_id": 120201,
+   "type": "Cavalry and Gunpowder civilization",
+   "bonuses": [
+    "Meat of hunted and livestock animals doesn't decay",
+    "Mounted Units and Fire Lancers attack +25% faster starting in Feudal Age",
+    "Siege Engineers available in Castle Age",
+    "Siege and Fortification upgrades cost -75% wood and research +100% faster",
+    "Units receive -50% friendly fire damage"
+   ],
+   "uu_names": [
+    "Iron Pagoda",
+    "Grenadier"
+   ],
+   "techs": [
+    {
+     "name": "Fortified Bastions",
+     "effect": "Fortifications regenerate 500 HP per minute"
+    },
+    {
+     "name": "Thunderclap Bombs",
+     "effect": "Rocket Carts, Grenadiers and Lou Chuans detonate when defeated; projectiles produce additional explosions"
+    }
+   ],
+   "tech_names": [
+    "Fortified Bastions",
+    "Thunderclap Bombs"
+   ],
+   "team": "Gunpowder Units +2 line of sight",
+   "tech_ages": {
+    "Fortified Bastions": 3,
+    "Thunderclap Bombs": 4
+   }
+  },
+  "khitans": {
+   "blurb_id": 120202,
+   "type": "Infantry and Cavalry civilization",
+   "bonuses": [
+    "Pastures replace Farms",
+    "Melee attack upgrade effects are doubled",
+    "Skirmishers, Spearman-, and Scout Cavalry-line train and upgrade +15% faster",
+    "Heavy Cavalry Archer upgrade available in Castle Age and costs -50%"
+   ],
+   "uu_names": [
+    "Liao Dao",
+    "Mounted Trebuchet"
+   ],
+   "techs": [
+    {
+     "name": "Lamellar Armor",
+     "effect": "Infantry and Skirmishers reflect 25% melee damage back to the attacker"
+    },
+    {
+     "name": "Ordo Cavalry",
+     "effect": "Cavalry regenerates HP in combat"
+    }
+   ],
+   "tech_names": [
+    "Lamellar Armor",
+    "Ordo Cavalry"
+   ],
+   "team": "Infantry +2 attack vs. Ranged Soldiers",
+   "tech_ages": {
+    "Lamellar Armor": 3,
+    "Ordo Cavalry": 4
    }
   },
   "khmer": {
@@ -15833,6 +21125,40 @@
     "Farimba": 4
    }
   },
+  "mapuche": {
+   "blurb_id": 120207,
+   "type": "Cavalry and Counter-Units civilization",
+   "bonuses": [
+    "Foragers drop off +25% food",
+    "Settlements can train Spearman-line and Skirmishers",
+    "Infantry, Slingers and Skirmishers +5/10/15 HP in Feudal/Castle/Imperial Age",
+    "Mounted Units generate +3 gold when defeating military units",
+    "Enemy Castles are revealed on the map"
+   ],
+   "uu_names": [
+    "Kona",
+    "Bolas Rider"
+   ],
+   "techs": [
+    {
+     "name": "Malon",
+     "effect": "Bolas Riders, Slingers, and Skirmishers deal pass through damage"
+    },
+    {
+     "name": "Butalmapu",
+     "effect": "Team Castle Unique Units and Bolas Riders cost -15%"
+    }
+   ],
+   "tech_names": [
+    "Malon",
+    "Butalmapu"
+   ],
+   "team": "Spearman-line and Skirmishers +2 line of sight",
+   "tech_ages": {
+    "Malon": 3,
+    "Butalmapu": 4
+   }
+  },
   "maya": {
    "blurb_id": 120165,
    "type": "Archer civilization",
@@ -15893,6 +21219,40 @@
    "tech_ages": {
     "Nomads": 3,
     "Drill": 4
+   }
+  },
+  "muisca": {
+   "blurb_id": 120206,
+   "type": "Archer and Monk civilization",
+   "bonuses": [
+    "Advancing to the next Age costs -50% gold",
+    "Settlements cost -33% and heal nearby units",
+    "Champi Warriors and Archery Range Units +1/2/3 melee armor in Feudal/Castle/Imperial Age",
+    "Monks regain faith +50% faster",
+    "Caravan, Guilds free"
+   ],
+   "uu_names": [
+    "Guecha Warrior",
+    "Temple Guard"
+   ],
+   "techs": [
+    {
+     "name": "Herbalism",
+     "effect": "Archer-line and Champi Warriors move +15% faster"
+    },
+    {
+     "name": "Huaracas",
+     "effect": "Slingers +1 range; train +50% faster"
+    }
+   ],
+   "tech_names": [
+    "Herbalism",
+    "Huaracas"
+   ],
+   "team": "Natural gold sources last +15% longer",
+   "tech_ages": {
+    "Herbalism": 3,
+    "Huaracas": 4
    }
   },
   "persians": {
@@ -16057,6 +21417,71 @@
    "tech_ages": {
     "Bimaristan": 3,
     "Counterweights": 4
+   }
+  },
+  "saxons": {
+   "blurb_id": 120209,
+   "type": "Infantry and Defensive civilization",
+   "bonuses": [
+    "Mills, Lumber- and Mining Camps provide +35 food and +10 stone when built",
+    "Foot Soldiers cost -5% per Town Center or Castle controlled (maximum -20%)",
+    "Towers and Castles fire +100% base arrows starting in Castle Age",
+    "Longships and Catapult Galleons +20% HP"
+   ],
+   "uu_names": [
+    "Hearth Troop"
+   ],
+   "techs": [
+    {
+     "name": "Clerical Recruitment",
+     "effect": "Monks +1 conversion range; train +33% faster"
+    },
+    {
+     "name": "Shield Wall",
+     "effect": "Infantry gain additional armor when massed"
+    }
+   ],
+   "tech_names": [
+    "Clerical Recruitment",
+    "Shield Wall"
+   ],
+   "team": "Repairers work +25% faster",
+   "tech_ages": {
+    "Clerical Recruitment": 3,
+    "Shield Wall": 4
+   }
+  },
+  "shu": {
+   "blurb_id": 120198,
+   "type": "Archer and Siege civilization",
+   "bonuses": [
+    "Lumberjacks generate food in addition to wood",
+    "Archery Unit technologies at the Archery Range and Blacksmith cost -25%",
+    "Siege Weapons and Siege Warships move +10/15% faster in Castle/Imperial Age"
+   ],
+   "uu_names": [
+    "White Feather Guard",
+    "War Chariot",
+    "Liu Bei"
+   ],
+   "techs": [
+    {
+     "name": "Coiled Serpent Array",
+     "effect": "Spearman-line and White Feather Guards gain additional HP when near each other"
+    },
+    {
+     "name": "Bolt Magazine",
+     "effect": "Archer-line, War Chariots and Lou Chuans fire additional projectiles"
+    }
+   ],
+   "tech_names": [
+    "Coiled Serpent Array",
+    "Bolt Magazine"
+   ],
+   "team": "Foot Archers +2 line of sight",
+   "tech_ages": {
+    "Coiled Serpent Array": 3,
+    "Bolt Magazine": 4
    }
   },
   "sicilians": {
@@ -16224,6 +21649,39 @@
     "Crenellations": 4
    }
   },
+  "tupi": {
+   "blurb_id": 120208,
+   "type": "Archer and Infantry civilization",
+   "bonuses": [
+    "Start with +25 of each resource",
+    "Villagers can garrison in Settlements",
+    "Fallen units return 15% of their cost",
+    "Archery Range and Barracks upgrades cost -50% food"
+   ],
+   "uu_names": [
+    "Blackwood Archer",
+    "Ibirapema Warrior"
+   ],
+   "techs": [
+    {
+     "name": "Caciques",
+     "effect": "Champi Warriors and Slingers attack +25% faster"
+    },
+    {
+     "name": "Curare",
+     "effect": "Foot Archers and Fortifications deal poison damage"
+    }
+   ],
+   "tech_names": [
+    "Caciques",
+    "Curare"
+   ],
+   "team": "Towers and Castles provide +10 population space",
+   "tech_ages": {
+    "Caciques": 3,
+    "Curare": 4
+   }
+  },
   "turks": {
    "blurb_id": 120159,
    "type": "Gunpowder civilization",
@@ -16254,6 +21712,38 @@
    "tech_ages": {
     "Sipahi": 3,
     "Artillery": 4
+   }
+  },
+  "varangians": {
+   "blurb_id": 120210,
+   "type": "Cavalry and Naval civilization",
+   "bonuses": [
+    "Shepherding, fishing, and hunting also generate gold",
+    "Bloodlines and Caravan effects +50%",
+    "Varangian Guards attack +25% faster and generate +50% gold",
+    "Longships and Catapult Galleons attack +15% faster"
+   ],
+   "uu_names": [
+    "Jarl"
+   ],
+   "techs": [
+    {
+     "name": "Vendel Legacy",
+     "effect": "Knight-line deals trample damage"
+    },
+    {
+     "name": "Gothikon",
+     "effect": "Varangian Guards throw axes periodically"
+    }
+   ],
+   "tech_names": [
+    "Vendel Legacy",
+    "Gothikon"
+   ],
+   "team": "Knight-line +1 attack vs. Infantry",
+   "tech_ages": {
+    "Vendel Legacy": 3,
+    "Gothikon": 4
    }
   },
   "vietnamese": {
@@ -16318,6 +21808,73 @@
    "tech_ages": {
     "Chieftains": 3,
     "Bogsveigar": 4
+   }
+  },
+  "wei": {
+   "blurb_id": 120200,
+   "type": "Cavalry civilization",
+   "bonuses": [
+    "Receive one free Villager for each economic upgrade researched",
+    "Hei Guang Cavalry and Xianbei Raider +20/30% HP in Castle/Imperial Age",
+    "Traction Trebuchets and Lou Chuans cost -25%"
+   ],
+   "uu_names": [
+    "Tiger Cavalry",
+    "Xianbei Raider",
+    "Cao Cao"
+   ],
+   "techs": [
+    {
+     "name": "Tuntian",
+     "effect": "Soldiers passively produce food"
+    },
+    {
+     "name": "Ming Guang Armor",
+     "effect": "Mounted Units +4 melee armor"
+    }
+   ],
+   "tech_names": [
+    "Tuntian",
+    "Ming Guang Armor"
+   ],
+   "team": "Cavalry +2 attack vs. Siege Weapons",
+   "tech_ages": {
+    "Tuntian": 3,
+    "Ming-Kuang Armor": 4
+   }
+  },
+  "wu": {
+   "blurb_id": 120199,
+   "type": "Infantry and Naval civilization",
+   "bonuses": [
+    "Military production buildings and Docks provide +55 food when built",
+    "Infantry regenerates 10/15/30 HP per minute in Feudal/Castle/Imperial Age",
+    "Jian Swordsmen and Hei Guang Cavalry +2 attack in Imperial Age",
+    "Careening, Dry Dock free"
+   ],
+   "uu_names": [
+    "Fire Archer",
+    "Jian Swordsman",
+    "Sun Jian"
+   ],
+   "techs": [
+    {
+     "name": "Red Cliffs Tactics",
+     "effect": "Demolition Ships and Fire Archers deal fire damage to ships and buildings"
+    },
+    {
+     "name": "Sitting Tiger",
+     "effect": "Traction Trebuchets and Lou Chuan trebuchet weapons fire additional projectiles"
+    }
+   ],
+   "tech_names": [
+    "Red Cliffs Tactics",
+    "Sitting Tiger"
+   ],
+   "team": "Houses built +100% faster",
+   "tech_ages": {
+    "Red Cliff Tactics": 3,
+    "Sitting Tiger": 4
    }
   }
  },
@@ -16386,6 +21943,39 @@
    "tech_ages": {
     "Atlatl": 3,
     "Garland Wars": 4
+   }
+  },
+  "bengalis": {
+   "blurb_id": 120190,
+   "type": "Nền văn minh Voi và Hải quân",
+   "bonuses": [
+    "Nhà chính sinh ra 2 Dân làng khi lên đến Thời đại tiếp theo",
+    "Kỵ binh +2 điểm tấn công khi đối đầu Lính giao tranh",
+    "Giảm -25% sát thương thưởng mà đơn vị cưỡi voi phải chịu và có khả năng chống chuyển đổi cao hơn",
+    "Thầy tu +3 giáp cận chiến/+3 giáp chống xuyên",
+    "Tàu hồi 15 Máu mỗi phút"
+   ],
+   "uu_names": [
+    "Ratha"
+   ],
+   "techs": [
+    {
+     "name": "Paiks",
+     "effect": "Ratha và đơn vị cưỡi Voi tấn công nhanh hơn +20%"
+    },
+    {
+     "name": "Đại thừa",
+     "effect": "Giảm -10% suất dân số cho Dân làng và Thầy tu"
+    }
+   ],
+   "tech_names": [
+    "Paiks",
+    "Đại thừa"
+   ],
+   "team": "Ngoài vàng ra, đơn vị giao thương còn tạo ra +10% lương thực",
+   "tech_ages": {
+    "Paiks": 3,
+    "Mahayana": 4
    }
   },
   "berbers": {
@@ -16712,6 +22302,72 @@
     "Cuman Mercenaries": 4
    }
   },
+  "danes": {
+   "blurb_id": 120211,
+   "type": "Nền văn minh Bộ binh và Công thành",
+   "bonuses": [
+    "Tàu đánh cá và Dân làng thả thêm +5% Lương thực",
+    "Thu hồi 25% chi phí tài nguyên cho mỗi công trình bị phá hủy",
+    "Chi phí nâng cấp Nhà lính và Xưởng vũ khí công thành giảm -66% Vàng",
+    "Vệ binh Varangian và Tàu dài di chuyển nhanh hơn +10%"
+   ],
+   "uu_names": [
+    "Jomsviking"
+   ],
+   "techs": [
+    {
+     "name": "Hamask",
+     "effect": "Bộ binh gây thêm sát thương khi mất Máu"
+    },
+    {
+     "name": "Cơn cuồng nộ của người phương Bắc",
+     "effect": "Dòng Máy bắn đá và Chiến hạm bắn đá được +1 tầm bắn; Vũ khí công thành và tàu chiến công thành được +40% điểm tấn công khi đối đầu công trình"
+    }
+   ],
+   "tech_names": [
+    "Hamask",
+    "Cơn cuồng nộ của người phương Bắc"
+   ],
+   "team": "Vũ khí công thành được +2 tầm nhìn",
+   "tech_ages": {
+    "Hamask": 3,
+    "Northmen's Fury": 4
+   }
+  },
+  "dravidians": {
+   "blurb_id": 120189,
+   "type": "Nền văn minh Bộ binh và Hải quân",
+   "bonuses": [
+    "Ngư dân và Tàu đánh cá mang thêm +15 tài nguyên",
+    "Nhận +200 gỗ khi tiến lên Thời đại tiếp theo",
+    "Lính giao tranh và Cung thủ cưỡi voi tấn công nhanh hơn +25%",
+    "Công nghệ ở Nhà lính giảm -50% chi phí",
+    "Vũ khí công thành giảm -33% chi phí gỗ"
+   ],
+   "uu_names": [
+    "Kiếm sĩ Urumi",
+    "Thirisadai"
+   ],
+   "techs": [
+    {
+     "name": "Quân đoàn Y tế",
+     "effect": "Đơn vị cưỡi Voi hồi 30 Máu mỗi phút"
+    },
+    {
+     "name": "Thép Wootz",
+     "effect": "Bộ binh và Kỵ binh tấn công bỏ qua giáp địch"
+    }
+   ],
+   "tech_names": [
+    "Quân đoàn Y tế",
+    "Thép Wootz"
+   ],
+   "team": "Bến tàu cung cấp thêm +5 suất dân số",
+   "tech_ages": {
+    "Medical Corps": 3,
+    "Wootz Steel": 4
+   }
+  },
   "ethiopians": {
    "blurb_id": 120174,
    "type": "Nền văn minh Cung thủ",
@@ -16838,6 +22494,39 @@
    "tech_ages": {
     "Anarchy": 3,
     "Perfusion": 4
+   }
+  },
+  "gurjaras": {
+   "blurb_id": 120191,
+   "type": "Nền văn minh Kỵ binh và Lạc đà",
+   "bonuses": [
+    "Bắt đầu với 2 Bụi cỏ",
+    "Có thể đồn trú gia súc trong Nhà xay lương để sản xuất lương thực thụ động",
+    "Đơn vị cưỡi thú gây +20/30/40% sát thương thưởng trong Thời Phong kiến/Thời Lâu đài/Thời đại Đế quốc"
+   ],
+   "uu_names": [
+    "Lính ném Chakram",
+    "Kỵ binh Shrivamsha",
+    "Lạc đà do thám"
+   ],
+   "techs": [
+    {
+     "name": "Đẳng cấp Kshatriyas",
+     "effect": "Đơn vị quân đội giảm -25% chi phí lương thực"
+    },
+    {
+     "name": "Vệ binh biên giới",
+     "effect": "Kỵ sĩ lạc đà và Cung thủ cưỡi voi +4 giáp cận chiến"
+    }
+   ],
+   "tech_names": [
+    "Đẳng cấp Kshatriyas",
+    "Vệ binh biên giới"
+   ],
+   "team": "Đơn vị cưỡi lạc đà và cưỡi voi huấn luyện nhanh hơn +25%",
+   "tech_ages": {
+    "Kshatriyas": 3,
+    "Frontier Guards": 4
    }
   },
   "hindustanis": {
@@ -17001,6 +22690,73 @@
    "tech_ages": {
     "Yasama": 3,
     "Kataparuto": 4
+   }
+  },
+  "jurchens": {
+   "blurb_id": 120201,
+   "type": "Nền văn minh Kỵ binh và Thuốc súng",
+   "bonuses": [
+    "Thịt của động vật săn được và gia súc không bị phân hủy",
+    "Đơn vị cưỡi thú và Kỵ binh giáo lửa tấn công nhanh hơn +25% bắt đầu từ Thời phong kiến",
+    "Có Kỹ sư công thành từ Thời lâu đài",
+    "Chi phí nâng cấp đơn vị công thành và Tường gia cố giảm -75% gỗ và được nghiên cứu nhanh hơn +100%",
+    "Sát thương mà các đơn vị phải chịu do hỏa lực đồng minh giảm -50%"
+   ],
+   "uu_names": [
+    "Thiết phù đồ",
+    "Lính lựu đạn"
+   ],
+   "techs": [
+    {
+     "name": "Pháo đài gia cố",
+     "effect": "Tường gia cố hồi 500 Máu mỗi phút"
+    },
+    {
+     "name": "Bom sấm sét",
+     "effect": "Xe hỏa tiễn, Lính lựu đạn và Lâu thuyền phát nổ khi bị đánh bại; đạn gây thêm các vụ nổ"
+    }
+   ],
+   "tech_names": [
+    "Pháo đài gia cố",
+    "Bom sấm sét"
+   ],
+   "team": "Đơn vị quân dùng Thuốc súng được +2 tầm nhìn",
+   "tech_ages": {
+    "Fortified Bastions": 3,
+    "Thunderclap Bombs": 4
+   }
+  },
+  "khitans": {
+   "blurb_id": 120202,
+   "type": "Nền văn minh Bộ binh và Kỵ binh",
+   "bonuses": [
+    "Đồng cỏ thay thế Nông trại",
+    "Hiệu ứng nâng cấp tấn công cận chiến tăng gấp đôi",
+    "Huấn luyện và nâng cấp Lính giao tranh, dòng Lính giáo và dòng Kỵ binh do thám nhanh hơn +15%",
+    "Nâng cấp Cung kỵ binh hạng nặng có sẵn trong Thời Lâu đài và chi phí giảm -50%"
+   ],
+   "uu_names": [
+    "Liêu đao binh",
+    "Máy lăng đá gắn thú"
+   ],
+   "techs": [
+    {
+     "name": "Giáp Lamellar",
+     "effect": "Bộ binh và Lính giao tranh phản lại 25% sát thương cận chiến lên kẻ tấn công"
+    },
+    {
+     "name": "Kỵ binh Ordo",
+     "effect": "Kỵ binh hồi máu trong khi chiến đấu"
+    }
+   ],
+   "tech_names": [
+    "Giáp Lamellar",
+    "Kỵ binh Ordo"
+   ],
+   "team": "Bộ binh được +2 điểm tấn công khi đối đầu Lính đánh xa",
+   "tech_ages": {
+    "Lamellar Armor": 3,
+    "Ordo Cavalry": 4
    }
   },
   "khmer": {
@@ -17194,6 +22950,40 @@
     "Farimba": 4
    }
   },
+  "mapuche": {
+   "blurb_id": 120207,
+   "type": "Nền văn minh Kỵ binh và Đơn vị khắc chế",
+   "bonuses": [
+    "Thợ cắt cỏ thả thêm +25% Lương thực",
+    "Các Khu định cư có thể huấn luyện đơn vị dòng Lính giáo và Lính giao tranh",
+    "Bộ binh, Lính Ném Đá và Lính giao tranh được +5/10/15 Máu trong Thời Phong kiến/Lâu đài/Đế quốc",
+    "Các đơn vị kỵ binh tạo ra +3 Vàng khi đánh bại các đơn vị quân đội",
+    "Lâu đài của kẻ địch được tiết lộ trên bản đồ"
+   ],
+   "uu_names": [
+    "Kona",
+    "Kỵ Binh Bolas"
+   ],
+   "techs": [
+    {
+     "name": "Malon",
+     "effect": "Kỵ Binh Bolas, Lính Ném Đá và Lính giao tranh gây sát thương đâm xuyên"
+    },
+    {
+     "name": "Butalmapu",
+     "effect": "Chi phí huấn luyện Đơn vị chuyên biệt từ Lâu đài Đội và Kỵ Binh Bolas giảm -15%"
+    }
+   ],
+   "tech_names": [
+    "Malon",
+    "Butalmapu"
+   ],
+   "team": "Đơn vị dòng Lính giáo và Lính giao tranh được +2 tầm nhìn",
+   "tech_ages": {
+    "Malon": 3,
+    "Butalmapu": 4
+   }
+  },
   "maya": {
    "blurb_id": 120165,
    "type": "Nền văn minh Cung thủ",
@@ -17254,6 +23044,40 @@
    "tech_ages": {
     "Nomads": 3,
     "Drill": 4
+   }
+  },
+  "muisca": {
+   "blurb_id": 120206,
+   "type": "Nền văn minh Cung thủ và Thầy tu",
+   "bonuses": [
+    "Chi phí phát triển lên Thời đại tiếp theo giảm -50% Vàng",
+    "Chi phí Khu định cư giảm -33% và Khu định cư hồi máu cho các đơn vị lân cận",
+    "Chiến binh Champi và Đơn vị từ Trường bắn được tăng +1/2/3 giáp cận chiến trong Thời Phong kiến/Lâu đài/Đế quốc",
+    "Thầy tu phục hồi đức tin nhanh hơn +50%",
+    "Xe lưu động, Phường hội được miễn phí"
+   ],
+   "uu_names": [
+    "Chiến binh Guecha",
+    "Thần Điện Vệ Binh"
+   ],
+   "techs": [
+    {
+     "name": "Thảo dược",
+     "effect": "Đơn vị dòng Cung thủ và Chiến Binh Champi di chuyển nhanh hơn +15%"
+    },
+    {
+     "name": "Huaracas",
+     "effect": "Lính Ném Đá được +1 tầm bắn; huấn luyện nhanh hơn +50%"
+    }
+   ],
+   "tech_names": [
+    "Thảo dược",
+    "Huaracas"
+   ],
+   "team": "Mỏ Vàng tự nhiên tồn tại lâu hơn +15%",
+   "tech_ages": {
+    "Herbalism": 3,
+    "Huaracas": 4
    }
   },
   "persians": {
@@ -17418,6 +23242,71 @@
    "tech_ages": {
     "Bimaristan": 3,
     "Counterweights": 4
+   }
+  },
+  "saxons": {
+   "blurb_id": 120209,
+   "type": "Nền văn minh Bộ binh và Phòng thủ",
+   "bonuses": [
+    "Nhà xay lương, Trại đốn gỗ và Trại khai thác cung cấp thêm +50 Lương thực và +10 Đá khi được xây dựng",
+    "Chi phí huấn luyện Bộ binh giảm -5% cho mỗi Nhà chính hoặc Lâu đài đang kiểm soát (giảm tối đa -20%)",
+    "Tháp và Lâu đài bắn thêm +100% mũi tên cơ bản bắt đầu từ Thời Lâu đài",
+    "Tàu dài và Chiến hạm bắn đá được +20% Máu"
+   ],
+   "uu_names": [
+    "Cận binh"
+   ],
+   "techs": [
+    {
+     "name": "Chiêu Mộ Giáo Sĩ",
+     "effect": "Thầy tu được +1 phạm vi chuyển đổi; huấn luyện nhanh hơn +33%"
+    },
+    {
+     "name": "Tường khiên",
+     "effect": "Bộ binh nhận thêm giáp khi tập trung thành đội hình đông quân"
+    }
+   ],
+   "tech_names": [
+    "Chiêu Mộ Giáo Sĩ",
+    "Tường khiên"
+   ],
+   "team": "Thợ sửa chữa làm việc nhanh hơn +25%",
+   "tech_ages": {
+    "Clerical Recruitment": 3,
+    "Shield Wall": 4
+   }
+  },
+  "shu": {
+   "blurb_id": 120198,
+   "type": "Nền văn minh Cung thủ và Công thành",
+   "bonuses": [
+    "Ngoài gỗ, Thợ đốn gỗ còn tạo ra lương thực",
+    "Công nghệ của Đơn vị cung thủ tại Trường bắn và Lò rèn giảm -25% chi phí",
+    "Vũ khí công thành và Thuyền chiến công thành di chuyển nhanh hơn +10/15% trong Thời Lâu đài/Thời đại Đế quốc"
+   ],
+   "uu_names": [
+    "Bạch vũ vệ binh",
+    "Chiến xa",
+    "Lưu Bị"
+   ],
+   "techs": [
+    {
+     "name": "Dàn binh xoắn tốc",
+     "effect": "Dòng lính giáo và Bạch vũ vệ binh tăng Máu khi ở gần nhau"
+    },
+    {
+     "name": "Ổ đạn",
+     "effect": "Dòng Cung thủ, Chiến xa và Lâu thuyền bắn thêm đạn"
+    }
+   ],
+   "tech_names": [
+    "Dàn binh xoắn tốc",
+    "Ổ đạn"
+   ],
+   "team": "Cung thủ đi bộ được +2 tầm nhìn",
+   "tech_ages": {
+    "Coiled Serpent Array": 3,
+    "Bolt Magazine": 4
    }
   },
   "sicilians": {
@@ -17585,6 +23474,39 @@
     "Crenellations": 4
    }
   },
+  "tupi": {
+   "blurb_id": 120208,
+   "type": "Nền văn minh Cung thủ và Bộ binh",
+   "bonuses": [
+    "Bắt đầu với mỗi loại tài nguyên được tăng +25",
+    "Dân làng có thể đồn trú trong Khu định cư",
+    "Các đơn vị tử trận trả lại 15% chi phí",
+    "Chi phí nâng cấp Trường bắn và Nhà lính giảm -50% lương thực"
+   ],
+   "uu_names": [
+    "Hắc Mộc Cung Thủ",
+    "Chiến binh Ibirapema"
+   ],
+   "techs": [
+    {
+     "name": "Caciques",
+     "effect": "Chiến binh Champi và Lính Ném Đá tấn công nhanh hơn +25%"
+    },
+    {
+     "name": "Curare",
+     "effect": "Cung thủ đi bộ và Công sự gây ra sát thương độc"
+    }
+   ],
+   "tech_names": [
+    "Caciques",
+    "Curare"
+   ],
+   "team": "Tháp và Lâu đài cung cấp thêm +10 suất dân số",
+   "tech_ages": {
+    "Caciques": 3,
+    "Curare": 4
+   }
+  },
   "turks": {
    "blurb_id": 120159,
    "type": "Nền văn minh Thuốc súng",
@@ -17615,6 +23537,38 @@
    "tech_ages": {
     "Sipahi": 3,
     "Artillery": 4
+   }
+  },
+  "varangians": {
+   "blurb_id": 120210,
+   "type": "Nền văn minh Kỵ binh và Hải quân",
+   "bonuses": [
+    "Chăn gia súc, đánh cá và săn bắn cũng tạo ra Vàng",
+    "Hiệu ứng Huyết mạch và Xe lưu động được +50%",
+    "Vệ binh Varangian tấn công nhanh hơn +25% và tạo ra thêm +50% vàng",
+    "Tàu dài và Chiến hạm bắn đá tấn công nhanh hơn +15%"
+   ],
+   "uu_names": [
+    "Jarl"
+   ],
+   "techs": [
+    {
+     "name": "Di sản Vendel",
+     "effect": "Dòng Hiệp sĩ gây sát thương giẫm đạp"
+    },
+    {
+     "name": "Lễ Gothikon",
+     "effect": "Vệ binh Varangian ném rìu theo chu kỳ"
+    }
+   ],
+   "tech_names": [
+    "Di sản Vendel",
+    "Lễ Gothikon"
+   ],
+   "team": "Dòng Hiệp sĩ được +1 điểm tấn công khi đối đầu bộ binh",
+   "tech_ages": {
+    "Vendel Legacy": 3,
+    "Gothikon": 4
    }
   },
   "vietnamese": {
@@ -17679,6 +23633,73 @@
    "tech_ages": {
     "Chieftains": 3,
     "Bogsveigar": 4
+   }
+  },
+  "wei": {
+   "blurb_id": 120200,
+   "type": "Nền văn minh Kỵ binh",
+   "bonuses": [
+    "Nhận một Dân làng miễn phí cho mỗi nâng cấp kinh tế được nghiên cứu",
+    "Kỵ binh Hắc Quang và Thảo Khấu Tiên Ti +20/30% Máu trong Thời Lâu đài/Thời đại Đế quốc",
+    "Máy bắn đá người kéo và Lâu thuyền giảm -25% chi phí"
+   ],
+   "uu_names": [
+    "Kỵ binh Hổ",
+    "Thảo Khấu Tiên Ti",
+    "Tào Tháo"
+   ],
+   "techs": [
+    {
+     "name": "Đồn điền",
+     "effect": "Binh lính sản xuất lương thực thụ động"
+    },
+    {
+     "name": "Giáp Minh Quang",
+     "effect": "Đơn vị cưỡi thú +4 giáp cận chiến"
+    }
+   ],
+   "tech_names": [
+    "Đồn điền",
+    "Giáp Minh Quang"
+   ],
+   "team": "Kỵ binh +2 điểm tấn công khi đối đầu Vũ khí công thành",
+   "tech_ages": {
+    "Tuntian": 3,
+    "Ming-Kuang Armor": 4
+   }
+  },
+  "wu": {
+   "blurb_id": 120199,
+   "type": "Nền văn minh Bộ binh và Hải quân",
+   "bonuses": [
+    "Các công trình sản xuất quân sự và Bến tàu cung cấp +55 Lương thực khi được xây dựng",
+    "Bộ binh hồi 10/15/30 Máu mỗi phút trong Thời Phong kiến/Thời Lâu đài/Thời đại Đế quốc",
+    "Kiếm sĩ Trung Quốc và Kỵ binh Hắc Quang +2 điểm tấn công trong Thời đại Đế quốc",
+    "Nối đất, Xưởng cạn được miễn phí"
+   ],
+   "uu_names": [
+    "Hỏa cung thủ",
+    "Kiếm sĩ Trung quốc",
+    "Tôn Kiên"
+   ],
+   "techs": [
+    {
+     "name": "Chiến thuật Xích Bích",
+     "effect": "Tàu phá hủy và Hỏa cung thủ gây sát thương hỏa lực cho tàu và công trình"
+    },
+    {
+     "name": "Ngọa Hổ",
+     "effect": "Máy bắn đá người kéo và Máy lăng đá Lâu Thuyền bắn thêm đá"
+    }
+   ],
+   "tech_names": [
+    "Chiến thuật Xích Bích",
+    "Ngọa Hổ"
+   ],
+   "team": "Nhà ở xây nhanh hơn +100%",
+   "tech_ages": {
+    "Red Cliff Tactics": 3,
+    "Sitting Tiger": 4
    }
   }
  }

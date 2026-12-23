@@ -12,6 +12,9 @@
 8607 Ein Bündnis schmieden
 8608 Die Schlacht von Falkirk
 
+8617 Bevor Schottland England trotzen konnte, musste es erst lernen zu stehen. William Wallace versammelte die Menschen von Lanark und rüstete zum Krieg.
+8618 Das Bühnenbild steht. Bildet eure Truppen aus, sammelt Ressourcen und bereitet euch auf die kommenden Schlachten vor.
+
 8610 Führt eure Milizen nach Osten zum schottischen Dorf. Wählt die Einheiten aus und befehlt ihnen dann, zum markierten Feld zu gehen.
 8611 Sammelt Nahrung, Holz und Gold. Baut Bauernhöfe, wenn ihr mehr Nahrung braucht. Erreicht je 50.
 8612 Baut bei Bedarf eine Kaserne und bildet dann vier Milizen aus.
@@ -34,4 +37,4 @@
 8632 Schlachtfeld von Stirling
 8633 Schottische Verbündetenstadt
 8634 Falkirk
-8640 Reliquie
+8599 Reliquie

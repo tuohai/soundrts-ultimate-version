@@ -64,6 +64,8 @@ class Creature(CreatureAttributes, CreatureMovement, CreatureAttack, CreatureSta
     # 新增的近战/远程伤害与修正
     mdg_vs: dict = dict()  # 近战伤害 vs 某些单位
     rdg_vs: dict = dict()  # 远程伤害 vs 某些单位
+    mdg_vs_pct: dict = dict()  # 近战伤害百分比 vs 某些单位（100 = +100%）
+    rdg_vs_pct: dict = dict()  # 远程伤害百分比 vs 某些单位
     menace_vs: dict = dict()  # 对观察者类型的绝对威胁（选敌用）
     menace_mult_vs: dict = dict()  # 对观察者类型的威胁权重（当前伤害 × 权重）
     charge_mdg_vs: dict = dict()
@@ -175,6 +177,7 @@ class Creature(CreatureAttributes, CreatureMovement, CreatureAttack, CreatureSta
         vs_attributes = [
             # 基本伤害vs
             "mdg_vs", "rdg_vs",
+            "mdg_vs_pct", "rdg_vs_pct",
             # 防御vs
             "mdf_vs", "rdf_vs",
             # 暴击vs
@@ -446,11 +449,17 @@ class Creature(CreatureAttributes, CreatureMovement, CreatureAttack, CreatureSta
                 # ---- per-faction pct bonus (Goths +30%) ----
                 pct_bonus = 0
                 attacker_faction = getattr(attacker.player, "faction", None)
-                bonuses = (
-                    (attacker_faction or {}).get("kill_resource_bonus_pct")
-                    if isinstance(attacker_faction, dict)
-                    else None
-                )
+                bonuses = None
+                if isinstance(attacker_faction, dict):
+                    bonuses = attacker_faction.get("kill_resource_bonus_pct")
+                elif isinstance(attacker_faction, str) and attacker_faction:
+                    from ..definitions import rules
+
+                    bonuses = rules.get(
+                        attacker_faction, "kill_resource_bonus_pct"
+                    )
+                if bonuses is None:
+                    bonuses = getattr(attacker, "kill_resource_bonus_pct", None)
                 if isinstance(bonuses, list) and bonuses:
                     for entry in bonuses:
                         try:
@@ -600,6 +609,14 @@ class Creature(CreatureAttributes, CreatureMovement, CreatureAttack, CreatureSta
         # on_death 技能：delete 前触发（仍有 place/player；允许 hp<=0）
         self._trigger_death_skills(attacker)
 
+        # 规则驱动的死亡爆炸（女真火箭车/掷弹兵/楼船）：
+        # ``death_explosion_damage N`` + ``death_explosion_radius R``（格）。
+        # 必须在 delete() 之前结算，此时 place/坐标仍然有效。
+        # The implementation lives on BuildingSite/_Building; animals and
+        # other non-exploding units never define it, so guard the call.
+        if hasattr(self, "_apply_death_explosion"):
+            self._apply_death_explosion(attacker)
+
         # 敌军刷新：排一次「原地重生」。必须在 delete() **之前**排 ——
         # delete() 之后 place 就没了。
         try:
@@ -656,6 +673,10 @@ class Creature(CreatureAttributes, CreatureMovement, CreatureAttack, CreatureSta
                 base_qty += int(getattr(player, "food_deposit_qty_bonus", 0) or 0)
             deposit = deposit_cls(place, str(base_qty))
             deposit.type_name = deposit_name
+            # 规则驱动：拥有 ``food_deposit_no_decay 1`` 的玩家狩猎的尸体不腐烂。
+            if player is not None and int(getattr(player, "food_deposit_no_decay", 0) or 0):
+                deposit.no_decay = True
+                deposit.time_limit = None
             if source_type_name:
                 deposit.carcass_of = source_type_name
             deposit.collision = 0
@@ -1231,6 +1252,21 @@ class Creature(CreatureAttributes, CreatureMovement, CreatureAttack, CreatureSta
     kill_resource_vs = None
     # while gathering this deposit type, also gain product/sec (Paper Money)
     gather_byproduct = None  # dict deposit_type -> (rate/sec, product_resourceN)
+    # --- Rules-driven gameplay knobs (5 DLC civs) ---
+    reflect_percent = 0  # % of melee damage reflected to the attacker
+    friendly_fire_damage_taken_pct = 100  # damage taken from allies (100 = normal)
+    hp_regen_in_combat_only = 0  # 1 = hp_regen only while in combat
+    melee_upgrade_multiplier = 1  # blacksmith melee attack upgrade multiplier
+    repair_cost_free = 0  # 1 = repairs cost no resources
+    food_deposit_no_decay = 0  # 1 = hunt/livestock carcasses never decay
+    aura_hp_bonus = 0  # proximity aura HP granted (0 = none)
+    aura_hp_radius = 0  # proximity aura radius in tiles
+    death_explosion_damage = 0  # on-death blast HP damage (0 = none)
+    death_explosion_radius = 0  # blast radius in tiles
+    rdg_explosion_damage = 0  # extra blast damage on a ranged hit
+    flame_damage_vs = None  # dict target type -> burning seconds
+    flame_damage_duration = 0  # burning seconds applied to matching targets
+    passive_production_rates = ()  # per-second resource output while alive
     unpack_time = 0  # PRECISION ms; unpack (deploy) transition
     pack_time = 0  # PRECISION ms; pack transition (0 = use unpack_time)
     packed_mdf = 0  # armor while packed (0 = keep unpacked armor)
@@ -1575,6 +1611,8 @@ class Creature(CreatureAttributes, CreatureMovement, CreatureAttack, CreatureSta
         # 复制vs属性
         self.mdg_vs = dict(type(self).mdg_vs)
         self.rdg_vs = dict(type(self).rdg_vs)
+        self.mdg_vs_pct = dict(type(self).mdg_vs_pct)
+        self.rdg_vs_pct = dict(type(self).rdg_vs_pct)
         self.menace_vs = dict(type(self).menace_vs)
         self.menace_mult_vs = dict(type(self).menace_mult_vs)
         self.mdf_vs = dict(type(self).mdf_vs)
@@ -1601,6 +1639,9 @@ class Creature(CreatureAttributes, CreatureMovement, CreatureAttack, CreatureSta
         self.exp_hp_cost = type(self).exp_hp_cost  # 自爆扣血百分比
         self.exp_dgf = type(self).exp_dgf  # 爆炸伤害系数
         self.exp_dgf_vs = dict(type(self).exp_dgf_vs)  # 对特定单位的额外爆炸伤害系数
+        # --- Rules-driven gameplay knobs (5 DLC civs) ---
+        self.flame_damage_vs = dict(type(self).flame_damage_vs or {})
+        self.passive_production_rates = list(type(self).passive_production_rates or ())
 
         # 初始化expanded_is_a集合
         if not hasattr(self, 'expanded_is_a') or not self.expanded_is_a:
@@ -1734,6 +1775,8 @@ class Creature(CreatureAttributes, CreatureMovement, CreatureAttack, CreatureSta
         self.rdg_dot_end_time = 0  # 远程持续伤害结束时间
         self.mdg_dot_damage = 0  # 每次近战持续伤害量
         self.rdg_dot_damage = 0  # 每次远程持续伤害量
+        self.mdg_dot_next_time = 0  # 下一次近战持续伤害时间
+        self.rdg_dot_next_time = 0  # 下一次远程持续伤害时间
 
         # 初始化资源量
         if hasattr(self, 'resource_volume_max') and self.resource_volume_max > 0:
@@ -1751,8 +1794,9 @@ class Creature(CreatureAttributes, CreatureMovement, CreatureAttack, CreatureSta
     def _is_coop_difficulty_enemy(self) -> bool:
         """该单位是否应受合作战役难度影响（敌方：非人类且非中立的玩家所有）。
 
-        合作战役里人类玩家结盟为一队，敌人都是非人类电脑。以"非人类且非中立"
-        作为判据，可同时覆盖被 (ai ...) 升格、login 仍是 ai_timers 的电脑。
+        合作战役里人类玩家与 AI 队友结盟为 1 队，敌人都是电脑。以"非人类且
+        非中立"作为判据时会误伤同队的 AI 队友，因此还要排除与人类玩家同盟
+        （``coop_partner`` 或同 alliance）的电脑玩家。
         """
         p = self.player
         if p is None:
@@ -1761,6 +1805,11 @@ class Creature(CreatureAttributes, CreatureMovement, CreatureAttack, CreatureSta
             return False
         if getattr(p, "neutral", False):
             return False
+        if getattr(p, "coop_partner", False):
+            return False
+        for other in getattr(p, "allied", ()) or ():
+            if getattr(other, "is_human", False):
+                return False
         return True
 
     def _apply_coop_difficulty_hp(self) -> None:
@@ -1975,6 +2024,20 @@ class Creature(CreatureAttributes, CreatureMovement, CreatureAttack, CreatureSta
     # `_delta` 不需要合并 — CreatureAttributes._delta MRO 在前已覆盖, 原 mixin 内的副本是 dead code.
     # `be_built` 是建筑/可修理实体被工人修理时的回调; 仅在 worldorders/movement.py:236 通过
     # `self.target.be_built(self.unit)` 调用, 调用频率冷 (修理时才触发).
+    def _repair_work_delta(self, actor):
+        """HP restored by one worker repair tick, including the Saxons team bonus."""
+        pct = 0
+        player = getattr(actor, "player", None)
+        if player is not None:
+            try:
+                from ..world_civ_bonuses import team_repair_speed_pct
+
+                pct = team_repair_speed_pct(player)
+            except Exception:
+                pct = 0
+        work = 1.0 + (float(pct or 0) / 100.0)
+        return max(1, int(self.hp_delta * work))
+
     def be_built(self, actor):
         if self.hp < self.hp_max:
             result = actor.check_if_enough_resources(self.repair_cost)
@@ -1983,7 +2046,7 @@ class Creature(CreatureAttributes, CreatureMovement, CreatureAttack, CreatureSta
                 actor.orders[0].mark_as_complete()
             else:
                 actor.player.pay(self.repair_cost)
-                self.hp = min(self.hp + self.hp_delta, self.hp_max)
+                self.hp = min(self.hp + self._repair_work_delta(actor), self.hp_max)
 
     def __getstate__(self):
         from ..save_pickle import CREATURE_STRIP_ON_SAVE, pop_keys
@@ -2178,6 +2241,46 @@ class BuildingSite(_Building):
             clear_scaffold_passage(self)
         super().delete()
 
+    def _apply_death_explosion(self, attacker=None):
+        """规则驱动的死亡爆炸：``death_explosion_damage`` / ``_radius``。
+
+        半径以格为单位（``square_width`` 为每格引擎单位），伤害与
+        ``hp`` 同一 PRECISION 标度。只伤害敌方，不再递归触发爆炸。
+        """
+        damage = int(getattr(self, "death_explosion_damage", 0) or 0)
+        radius_tiles = int(getattr(self, "death_explosion_radius", 0) or 0)
+        if damage <= 0 or radius_tiles <= 0:
+            return
+        place = getattr(self, "place", None)
+        if place is None:
+            return
+        world = getattr(self, "world", None)
+        tile = int(getattr(world, "square_width", 12) or 12) if world is not None else 12
+        radius = radius_tiles * tile * PRECISION
+        radius2 = radius * radius
+        x, y = self.x, self.y
+        for obj in list(getattr(place, "objects", ()) or ()):
+            if obj is self:
+                continue
+            if getattr(obj, "player", None) is None or getattr(obj, "hp", 0) <= 0:
+                continue
+            if getattr(obj, "_death_exploding", False):
+                continue
+            if not self.is_an_enemy(obj):
+                continue
+            if square_of_distance(x, y, obj.x, obj.y) > radius2:
+                continue
+            try:
+                obj._death_exploding = True
+                obj.receive_hit(damage, self, is_melee=True, is_crit=False, is_charge=False)
+            except Exception:
+                pass
+            finally:
+                try:
+                    obj._death_exploding = False
+                except Exception:
+                    pass
+
     def slow_update(self):
         if self._self_construct and self.timer > 0:
             from ..world_build_rules import construction_can_progress
@@ -2188,7 +2291,20 @@ class BuildingSite(_Building):
             super().slow_update()
 
     def _construction_tick(self):
-        self.hp = min(self.hp + self.hp_delta, self.hp_max)
+        # Saxons team bonus: every repair / construction tick performs
+        # ``1 + pct/100`` work.  Read from the worker's owner so allied
+        # Saxons grant the speed-up to the whole team.
+        pct = 0
+        owner = getattr(self, "player", None)
+        if owner is not None:
+            try:
+                from ..world_civ_bonuses import team_repair_speed_pct
+
+                pct = team_repair_speed_pct(owner)
+            except Exception:
+                pct = 0
+        work = 1.0 + (float(pct or 0) / 100.0)
+        self.hp = min(self.hp + max(1, int(self.hp_delta * work)), self.hp_max)
         self.timer -= 1
         if self.timer == 0:
             self._complete_construction()

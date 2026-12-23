@@ -71,6 +71,30 @@ _EXTRA_EFFECT_STATS = frozenset(
         "research_cost_tech_discount",
         # D-Phase 2: trade-cart reward scaling (AoE2 Italians Silk Road etc.)
         "trade_reward_bonus_pct",
+        # --- Rules-driven gameplay knobs (5 DLC civs) ---
+        "reflect_percent",
+        "friendly_fire_damage_taken_pct",
+        "hp_regen_in_combat_only",
+        "melee_upgrade_multiplier",
+        "repair_cost_free",
+        "team_repair_speed_pct",
+        "food_deposit_no_decay",
+        "aura_hp_bonus",
+        "aura_hp_radius",
+        "aura_hp_target_types",
+        "death_explosion_damage",
+        "death_explosion_radius",
+        "rdg_explosion_damage",
+        "flame_damage_vs",
+        "flame_damage_duration",
+        "poison_damage_vs",
+        "poison_damage_duration",
+        "passive_production_rates",
+        "on_build_reward_resource",
+        "on_research_grant_unit",
+        # AoE2 DE: age-up rewards (Dravidians +200 wood on every advance).
+        # Syntax: ``grant_resources resource2 200`` (repeatable pairs).
+        "grant_resources",
     }
 )
 
@@ -81,6 +105,20 @@ _LIST_VALUE_STATS = frozenset(
         "production_cost",
         "storage_bonus",
         "resource_rewards",
+    }
+)
+
+# Stats whose value is a run of plain numbers of variable length
+# (``<slot> <rate> …`` or ``<resource> <amount>``).  They are consumed by
+# ``split_effect_bonus_args`` up to the next stat keyword.
+_MULTI_TOKEN_STATS = frozenset(
+    {
+        "passive_production_rates",
+        "on_build_reward_resource",
+        # ``grant_resources <resource> <amount> [<resource> <amount>…]``
+        # Resource names are non-numeric, so this needs its own branch in
+        # ``split_effect_bonus_args`` below.
+        "grant_resources",
     }
 )
 
@@ -121,7 +159,9 @@ def is_effect_bonus_stat(stat) -> bool:
     s = str(stat)
     if s == "can_train":
         return True
-    if s.endswith("_vs") or s.endswith("_targets"):
+    if s.endswith("_vs") or s.endswith("_vs_pct") or s.endswith("_targets"):
+        return True
+    if s == "aura_hp_target_types":
         return True
     if s.startswith(("gather_time", "gather_qty", "gather_rate", "transport_", "carry_capacity")):
         return True
@@ -238,6 +278,67 @@ def split_effect_bonus_args(args):
             bonus.extend([str(a) for a in args[i:]])
             i = len(args)
             continue
+        if st == "on_research_grant_unit":
+            # on_research_grant_unit <unit> <count> [<tech>…]
+            # The optional tech names are not stats, so consume them
+            # explicitly up to the next stat keyword.
+            if i + 2 >= len(args) or not _looks_numeric(args[i + 2]):
+                return bonus, [str(x) for x in args[i:]]
+            bonus.extend([stat, args[i + 1], args[i + 2]])
+            j = i + 3
+            while j < len(args) and not is_effect_bonus_stat(args[j]):
+                bonus.append(args[j])
+                j += 1
+            i = j
+            continue
+        if st == "grant_resources":
+            # ``grant_resources <resource> <amount> [<resource> <amount>…]``
+            # The resource name is symbolic (``resource2``), not numeric.
+            j = i + 1
+            pairs = []
+            while (
+                j + 1 < len(args)
+                and not is_effect_bonus_stat(args[j])
+                and _looks_numeric(args[j + 1])
+            ):
+                pairs.extend([args[j], args[j + 1]])
+                j += 2
+            if not pairs:
+                return bonus, [str(x) for x in args[i:]]
+            bonus.extend([stat] + [str(x) for x in pairs])
+            i = j
+            continue
+        if st in _MULTI_TOKEN_STATS:
+            # ``passive_production_rates <slot> <rate> …`` and
+            # ``on_build_reward_resource <resource> <amount>``: consume every
+            # following numeric token (slot/rate pairs) up to the next stat.
+            bonus.append(stat)
+            j = i + 1
+            while j < len(args) and _looks_numeric(args[j]):
+                bonus.append(args[j])
+                j += 1
+            if j == i + 1:
+                return bonus, [str(x) for x in args[i:]]
+            i = j
+            continue
+        if st == "aura_hp_target_types":
+            # ``aura_hp_target_types`` is a legal rules string-list property,
+            # but it is populated via a normal rule line rather than an
+            # ``effect bonus`` row.  Treat it as the start of the trailing
+            # target/filter section here so the effect row stays clean.
+            return bonus, [str(x) for x in args[i:]]
+        if st in ("flame_damage_vs", "poison_damage_vs"):
+            # <stat> <type>… <duration>  (a type list ends with a number)
+            if i + 2 >= len(args):
+                return bonus, [str(x) for x in args[i:]]
+            j = i + 1
+            while j < len(args) and not _looks_numeric(args[j]):
+                j += 1
+            if j >= len(args):
+                return bonus, [str(x) for x in args[i:]]
+            bonus.extend([stat] + [str(a) for a in args[i + 1 : j + 1]])
+            i = j + 1
+            continue
         if st == "gather_byproduct":
             # 4-token: source product rate  |  3-token: source rate (product=resource1)
             # Optional trailing per_food / ratio = wood per food gathered.
@@ -263,14 +364,14 @@ def split_effect_bonus_args(args):
             bonus.extend([stat, args[i + 1], args[i + 2]])
             i += 3
             continue
-        if st.endswith("_vs"):
+        if st.endswith("_vs") or st.endswith("_vs_pct"):
             if i + 2 >= len(args) or not _looks_numeric(args[i + 2]):
                 return bonus, [str(x) for x in args[i:]]
             target = args[i + 1]
             value = args[i + 2]
             # PRECISION-scale vs bonuses whose root is a precision property
             # (mdg_vs, mdf_vs, mdg_hit_rate_vs, …). Keep percents as strings.
-            root = st[:-3] if st.endswith("_vs") else ""
+            root = st[:-3]
             if (
                 root
                 and root in precision

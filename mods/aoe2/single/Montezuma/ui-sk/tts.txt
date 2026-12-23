@@ -1,0 +1,50 @@
+; coding: utf-8
+; Montezuma — TTS 9700-9799
+9700 Montezuma
+9701 Dokáže aztécky cisár udržať svoju ríšu, keď starí bohovia žiadajú krv a z mora prichádzajú cudzinci? Montezuma čelí obom.
+9702 Príbeh Montezumu sa rozpráva pri Veľkom chráme v Tenochtitlane, kde kňazi čítajú vôľu bohov v dyme a ohni.
+9703 Bol vládcom sveta, ktorý jeho ľud poznal. Potom obzor priniesol mužov, ktorí sa nechceli pokloniť.
+9710 Aztécka ríša
+9711 Pocta Tenochtitlanu
+9712 Veľký chrám
+9713 Kvet vojny
+9714 Príchod Španielov
+9715 Smutná noc
+9720 Mexické údolie, 14. storočie. Aztékovia sú jedným z národov medzi mnohými. Zjednoťte údolie pod vládou boha slnka, skôr tak urobia súperiacie mestá.
+9721 Tenochtitlan, 15. storočie. Pocta z poddaných miest živí hlavné mesto. Zastavte karavánu, ktorá odmieta cisárovi zaplatiť.
+9722 Tenochtitlan, 1481. Veľký chrám sa týči nad mestom. Umlčte veľkňaza, ktorý bráni Montezumovej korunovácii.
+9723 Jazerná krajina, začiatok 16. storočia. Vojnové rády chránia ríšu. Poražte pána z Chapultepecu a ukážte, že kvet vojny stále kvitne.
+9724 Pobrežie zálivu, 1519. Doteras nevídané lode dosahujú breh. Zničte španielsky tábor, kým správa nedosiahne hlavné mesto.
+9725 Tenochtitlan, 1520. Španieli držia palác a mesto sa obráti proti svojmu vládcovi. Prelomte sa cez hrádzu a zničte okupantov.
+9730 Poražte súperiacich vládcov Mayov a Inkov.
+9731 Zjednoťte mexické údolie pod aztéckou nadvládou.
+9732 Zastavte karavánu s poctou, ktorá odmietla zaplatiť.
+9733 Zničte povstaleckú pevnosť.
+9734 Poražte strážcov veľkňaza.
+9735 Zoberte Veľký chrám.
+9736 Poražte pána z Chapultepecu.
+9737 Zničte nepriateľskú vojnovú družinu.
+9738 Zničte španielsky hrad.
+9739 Poražte Cortésa a jeho conquistadorov.
+9740 Ukončite španielsku okupáciu paláca.
+9741 Zničte poslednú nepriateľskú armádu v meste.
+9750 Mexické údolie
+9751 Tenochtitlan
+9752 Veľký chrám
+9753 Chapultepec
+9754 Pobrežie zálivu
+9755 Hrádze
+9760 Montezuma: Bohovia nám dali mesto zo zlata. Neberú nám ho.
+9761 Veľkňaz: Krv na schodoch ženie slnko. Kto ste vy, aby ste žiadali trpezlivosť?
+9762 Vyslanec: Prišli z vody v domoch s krídlami a ich vodca chce vidieť nášho kráľa.
+9763 Cortés: Je nás málo. Preto musíme byť obávaní.
+9764 Rozprávač: Aztékovia považovali Španielov za hostí, potom za väzňov a nakoniec za nepriateľov vo vlastnom hlavnom meste.
+9765 Montezuma: Videl som znamenia. Viem, ako sa tento príbeh skončí, a predsa nosím korunu.
+9766 Cuauhtémoc: Cisár je väzeň. Mesto nie je.
+9767 Kronikár: V smutnú noc jazero vrátilo poklady a ríša začala umierať.
+9790 Montezuma II
+9791 Karavána s poctou
+9792 Veľkňaz
+9793 Pán z Chapultepecu
+9794 Hernán Cortés
+9795 Cuauhtémoc

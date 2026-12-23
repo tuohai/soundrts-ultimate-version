@@ -1,0 +1,50 @@
+; coding: utf-8
+; Montezuma — TTS 9700-9799
+9700 Montezuma
+9701 O imperador asteca pode manter seu império unido quando os antigos deuses exigem sangue e estranhos chegam do mar? Montezuma enfrenta ambos.
+9702 A história de Montezuma é contada junto ao Grande Templo de Tenochtitlan, onde os sacerdotes leem a vontade dos deuses na fumaça e no fogo.
+9703 Ele era o governante do mundo que seu povo conhecia. Então o horizonte trouxe homens que não queriam se ajoelhar.
+9710 O Império Asteca
+9711 O Tributo de Tenochtitlan
+9712 O Grande Templo
+9713 A Flor da Guerra
+9714 A Chegada dos Espanhóis
+9715 A Noite Triste
+9720 O vale do México, século XIV. Os astecas são um povo entre muitos. Una o vale sob o deus do sol antes que o façam as cidades rivais.
+9721 Tenochtitlan, século XV. O tributo das cidades subjugadas alimenta a capital. Detenha a caravana que se recusa a pagar ao imperador.
+9722 Tenochtitlan, 1481. O Grande Templo se ergue sobre a cidade. Silencie o sumo sacerdote que impede a coroação de Montezuma.
+9723 A região dos lagos, início do século XVI. As ordens de guerra protegem o império. Derrote o senhor de Chapultepec e mostre que a flor da guerra ainda floresce.
+9724 A costa do golfo, 1519. Navios nunca vistos chegam à praia. Destrua o acampamento espanhol antes que a notícia chegue à capital.
+9725 Tenochtitlan, 1520. Os espanhóis mantêm o palácio e a cidade se volta contra seu governante. Saia pela calçada e destrua os ocupantes.
+9730 Derrote os senhores maias e incas rivais.
+9731 Una o vale do México sob o domínio asteca.
+9732 Detenha a caravana do tributo que se recusou a pagar.
+9733 Destrua a fortaleza rebelde.
+9734 Derrote os guardas do sumo sacerdote.
+9735 Capture o Grande Templo.
+9736 Derrote o senhor de Chapultepec.
+9737 Destrua a tropa de guerra inimiga.
+9738 Destrua o castelo espanhol.
+9739 Derrote Cortes e seus conquistadores.
+9740 Encere a ocupação espanhola do palácio.
+9741 Destrua o último exército inimigo na cidade.
+9750 O vale do México
+9751 Tenochtitlan
+9752 O Grande Templo
+9753 Chapultepec
+9754 A costa do golfo
+9755 As calçadas
+9760 Montezuma: Os deuses nos deram uma cidade de ouro. Não a tirarão de nós.
+9761 O sumo sacerdote: O sangue nos degraus mantém o sol em movimento. Quem é você para pedir paciência?
+9762 O enviado: Eles vieram da água em casas com asas, e seu líder quer ver nosso rei.
+9763 Cortes: Somos poucos. Por isso devemos ser temidos.
+9764 O narrador: Os astecas tomaram os espanhóis por hóspedes, depois por prisioneiros e enfim por inimigos em sua própria capital.
+9765 Montezuma: Vi os presságios. Sei como esta história termina, e ainda assim uso a coroa.
+9766 Cuauhtemoc: O imperador é prisioneiro. A cidade não.
+9767 O cronista: Na Noite Triste, o lago tomou de volta o tesouro e o império começou a morrer.
+9790 Montezuma II
+9791 Caravana do tributo
+9792 O sumo sacerdote
+9793 Senhor de Chapultepec
+9794 Hernan Cortes
+9795 Cuauhtemoc

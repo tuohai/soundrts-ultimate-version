@@ -4,6 +4,32 @@ Notas de lançamento
 
 .. contents::
 
+1.5.3.1
+-------
+
+**Corrigido: unidades e edifícios de AoE2 agora têm efeitos sonoros de combate**
+
+- **Problema**: muitas unidades e edifícios de AoE2 não tinham sons de disparo e impacto. O caso mais evidente era o castelo, que atirava e acertava sem som; várias unidades DLC, fortificações e elefantes de guerra tinham o mesmo problema. Entradas vazias de ``mdg_hit`` / ``rdg_hit`` atuavam como valores terminais e bloqueavam a herança de sons válidos.
+- **Solução**: efeitos genéricos foram adicionados às raízes compartilhadas, além de sons explícitos para castelos, torres, torres de canhão, unidades de castelo, unidades DLC e elefantes. Foram adicionados vinte efeitos curtos e os sons de queda. Todas as 381 unidades e edifícios armados de AoE2 agora resolvem sons de disparo, impacto e morte.
+- **Escopo**: ``mods/aoe2/ui/style.txt``, ``mods/aoe2/ui/sounds/``, ``soundrts/tests/test_aoe2_combat_sfx.py``.
+
+**Corrigido: nomes de login numéricos não são mais substituídos por texto TTS**
+
+- **Problema**: um nome de login igual ao nome de um arquivo de som ou a uma entrada numérica de ``tts.txt`` (por exemplo ``4228``) era substituído no servidor pelo texto correspondente.
+- **Solução**: nomes de login não passam mais pela resolução numérica de som/TTS; o texto digitado é preservado.
+- **Escopo**: tratamento do nome de login e testes de regressão relacionados.
+
+**Corrigido: objetivos de Barbarossa não são mais concluídos no início**
+
+- **Problema**: o capítulo 1 usava ``(has npc_barbarossa)`` para proteger a coroa; o herói começa no exército do jogador, então o objetivo era concluído imediatamente. O capítulo 6 tinha o mesmo problema com ``(has npc_emperor_body)``.
+- **Solução**: ambas as condições inválidas de início foram removidas; os objetivos agora avançam pelos gatilhos corretos de vitória e derrota, com testes de regressão.
+- **Escopo**: ``mods/aoe2/single/Barbarossa/1.txt``, ``mods/aoe2/single/Barbarossa/6.txt``, ``soundrts/tests/test_barbarossa_campaign.py``.
+
+**Alteração: inclui também dados, campanhas, traduções e correções do motor de AoE2**
+
+- **Alteração**: esta compilação inclui o trabalho acumulado de civilizações, tecnologias, campanhas, localização e nomes de mapas de AoE2, além das correções de motor, interface e testes já presentes na árvore de código.
+- **Validação**: a suíte completa de testes passa; apenas os testes de localização em inglês esperados são ignorados.
+
 1.5.3.0
 -------
 

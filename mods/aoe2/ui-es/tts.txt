@@ -173,12 +173,13 @@
 8328 Muralla fortificada
 8329 Puerta fortificada
 8319 Puesto de avanzada
-5544 Torre del homenaje
+9221 Torre del homenaje
 8314 Molino
 8315 Campamento minero
 8316 Mercado
 8317 Maravilla
 8318 Mina de piedra
+8640 Reliquia
 8320 Arbusto de bayas
 8321 Ciervo
 8322 Oveja
@@ -756,6 +757,134 @@
   los escorpiones atacan un 33 % más rápido; la línea de galeras obtiene +2 de ataque
   las líneas de milicia y caballeros y los centuriones entrenan un 50 % más rápido y reciben un ataque de carga
   Bonificación de equipo: Alcance mínimo de los escorpiones reducido.
+8570 Unidad única: Ratha.
+  Tecnologías únicas: Paiks y Mahāyāna.
+  Los centros urbanos generan 2 aldeanos cuando se avanza a la siguiente edad
+  La caballería cuenta con +2 de ataque contra los guerrilleros
+  Las unidades en elefante reciben un 25 % menos de daño adicional y son más resistentes a la conversión
+  Los monjes obtienen +3 de armadura cuerpo a cuerpo/+3 de armadura antiperforación
+  Los barcos regeneran 15 PR por minuto
+  los rathas y las unidades en elefante atacan un 20 % más rápido
+  los aldeanos y los monjes ocupan un 10 % menos de espacio de población
+  Bonificación de equipo: Las unidades de comercio generan un 10 % de comida además de oro.
+8571 Unidad única: Espadachín urumi, Thirisadai.
+  Tecnologías únicas: Cuerpo de médicos y Acero wootz.
+  Los pescadores y buques de pesca pueden transportar +15
+  Recibes +200 de madera al avanzar a la siguiente edad
+  Los guerrilleros y los arqueros sobre elefantes atacan un 25 % más rápido
+  Las tecnologías de los cuarteles cuestan un 50 % menos
+  Las armas de asedio cuestan un 33 % menos de madera
+  las unidades en elefante regeneran 30 PR por minuto
+  los ataques de infantería y caballería ignoran la armadura
+  Bonificación de equipo: Cada muelle proporciona +5 de espacio de población.
+8572 Unidad única: Lanzador de chakrams, jinete de shrivamsha, explorador a camello.
+  Tecnologías únicas: Chatrias y Guardas fronterizos.
+  Empieza con 2 arbustos
+  Se puede guarnecer ganado en el molino para producir comida de forma pasiva
+  Las unidades montadas infligen un 20/30/40 % más de daño en las edades Feudal/de los Castillos/Imperial
+  las unidades militares cuestan un 25 % menos de comida
+  +4 de armadura cuerpo a cuerpo a los jinetes de camello y arqueros sobre elefante
+  Bonificación de equipo: Las unidades del camello y el elefante entrenan un 25 % más rápido.
+8573 Unidad única: Pagoda de hierro, granadero.
+  Tecnologías únicas: Bastiones fortificados y Bombas trueno.
+  La carne de los animales que caces y del ganado no se descompone
+  Las unidades montadas y los lanceros incendiarios atacan un 25 % más rápido a partir de la Edad Feudal
+  Los ingenieros de asedio están disponibles en la Edad de los Castillos
+  Las mejoras de asedio y fortificación cuestan un 75 % menos de madera y se investigan un 100 % más rápido
+  Las unidades reciben un 50 % menos de daño por fuego amigo
+  las fortificaciones regeneran 500 puntos de resistencia por minuto
+  los carros de cohetes, los granaderos y los Lou Chuan detonan al ser derrotados; los proyectiles producen explosiones adicionales
+  Bonificación de equipo: Las unidades de pólvora obtienen 2 de campo de visión.
+8574 Unidad única: Liao Dao, trebuchet montado.
+  Tecnologías únicas: Armadura laminada y Caballería ordo.
+  Las pasturas reemplazan a las granjas
+  Los efectos de mejora de los ataques cuerpo a cuerpo se duplican
+  Los guerrilleros, lanceros y caballería de exploración entrenan y se mejoran un +15 % más rápido
+  Mejora del arquero de caballería pesada disponible en la Edad de los Castillos y cuesta un 50 % menos
+  la infantería y los guerrilleros devuelven un 25 % del daño cuerpo a cuerpo al atacante
+  la caballería regenera puntos de resistencia en combate
+  Bonificación de equipo: La infantería obtiene +2 de ataque contra soldados a distancia.
+8575 Unidad única: Guardia de la pluma blanca, carro de guerra, Liu Bei.
+  Tecnologías únicas: Arsenal de la serpiente enroscada y Cargador.
+  Los leñadores generan comida adicional, además de madera
+  Las tecnologías de los arqueros de la galería de tiro con arco y del herrero cuestan un 25 % menos
+  Las armas de asedio y los barcos de guerra de asedio se mueven un 10 % o 15 % más rápido en la Edad de los Castillos o la Edad Imperial
+  la línea de lanceros y los guardias de la pluma blanca obtienen PR adicionales cuando están cerca los unos de los otros
+  la línea de arqueros, los carros de guerra y las unidades de Lou Chuan disparan proyectiles adicionales
+  Bonificación de equipo: Los arqueros a pie obtienen +2 de campo de visión.
+8576 Unidad única: Caballería tigresa, saqueador xianbei, Cao Cao.
+  Tecnologías únicas: Tuntian y Armadura de Ming Guang.
+  Recibe un aldeano gratis por cada mejora de cada economía investigada
+  La caballería de Hei Guang y el saqueador xianbei obtienen un 20/30 % más de PR en la Edad de los Castillos y la Edad Imperial, respectivamente
+  Los mangoneles y las unidades de Lou Chuan cuestan un 25 % menos
+  los soldados producen alimentos de forma pasiva
+  las unidades montadas obtienen +4 de armadura cuerpo a cuerpo
+  Bonificación de equipo: La caballería obtiene +2 de ataque contra armas de asedio.
+8577 Unidad única: Arquero de fuego, espadachín de Jian, Sun Jian.
+  Tecnologías únicas: Tácticas de los Acantilados Rojos y Tigre sentado.
+  Los muelles y los edificios de producción militar proporcionan +55 de comida al construirlos.
+  La infantería se regenera 10/15/30 PR por minuto en la Edad Feudal, de los Castillos o Imperial.
+  Los espadachines de Jian y la caballería de Hei Guang obtienen +2 de ataque en la Edad Imperial.
+  Carenado y Dique seco son gratis
+  los barcos de demolición y los arqueros de fuego infligen daño por fuego a los barcos y edificios
+  los mangoneles y los trebuchets de Lou Chuan disparan proyectiles adicionales
+  Bonificación de equipo: Las casas se construyen un +100 % más rápido.
+8578 Unidad única: Kona, jinete con boleadoras.
+  Tecnologías únicas: Malón y Butalmapu.
+  Los recolectores entregan un 25 % más de comida
+  Los asentamientos pueden entrenar líneas de lanceros y guerrilleros
+  La infantería, los soldados con honda y los guerrilleros reciben 5/10/15 PS en la Edad Feudal/de los Castillos/Imperial
+  Las unidades montadas generan +3 de oro al derrotar a unidades militares
+  Los castillos enemigos se muestran en el mapa
+  los jinetes con boleadoras, los soldados con honda y los guerrilleros infligen daño perforante
+  las unidades únicas de equipo del castillo y los jinetes con boleadoras cuestan un 15 % menos
+  Bonificación de equipo: Línea de lanceros y guerrilleros: +2 al campo de visión.
+8579 Unidad única: Guerrero guecha, guardia del templo.
+  Tecnologías únicas: Herbología y Huaracas.
+  Avanzar a la siguiente edad cuesta -50 % de oro
+  Los asentamientos cuestan -33 % y curan a las unidades cercanas
+  Los guerreros champi y las unidades de la galería de tiro con arco reciben +1/2/3 de armadura cuerpo a cuerpo en la Edad Feudal/de los Castillos/Imperial
+  Los monjes recuperan fe un 50 % más rápido
+  Las caravanas y los gremios son gratis
+  la línea de arqueros y los guerreros champi se mueven un 15 % más rápido
+  los soldados con honda añaden 1 al alcance; entrenan un 50 % más rápido
+  Bonificación de equipo: Las fuentes de oro naturales duran un 15 % más.
+8580 Unidad única: Arquero de los bosques, guerrero ibirapema.
+  Tecnologías únicas: Caciques y Curare.
+  Comienza con 25 más de cada recurso
+  Los aldeanos pueden guarnecerse en asentamientos
+  Las unidades muertas devuelven un 15 % de su coste
+  Las mejoras Galería de tiro con arco y Cuarteles cuestan un 50 % menos de comida
+  los guerreros champi y los soldados con honda atacan un 25 % más rápido
+  los arqueros a pie y las fortificaciones infligen daño de veneno
+  Bonificación de equipo: Las torres y los castillos proporcionan +10 de espacio de población.
+8581 Unidad única: Vikingo de Jomsborg.
+  Tecnologías únicas: Hamask y Furia nórdica.
+  Los buques de pesca y los aldeanos dejan un 5 % más de comida
+  Se obtiene un botín equivalente al 25 % del coste en recursos de cada edificio destruido
+  Las mejoras del cuartel y el taller de maquinaria de asedio cuestan un 66 % menos de oro
+  Los guardias varegos y los drakkars se mueven un 10 % más rápido
+  la infantería inflige más daño a medida que pierden PR
+  línea de mangoneles y galeones con catapulta: +1 de alcance; armas de asedio y barcos de guerra de asedio: +40 % de ataque contra edificios
+  Bonificación de equipo: Las armas de asedio: +2 de campo de visión.
+8582 Unidad única: Tropas del hogar.
+  Tecnologías únicas: Reclutamiento administrativo y Muralla escudo.
+  Los molinos, los campamentos madereros y los campamentos mineros proporcionan +50 de comida y +10 de piedra al construirlos
+  La infantería cuesta un 5 % menos por cada centro urbano o castillo que controles (hasta un máximo de un 20 % menos)
+  Las torres y los castillos disparan un 100 % más de flechas básicas a partir de la Edad de los Castillos
+  Drakkars y galeones con catapulta: 20 % más de PR
+  monjes: +1 de alcance de conversión; entrenan un 33 % más rápido
+  la infantería obtiene armadura adicional cuando se agrupa
+  Bonificación de equipo: Los reparadores trabajan un 25 % más rápido.
+8583 Unidad única: Jarl.
+  Tecnologías únicas: Legado de Vendel y Gothikon.
+  El pastoreo, la pesca y la caza también generan oro
+  Efectos de pureza de sangre y caravanas: +50 %
+  Los guardias varegos atacan un 25 % más rápido y generan un 50 % más de oro
+  Los drakkars y los galeones con catapulta atacan un 15 % más rápido
+  la línea de caballeros inflige daño de arrollamiento
+  los guardias varegos lanzan hachas periódicamente
+  Bonificación de equipo: Línea de caballeros: +1 de ataque contra infantería.
 
 ; New unique unit titles (9029-9039)
 9029 Konnik
@@ -876,3 +1005,114 @@
 9129 Sacerdote guerrero
 9130 Bote dragón
 9131 Savar
+
+8331 pasture
+9132 Arrowslits
+9133 Bombard Tower
+9134 Incendiaries
+9135 Ratha
+9136 Elite Ratha
+9137 Urumi Swordsman
+9138 Elite Urumi Swordsman
+9139 Thirisadai
+9140 Chakram Thrower
+9141 Elite Chakram Thrower
+9142 Shrivamsha Rider
+9143 Elite Shrivamsha Rider
+9144 Camel Scout
+9145 Iron Pagoda
+9146 Elite Iron Pagoda
+9147 Grenadier
+9148 Liao Dao
+9149 Elite Liao Dao
+9150 Mounted Trebuchet
+9151 White Feather Guard
+9152 Elite White Feather Guard
+9153 War Chariot
+9154 Tiger Cavalry
+9155 Elite Tiger Cavalry
+9156 Xianbei Raider
+9157 Jian Swordsman
+9158 Fire Archer
+9159 Elite Fire Archer
+9160 Kona
+9161 Elite Kona
+9162 Bolas Rider
+9163 Elite Bolas Rider
+9164 Temple Guard
+9165 Elite Temple Guard
+9166 Guecha Warrior
+9167 Elite Guecha Warrior
+9168 Ibirapema Warrior
+9169 Elite Ibirapema Warrior
+9170 Blackwood Archer
+9171 Elite Blackwood Archer
+9172 Jomsviking
+9173 Elite Jomsviking
+9174 Hearth Troop
+9175 Elite Hearth Troop
+9176 Jarl
+9177 Elite Jarl
+9178 Hei Guang Cavalry
+9179 Elite Hei Guang Cavalry
+9180 Traction Trebuchet
+9181 Lou Chuan
+9182 Fire Lancer
+9183 Elite Fire Lancer
+9184 Rocket Cart
+9185 Elite Rocket Cart
+9186 Catapult Galleon
+9187 Champi Scout
+9188 Champi Runner
+9189 Champi Warrior
+9190 Elite Champi Warrior
+9191 Varangian Guard
+9192 Elite Varangian Guard
+9193 Liu Bei
+9194 Cao Cao
+9195 Sun Jian
+9196 Paiks
+9197 Mahayana
+9198 Medical Corps
+9199 Wootz Steel
+9200 Kshatriyas
+9201 Frontier Guards
+9202 Fortified Bastions
+9203 Thunderclap Bombs
+9204 Lamellar Armor
+9205 Ordo Cavalry
+9206 Coiled Serpent Array
+9207 Bolt Magazine
+9208 Tuntian
+9209 Ming Kuang Armor
+9210 Red Cliff Tactics
+9211 Sitting Tiger
+9212 Malon
+9213 Butalmapu
+9214 Herbalism
+9215 Huaracas
+9216 Caciques
+9217 Curare
+9218 Hamask
+9219 Northmen S Fury
+9220 Clerical Recruitment
+9222 Vendel Legacy
+9223 Gothikon
+; >>> 14 DLC civilizations (generated by _gen14.py)
+8730 Bengalíes
+8731 Dravídicos
+8732 Gurjara
+8733 Yurchen
+8734 Kitán
+8735 Shu
+8736 Wei
+8737 Wu
+8738 Mapuches
+8739 Muiscas
+8740 Tupís
+8741 Daneses
+8742 Sajones
+8743 Varegos
+; <<< 14 DLC civilizations
+9224 Donjon
+9225 Arquero pesado de caballería kitán

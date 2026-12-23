@@ -54,6 +54,12 @@ CIV_ID = {
     'ethiopians': 8558, 'khmer': 8559, 'malay': 8560, 'burmese': 8561,
     'burgundians': 8562, 'sicilians': 8563, 'armenians': 8564,
     'georgians': 8565, 'inca': 8566, 'romans': 8567,
+    # the 14 DLC civilisations (see _gen14.py for their TTS ids);
+    # 8570-8583, NOT 8600+: 8600-8640 belong to the William Wallace campaign.
+    'bengalis': 8570, 'dravidians': 8571, 'gurjaras': 8572,
+    'jurchens': 8573, 'khitans': 8574, 'shu': 8575, 'wei': 8576,
+    'wu': 8577, 'mapuche': 8578, 'muisca': 8579, 'tupi': 8580,
+    'danes': 8581, 'saxons': 8582, 'varangians': 8583,
 }
 ID_CIV = {v: k for k, v in CIV_ID.items()}
 INTRO_IDS = sorted(CIV_ID.values())
@@ -288,9 +294,18 @@ def rewrite(path, blocks):
     """Replace the 42 intro blocks in a tts.txt with the generated ones."""
     src = io.open(path, encoding='utf-8').read()
     lines = src.split('\n')
+    # the newest intro blocks may not exist yet: insert them right after
+    # the last existing intro block, in id order
+    present = set()
+    for raw in lines:
+        m = re.match(r'^(\d{4})\s', raw)
+        if m and int(m.group(1)) in blocks:
+            present.add(int(m.group(1)))
+    missing = sorted(set(blocks) - present)
     out = []
     i = 0
     replaced = 0
+    inserted = False
     while i < len(lines):
         raw = lines[i]
         m = re.match(r'^(\d{4})\s', raw)
@@ -306,10 +321,20 @@ def rewrite(path, blocks):
                 out.append('  ' + line)
             replaced += 1
             i = j
+            # after the last existing intro block, add the missing ones
+            if (missing and not inserted
+                    and not any(re.match(r'^(\d{4})\s', l)
+                                and int(l.split()[0]) in blocks
+                                for l in lines[i:])):
+                for mid in missing:
+                    out.append('%d %s' % (mid, blocks[mid][0]))
+                    for line in blocks[mid][1:]:
+                        out.append('  ' + line)
+                inserted = True
             continue
         out.append(raw)
         i += 1
-    return '\n'.join(out), replaced
+    return '\n'.join(out), replaced + (len(missing) if inserted else 0)
 
 
 def main():

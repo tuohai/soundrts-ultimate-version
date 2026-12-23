@@ -1,0 +1,50 @@
+; coding: utf-8
+; Moctezuma — TTS 9700-9799
+9700 Moctezuma
+9701 ¿Puede el emperador azteca mantener unido su imperio cuando los dioses antiguos exigen sangre y llegan desconocidos desde el mar? Moctezuma se enfrenta a ambos.
+9702 La historia de Moctezuma se cuenta junto al Gran Templo de Tenochtitlan, donde los sacerdotes leen la voluntad de los dioses en el humo y el fuego.
+9703 Era el gobernante del mundo que su pueblo conocía. Entonces el horizonte trajo a hombres que no querían arrodillarse.
+9710 El Imperio azteca
+9711 El tributo de Tenochtitlan
+9712 El Gran Templo
+9713 La flor de la guerra
+9714 La llegada de los españoles
+9715 La Noche Triste
+9720 El valle de México, siglo XIV. Los aztecas son un pueblo entre muchos. Une el valle bajo el dios del sol antes de que lo hagan las ciudades rivales.
+9721 Tenochtitlan, siglo XV. El tributo de las ciudades sometidas alimenta la capital. Detén la caravana que se niega a pagar al emperador.
+9722 Tenochtitlan, 1481. El Gran Templo se alza sobre la ciudad. Haz callar al sumo sacerdote que impide la coronación de Moctezuma.
+9723 La región lacustre, principios del siglo XVI. Las órdenes guerreras protegen el imperio. Derrota al señor de Chapultepec y demuestra que la flor de la guerra sigue floreciendo.
+9724 La costa del golfo, 1519. Unos barcos nunca vistos llegan a la orilla. Destruye el campamento español antes de que la noticia llegue a la capital.
+9725 Tenochtitlan, 1520. Los españoles tienen el palacio y la ciudad se vuelve contra su gobernante. Sal por la calzada y destruye a los ocupantes.
+9730 Derrota a los señores mayas e incas rivales.
+9731 Une el valle de México bajo el dominio azteca.
+9732 Detén la caravana del tributo que se negó a pagar.
+9733 Destruye la fortaleza rebelde.
+9734 Derrota a los guardias del sumo sacerdote.
+9735 Captura el Gran Templo.
+9736 Derrota al señor de Chapultepec.
+9737 Destruye la banda guerrera enemiga.
+9738 Destruye el castillo español.
+9739 Derrota a Cortés y a sus conquistadores.
+9740 Termina con la ocupación española del palacio.
+9741 Destruye al último ejército enemigo en la ciudad.
+9750 El valle de México
+9751 Tenochtitlan
+9752 El Gran Templo
+9753 Chapultepec
+9754 La costa del golfo
+9755 Las calzadas
+9760 Moctezuma: Los dioses nos dieron una ciudad de oro. No nos la quitarán.
+9761 El sumo sacerdote: La sangre en los escalones mantiene el sol en movimiento. ¿Quién eres tú para pedir paciencia?
+9762 El enviado: Vinieron del agua en casas con alas, y su líder quiere ver a nuestro rey.
+9763 Cortés: Somos pocos. Por eso debemos ser temidos.
+9764 El narrador: Los aztecas tomaron a los españoles por huéspedes, después por prisioneros y al final por enemigos en su propia capital.
+9765 Moctezuma: He visto los presagios. Sé cómo termina esta historia, y aun así llevo la corona.
+9766 Cuauhtémoc: El emperador es prisionero. La ciudad no.
+9767 El cronista: En la Noche Triste, el lago recuperó el tesoro y el imperio empezó a morir.
+9790 Moctezuma II
+9791 Caravana del tributo
+9792 El sumo sacerdote
+9793 Señor de Chapultepec
+9794 Hernán Cortés
+9795 Cuauhtémoc

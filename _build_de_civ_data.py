@@ -277,8 +277,14 @@ def main():
 
     # civ key -> blurb id (resolved via the civ's official tech tree)
     blurb_of = {}
+    # the Three Kingdoms techs are spelled differently by the tree and by
+    # the civ blurb ("Ming-Kuang Armor" vs "Ming Guang Armor")
+    TECH_ALIAS = {
+        'Ming-Kuang Armor': 'Ming Guang Armor',
+        'Red Cliff Tactics': 'Red Cliffs Tactics',
+    }
     for key, tree in trees.items():
-        want = frozenset(t['name'] for t in tree['techs'])
+        want = frozenset(TECH_ALIAS.get(t['name'], t['name']) for t in tree['techs'])
         cands = by_techs.get(want, [])
         if len(cands) != 1:
             print('UNRESOLVED %-12s %s -> %s' % (key, sorted(want), cands))
@@ -300,6 +306,10 @@ def main():
             if info is None:
                 continue
             tree = trees[key]
+            # match the blurb's tech order to the tree (which may spell a
+            # tech differently, see TECH_ALIAS above)
+            tree_techs = {TECH_ALIAS.get(t['name'], t['name']): t
+                          for t in tree['techs']}
 
             # --- the unique units -------------------------------------------
             uu_names = list(info['uu_names'])
@@ -311,7 +321,9 @@ def main():
             techs = []
             for i, raw in enumerate(info['techs']):
                 name, effect = split_tech_name_effect(raw)
-                fallback = tree['techs'][i] if i < len(tree['techs']) else None
+                fallback = tree_techs.get(name)
+                if fallback is None and i < len(tree['techs']):
+                    fallback = tree['techs'][i]
                 if fallback is not None:
                     # the official localized display name of the tech
                     disp = display_name(strings, fallback['string_id'],

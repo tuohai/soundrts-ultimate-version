@@ -1,0 +1,25 @@
+; coding: utf-8
+; Attila the Hun campaign local story-unit titles.
+def npc_attila
+is_a tarkan
+title 9690
+
+def npc_priscus
+is_a tarkan
+title 9691
+
+def npc_honoria
+is_a aoe_knight
+title 9692
+
+def npc_aetius
+is_a aoe_knight
+title 9693
+
+def npc_theodoric
+is_a aoe_knight
+title 9694
+
+def npc_romulus
+is_a aoe_knight
+title 9695

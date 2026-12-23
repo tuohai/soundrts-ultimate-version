@@ -36,7 +36,7 @@ def test_chapter0_is_intro_cutscene():
     assert type(ch0).__name__ == "CutSceneChapter", f"ch0 must be CutSceneChapter, got {type(ch0).__name__}"
     assert ch0.title == [8600]
     assert 8601 in ch0.sequence, f"intro sequence must contain 8601, got {ch0.sequence}"
-    assert 8710 in ch0.sequence, f"intro sequence must contain 8710, got {ch0.sequence}"
+    assert 8617 in ch0.sequence, f"intro sequence must contain 8617, got {ch0.sequence}"
 
 
 def test_chapter0_title_is_campaign_title():
@@ -183,10 +183,26 @@ def test_chapter5_enemy_building_destroyed():
 
 
 def test_campaign_tts_has_intro_cutscene_text():
-    """English TTS must contain the intro cutscene text IDs."""
-    tts = Path("mods/aoe2/single/William Wallace/ui/tts.txt").read_text(encoding="utf-8")
-    assert "8710" in tts, "English TTS must contain intro cutscene text 8710"
-    assert "8711" in tts, "English TTS must contain intro cutscene text 8711"
+    """Every language pack must contain the intro cutscene text IDs."""
+    base = Path("mods/aoe2/single/William Wallace")
+    for tts in sorted(base.glob("ui*/tts.txt")):
+        text = tts.read_text(encoding="utf-8")
+        assert "8617" in text, f"{tts} must contain intro cutscene text 8617"
+        assert "8618" in text, f"{tts} must contain intro cutscene text 8618"
+
+
+def test_campaign_intro_ids_do_not_collide_with_civilization_names():
+    """The campaign intro must not reuse the mod-level civilization TTS IDs."""
+    base = Path("mods/aoe2/single/William Wallace")
+    campaign = (base / "campaign.txt").read_text(encoding="utf-8")
+    intro_line = next(
+        line for line in campaign.splitlines() if line.strip().startswith("intro ")
+    )
+    intro_ids = intro_line.split()[1:]
+    for civ_tts_id in ("8710", "8711"):
+        assert civ_tts_id not in intro_ids, (
+            f"campaign intro must not reuse civilization TTS id {civ_tts_id}"
+        )
 
 
 def test_campaign_tts_has_chapter_titles():
@@ -199,8 +215,8 @@ def test_campaign_tts_has_chapter_titles():
 def test_chinese_tts_has_intro_cutscene_text():
     """Chinese TTS must contain the intro cutscene text."""
     tts = Path("mods/aoe2/single/William Wallace/ui-zh/tts.txt").read_text(encoding="utf-8")
-    assert "8710" in tts, "Chinese TTS must contain intro cutscene text 8710"
-    assert "8711" in tts, "Chinese TTS must contain intro cutscene text 8711"
+    assert "8617" in tts, "Chinese TTS must contain intro cutscene text 8617"
+    assert "8618" in tts, "Chinese TTS must contain intro cutscene text 8618"
 
 
 def test_chapter0_and_campaign_intro_consistent():
@@ -214,7 +230,7 @@ def test_chapter0_and_campaign_intro_consistent():
     # campaign.txt: intro 8602 8710 8711  → play before ch0
     # 0.txt: sequence 8601 8710             → play after intro (adds campaign title + first cutscene)
     assert 8601 in ch0.sequence, "ch0 must play 8601 (campaign title)"
-    assert 8710 in ch0.sequence, "ch0 must play 8710 (intro cutscene part 1)"
+    assert 8617 in ch0.sequence, "ch0 must play 8617 (intro cutscene part 1)"
 
 
 if __name__ == "__main__":

@@ -10,6 +10,11 @@ def literal_text_msg(text):
     return [LITERAL_TEXT_PREFIX + str(text)]
 
 
+def player_name_msg(login):
+    """A human login as speech: force literal text before tts-id lookup."""
+    return literal_text_msg(login)
+
+
 def encode_msg(msg):
     return "***".join(map(str, msg))
 

@@ -1,0 +1,50 @@
+; coding: utf-8
+; Atila el Huno — TTS 9600-9699
+9600 Atila el Huno
+9601 ¿Puede un gobernante unir la estepa y romper el mundo romano? Atila surge de clanes rivales para dirigir a los hunos contra los imperios a los que antes sirvió.
+9602 Un historiador de la corte romana relata el ascenso de Atila, el gobernante al que aliados y enemigos llamaban el Azote de Dios.
+9603 Nunca tomó Roma, pero su nombre sobrevivió al imperio que lo temía. Esta es la historia del huno que hizo pagar a los emperadores por la paz.
+9610 El Azote de Dios
+9611 La gran cabalgada
+9612 Las murallas de Constantinopla
+9613 Un matrimonio bárbaro
+9614 Los Campos Cataláunicos
+9615 La caída de Roma
+9620 La estepa, 434. Un gobernante debe someter a los clanes hunos rivales antes de desafiar a los reinos más allá de la pradera.
+9621 Los Balcanes, 441. Cabalga hacia el este por territorio romano, toma fortalezas y obliga a la corte imperial a responder con oro o acero.
+9622 Tracia, 447. Las murallas teodosianas han rechazado a todos los ejércitos. Encuentra otra forma de quebrar el orgullo de Constantinopla.
+9623 Rávena, 450. La hermana del emperador propone un trato extraño: matrimonio, tesoros y un trono para el rey de los hunos.
+9624 La Galia, 451. Aecio ha reunido a los romanos occidentales y sus aliados godos. Encuéntralos en los Campos Cataláunicos y decide quién gobernará la Galia.
+9625 Italia, 452. Con los ejércitos de campo de Occidente desaparecidos, Atila está ante las puertas de Roma y el viejo orden detrás de ellas.
+9630 Derrota a los señores francos y godos rivales.
+9631 Destruye el último asentamiento huno independiente.
+9632 Derrota al ejército romano en los Balcanes.
+9633 Lleva a Atila a la frontera oriental.
+9634 Destruye las murallas teodosianas.
+9635 Captura la fortaleza imperial.
+9636 Escorta al enviado huno a la corte imperial.
+9637 Rompe el compromiso derrotando a la guardia de Honoria.
+9638 Derrota a Aecio y al rey godo.
+9639 Destruye al ejército de campo romano.
+9640 Captura al emperador romano de Occidente.
+9641 Destruye el último castillo imperial.
+9650 La estepa
+9651 Los Balcanes
+9652 Constantinopla
+9653 Rávena
+9654 La Galia
+9655 Roma
+9660 Atila: Un gobernante vale más que diez jefes que discuten.
+9661 El enviado: He visto sus murallas. Son altas, pero sus gobernantes son débiles.
+9662 Honoria: Prefiero casarme con un rey que ser vendida a un senador.
+9663 Aecio: Somos menos. Entonces tendremos que ser mejores.
+9664 Teodorico: Los godos no se arrodillan ante un huno, vivo o muerto.
+9665 El narrador: Atila llegó a las puertas de Roma y se apartó. La ciudad sobrevivió; el imperio no.
+9666 Atila: No quiero Roma. Quiero que el mundo sepa que Roma no puede negarme nada.
+9667 El historiador de la corte: Su nombre se convirtió en una maldición en cada casa, de Britania al Éufrates.
+9690 Atila
+9691 Prisco
+9692 Honoria
+9693 Aecio
+9694 Teodorico
+9695 Rómulo Augústulo

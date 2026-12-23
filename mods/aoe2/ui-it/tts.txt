@@ -173,12 +173,13 @@
 8328 Mura fortificate
 8329 Porta fortificata
 8319 Avamposto
-5544 Torrione
+9221 Torrione
 8314 Mulino
 8315 Area mineraria
 8316 Mercato
 8317 Meraviglia
 8318 Miniera di pietra
+8640 Reliquia
 8320 Cespuglio di bacche
 8321 Cervo
 8322 Pecora
@@ -756,6 +757,134 @@
   velocità d'attacco degli scorpioni: +33%; attacco della linea delle galee: +2
   velocità di addestramento di linea della milizia, linea dei cavalieri e centurioni: +50%; ricevono anche un attacco di carica
   Bonus di squadra: Gittata minima degli scorpioni ridotta.
+8570 Unità unica: Ratha.
+  Tecnologie uniche: Paik e Mahayana.
+  I centri città generano 2 abitanti del villaggio quando viene raggiunta l'età successiva
+  Cavalleria: +2 attacco contro la fanteria leggera
+  Le unità su elefante subiscono il 25% in meno di danni bonus e sono più resistenti alla conversione
+  Monaci: +3 corazza da corpo a corpo/+3 corazza per armi da lancio
+  Le navi rigenerano 15 punti di resistenza ai colpi al minuto
+  velocità di attacco di ratha e unità su elefante: +20%
+  spazi popolazione occupati dagli abitanti del villaggio e dai monaci: -10%
+  Bonus di squadra: Oltre all'oro, le unità commerciali producono il 10% in più di cibo.
+8571 Unità unica: Spadaccino urumi, thirisadai.
+  Tecnologie uniche: Corpo medico e Acciaio wootz.
+  Trasporto pescatori e navi da pesca: +15
+  Ricevi +200 unità di legname quando passi all'età successiva
+  Velocità d'attacco di fanteria leggera e arcieri su elefante: +25%
+  Costo tecnologie degli alloggiamenti: -50%
+  Le armi d'assedio costano -33% legname
+  le unità su elefante rigenerano 30 punti di resistenza ai colpi al minuto
+  gli attacchi di fanteria e cavalleria ignorano la corazza
+  Bonus di squadra: I moli forniscono +5 spazi popolazione.
+8572 Unità unica: Lanciatore di chakram, cavaliere con shrivamsha, esploratore con cammello.
+  Tecnologie uniche: Kshatriya e Guardie di frontiera.
+  Inizia con 2 aree di raccolta
+  Può mettere il bestiame a presidio nei mulini per produrre cibo passivamente
+  Le unità a cavallo infliggono +20 danni bonus nell'età feudale, +30 nell'età dei castelli, +40 nell'età imperiale
+  costo in cibo delle unità militari: -25%
+  corazza corpo a corpo di cammellieri e arcieri su elefante: +4
+  Bonus di squadra: Velocità di addestramento di unità con cammelli ed elefanti: +25%.
+8573 Unità unica: Pagoda di ferro, granatiere.
+  Tecnologie uniche: Bastioni fortificati e Bombe tonanti.
+  La carne degli animali cacciati e del bestiame non deperisce
+  Le unità a cavallo e i lancieri da fuoco attaccano il 25% più velocemente a partire dall'età feudale
+  I genieri d'assedio sono disponibili a partire dall'età dei castelli
+  I potenziamenti per unità d'assedio e fortificazioni costano il 75% in meno e vengono sviluppati il 100% più velocemente
+  Le unità subiscono il 50% di danni da fuoco amico in meno
+  le fortificazioni rigenerano 500 punti di resistenza ai colpi al minuto
+  carri con razzi, granatieri e lou chuan esplodono quando vengono sconfitti; i proiettili provocano esplosioni aggiuntive
+  Bonus di squadra: Le unità dotate di polvere da sparo ottengono +2 campo visivo.
+8574 Unità unica: liao dao, trabucco con cavalcatura.
+  Tecnologie uniche: Armatura lamellare e Cavalleria ordo.
+  I pascoli sostituiscono le fattorie
+  Effetti dei potenziamenti agli attacchi corpo a corpo raddoppiati
+  L'addestramento e il potenziamento di fanteria leggera, lancieri ed esploratori a cavallo avviene il 15% più velocemente
+  Il potenziamento degli arcieri corazzati a cavallo è disponibile a partire dall'età dei castelli e ha un costo ridotto del 50%
+  Corazza lamellare: unità di fanteria e fanteria leggera restituiscono il 25% dei danni corpo a corpo subiti agli aggressori
+  Cavalleria ordo: la cavalleria recupera resistenza ai colpi durante il combattimento
+  Bonus di squadra: la fanteria ottiene +2 attacco contro i soldati a distanza.
+8575 Unità unica: Guardia alata bianca, carro da guerra, Liu Bei.
+  Tecnologie uniche: Schiera della serpe avviluppata e Caricatore di dardi.
+  I taglialegna generano cibo in aggiunta al legname
+  Le tecnologie per gli arcieri presso l'area di tiro con l'arco e il fabbro costano il 25% in meno
+  Le armi d'assedio e le navi da guerra d'assedio si muovono il 10/15% più velocemente nell'età dei castelli/imperiale
+  la linea dei lancieri e le guardie alate bianche guadagnano resistenza ai colpi aggiuntiva quando sono vicini tra loro
+  linea degli arcieri, carri da guerra e lou chuan scagliano proiettili aggiuntivi
+  Bonus di squadra: Campo visivo degli arcieri a piedi: +2.
+8576 Unità unica: Cavalleria della tigre, predone xianbei, Cao Cao.
+  Tecnologie uniche: Tuntiana e Corazza Ming Guang.
+  Ricevi un abitante del villaggio gratuito per ogni miglioramento economico sviluppato
+  Cavalleria in cotta di maglia e predoni xianbei hanno il 20% di resistenza ai colpi in più nell'età dei castelli e il 30% di resistenza ai colpi in più nell'età imperiale
+  Manganelle e lou chuan costano il 25% in meno
+  i soldati producono passivamente cibo
+  le unità con cavalcatura hanno +4 corazza corpo a corpo
+  Bonus di squadra: Attacco della cavalleria contro le armi d'assedio: +2.
+8577 Unità unica: Arciere con frecce infuocate, spadaccino Jian, Sun Jian.
+  Tecnologie uniche: Tattiche delle Scogliere Rosse e Tigre seduta.
+  Le costruzioni di produzione militare e i moli forniscono +55 unità di cibo quando costruiti
+  Le unità di fanteria rigenerano 10 punti di resistenza ai colpi al minuto nell'età feudale, 15 punti nell'età dei castelli e 30 punti nell'età imperiale
+  Spadaccini Jian e cavalleria in cotta di maglia hanno +2 attacco nell'età imperiale
+  Carenaggio e bacino di carenaggio gratuiti
+  le navi da demolizione e gli arcieri con frecce infuocate infliggono danni da fuoco a navi e costruzioni
+  le manganelle e i trabucchi delle lou chuan scagliano proiettili aggiuntivi
+  Bonus di squadra: Velocità di costruzione delle case: +100%.
+8578 Unità unica: Kona, cavaliere con bolas.
+  Tecnologie uniche: Malon e Butalmapu.
+  I raccoglitori depositano più cibo (+25%)
+  Gli insediamenti possono addestrare fanteria leggera e linea dei lancieri
+  Fanteria, frombolieri e fanteria leggera: +5/10/15 resistenza ai colpi nell'età feudale/dei castelli/imperiale
+  Le unità a cavallo generano +3 unità di oro quando sconfiggono unità militari
+  I castelli nemici vengono rivelati sulla mappa
+  cavalieri con bolas, frombolieri e fanteria leggera infliggono danni perforanti
+  costo delle unità riservate del castello e dei cavalieri con bolas della squadra: -15%
+  Bonus di squadra: Campo visivo delle linee di lancieri e fanteria leggera: +2.
+8579 Unità unica: Guerriero guecha, Guardia del Tempio.
+  Tecnologie uniche: Erboristeria e Huaracas.
+  Costo di avanzamento di età: -50% oro
+  Gli insediamenti costano meno (-33%) e guariscono le unità nelle vicinanze
+  Guerrieri champi e unità dell'area di tiro con l'arco: +1/2/3 corazza corpo a corpo nell'età feudale/dei castelli/imperiale
+  I monaci recuperano la fede il 50% più velocemente
+  Carovana e Gilde gratuite
+  linee di arcieri e guerrieri champi: +15% velocità di movimento
+  frombolieri: +1 gittata; +50% velocità di addestramento
+  Bonus di squadra: Le fonti naturali di oro durano il 15% in più.
+8580 Unità unica: Arciere ebano, guerriero ibirapema.
+  Tecnologie uniche: Cacicco e Curaro.
+  Inizia con +25 di ogni risorsa
+  Gli abitanti del villaggio possono presidiare gli insediamenti
+  Le unità eliminate restituiscono il 15% del loro costo
+  Potenziamento dell'area di tiro con l'arco e degli alloggiamenti: -50% unità di cibo
+  velocità di attacco di guerrieri champi e frombolieri: +25%
+  gli arcieri a piedi e le fortificazioni infliggono danni da avvelenamento
+  Bonus di squadra: Le torri e i castelli forniscono +10 spazi popolazione.
+8581 Unità unica: Jómsvíking.
+  Tecnologie uniche: Hamask e Furia nordica.
+  Navi da pesca e abitanti del villaggio depositano il 5% di cibo in più
+  Ottieni il 25% del costo in risorse di ogni costruzione distrutta
+  I miglioramenti di alloggiamenti e laboratorio d'assedio hanno un costo in oro ridotto (-66%)
+  Le guardie variaghe e le barcacce hanno +10% velocità di movimento
+  la fanteria infligge più danni quando perde punti di resistenza ai colpi
+  la linea dei mangani e i galeoni con catapulta hanno +1 gittata; armi d'assedio e navi da guerra d'assedio hanno +40% attacco contro le costruzioni
+  Bonus di squadra: Le armi d'assedio hanno +2 campo visivo.
+8582 Unità unica: Fanteria domestica.
+  Tecnologie uniche: Reclutamento religioso e Muro di scudi.
+  Mulini, falegnamerie e aree minerarie forniscono +50 unità di cibo e +10 unità di pietra una volta costruiti
+  Costo soldati di fanteria: -5% per ogni centro città o castello controllato (massimo -20% )
+  Torri e castelli tirano il 100% di frecce base in più a partire dall'età dei castelli
+  Barcacce e galeoni con catapulta hanno +20% resistenza ai colpi
+  +1 raggio di conversione e +33% velocità di addestramento dei monaci
+  la fanteria ottiene corazza aggiuntiva quando viene ammassata
+  Bonus di squadra: I riparatori lavorano il 25% più velocemente.
+8583 Unità unica: Jarl.
+  Tecnologie uniche: Eredità di Vendel e Gothikon.
+  La pastorizia, la pesca e la caccia generano anche oro
+  Gli effetti di Purosangue e Carovana sono aumentati del 50%
+  Le guardie variaghe hanno +25% velocità d'attacco e generano +50% di oro
+  La velocità d'attacco di barcacce e galeoni con catapulta è aumentata del 15%
+  la linea dei cavalieri infligge danni da travolgimento
+  le guardie variaghe lanciano periodicamente delle asce
+  Bonus di squadra: La linea dei cavalieri ha +1 attacco contro la fanteria.
 
 ; New unique unit titles (9029-9039)
 9029 Konnik
@@ -876,3 +1005,114 @@
 9129 Sacerdote guerriero
 9130 Nave drago
 9131 Savaran
+
+8331 pasture
+9132 Arrowslits
+9133 Bombard Tower
+9134 Incendiaries
+9135 Ratha
+9136 Elite Ratha
+9137 Urumi Swordsman
+9138 Elite Urumi Swordsman
+9139 Thirisadai
+9140 Chakram Thrower
+9141 Elite Chakram Thrower
+9142 Shrivamsha Rider
+9143 Elite Shrivamsha Rider
+9144 Camel Scout
+9145 Iron Pagoda
+9146 Elite Iron Pagoda
+9147 Grenadier
+9148 Liao Dao
+9149 Elite Liao Dao
+9150 Mounted Trebuchet
+9151 White Feather Guard
+9152 Elite White Feather Guard
+9153 War Chariot
+9154 Tiger Cavalry
+9155 Elite Tiger Cavalry
+9156 Xianbei Raider
+9157 Jian Swordsman
+9158 Fire Archer
+9159 Elite Fire Archer
+9160 Kona
+9161 Elite Kona
+9162 Bolas Rider
+9163 Elite Bolas Rider
+9164 Temple Guard
+9165 Elite Temple Guard
+9166 Guecha Warrior
+9167 Elite Guecha Warrior
+9168 Ibirapema Warrior
+9169 Elite Ibirapema Warrior
+9170 Blackwood Archer
+9171 Elite Blackwood Archer
+9172 Jomsviking
+9173 Elite Jomsviking
+9174 Hearth Troop
+9175 Elite Hearth Troop
+9176 Jarl
+9177 Elite Jarl
+9178 Hei Guang Cavalry
+9179 Elite Hei Guang Cavalry
+9180 Traction Trebuchet
+9181 Lou Chuan
+9182 Fire Lancer
+9183 Elite Fire Lancer
+9184 Rocket Cart
+9185 Elite Rocket Cart
+9186 Catapult Galleon
+9187 Champi Scout
+9188 Champi Runner
+9189 Champi Warrior
+9190 Elite Champi Warrior
+9191 Varangian Guard
+9192 Elite Varangian Guard
+9193 Liu Bei
+9194 Cao Cao
+9195 Sun Jian
+9196 Paiks
+9197 Mahayana
+9198 Medical Corps
+9199 Wootz Steel
+9200 Kshatriyas
+9201 Frontier Guards
+9202 Fortified Bastions
+9203 Thunderclap Bombs
+9204 Lamellar Armor
+9205 Ordo Cavalry
+9206 Coiled Serpent Array
+9207 Bolt Magazine
+9208 Tuntian
+9209 Ming Kuang Armor
+9210 Red Cliff Tactics
+9211 Sitting Tiger
+9212 Malon
+9213 Butalmapu
+9214 Herbalism
+9215 Huaracas
+9216 Caciques
+9217 Curare
+9218 Hamask
+9219 Northmen S Fury
+9220 Clerical Recruitment
+9222 Vendel Legacy
+9223 Gothikon
+; >>> 14 DLC civilizations (generated by _gen14.py)
+8730 Bengalesi
+8731 Dravidi
+8732 Gurjara
+8733 Juzhen
+8734 Kitai
+8735 Shu
+8736 Wei
+8737 Wu
+8738 Mapuche
+8739 Muisca
+8740 Tupi
+8741 Danesi
+8742 Sassoni
+8743 Variaghi
+; <<< 14 DLC civilizations
+9224 Donjon
+9225 Arciere a cavallo pesante khitan

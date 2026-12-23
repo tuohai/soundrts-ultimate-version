@@ -39,8 +39,8 @@
 ;   wraps when cy+1 == nb_lines. Column h (0-based 7) would wrap, and
 ;   row 6 would wrap, so neither appears in any path line.
 
-title 9160
-intro 9170
+title 9860
+intro 9870
 
 ; This mission is played as the Spanish.
 player_faction spanish
@@ -63,12 +63,12 @@ random_starts 0
 ; ``computer_only`` lines appear.
 starting_squares g2 g1 g4 b5 d2 e4 a3
 
-square_name 9210 7,2      ; tournament square (Sancho's grounds)
-square_name 9211 5,4      ; the stable (Babieca)
-square_name 9212 2,5      ; Alfonso's castle
-square_name 9213 7,4      ; King Sancho's castle
-square_name 9214 1,3      ; the monastery in the west
-square_name 9215 4,2      ; the serfs' fields
+square_name 9910 7,2      ; tournament square (Sancho's grounds)
+square_name 9911 5,4      ; the stable (Babieca)
+square_name 9912 2,5      ; Alfonso's castle
+square_name 9913 7,4      ; King Sancho's castle
+square_name 9914 1,3      ; the monastery in the west
+square_name 9915 4,2      ; the serfs' fields
 
 ; Passages must stay inside columns a..g and rows 1..5.
 west_east_paths a1 b1 c1 d1 e1 f1 g1
@@ -112,7 +112,7 @@ computer_only 0 0 0 0 neutral faction spanish d2 4 peasant farm
 ;
 ; NOTE: there is no separate "Babieca" unit in this game.  Babieca is
 ; El Cid's horse, and the horse is part of the mounted hero unit
-; itself: ``npc_cid_mounted`` (style title 9281, "El Cid Campeador")
+; itself: ``npc_cid_mounted`` (style title 9981, "El Cid Campeador")
 ; IS "El Cid on Babieca".  So the unit standing in the stable reads
 ; "El Cid Campeador", not "Babieca" -- and "mounting Babieca" is
 ; scripted as taking over that unit (see the e4 trigger below).
@@ -166,16 +166,16 @@ trigger player1 (difficulty story) (add_units murder_holes)
 ; Objective 1: win the trial by combat. The champion's Two-Handed
 ; Swordsman has to die -- that is the tournament win.
 trigger player1 (timer 0) (register_objective 1 2 3 4)
-trigger player1 (timer 0) (add_objective 1 9180)
-trigger player1 (timer 0) (add_objective 2 9181)
-trigger player1 (timer 0) (add_objective 3 9182)
-trigger player1 (timer 0) (add_objective 4 9183)
+trigger player1 (timer 0) (add_objective 1 9880)
+trigger player1 (timer 0) (add_objective 2 9881)
+trigger player1 (timer 0) (add_objective 3 9882)
+trigger player1 (timer 0) (add_objective 4 9883)
 
 ; The tournament: the champion's swordsman must be killed.  Winning
 ; the trial by combat is what makes King Sancho hand the player an
 ; army -- in the DE original the player starts with nothing but the
 ; hero and only receives troops once the tournament is won.
-trigger player1 (has_killed 1 two_handed_swordsman) (do (objective_complete 1) (cut_scene 9250) (add_units g2 4 peasant 6 long_swordsman 4 aoe_knight 2 aoe_archer))
+trigger player1 (has_killed 1 two_handed_swordsman) (do (objective_complete 1) (cut_scene 9950) (add_units g2 4 peasant 6 long_swordsman 4 aoe_knight 2 aoe_archer))
 
 ; Mounting Babieca: the MOUNTED hero (npc_cid_mounted, "El Cid
 ; Campeador" -- El Cid already sitting on Babieca) waits at the stable
@@ -189,12 +189,12 @@ trigger player1 (has_killed 1 two_handed_swordsman) (do (objective_complete 1) (
 ; ``remove_ground_item`` deletes the unit (unblock + move to None +
 ; drop from its player) WITHOUT registering a combat death, so the
 ; defeat trigger never fires.
-trigger player1 (has_entered e4 npc_cid) (do (objective_complete 2) (cut_scene 9251) (transfer_units computer5 player1 e4 1 npc_cid_mounted) (remove_ground_item e4 npc_cid))
+trigger player1 (has_entered e4 npc_cid) (do (objective_complete 2) (cut_scene 9951) (transfer_units computer5 player1 e4 1 npc_cid_mounted) (remove_ground_item e4 npc_cid))
 
 ; Alfonso's castle: destroying it makes his army neutral and then
 ; allied. The king himself is handed to the player, who must carry
 ; him east to King Sancho.
-trigger player1 (enemy_building_destroyed b5 aoe_castle) (do (objective_complete 3) (cut_scene 9252) (transfer_units computer3 player1 b5 1 npc_alfonso) (alliance 1 computer3))
+trigger player1 (enemy_building_destroyed b5 aoe_castle) (do (objective_complete 3) (cut_scene 9952) (transfer_units computer3 player1 b5 1 npc_alfonso) (alliance 1 computer3))
 
 ; Objective 4: bring the captured king to King Sancho.
 ;

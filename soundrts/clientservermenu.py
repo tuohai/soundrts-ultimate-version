@@ -9,11 +9,13 @@ from .game import MultiplayerGame
 from .treaty import TREATY_MINUTE_CHOICES, prompt_custom_treaty_minutes
 from .lib.log import info, warning
 from .lib.msgs import (
+    LITERAL_TEXT_PREFIX,
     coerce_voice_msg_parts,
     eval_msg_and_volume,
     literal_text_msg,
     nb2msg,
     normalize_map_title_for_voice,
+    player_name_msg,
 )
 from .player_text import escape_text, unescape_text
 from .lib.resource import res
@@ -339,9 +341,12 @@ class _ServerMenu(Menu):
         for word in msg:
             # 如果是纯数字或可能与声音文件名匹配的字符串，确保它被处理为文本
             # 通过添加前缀"文本: "来确保它不会被解释为声音ID
-            text_msg.append("文本: " + word)
+            text_msg.append(
+                word if word.startswith(LITERAL_TEXT_PREFIX)
+                else LITERAL_TEXT_PREFIX + word
+            )
 
-        voice.info([login] + mp.SAYS + text_msg)
+        voice.info(literal_login(login) + mp.SAYS + text_msg)
         from . import chat_log
 
         chat_log.add(login + ": " + " ".join(msg), "say")
@@ -418,7 +423,9 @@ class _ServerMenu(Menu):
         login = unescape_text(args[0]) if args else ""
         text = unescape_text(" ".join(args[1:]))
         self.last_whisper_from = login
-        voice.info(mp.WHISPER_FROM + [login] + mp.PERIOD + literal_text_msg(text))
+        voice.info(
+            mp.WHISPER_FROM + literal_login(login) + mp.PERIOD + literal_text_msg(text)
+        )
         from . import chat_log
 
         chat_log.add(text, "whisper", login)
@@ -427,7 +434,7 @@ class _ServerMenu(Menu):
         login = unescape_text(args[0]) if args else ""
         text = unescape_text(" ".join(args[1:]))
         voice.info(
-            mp.WHISPER_TO + [login] + mp.PERIOD + literal_text_msg(text) + mp.PERIOD + mp.WHISPER_SENT
+            mp.WHISPER_TO + literal_login(login) + mp.PERIOD + literal_text_msg(text) + mp.PERIOD + mp.WHISPER_SENT
         )
         from . import chat_log
 
@@ -462,7 +469,7 @@ class _ServerMenu(Menu):
             label = mp.SOCIAL_BLOCKED if present == "1" else mp.SOCIAL_UNBLOCKED
         else:
             label = mp.SOCIAL_ADDED if present == "1" else mp.SOCIAL_REMOVED
-        voice.info(label + [entry])
+        voice.info(label + literal_login(entry))
 
     def srv_friend_request(self, args):
         """Somebody added you as a friend: say who.
@@ -472,28 +479,28 @@ class _ServerMenu(Menu):
         accepted or refused, and the friend list shows the entry anyway.
         """
         login = unescape_text(args[0]) if args else ""
-        voice.info(mp.FRIEND_REQUEST_RECEIVED + [login])
+        voice.info(mp.FRIEND_REQUEST_RECEIVED + literal_login(login))
 
     def srv_friend_request_sent(self, args):
-        voice.info(mp.FRIEND_REQUEST_SENT + [unescape_text(args[0])])
+        voice.info(mp.FRIEND_REQUEST_SENT + literal_login(unescape_text(args[0])))
 
     def srv_friend_request_accepted(self, args):
-        voice.info(mp.FRIEND_REQUEST_ACCEPTED + [unescape_text(args[0])])
+        voice.info(mp.FRIEND_REQUEST_ACCEPTED + literal_login(unescape_text(args[0])))
 
     def srv_friend_request_rejected(self, args):
-        voice.info(mp.FRIEND_REQUEST_REJECTED + [unescape_text(args[0])])
+        voice.info(mp.FRIEND_REQUEST_REJECTED + literal_login(unescape_text(args[0])))
 
     def srv_friend_request_cancelled(self, args):
-        voice.info(mp.FRIEND_REQUEST_CANCELLED + [unescape_text(args[0])])
+        voice.info(mp.FRIEND_REQUEST_CANCELLED + literal_login(unescape_text(args[0])))
 
     def srv_friend_request_refused(self, args):
-        voice.info(mp.FRIEND_REQUEST_REFUSED + [unescape_text(args[0])])
+        voice.info(mp.FRIEND_REQUEST_REFUSED + literal_login(unescape_text(args[0])))
 
     def srv_friend_request_pending(self, args):
-        voice.info(mp.FRIEND_REQUEST_PENDING + [unescape_text(args[0])])
+        voice.info(mp.FRIEND_REQUEST_PENDING + literal_login(unescape_text(args[0])))
 
     def srv_friend_list_changed(self, args):
-        voice.info(mp.FRIEND_LIST_CHANGED + [unescape_text(args[0])])
+        voice.info(mp.FRIEND_LIST_CHANGED + literal_login(unescape_text(args[0])))
 
     def srv_sequence(self, args):
         play_sequence(args)
@@ -501,11 +508,11 @@ class _ServerMenu(Menu):
     def srv_logged_in(self, args):
         (login,) = args
         if login != self.server.login:
-            voice.info([login] + mp.HAS_JUST_LOGGED_IN)
+            voice.info(literal_login(login) + mp.HAS_JUST_LOGGED_IN)
 
     def srv_logged_out(self, args):
         (login,) = args
-        voice.info([login] + mp.HAS_JUST_LOGGED_OUT)
+        voice.info(literal_login(login) + mp.HAS_JUST_LOGGED_OUT)
 
     def srv_msg(self, args):
         voice.info(*eval_msg_and_volume(" ".join(args)))
@@ -525,7 +532,7 @@ class _ServerMenu(Menu):
         voice.info(msg)
 
     def srv_invitation_sent(self, args):
-        voice.info(mp.INVITE_SENT + [unescape_text(args[0]) if args else ""])
+        voice.info(mp.INVITE_SENT + literal_login(unescape_text(args[0]) if args else ""))
 
     def srv_invite_computer_error(self, unused_args):
         voice.info(mp.BEEP)
@@ -555,7 +562,7 @@ class _ServerMenu(Menu):
     def srv_invitation(self, args):
         admin_login = args[0]
         map_title = coerce_voice_msg_parts(args[1:])
-        voice.info([admin_login] + mp.INVITES_YOU + map_title)
+        voice.info(literal_login(admin_login) + mp.INVITES_YOU + map_title)
 
     def _players_names(self, players):
         return insert_silences(sum([name(p) for p in players], []))
@@ -589,12 +596,12 @@ class _ServerMenu(Menu):
     def srv_spectator_joined(self, args):
         """旁观者加入通知（房主等待菜单也要能听到）"""
         login = args[0]
-        voice.info([login] + mp.SPECTATOR_JOINED)
+        voice.info(literal_login(login) + mp.SPECTATOR_JOINED)
 
     def srv_spectator_left(self, args):
         """旁观者离开通知"""
         login = args[0]
-        voice.info([login] + mp.SPECTATOR_LEFT)
+        voice.info(literal_login(login) + mp.SPECTATOR_LEFT)
 
 
 class ServerMenu(_ServerMenu):
@@ -747,7 +754,7 @@ class ServerMenu(_ServerMenu):
             login = g[1]
             title = normalize_map_title_for_voice(g[2:])
             menu.append(
-                mp.ACCEPT_INVITATION_FROM + [login] + title,
+                mp.ACCEPT_INVITATION_FROM + literal_login(login) + title,
                 (self.server.write_line, "register %s" % g[0]),
             )
         menu.append(mp.ROOM_LIST, self._room_list_menu)
@@ -780,7 +787,7 @@ class ServerMenu(_ServerMenu):
     def srv_welcome(self, args):
         self.server.login, server_login = args
         voice.important(
-            mp.WELCOME + [self.server.login] + mp.ON_THE_SERVER_OF + [server_login]
+            mp.WELCOME + literal_login(self.server.login) + mp.ON_THE_SERVER_OF + literal_login(server_login)
         )
 
     def srv_invitations(self, args):
@@ -996,11 +1003,17 @@ _AI_LOGIN_LABELS = {
 
 
 def name(login):
+    """Return a speakable name without letting numeric logins hit tts IDs."""
     if login == "ai_coop":
         return mp.COOP_AI_PARTNER
     if login.startswith("ai_"):
         return ai_player_label(login[3:])
-    return [login]
+    return player_name_msg(login)
+
+
+def literal_login(login):
+    """Alias for :func:`name`, for call sites that have a raw server login."""
+    return player_name_msg(login)
 
 
 class _BeforeGameMenu(_ServerMenu):
@@ -1311,7 +1324,7 @@ class RoomListMenu(_ServerMenu):
         msg = (
             title
             + mp.PERIOD
-            + [room["admin"]]
+            + literal_login(room["admin"])
             + mp.PERIOD
             + self._players_names(room["players"])
         )
@@ -1530,7 +1543,7 @@ def detail_menu(fields, server=None):
     if server is not None and login:
         entries.append((mp.PLAYER_ACTION_REFRESH, (server.write_line, f"player_info {login}")))
     entries.append((mp.CANCEL, None))
-    Menu(mp.PLAYER_DETAILS + [login], entries, menu_type="submenu").run()
+    Menu(mp.PLAYER_DETAILS + literal_login(login), entries, menu_type="submenu").run()
 
 
 def player_detail_msgs(fields):
@@ -1541,7 +1554,7 @@ def player_detail_msgs(fields):
     msgs = []
     login = fields.get("name", "")
     if login:
-        msgs.append([login])
+        msgs.append(literal_login(login))
     status = fields.get("status", "lobby")
     status_const = PLAYER_STATUS_LABELS.get(status)
     if status_const:
@@ -1663,7 +1676,7 @@ class FriendsMenu(_ServerMenu):
         self._open(
             login,
             [],
-            mp.FRIEND_REQUEST_RECEIVED + [login],
+            mp.FRIEND_REQUEST_RECEIVED + literal_login(login),
         )
 
     def _friend_actions(self, login):
@@ -1674,14 +1687,14 @@ class FriendsMenu(_ServerMenu):
                 (mp.SOCIAL_REMOVE_FRIEND, (self.server.write_line, f"friend {login}")),
                 (mp.SOCIAL_BLOCK, (self.server.write_line, f"block {login}")),
             ],
-            [login] + mp.PERIOD + mp.SOCIAL_FRIENDS,
+            literal_login(login) + mp.PERIOD + mp.SOCIAL_FRIENDS,
         )
 
     def _blocked_actions(self, login):
         self._open(
             login,
             [(mp.SOCIAL_UNBLOCK, (self.server.write_line, f"block {login}"))],
-            [login] + mp.PERIOD + mp.SOCIAL_BLOCKED,
+            literal_login(login) + mp.PERIOD + mp.SOCIAL_BLOCKED,
         )
 
     def make_menu(self):
@@ -1755,7 +1768,7 @@ class OnlinePlayersMenu(_ServerMenu):
         self._invite_player = invite_player
 
     def _player_voice(self, player):
-        msg = [player["login"]] + mp.PERIOD + player["status"]
+        msg = literal_login(player["login"]) + mp.PERIOD + player["status"]
         if player.get("self"):
             msg += mp.PERIOD + mp.PLAYER_IS_YOU
         if player["room"]:
@@ -1774,7 +1787,7 @@ class OnlinePlayersMenu(_ServerMenu):
                 (mp.PLAYER_ACTION_DETAILS, lambda: self.server.write_line(f"player_info {login}"))
             )
             entries.append((mp.CANCEL, None))
-            Menu(mp.PLAYER_ACTIONS + [login], entries, menu_type="submenu").run()
+            Menu(mp.PLAYER_ACTIONS + literal_login(login), entries, menu_type="submenu").run()
             return
 
         def whisper():
@@ -1830,7 +1843,7 @@ class OnlinePlayersMenu(_ServerMenu):
                 (mp.SOCIAL_BLOCK, lambda: self.server.write_line(f"block {login}"))
             )
         entries.append((mp.CANCEL, None))
-        Menu(mp.PLAYER_ACTIONS + [login], entries, menu_type="submenu").run()
+        Menu(mp.PLAYER_ACTIONS + literal_login(login), entries, menu_type="submenu").run()
 
     def make_menu(self):
         menu = Menu(mp.ONLINE_PLAYERS, menu_type="submenu")
@@ -1864,7 +1877,7 @@ class OnlinePlayersMenu(_ServerMenu):
 
         chat_panel(
             send=send,
-            title=mp.CHAT_PRIVATE + [login],
+            title=mp.CHAT_PRIVATE + literal_login(login),
             window_title=chat_log.msg_text(mp.CHAT_PRIVATE) + ": " + login,
             kinds=("whisper", "whisper_me"),
         )

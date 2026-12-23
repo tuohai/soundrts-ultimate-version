@@ -1,0 +1,50 @@
+; coding: utf-8
+; Montezuma — TTS 9700-9799
+9700 Montezuma
+9701 Hoàng đế Aztec có thể giữ vững đế quốc khi các vị thần cũ đòi máu và người lạ từ biển đến không? Montezuma phải đối mặt với cả hai.
+9702 Câu chuyện Montezuma được kể bên cạnh Đại Đền Tenochtitlan, nơi các thầy tế đọc ý muốn của thần linh trong khói và lửa.
+9703 Ông là người cai trị thế giới mà dân ông biết. Rồi chân trời mang đến những người không chịu quỳ.
+9710 Đế quốc Aztec
+9711 Cống phẩm Tenochtitlan
+9712 Đại Đền
+9713 Hoa của chiến tranh
+9714 Sự xuất hiện của người Tây Ban Nha
+9715 Đêm Buồn
+9720 Thung lũng Mexico, thế kỷ XIV. Người Aztec là một dân tộc Among nhiều dân tộc. Hãy thống nhất thung lũng dưới quyền thần mặt trời trước khi các thành phố đối thủ làm điều đó.
+9721 Tenochtitlan, thế kỷ XV. Cống phẩm từ các thành phố phục thuộc nuôi sống thủ đô. Hãy chặn đoàn caravan từ chối nộp cống cho hoàng đế.
+9722 Tenochtitlan, 1481. Đại Đền cao vút giữa thành phố. Hãy dập tắt thầy tế cao cấp cản trở lễ đăng quang của Montezuma.
+9723 Vùng hồ, đầu thế kỷ XVI. Các hội chiến binh bảo vệ đế quốc. Đánh bại chúa Chapultepec và chứng minh hoa của chiến tranh vẫn nở.
+9724 Bờ vịnh, 1519. Những con tàu chưa từng thấy đến bờ. Phá hủy trại Tây Ban Nha trước khi tin tức tới thủ đô.
+9725 Tenochtitlan, 1520. Người Tây Ban Nha giữ cung điện và thành phố quay lại chống lại vua mình. Chiến đấu ra khỏi con đê và tiêu diệt những kẻ chiếm đóng.
+9730 Đánh bại các chúa Maya và Inca đối thủ.
+9731 Thống nhất thung lũng Mexico dưới quyền Aztec.
+9732 Chặn đoàn caravan cống phẩm từ chối nộp tiền.
+9733 Phá hủy pháo đài nổi loạn.
+9734 Đánh bại lính canh của thầy tế cao cấp.
+9735 Chiếm Đại Đền.
+9736 Đánh bại chúa Chapultepec.
+9737 Tiêu diệt đội chiến binh địch.
+9738 Phá hủy lâu đài Tây Ban Nha.
+9739 Đánh bại Cortes và các conquistador.
+9740 Chấm dứt sự chiếm đóng của Tây Ban Nha tại cung điện.
+9741 Tiêu diệt đội quân địch cuối cùng trong thành phố.
+9750 Thung lũng Mexico
+9751 Tenochtitlan
+9752 Đại Đền
+9753 Chapultepec
+9754 Bờ vịnh
+9755 Các con đê
+9760 Montezuma: Các thần đã cho ta một thành phố bằng vàng. Họ sẽ không lấy nó đi.
+9761 Thầy tế cao cấp: Máu trên các bậc thang giữ mặt trời chuyển động. Người là ai mà đòi kiên nhẫn?
+9762 Sứ giả: Họ đến từ nước trong những ngôi nhà có cánh, và thủ lĩnh họ muốn gặp vua chúng ta.
+9763 Cortes: Chúng ta ít người. Vì thế chúng ta phải đáng sợ.
+9764 Người kể chuyện: Người Aztec coi người Tây Ban Nha là khách, rồi là tù nhân, và cuối cùng là kẻ thù ngay trong thủ đô của mình.
+9765 Montezuma: Ta đã thấy các điềm báo. Ta biết câu chuyện này kết thúc thế nào, nhưng vẫn đội vương miện.
+9766 Cuauhtemoc: Hoàng đế là tù nhân. Thành phố thì không.
+9767 Người ghi chép: Trong Đêm Buồn, hồ đã lấy lại kho báu và đế quốc bắt đầu chết.
+9790 Montezuma II
+9791 Đoàn cống phẩm
+9792 Thầy tế cao cấp
+9793 Chúa Chapultepec
+9794 Hernan Cortes
+9795 Cuauhtemoc

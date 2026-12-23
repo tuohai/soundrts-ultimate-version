@@ -42,8 +42,8 @@
 ; Wrap safety: west_east_paths must stay in columns a..i and
 ; south_north_paths in rows 1..7 (see Joan of Arc/4.txt).
 
-title 9163
-intro 9173
+title 9863
+intro 9873
 
 ; CHAPTER 4 STILL PLAYS AS THE SARACENS.
 player_faction saracens
@@ -66,12 +66,12 @@ random_starts 0
 ; ``computer_only`` lines appear.
 starting_squares c3 e4 a1 f3 h2 i2 i4 i6 j3 j6 h7
 
-square_name 9231 3,3      ; El Cid's landing point
-square_name 9232 5,4      ; King Alfonso's position
-square_name 9233 1,1      ; Alfonso's camp (the west)
-square_name 9234 6,3      ; the Black Guard Mosque
-square_name 9235 8,2      ; Black Guard Docks
-square_name 9236 8,7      ; Yusuf's base
+square_name 9931 3,3      ; El Cid's landing point
+square_name 9932 5,4      ; King Alfonso's position
+square_name 9933 1,1      ; Alfonso's camp (the west)
+square_name 9934 6,3      ; the Black Guard Mosque
+square_name 9935 8,2      ; Black Guard Docks
+square_name 9936 8,7      ; Yusuf's base
 
 west_east_paths a1 b1 c1 d1 e1 f1 g1 h1 i1
 west_east_paths a2 b2 c2 d2 e2 f2 g2 h2 i2
@@ -347,24 +347,24 @@ trigger computer10 (global yusuf_awake >= 1) (ai intermediate)
 ; doc_src/src/*/mod/mapproduction).  The optional one here is therefore
 ; "optional objective 1", not 5.
 trigger player1 (timer 0) (register_objective 1 2 3 4)
-trigger player1 (timer 0) (add_objective 1 9192)
-trigger player1 (timer 0) (add_objective 2 9193)
-trigger player1 (timer 0) (add_objective 3 9194)
-trigger player1 (timer 0) (add_objective 4 9195)
-trigger player1 (timer 0) (add_secondary_objective 1 9196)
+trigger player1 (timer 0) (add_objective 1 9892)
+trigger player1 (timer 0) (add_objective 2 9893)
+trigger player1 (timer 0) (add_objective 3 9894)
+trigger player1 (timer 0) (add_objective 4 9895)
+trigger player1 (timer 0) (add_secondary_objective 1 9896)
 
 ; Objective 1: El Cid reaches King Alfonso, who joins the player.
-trigger player1 (has_entered e4 npc_cid_mounted) (do (objective_complete 1) (transfer_units computer1 player1) (cut_scene 9258))
+trigger player1 (has_entered e4 npc_cid_mounted) (do (objective_complete 1) (transfer_units computer1 player1) (cut_scene 9958))
 
 ; Objective 2: the king is brought home to Alfonso's camp in the west.
 ;
 ; ``set_global yusuf_awake 1`` releases Yusuf's AI (see the AI block
 ; above): from now on he really comes after the player instead of
 ; sitting in his castle.
-trigger player1 (has_entered a1 npc_alfonso) (do (objective_complete 2) (cut_scene 9259) (transfer_units computer2 player1) (set_global yusuf_awake 1))
+trigger player1 (has_entered a1 npc_alfonso) (do (objective_complete 2) (cut_scene 9959) (transfer_units computer2 player1) (set_global yusuf_awake 1))
 
 ; Optional objective 1: El Cid visits the Black Guard Mosque.
-trigger player1 (has_entered f3 npc_cid_mounted) (do (secondary_objective_complete 1) (cut_scene 9260) (transfer_units computer3 player1))
+trigger player1 (has_entered f3 npc_cid_mounted) (do (secondary_objective_complete 1) (cut_scene 9960) (transfer_units computer3 player1))
 
 ; Objective 3: all six Black Guard Docks are destroyed.
 ;

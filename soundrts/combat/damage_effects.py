@@ -1,5 +1,6 @@
 from .damage_calculation import DamageCalculationMixin
 from ..lib.nofloat import int_distance as _int_distance
+from ..lib.nofloat import square_of_distance
 
 
 class DamageEffectsMixin(DamageCalculationMixin):
@@ -13,7 +14,9 @@ class DamageEffectsMixin(DamageCalculationMixin):
     def _scale_coop_difficulty_damage(self, actual_damage, attacker):
         """按合作战役难度缩放敌方单位打出的伤害（整数运算，确定性安全）。
 
-        仅当攻击者属于敌方（非人类、非中立玩家）且世界设置了难度系数时生效。
+        仅当攻击者属于敌方且世界设置了难度系数时生效。敌方判定复用
+        ``_is_coop_difficulty_enemy``：它排除了人类、中立以及与人类同队的
+        AI 队友，避免队友被当成敌人一起加强。
         """
         if attacker is None or not actual_damage:
             return actual_damage
@@ -23,14 +26,31 @@ class DamageEffectsMixin(DamageCalculationMixin):
         factor = getattr(world, "enemy_damage_factor", 100)
         if factor == 100:
             return actual_damage
-        p = getattr(attacker, "player", None)
-        if p is None or getattr(p, "is_human", False) or getattr(p, "neutral", False):
-            return actual_damage
+        is_enemy = getattr(attacker, "_is_coop_difficulty_enemy", None)
+        if is_enemy is not None:
+            if not is_enemy():
+                return actual_damage
+        else:
+            p = getattr(attacker, "player", None)
+            if p is None or getattr(p, "is_human", False) or getattr(p, "neutral", False):
+                return actual_damage
+            if getattr(p, "coop_partner", False):
+                return actual_damage
+            for other in getattr(p, "allied", ()) or ():
+                if getattr(other, "is_human", False):
+                    return actual_damage
         return actual_damage * factor // 100
 
-    def _get_reflect_percent(self):
-        """累加当前 buff 的 reflect_percent，上限 100。"""
+    def _get_reflect_percent(self, melee=True):
+        """累加单位属性与当前 buff 的 reflect_percent，上限 100。
+
+        ``reflect_percent`` 是规则驱动的通用字段（契丹 Lamellar Armor）：
+        单位属性只对近战伤害生效（``melee=True``），buff 保持原行为
+        （任何伤害都反弹）。
+        """
         total = 0
+        if melee:
+            total += int(getattr(self, "reflect_percent", 0) or 0)
         for b in getattr(self, "_buffs", []):
             pct = getattr(type(b), "reflect_percent", 0)
             if pct:
@@ -236,6 +256,13 @@ class DamageEffectsMixin(DamageCalculationMixin):
             from ..skill_combat import resolve_combat_attacker
 
             attacker = resolve_combat_attacker(attacker)
+            # 记录战斗时间（hp_regen_in_combat_only 用）
+            try:
+                self.last_combat_time = self.world.time
+                if attacker is not self:
+                    attacker.last_combat_time = self.world.time
+            except Exception:
+                pass
             # 自伤/自杀时不 observe 自身，避免 observed_objects 把已删单位加回感知。
             if attacker is not self:
                 self.player.observe(attacker)
@@ -511,6 +538,18 @@ class DamageEffectsMixin(DamageCalculationMixin):
                 scale = 0
             actual_damage = (int(actual_damage) * scale + 50) // 100
 
+        # 友军误伤减免（规则驱动 ``friendly_fire_damage_taken_pct``）：
+        # 只有攻击者与被攻击者同属一方（非敌对）时才生效；默认 100（不变）。
+        if attacker is not None and actual_damage > 0 and not is_reflect:
+            try:
+                pct = int(getattr(self, "friendly_fire_damage_taken_pct", 100) or 100)
+                if pct != 100 and not self.is_an_enemy(attacker):
+                    if pct < 0:
+                        pct = 0
+                    actual_damage = (int(actual_damage) * pct + 50) // 100
+            except Exception:
+                pass
+
         # 应用伤害
         # 将伤害作用到单位
         # --- Shield layer (StarCraft plasma shields / SC2 shields) ---
@@ -608,15 +647,26 @@ class DamageEffectsMixin(DamageCalculationMixin):
         if notify and attacker is not None and self.player is not None:
             self._send_hit_notification(attacker, actual_damage, is_crit, is_charge, is_melee=is_melee)
 
-        # 伤害反弹（斗转星移等 buff）
+        # 伤害反弹（斗转星移等 buff / 契丹 Lamellar Armor 规则字段）
+        # buff 来源保持原行为（任何伤害都反弹）；单位属性
+        # ``reflect_percent`` 只反弹近战伤害（is_melee 为 True，
+        # 未显式传入时按攻击者武器推断）。
         if (
             not is_reflect
             and attacker is not None
             and actual_damage > 0
+            and getattr(attacker, "hp", 0) > 0
+            and getattr(attacker, "player", None) is not None
             and hasattr(self, "is_an_enemy")
             and self.is_an_enemy(attacker)
         ):
-            reflect_percent = self._get_reflect_percent()
+            melee_hit = is_melee
+            if melee_hit is None:
+                melee_hit = not (
+                    getattr(attacker, "rdg", 0) > 0
+                    and getattr(attacker, "rdg_range", 0) > 0
+                )
+            reflect_percent = self._get_reflect_percent(melee=bool(melee_hit))
             if reflect_percent > 0:
                 reflect_damage = actual_damage * reflect_percent // 100
                 if reflect_damage > 0:
@@ -649,6 +699,118 @@ class DamageEffectsMixin(DamageCalculationMixin):
             from ..worldaction import apply_capture_transfer
 
             apply_capture_transfer(self, attacker.player, notify=notify)
+
+    def _apply_poison_damage(self, target):
+        """Rules-driven poison DoT from ``poison_damage_vs`` / duration.
+
+        Curare makes foot archers and fortifications poison their victims.
+        The table maps target type names to seconds; the poison tick uses the
+        existing rdg_dot_* settlement chain (one tick per second).
+        """
+        if target is None or getattr(target, "player", None) is None:
+            return
+        if getattr(target, "hp", 0) <= 0:
+            return
+        table = getattr(self, "poison_damage_vs", None)
+        if not isinstance(table, dict) or not table:
+            return
+        fallback = int(getattr(self, "poison_damage_duration", 0) or 0)
+        matched = 0
+        try:
+            from ..world_build_rules import type_matches
+
+            for type_name, duration in table.items():
+                if type_matches(target, (type_name,)):
+                    matched = max(matched, int(duration or fallback))
+        except Exception:
+            return
+        if matched <= 0:
+            return
+        try:
+            now = self.world.time
+            target.rdg_status_duration = matched
+            target.apply_damage_over_time(is_melee=False, base_damage=4)
+            target.rdg_dot_end_time = now + matched * 1000
+        except Exception:
+            pass
+
+    def _apply_flame_damage(self, target, is_melee):
+        """Rules-driven burning DoT from ``flame_damage_vs`` / duration.
+
+        吴 Red Cliffs Tactics gives Demolition Ships and Fire Archers fire
+        damage.  The rules declare which target types catch fire and for how
+        long::
+
+            effect bonus flame_damage_vs ship building 10
+            effect_bonus_targets demolition_raft fire_archer elite_fire_archer
+
+        The DoT reuses the existing ``rdg_dot_*`` settlement chain in
+        ``CreatureStatusUpdate.update``.
+        """
+        if target is None or getattr(target, "player", None) is None:
+            return
+        if getattr(target, "hp", 0) <= 0:
+            return
+        table = getattr(self, "flame_damage_vs", None)
+        if not isinstance(table, dict) or not table:
+            return
+        fallback = int(getattr(self, "flame_damage_duration", 0) or 0)
+        matched = 0
+        try:
+            from ..world_build_rules import type_matches
+
+            for type_name, duration in table.items():
+                if type_matches(target, (type_name,)):
+                    matched = max(matched, int(duration or fallback))
+        except Exception:
+            return
+        if matched <= 0:
+            return
+        try:
+            now = self.world.time
+            target.rdg_status_duration = matched
+            target.apply_damage_over_time(is_melee=False, base_damage=max(1, int(getattr(self, "rdg", 0) or 1)))
+            if getattr(target, "rdg_dot_end_time", 0) < now + matched * 1000:
+                target.rdg_dot_end_time = now + matched * 1000
+        except Exception:
+            pass
+
+    def _apply_rdg_explosion(self, target):
+        """Rules-driven extra blast on a ranged hit (女真 Thunderclap Bombs).
+
+        ``rdg_explosion_damage N`` plus ``rdg_radius`` (tiles) hits every
+        enemy around the primary target.  Guarded against recursion by
+        ``_exploding_now``.
+        """
+        damage = int(getattr(self, "rdg_explosion_damage", 0) or 0)
+        if damage <= 0 or target is None or getattr(target, "place", None) is None:
+            return
+        if getattr(self, "_exploding_now", False):
+            return
+        radius = int(getattr(self, "rdg_radius", 0) or 0)
+        if radius <= 0:
+            radius = int(getattr(self, "mdg_radius", 0) or 0)
+        if radius <= 0:
+            return
+        radius2 = radius * radius
+        self._exploding_now = True
+        try:
+            for obj in list(getattr(target.place, "objects", ()) or ()):
+                if obj is self:
+                    continue
+                if not isinstance(obj, DamageEffectsMixin):
+                    continue
+                if not self.is_an_enemy(obj):
+                    continue
+                if square_of_distance(target.x, target.y, obj.x, obj.y) > radius2:
+                    continue
+                obj.receive_hit(
+                    damage, self, is_melee=False, is_crit=False, is_charge=False
+                )
+        except Exception:
+            pass
+        finally:
+            self._exploding_now = False
 
     def _send_hit_notification(self, attacker, actual_damage, is_crit=False, is_charge=False, is_melee=None):
         """发送受击通知。
@@ -858,8 +1020,9 @@ class DamageEffectsMixin(DamageCalculationMixin):
                 self._sync_inside_combat_coords(target)
                 try:
                     if not getattr(self.action, 'is_imperative', False):
-                        if is_melee and not self.in_melee_range(target):
-                            return
+                        if is_melee and not (is_secondary_shot and int(getattr(self, "mdg_seq_secondary_rdg", 0) or 0) > 0):
+                            if not self.in_melee_range(target):
+                                return
                         elif not is_melee and not self.in_ranged_range(target):
                             return
                 finally:
@@ -1274,6 +1437,17 @@ class DamageEffectsMixin(DamageCalculationMixin):
                             extra_melee_damage=extra_melee,
                         )
                         damage_target.apply_damage_over_time(is_melee=is_melee, base_damage=damage)
+
+                        # 规则驱动的燃烧伤害（吴 Red Cliffs Tactics）：
+                        # ``flame_damage_vs <type>… <duration>`` 命中匹配目标时
+                        # 叠加燃烧 DoT，复用 rdg_dot_* 结算链。
+                        self._apply_flame_damage(damage_target, is_melee)
+                        self._apply_poison_damage(damage_target)
+
+                        # 规则驱动的远程命中额外爆炸（女真 Thunderclap Bombs）：
+                        # ``rdg_explosion_damage`` 对命中目标周围造成一次溅射。
+                        if not is_melee:
+                            self._apply_rdg_explosion(damage_target)
 
                         # 检查是否有对目标生效的buff
                         # 首先从当前武器的debuffs中触发

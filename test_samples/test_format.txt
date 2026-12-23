@@ -1,0 +1,17 @@
+;原始格式和新的等号格式测试
+
+title 123 456
+objective 789 101
+
+;等号格式
+title = 123 456
+objective = 789 101
+
+;add_objective测试
+trigger add_objective 1 123
+trigger add_objective 2 = 456
+trigger add_objective 3 = 789
+
+;cut_scene测试
+trigger cut_scene 123
+trigger cut_scene = 456 

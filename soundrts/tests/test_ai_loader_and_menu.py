@@ -323,7 +323,15 @@ class TestClientServerMenuName:
 
     def test_human_login_unchanged(self):
         from soundrts.clientservermenu import name
-        assert name("alice") == ["alice"]
+        assert name("alice") == ["文本: alice"]
+
+    def test_numeric_login_is_literal_text_not_tts_id(self):
+        from soundrts.clientservermenu import literal_login
+        from soundrts.lib.message import Message
+
+        msg = literal_login("4228")
+        assert msg == ["文本: 4228"]
+        assert Message(msg).translate_and_collapse(remove_sounds=True) == ["4228"]
 
     def test_difficulty_logins_read_labels(self):
         from soundrts.clientservermenu import name

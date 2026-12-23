@@ -1,0 +1,101 @@
+; coding: utf-8
+; Campaign-local story units for Barbarossa.
+def npc_barbarossa
+is_a elite_teutonic_knight
+decay 0
+cost 0 0 0 0
+time_cost 0
+can_upgrade_to
+hp_max 300
+speed 1.2
+sight_range 6
+mdg 18
+mdg_cd 1.6
+mdg_range 1
+mdf 8
+rdf 5
+rdg 0
+agro_on_sight 0
+counterattack_enabled 0
+
+def npc_henry
+is_a aoe_knight
+decay 0
+cost 0 0 0 0
+time_cost 0
+can_upgrade_to
+hp_max 220
+speed 1.35
+sight_range 6
+mdg 14
+mdg_cd 1.7
+mdg_range 1
+mdf 4
+rdf 3
+rdg 0
+agro_on_sight 0
+counterattack_enabled 0
+
+def npc_antipope
+is_a monk
+decay 0
+cost 0 0 0 0
+time_cost 0
+can_upgrade_to
+hp_max 140
+sight_range 5
+mdg 0
+mdf 2
+rdf 2
+rdg 0
+agro_on_sight 0
+counterattack_enabled 0
+
+def npc_envoy
+is_a monk
+decay 0
+cost 0 0 0 0
+time_cost 0
+can_upgrade_to
+hp_max 120
+sight_range 5
+mdg 0
+mdf 0
+rdf 0
+rdg 0
+agro_on_sight 0
+counterattack_enabled 0
+
+def npc_frederick_son
+is_a aoe_knight
+decay 0
+cost 0 0 0 0
+time_cost 0
+can_upgrade_to
+hp_max 200
+speed 1.35
+sight_range 6
+mdg 12
+mdg_cd 1.8
+mdg_range 1
+mdf 3
+rdf 2
+rdg 0
+agro_on_sight 0
+counterattack_enabled 0
+
+def npc_emperor_body
+is_a trade_cart
+decay 0
+cost 0 0 0 0
+time_cost 0
+can_upgrade_to
+hp_max 180
+speed 0.9
+sight_range 4
+mdg 0
+mdf 4
+rdf 4
+rdg 0
+agro_on_sight 0
+counterattack_enabled 0

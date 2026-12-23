@@ -107,12 +107,14 @@
 8328 fortified wall
 8329 fortified gate
 8319 outpost
-5544 Donjon
+9224 Donjon
+9225 Khitan Heavy Cavalry Archer
 8314 mill
 8315 mining camp
 8316 market
 8317 wonder
 8318 stone mine
+8640 relic
 8320 berry bush
 8321 deer
 8322 sheep
@@ -122,18 +124,6 @@
 8331 pasture
 8332 shore fish
 8333 deep sea fish
-8334 elite huskarl
-8335 elite boyar
-8336 elite kipchak
-8337 elite tarkan
-8338 elite war wagon
-8339 elite plumed archer
-8340 elite conquistador
-8341 elite magyar huszar
-8342 elite winged hussar
-8343 elite genoese crossbowman
-8344 elite hussite wagon
-8345 elite janissary
 8334 elite huskarl
 8335 elite boyar
 8336 elite kipchak
@@ -782,6 +772,134 @@
   Scorpions attack thirty-three percent faster; Galley-line plus two attack.
   Militia-line, Knight-line, and Centurions train fifty percent faster and receive a charge attack.
   Team bonus: Scorpions minimum range reduced.
+8570 Unique unit Ratha.
+  Unique techs Paiks and Mahayana.
+  Town Centers spawn two Villagers when the next Age is reached.
+  Cavalry plus two attack vs. Skirmishers.
+  Elephant Units receive twenty-five percent less bonus damage and are more resistant to conversion.
+  Monks plus three melee/plus three pierce armor.
+  Ships regenerate fifteen HP per minute.
+  Rathas and Elephant Units attack twenty percent faster.
+  Villagers and Monks take ten percent less population space.
+  Team bonus: Trade Units generate ten percent food in addition to gold.
+8571 Unique unit Urumi Swordsman, Thirisadai.
+  Unique techs Medical Corps and Wootz Steel.
+  Fishermen and Fishing Ships carry plus fifteen.
+  Receive plus two hundred wood when advancing to the next Age.
+  Skirmishers and Elephant Archers attack twenty-five percent faster.
+  Barracks technologies cost fifty percent less.
+  Siege Weapons cost thirty-three percent less wood.
+  Elephant Units regenerate thirty HP per minute.
+  Infantry and Cavalry attacks ignore armor.
+  Team bonus: Docks provide plus five population space.
+8572 Unique unit Chakram Thrower, Shrivamsha Rider, Camel Scout.
+  Unique techs Kshatriyas and Frontier Guards.
+  Start with two Forage Bushes.
+  Can garrison livestock in Mills to passively produce food.
+  Mounted Units deal twenty/thirty/forty percent bonus damage in Feudal/Castle/Imperial Age.
+  Military Units cost twenty-five percent less food.
+  Camel Riders and Elephant Archers plus four melee armor.
+  Team bonus: Camel and Elephant Units train twenty-five percent faster.
+8573 Unique unit Iron Pagoda, Grenadier.
+  Unique techs Fortified Bastions and Thunderclap Bombs.
+  Meat of hunted and livestock animals doesn't decay.
+  Mounted Units and Fire Lancers attack twenty-five percent faster starting in Feudal Age.
+  Siege Engineers available in Castle Age.
+  Siege and Fortification upgrades cost seventy-five percent less wood and research one hundred percent faster.
+  Units receive fifty percent less friendly fire damage.
+  Fortifications regenerate five hundred HP per minute.
+  Rocket Carts, Grenadiers and Lou Chuans detonate when defeated; projectiles produce additional explosions.
+  Team bonus: Gunpowder Units plus two line of sight.
+8574 Unique unit Liao Dao, Mounted Trebuchet.
+  Unique techs Lamellar Armor and Ordo Cavalry.
+  Pastures replace Farms.
+  Melee attack upgrade effects are doubled.
+  Skirmishers, Spearman-, and Scout Cavalry-line train and upgrade fifteen percent faster.
+  Heavy Cavalry Archer upgrade available in Castle Age and costs fifty percent less.
+  Infantry and Skirmishers reflect twenty-five percent melee damage back to the attacker.
+  Cavalry regenerates HP in combat.
+  Team bonus: Infantry plus two attack vs. Ranged Soldiers.
+8575 Unique unit White Feather Guard, War Chariot, Liu Bei.
+  Unique techs Coiled Serpent Array and Bolt Magazine.
+  Lumberjacks generate food in addition to wood.
+  Archery Unit technologies at the Archery Range and Blacksmith cost twenty-five percent less.
+  Siege Weapons and Siege Warships move ten/fifteen percent faster in Castle/Imperial Age.
+  Spearman-line and White Feather Guards gain additional HP when near each other.
+  Archer-line, War Chariots and Lou Chuans fire additional projectiles.
+  Team bonus: Foot Archers plus two line of sight.
+8576 Unique unit Tiger Cavalry, Xianbei Raider, Cao Cao.
+  Unique techs Tuntian and Ming Guang Armor.
+  Receive one free Villager for each economic upgrade researched.
+  Hei Guang Cavalry and Xianbei Raider twenty/thirty percent HP in Castle/Imperial Age.
+  Traction Trebuchets and Lou Chuans cost twenty-five percent less.
+  Soldiers passively produce food.
+  Mounted Units plus four melee armor.
+  Team bonus: Cavalry plus two attack vs. Siege Weapons.
+8577 Unique unit Fire Archer, Jian Swordsman, Sun Jian.
+  Unique techs Red Cliffs Tactics and Sitting Tiger.
+  Military production buildings and Docks provide plus fifty-five food when built.
+  Infantry regenerates ten/fifteen/thirty HP per minute in Feudal/Castle/Imperial Age.
+  Jian Swordsmen and Hei Guang Cavalry plus two attack in Imperial Age.
+  Careening, Dry Dock free.
+  Demolition Ships and Fire Archers deal fire damage to ships and buildings.
+  Traction Trebuchets and Lou Chuan trebuchet weapons fire additional projectiles.
+  Team bonus: Houses built one hundred percent faster.
+8578 Unique unit Kona, Bolas Rider.
+  Unique techs Malon and Butalmapu.
+  Foragers drop off twenty-five percent food.
+  Settlements can train Spearman-line and Skirmishers.
+  Infantry, Slingers and Skirmishers plus five/ten/fifteen HP in Feudal/Castle/Imperial Age.
+  Mounted Units generate plus three gold when defeating military units.
+  Enemy Castles are revealed on the map.
+  Bolas Riders, Slingers, and Skirmishers deal pass through damage.
+  Team Castle Unique Units and Bolas Riders cost fifteen percent less.
+  Team bonus: Spearman-line and Skirmishers plus two line of sight.
+8579 Unique unit Guecha Warrior, Temple Guard.
+  Unique techs Herbalism and Huaracas.
+  Advancing to the next Age costs fifty percent less gold.
+  Settlements cost thirty-three percent less and heal nearby units.
+  Champi Warriors and Archery Range Units plus one/two/three melee armor in Feudal/Castle/Imperial Age.
+  Monks regain faith fifty percent faster.
+  Caravan, Guilds free.
+  Archer-line and Champi Warriors move fifteen percent faster.
+  Slingers plus one range; train fifty percent faster.
+  Team bonus: Natural gold sources last fifteen percent longer.
+8580 Unique unit Blackwood Archer, Ibirapema Warrior.
+  Unique techs Caciques and Curare.
+  Start with plus twenty-five of each resource.
+  Villagers can garrison in Settlements.
+  Fallen units return fifteen percent of their cost.
+  Archery Range and Barracks upgrades cost fifty percent less food.
+  Champi Warriors and Slingers attack twenty-five percent faster.
+  Foot Archers and Fortifications deal poison damage.
+  Team bonus: Towers and Castles provide plus ten population space.
+8581 Unique unit Jomsviking.
+  Unique techs Hamask and Northmen's Fury.
+  Fishing Ships and Villagers drop off five percent food.
+  Loot twenty-five percent of the resource cost of each destroyed building.
+  Barracks and Siege Workshop upgrades cost sixty-six percent less gold.
+  Varangian Guards and Longships move ten percent faster.
+  Infantry deal more damage as they lose HP.
+  Mangonel-line and Catapult Galleons plus one range; Siege Weapons and Siege Warships forty percent attack vs buildings.
+  Team bonus: Siege Weapons plus two line of sight.
+8582 Unique unit Hearth Troop.
+  Unique techs Clerical Recruitment and Shield Wall.
+  Mills, Lumber- and Mining Camps provide plus thirty-five food and plus ten stone when built.
+  Foot Soldiers cost five percent less per Town Center or Castle controlled (maximum twenty percent less).
+  Towers and Castles fire one hundred percent base arrows starting in Castle Age.
+  Longships and Catapult Galleons twenty percent HP.
+  Monks plus one conversion range; train thirty-three percent faster.
+  Infantry gain additional armor when massed.
+  Team bonus: Repairers work twenty-five percent faster.
+8583 Unique unit Jarl.
+  Unique techs Vendel Legacy and Gothikon.
+  Shepherding, fishing, and hunting also generate gold.
+  Bloodlines and Caravan effects fifty percent.
+  Varangian Guards attack twenty-five percent faster and generate fifty percent gold.
+  Longships and Catapult Galleons attack fifteen percent faster.
+  Knight-line deals trample damage.
+  Varangian Guards throw axes periodically.
+  Team bonus: Knight-line plus one attack vs. Infantry.
 
 ; Late-added civ unique unit labels (title 9029-9039)
 ; Per-civ elite upgrade labels removed for design consistency; rules.txt
@@ -891,53 +1009,6 @@
 9105 Svan Towers
 9106 Fabric Shields
 9107 Andean Sling
-
-; AoE2 DE unique technologies (canonical DE set)
-9063 Counterweights
-9064 Bimaristan
-9065 Citadels
-9066 Detinets
-9067 Eupseong
-9068 Holcans
-9069 Hul'che Javelineers
-9070 Supremacy
-9071 Inquisition
-9072 Recurve Bow
-9073 Corvinian Army
-9074 Lechitic Legacy
-9075 Szlachta Privileges
-9076 Silk Road
-9077 Pavise
-9078 Hussite Reforms
-9079 Wagenburg Tactics
-9080 Artillery
-9081 Sipahi
-9082 Bagains
-9083 Stirrups
-9084 Tower Shields
-9085 Hill Forts
-9086 Timurid Siegecraft
-9087 Silk Armor
-9088 Maghrebi Camels
-9089 Kasbah
-9090 Royal Heirs
-9091 Torsion Engines
-9092 Double Crossbow
-9093 Tusk Swords
-9094 Forced Levy
-9095 Thalassocracy
-9096 Manipur Cavalry
-9097 Howdah
-9098 Flemish Revolution
-9099 Burgundian Vineyards
-9100 Hauberk
-9101 First Crusade
-9102 Fereters
-9103 Cilician Fleet
-9104 Aznauri Cavalry
-9105 Svan Towers
-9106 Fabric Shields
-9107 Andean Sling
 9116 Krepost
 9117 Caravanserai
 9118 Folwark
@@ -954,3 +1025,114 @@
 9129 Warrior Priest
 9130 Dragon Ship
 9131 Savar
+
+; >>> 14 DLC civilizations
+8730 Bengalis
+8731 Dravidians
+8732 Gurjaras
+8733 Jurchens
+8734 Khitans
+8735 Shu
+8736 Wei
+8737 Wu
+8738 Mapuche
+8739 Muisca
+8740 Tupi
+8741 Danes
+8742 Saxons
+8743 Varangians
+; <<< 14 DLC civilizations
+
+; >>> 14 DLC unique unit/technology titles (style ids 9132-9224)
+9132 Arrowslits
+9133 Bombard Tower
+9134 Incendiaries
+9135 Ratha
+9136 Elite Ratha
+9137 Urumi Swordsman
+9138 Elite Urumi Swordsman
+9139 Thirisadai
+9140 Chakram Thrower
+9141 Elite Chakram Thrower
+9142 Shrivamsha Rider
+9143 Elite Shrivamsha Rider
+9144 Camel Scout
+9145 Iron Pagoda
+9146 Elite Iron Pagoda
+9147 Grenadier
+9148 Liao Dao
+9149 Elite Liao Dao
+9150 Mounted Trebuchet
+9151 White Feather Guard
+9152 Elite White Feather Guard
+9153 War Chariot
+9154 Tiger Cavalry
+9155 Elite Tiger Cavalry
+9156 Xianbei Raider
+9157 Jian Swordsman
+9158 Fire Archer
+9159 Elite Fire Archer
+9160 Kona
+9161 Elite Kona
+9162 Bolas Rider
+9163 Elite Bolas Rider
+9164 Temple Guard
+9165 Elite Temple Guard
+9166 Guecha Warrior
+9167 Elite Guecha Warrior
+9168 Ibirapema Warrior
+9169 Elite Ibirapema Warrior
+9170 Blackwood Archer
+9171 Elite Blackwood Archer
+9172 Jomsviking
+9173 Elite Jomsviking
+9174 Hearth Troop
+9175 Elite Hearth Troop
+9176 Jarl
+9177 Elite Jarl
+9178 Hei Guang Cavalry
+9179 Elite Hei Guang Cavalry
+9180 Traction Trebuchet
+9181 Lou Chuan
+9182 Fire Lancer
+9183 Elite Fire Lancer
+9184 Rocket Cart
+9185 Elite Rocket Cart
+9186 Catapult Galleon
+9187 Champi Scout
+9188 Champi Runner
+9189 Champi Warrior
+9190 Elite Champi Warrior
+9191 Varangian Guard
+9192 Elite Varangian Guard
+9193 Liu Bei
+9194 Cao Cao
+9195 Sun Jian
+9196 Paiks
+9197 Mahayana
+9198 Medical Corps
+9199 Wootz Steel
+9200 Kshatriyas
+9201 Frontier Guards
+9202 Fortified Bastions
+9203 Thunderclap Bombs
+9204 Lamellar Armor
+9205 Ordo Cavalry
+9206 Coiled Serpent Array
+9207 Bolt Magazine
+9208 Tuntian
+9209 Ming Kuang Armor
+9210 Red Cliff Tactics
+9211 Sitting Tiger
+9212 Malon
+9213 Butalmapu
+9214 Herbalism
+9215 Huaracas
+9216 Caciques
+9217 Curare
+9218 Hamask
+9219 Northmen S Fury
+9220 Clerical Recruitment
+9221 Shield Wall
+9222 Vendel Legacy
+9223 Gothikon

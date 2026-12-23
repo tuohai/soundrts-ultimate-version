@@ -283,6 +283,7 @@ def test_rmg_multiplayer_skips_melee_default_triggers():
 
 
 def test_rmg_exploration_ruin_reward_only_once():
+    _reset_base_game_rules()
     text, _ = generate_definition(
         RandomMapConfig(victory_mode="exploration", size="medium", seed=52)
     )
@@ -432,6 +433,7 @@ def test_capturable_dwelling_uses_hostile_computer_not_neutral():
 
 
 def test_captured_barracks_has_capture_threshold():
+    _reset_base_game_rules()
     from soundrts.definitions import rules
 
     cls = rules.unit_class("captured_barracks")
