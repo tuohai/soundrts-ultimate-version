@@ -1036,7 +1036,8 @@ def test_chapter_28_map_select_index_triggers():
     assert "demo_marker_footman" in text
     assert "ad30" in text
     assert "quest_npc" in text
-    assert "neutral o15" in text
+    assert "computer_only 0 0 neutral name envoy_camp o15" in text
+    assert "trigger envoy_camp (timer 0) (alliance 1)" in text
     assert "(killed_target 1 demo_marker_footman enemy)" in text
     assert "(killed_target 2 demo_marker_footman enemy)" in text
     assert "(killed_target 3 demo_marker_footman enemy)" in text

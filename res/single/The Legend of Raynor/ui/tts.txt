@@ -236,9 +236,9 @@
 7719 The last assassin falls. Marco laughs from the front rank: "The Chancellor thought these vermin could spoil my fight? North and south stand as one — the capital gates are ours to open together."
 
 ; === Chapter 28 - Finale: The True Culprit ===
-7600 On the eve of the final battle, the Chancellor sent three decoys into the streets — only the third is the real killer. Slay the wrong man and the trail goes cold.
-7605 Raynor, take the short sword from camp (a royal token). Complete both tasks: kill the third footman at Assassin Alley, and deliver the sword to the third messenger at Envoy Cross. Either order works.
-7601 Eliminate the third footman at Assassin Alley.
+7600 On the eve of the final battle, the Chancellor sent three assassins into the streets — only the third is the real killer. Slay the wrong man and the trail goes cold.
+7605 Raynor, take the short sword from camp (a royal token). Complete both tasks: kill the third assassin footman at Assassin Alley, and deliver the sword to the third messenger at Envoy Cross. Either order works.
+7601 Eliminate the third assassin footman at Assassin Alley.
 7602 Deliver the short sword to the third messenger at Envoy Cross.
 7603 The killer falls. Raynor says coldly: "The Chancellor's web is broken."
 7604 The messenger takes the sword and kneels: "Lord Raynor, the capital gates stand open for you."

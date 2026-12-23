@@ -80,8 +80,8 @@ south_north_paths ab1 ab2 ab3 ab4 ab5 ab6 ab7 ab8 ab9 ab10 ab11 ab12 ab13 ab14 a
 south_north_paths ac1 ac2 ac3 ac4 ac5 ac6 ac7 ac8 ac9 ac10 ac11 ac12 ac13 ac14 ac15 ac16 ac17 ac18 ac19 ac20 ac21 ac22 ac23 ac24 ac25 ac26 ac27 ac28 ac29
 south_north_paths ad1 ad2 ad3 ad4 ad5 ad6 ad7 ad8 ad9 ad10 ad11 ad12 ad13 ad14 ad15 ad16 ad17 ad18 ad19 ad20 ad21 ad22 ad23 ad24 ad25 ad26 ad27 ad28 ad29
 
-terrain mountain ad30
-high_grounds ad30
+terrain mountain 31,30
+high_grounds 31,30
 
 nb_meadows_by_square 80
 
@@ -96,7 +96,7 @@ computer_only 0 0 non_neutral a4
 computer_only 0 0 non_neutral a2
 computer_only 0 0 non_neutral a3
 computer_only 0 0 non_neutral b30
-computer_only 0 0 neutral o15 9 quest_npc 6 footman 6 archer
+computer_only 0 0 neutral name envoy_camp o15 9 quest_npc 6 footman 6 archer
 computer_only 0 0 h8 6 footman 6 archer
 computer_only 0 0 p22 6 footman 6 archer
 
@@ -106,6 +106,7 @@ timer_coefficient 40
 trigger player1 (timer 0) (alliance 1)
 trigger player2 (timer 0) (alliance 1)
 trigger computers (timer 0) (alliance 2)
+trigger envoy_camp (timer 0) (alliance 1)
 
 trigger computer3 (timer 0) (if (campaign_flag ch24_garrek) (do (add_units a2 1 npc_knight_leader 6 npc_knight_escort 6 footman) (alliance 1)))
 trigger player1 (timer 0) (if (campaign_flag ch24_garrek) (do (alliance 1) (allied_control computer3)))
