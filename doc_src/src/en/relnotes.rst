@@ -57,6 +57,14 @@ Release notes
 - **Fix**: rule inheritance lookup (``_val`` in ``soundrts/definitions.py``) now tracks visited definitions, so a self-referencing ``is_a`` chain (for example ``def footman`` / ``is_a footman`` in a mod style file) terminates instead of recursing until ``RecursionError``.
 - **Scope**: ``soundrts/definitions.py``.
 
+
+**Fixed: classic RTS map deposits now contain enough resources to run an economy**
+
+- **Problem**: the Warcraft III, StarCraft I and AoE2 multiplayer maps inherited the vanilla 75-unit deposit scale, while their workers carry 5-15 units per trip (AoE2 villagers carry 10), so a starting gold mine or forest was exhausted after only a handful of trips.
+- **Fix**: gold mine, forest and mineral-field quantities in the Warcraft III, StarCraft I and AoE2 multiplayer maps are scaled x10 (261 maps in total). In AoE2 only the lines inherited verbatim from the vanilla maps were scaled; its campaign maps and its stone and berry deposits were already at the correct scale and are unchanged.
+- **Documentation**: ``mod/modding.rst`` (all five languages) gained a classic RTS mechanics reference covering hero attributes and revival, upkeep tax, bash/cleave/lifesteal, buff percentages, status flags, auras, merging, transports, gather pacing, building add-ons and related parameters, so mod developers can use the new keywords without reading the engine source.
+- **Scope**: ``mods/warcraft3/multi/``, ``mods/starcraft1/multi/``, ``mods/aoe2/multi/``, ``doc_src/src/en/mod/modding.rst``.
+
 1.5.3.1
 -------
 

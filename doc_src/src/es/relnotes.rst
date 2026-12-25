@@ -57,6 +57,14 @@ Notas de la versión
 - **Solución**: la búsqueda de herencia de reglas (``_val`` en ``soundrts/definitions.py``) registra ahora las definiciones visitadas, así una cadena ``is_a`` autorreferente (por ejemplo ``def footman`` / ``is_a footman`` en un archivo de estilo de mod) termina en lugar de recursar hasta ``RecursionError``.
 - **Ámbito**: ``soundrts/definitions.py``.
 
+
+**Corregido: los depósitos de los mapas RTS clásicos ahora contienen suficientes recursos**
+
+- **Problema**: los mapas multijugador de Warcraft III, StarCraft I y AoE2 heredaron la escala original de 75 unidades, mientras sus trabajadores transportan 5-15 por viaje (los aldeanos de AoE2, 10), de modo que una mina de oro o un bosque inicial se agotaba tras solo unos viajes.
+- **Corrección**: las cantidades de minas de oro, bosques y campos de minerales en los mapas multijugador de Warcraft III, StarCraft I y AoE2 se multiplican por 10 (261 mapas en total). En AoE2 solo se escalaron las líneas heredadas literalmente de los mapas originales; sus mapas de campaña y sus depósitos de piedra y bayas ya estaban en la escala correcta y no cambian.
+- **Documentación**: ``mod/modding.rst`` (en los cinco idiomas) incorpora una referencia de mecánicas RTS clásicas que cubre atributos de héroe y resurrección, impuesto de mantenimiento, aturdimiento/golpe en área/robo de vida, porcentajes de buff, marcas de estado, auras, fusiones, transportes, ritmo de recolección, anexos de edificios y parámetros relacionados.
+- **Alcance**: ``mods/warcraft3/multi/``, ``mods/starcraft1/multi/``, ``mods/aoe2/multi/``, ``doc_src/src/es/mod/modding.rst``.
+
 1.5.3.1
 -------
 
