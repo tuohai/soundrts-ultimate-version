@@ -35,10 +35,10 @@ south_north_paths b4 d4 e4 f4 g4 i4
 
 south_north_bridges d5 e5
 
-mineral_field 100 b4 c2 e5 g1
-mineral_field 75 a3 i5
-mineral_field 150 c1 b5
-mineral_field 75 f1 g3 i4 k2
+mineral_field 1000 b4 c2 e5 g1
+mineral_field 750 a3 i5
+mineral_field 1500 c1 b5
+mineral_field 750 f1 g3 i4 k2
 #random_choice
 starting_squares g1
 #end_choice
@@ -64,10 +64,10 @@ south_north_bridges a13 b13 c13 d13 g13 h13 i13 j13
 south_north_bridges b12 c12 d12 g12 h12 b11 c11 d11 g11 h11
 south_north_bridges c10 d10 g10 h10 c9 d9 g9 d8 f8 d7 e7 d6 e6
 
-mineral_field 750 c16 h14 d7
-mineral_field 250 c10 g9
-mineral_field 75 a13 j16 e8
-mineral_field 50 e6
+mineral_field 7500 c16 h14 d7
+mineral_field 2500 c10 g9
+mineral_field 750 a13 j16 e8
+mineral_field 500 e6
 #random_choice
 starting_squares c16
 #end_choice

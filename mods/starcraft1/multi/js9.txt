@@ -26,31 +26,31 @@ south_north_paths e1 d2 e2 f2 c3 d3 e3 f3 g3 b4 c4 d4 e4 f4 g4 h4 b5 c5 d5 e5
 south_north_paths f5 g5 h5 c6 d6 e6 f6 g6 d7 e7 f7 e8
 
 
-mineral_field 250 e1 a5 e9 i5
-mineral_field 125 c3 g3 g7 c7
-mineral_field 1500 e5
+mineral_field 2500 e1 a5 e9 i5
+mineral_field 1250 c3 g3 g7 c7
+mineral_field 15000 e5
 
 #random_choice
-mineral_field 50 d2
+mineral_field 500 d2
 #end_choice
-mineral_field 50 f2
+mineral_field 500 f2
 #end_random_choice
 #random_choice
-mineral_field 50 b4
+mineral_field 500 b4
 #end_choice
-mineral_field 50 b6
+mineral_field 500 b6
 #end_random_choice
 #random_choice
-mineral_field 50 d8
+mineral_field 500 d8
 #end_choice
-mineral_field 50 f8
+mineral_field 500 f8
 #end_random_choice
 #random_choice
-mineral_field 50 h4
+mineral_field 500 h4
 #end_choice
-mineral_field 50 h6
+mineral_field 500 h6
 #end_random_choice
-mineral_field 275 e5
+mineral_field 2750 e5
 nb_meadows_by_square 4
 
 

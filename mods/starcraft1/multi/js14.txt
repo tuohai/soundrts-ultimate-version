@@ -82,14 +82,14 @@ south_north_paths d6 e6 f6 g6 h6 i6 j6 d7 e7 f7 g7 h7 i7 j7
 south_north_paths d8 e8 f8 g8 h8 i8 j8 d9 e9 f9 g9 h9 i9 j9
 
 
-mineral_field 75 a1 a13 m13 m1
-mineral_field 125 a7 g13 m7 g1
-mineral_field 250 d4 d10 j4 j10
-mineral_field 750 g7 g7
-mineral_field 50 a1 a13 m13 m1
-mineral_field 75 a7 g13 m7 g1
-mineral_field 125 d4 d10 j4 j10
-mineral_field 250 g7 g7
+mineral_field 750 a1 a13 m13 m1
+mineral_field 1250 a7 g13 m7 g1
+mineral_field 2500 d4 d10 j4 j10
+mineral_field 7500 g7 g7
+mineral_field 500 a1 a13 m13 m1
+mineral_field 750 a7 g13 m7 g1
+mineral_field 1250 d4 d10 j4 j10
+mineral_field 2500 g7 g7
 
 nb_meadows_by_square 2
 additional_meadows g7 g7

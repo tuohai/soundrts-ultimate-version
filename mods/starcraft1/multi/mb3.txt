@@ -30,15 +30,15 @@ south_north_paths u1 u2 u3 u4 u5 u6 u7 u8 u9 u10 u11 u12 u13 u14 u15 u16 u17 u18
 
 
 
-mineral_field 150 a1 a4 a8 a11 a14 a18 a21
-mineral_field 150 u1 u4 u8 u11 u14 u18 u21
-mineral_field 150 d1 h1 k1 n1 r1
-mineral_field 150 d21 h21 k21 n21 r21
+mineral_field 1500 a1 a4 a8 a11 a14 a18 a21
+mineral_field 1500 u1 u4 u8 u11 u14 u18 u21
+mineral_field 1500 d1 h1 k1 n1 r1
+mineral_field 1500 d21 h21 k21 n21 r21
 
-mineral_field 100 a1 a4 a8 a11 a14 a18 a21
-mineral_field 100 u1 u4 u8 u11 u14 u18 u21
-mineral_field 100 d1 h1 k1 n1 r1
-mineral_field 100 d21 h21 k21 n21 r21
+mineral_field 1000 a1 a4 a8 a11 a14 a18 a21
+mineral_field 1000 u1 u4 u8 u11 u14 u18 u21
+mineral_field 1000 d1 h1 k1 n1 r1
+mineral_field 1000 d21 h21 k21 n21 r21
 
 
 

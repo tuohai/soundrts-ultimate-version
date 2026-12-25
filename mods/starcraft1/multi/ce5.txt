@@ -23,16 +23,16 @@ west_east_bridges a2 a3 c2 c3
 south_north_paths a1 a2 a3 d1 d2 d3
 south_north_bridges b1 b3 c1 c3
 #random_choice
-mineral_field 150 a2 b4 c1 d3
+mineral_field 1500 a2 b4 c1 d3
 #end_choice
-mineral_field 450 a3 b1 c4 d2
+mineral_field 4500 a3 b1 c4 d2
 #end_random_choice
 #random_choice
-mineral_field 50 a2 b4 c1 d3
+mineral_field 500 a2 b4 c1 d3
 #end_choice
-mineral_field 275 a3 b1 c4 d2
+mineral_field 2750 a3 b1 c4 d2
 #end_choice
-mineral_field 275 a2 b4 c1 d3
+mineral_field 2750 a2 b4 c1 d3
 #end_random_choice
 nb_meadows_by_square 3
 additional_meadows a1 a4 d1 d4

@@ -40,15 +40,15 @@ south_north_paths j10 i9 h8 g7 g6 i7 j6
 south_north_bridges f5 f6
 
 
-gold_mine 75 c3 c9 i3 i9
-gold_mine 200 a6 k6
-gold_mine 500 e6 g6
-gold_mine 2000 f6
+gold_mine 750 c3 c9 i3 i9
+gold_mine 2000 a6 k6
+gold_mine 5000 e6 g6
+gold_mine 20000 f6
 
-forest 75 c3 c9 i3 i9
-forest 100 a6 k6
-forest 200 e6 g6
-forest 500 f6
+forest 750 c3 c9 i3 i9
+forest 1000 a6 k6
+forest 2000 e6 g6
+forest 5000 f6
 
 nb_meadows_by_square 4
 

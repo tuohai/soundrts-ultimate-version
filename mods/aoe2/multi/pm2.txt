@@ -14,10 +14,10 @@ nb_columns 4
 west_east_paths a1 c1 a2 c2
 west_east_bridges b1 b2
 south_north_paths b2 a2 d2 b1 a1 d1
-goldmines 100 a1 b1 c1 d1 a2 b2 c2 d2
-goldmines 1000 b1 b2 a1 a2
-woods 100 a1 b1 c1 d1 a2 b2 c2 d2
-woods 1000 a2 b2
+goldmines 1000 a1 b1 c1 d1 a2 b2 c2 d2
+goldmines 10000 b1 b2 a1 a2
+woods 1000 a1 b1 c1 d1 a2 b2 c2 d2
+woods 10000 a2 b2
 
 ; AoE2: extra stone / berry patches beyond starts
 stone_mines 350 c2 d2

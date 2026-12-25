@@ -49,8 +49,8 @@ additional_meadows i5 i5 i5 i5 i5 i5 i5 i5 i5 i5
 additional_meadows i6 i6 i6 i6 i6 i6 i6 i6 i6 i6
 additional_meadows i7 i7 i7 i7 i7 i7 i7 i7 i7 i7
 
-goldmines 10000 g2 b5 e10 j7
-woods 10000 e2 b7 g10 j5
+goldmines 100000 g2 b5 e10 j7
+woods 100000 e2 b7 g10 j5
 orchard 10000 f2 f10 b6 j6
 
 stone_mines 650 f1 a6 f11 k6

@@ -66,126 +66,126 @@ south_north_bridges a5 a6 b5 b6 c5 c6 d5 d6 e5 e6 f5 f6 g5 g6 h5 h6 i5 i6 j5 j6 
 
 
 
-gold_mine 150 b1 e1 h1 k1 n1 b11 e11 h11 k11 n11
-forest 150 b1 e1 h1 k1 n1 b11 e11 h11 k11 n11
+gold_mine 1500 b1 e1 h1 k1 n1 b11 e11 h11 k11 n11
+forest 1500 b1 e1 h1 k1 n1 b11 e11 h11 k11 n11
 
 
 #random_choice
-gold_mine 2000 a6
+gold_mine 20000 a6
 #end_choice
-forest 2000 a6
+forest 20000 a6
 #end_choice
 additional_meadows a6
 #end_random_choice
 
 #random_choice
-gold_mine 2000 b6
+gold_mine 20000 b6
 #end_choice
-forest 2000 b6
+forest 20000 b6
 #end_choice
 additional_meadows b6
 #end_random_choice
 
 #random_choice
-gold_mine 2000 c6
+gold_mine 20000 c6
 #end_choice
-forest 2000 c6
+forest 20000 c6
 #end_choice
 additional_meadows c6
 #end_random_choice
 
 #random_choice
-gold_mine 2000 d6
+gold_mine 20000 d6
 #end_choice
-forest 2000 d6
+forest 20000 d6
 #end_choice
 additional_meadows d6
 #end_random_choice
 
 #random_choice
-gold_mine 2000 e6
+gold_mine 20000 e6
 #end_choice
-forest 2000 e6
+forest 20000 e6
 #end_choice
 additional_meadows e6
 #end_random_choice
 
 #random_choice
-gold_mine 2000 f6
+gold_mine 20000 f6
 #end_choice
-forest 2000 f6
+forest 20000 f6
 #end_choice
 additional_meadows f6
 #end_random_choice
 
 #random_choice
-gold_mine 2000 g6
+gold_mine 20000 g6
 #end_choice
-forest 2000 g6
+forest 20000 g6
 #end_choice
 additional_meadows g6
 #end_random_choice
 
 #random_choice
-gold_mine 2000 h6
+gold_mine 20000 h6
 #end_choice
-forest 2000 h6
+forest 20000 h6
 #end_choice
 additional_meadows h6
 #end_random_choice
 
 #random_choice
-gold_mine 2000 i6
+gold_mine 20000 i6
 #end_choice
-forest 2000 i6
+forest 20000 i6
 #end_choice
 additional_meadows i6
 #end_random_choice
 
 #random_choice
-gold_mine 2000 j6
+gold_mine 20000 j6
 #end_choice
-forest 2000 j6
+forest 20000 j6
 #end_choice
 additional_meadows j6
 #end_random_choice
 
 #random_choice
-gold_mine 2000 k6
+gold_mine 20000 k6
 #end_choice
-forest 2000 k6
+forest 20000 k6
 #end_choice
 additional_meadows k6
 #end_random_choice
 
 #random_choice
-gold_mine 2000 l6
+gold_mine 20000 l6
 #end_choice
-forest 2000 l6
+forest 20000 l6
 #end_choice
 additional_meadows l6
 #end_random_choice
 
 #random_choice
-gold_mine 2000 m6
+gold_mine 20000 m6
 #end_choice
-forest 2000 m6
+forest 20000 m6
 #end_choice
 additional_meadows m6
 #end_random_choice
 
 #random_choice
-gold_mine 2000 n6
+gold_mine 20000 n6
 #end_choice
-forest 2000 n6
+forest 20000 n6
 #end_choice
 additional_meadows n6
 #end_random_choice
 
 #random_choice
-gold_mine 2000 o6
+gold_mine 20000 o6
 #end_choice
-forest 2000 o6
+forest 20000 o6
 #end_choice
 additional_meadows o6
 #end_random_choice

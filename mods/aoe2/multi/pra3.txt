@@ -47,8 +47,8 @@ south_north_paths k1 k2 k3 k4 k5 k6 k7 k8 k9 k10
 west_east_bridges f2 e10
 south_north_bridges b5 j6
 #end_choice
-goldmines 100 g2 e10 b5 j7
-woods 100 g2 e10 b5 j7
+goldmines 1000 g2 e10 b5 j7
+woods 1000 g2 e10 b5 j7
 #end_random_choice
 
 #random_choice
@@ -56,27 +56,27 @@ west_east_bridges e6 f6
 south_north_bridges f5 f6
 additional_meadows f6 f6 f6 f6 f6 f6 f6 f6
 #end_choice
-goldmines 100 d6 h6 f4 f8
-woods 100 d6 h6 f4 f8
+goldmines 1000 d6 h6 f4 f8
+woods 1000 d6 h6 f4 f8
 additional_meadows d6 h6 f4 f8 d6 h6 f4 f8 d6 h6 f4 f8 d6 h6 f4 f8 d6 h6 f4 f8
 #end_random_choice
 
 
 
 ; resources
-goldmines 1000 b2 b10 j2 j10
-goldmines 600 e6 g6 f5 f7
-goldmines 200 c1 c11 i1 i11 a3 k3 a9 k9 
-goldmines 150 e5 e7 g5 g7
-goldmines 75 f3 f9 c6 h6
-goldmines 100 a6 k6 f1 f11
+goldmines 10000 b2 b10 j2 j10
+goldmines 6000 e6 g6 f5 f7
+goldmines 2000 c1 c11 i1 i11 a3 k3 a9 k9 
+goldmines 1500 e5 e7 g5 g7
+goldmines 750 f3 f9 c6 h6
+goldmines 1000 a6 k6 f1 f11
 
-woods 1000 b2 b10 j2 j10
-woods 600 e6 g6 f5 f7
-woods 200 c1 c11 i1 i11 a3 k3 a9 k9 
-woods 150 e5 e7 g5 g7
-woods 75 f3 f9 c6 h6
-woods 100 a6 k6 f1 f11
+woods 10000 b2 b10 j2 j10
+woods 6000 e6 g6 f5 f7
+woods 2000 c1 c11 i1 i11 a3 k3 a9 k9 
+woods 1500 e5 e7 g5 g7
+woods 750 f3 f9 c6 h6
+woods 1000 a6 k6 f1 f11
 
 stone_mines 650 b2 b10 j2 j10
 orchard 125 b2 b10 j2 j10

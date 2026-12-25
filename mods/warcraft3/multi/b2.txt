@@ -46,10 +46,10 @@ gold_mine 750 e2 b5 e8 h5
 gold_mine 1000 d1 a6 f9 i3
 gold_mine 1500 f3 c4 d7 g6
 gold_mine 3000 e5
-forest 300 e1 a5 e9 i5
-forest 400 f2 c4 d8 h6
-forest 500 e2 b5 e8 h5
-forest 1000 e5
+forest 750 e1 a5 e9 i5
+forest 1000 f2 c4 d8 h6
+forest 1250 e2 b5 e8 h5
+forest 2500 e5
 nb_meadows_by_square 2
 additional_meadows
 

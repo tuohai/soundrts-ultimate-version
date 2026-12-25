@@ -27,10 +27,10 @@ south_north_paths b4 d4 e4 f4 g4 i4
 
 south_north_bridges d5 e5
 
-goldmines 100 b4 c2 e5 g1
-goldmines 75 a3 i5
-woods 200 c1 b5
-woods 100 f1 g3 i4 k2
+goldmines 1000 b4 c2 e5 g1
+goldmines 750 a3 i5
+woods 2000 c1 b5
+woods 1000 f1 g3 i4 k2
 #random_choice
 starting_squares g1
 #end_choice
@@ -56,10 +56,10 @@ south_north_bridges a13 b13 c13 d13 g13 h13 i13 j13
 south_north_bridges b12 c12 d12 g12 h12 b11 c11 d11 g11 h11
 south_north_bridges c10 d10 g10 h10 c9 d9 g9 d8 f8 d7 e7 d6 e6
 
-goldmines 750 c16 h14 d7
-goldmines 250 c10 g9
-woods 100 a13 j16 e8
-woods 50 e6
+goldmines 7500 c16 h14 d7
+goldmines 2500 c10 g9
+woods 1000 a13 j16 e8
+woods 500 e6
 
 stone_mines 650 g1
 orchard 125 g1

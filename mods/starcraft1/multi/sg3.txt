@@ -21,15 +21,15 @@ west_east_paths a1 b1 c1 d1 e1 f1 g1 h1 i1 j1 k1 l1 a2 b2 c2 d2 e2 f2 g2 h2 i2 j
 
 south_north_paths a1 g1 m1
 
-mineral_field 1000 a1 a2 m1 m2
-mineral_field 200 c1 c2 k1 k2
-mineral_field 300 d1 d2 j1 j2
-mineral_field 400 e1 e2 i1 i2
-mineral_field 500 f1 f2 h1 h2
+mineral_field 10000 a1 a2 m1 m2
+mineral_field 2000 c1 c2 k1 k2
+mineral_field 3000 d1 d2 j1 j2
+mineral_field 4000 e1 e2 i1 i2
+mineral_field 5000 f1 f2 h1 h2
 
-mineral_field 350 a1 a2 m1 m2
-mineral_field 75 c1 c2 d1 d2 k1 k2 j1 j2
-mineral_field 150 e1 e2 f1 f2 i1 i2 h1 h2
+mineral_field 3500 a1 a2 m1 m2
+mineral_field 750 c1 c2 d1 d2 k1 k2 j1 j2
+mineral_field 1500 e1 e2 f1 f2 i1 i2 h1 h2
 
 nb_meadows_by_square 3
 

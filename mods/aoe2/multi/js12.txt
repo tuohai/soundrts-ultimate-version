@@ -36,13 +36,13 @@ south_north_paths j6 j7 j8 j9 f7 f8 f9 g8 i7 i8
 
 ;resources
 
-goldmines 250 c3 c8 h3 h8
-goldmines 750 b4 b7 i4 i7
-goldmines 2250 a2 a9 j2 j9
+goldmines 2500 c3 c8 h3 h8
+goldmines 7500 b4 b7 i4 i7
+goldmines 22500 a2 a9 j2 j9
 
-woods 83 c3 c8 h3 h8
-woods 250 b4 b7 i4 i7
-woods 750 a2 a9 j2 j9
+woods 830 c3 c8 h3 h8
+woods 2500 b4 b7 i4 i7
+woods 7500 a2 a9 j2 j9
 
 stone_mines 650 c3 c8 h3 h8
 orchard 125 c3 c8 h3 h8

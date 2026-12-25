@@ -74,21 +74,21 @@ south_north_paths i2 i3 i4 i5 i6 i9 i10 i11 i12 i13
 
 
 
-mineral_field 300 d4 d12 l4 l12
-mineral_field 1000 a1 a3 a5 a11 a13 a15 o1 o3 o5 o11 o13 o15
-mineral_field 1500 g7 g9 i7 i9
-mineral_field 750 b3 b5 b11 b13 n3 n5 n11 n13
-mineral_field 750 b3 b5 b11 b13 n3 n5 n11 n13
-mineral_field 2000 c5 c11 m5 m11
-mineral_field 6000 f8 j8
+mineral_field 3000 d4 d12 l4 l12
+mineral_field 10000 a1 a3 a5 a11 a13 a15 o1 o3 o5 o11 o13 o15
+mineral_field 15000 g7 g9 i7 i9
+mineral_field 7500 b3 b5 b11 b13 n3 n5 n11 n13
+mineral_field 7500 b3 b5 b11 b13 n3 n5 n11 n13
+mineral_field 20000 c5 c11 m5 m11
+mineral_field 60000 f8 j8
 
-mineral_field 200 d4 d12 l4 l12
-mineral_field 700 a1 c1 e1 k1 m1 o1 a15 c15 e15 k15 m15 o15
-mineral_field 525 f7 f9 g6 g10 i6 i10 j7 j9
-mineral_field 525 f7 f9 g6 g10 i6 i10 j7 j9
-mineral_field 1050 b4 b12 n4 n12
-mineral_field 1400 c3 c13 m3 m13
-mineral_field 4200 f8 j8
+mineral_field 2000 d4 d12 l4 l12
+mineral_field 7000 a1 c1 e1 k1 m1 o1 a15 c15 e15 k15 m15 o15
+mineral_field 5250 f7 f9 g6 g10 i6 i10 j7 j9
+mineral_field 5250 f7 f9 g6 g10 i6 i10 j7 j9
+mineral_field 10500 b4 b12 n4 n12
+mineral_field 14000 c3 c13 m3 m13
+mineral_field 42000 f8 j8
 
 
 nb_meadows_by_square 2

@@ -12,8 +12,8 @@ square_width 24
 nb_columns 1
 nb_lines 3
 south_north_paths a1 a2
-mineral_field 50 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3
-mineral_field 75 a1 a3 a1 a3
+mineral_field 500 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3
+mineral_field 750 a1 a3 a1 a3
 nb_meadows_by_square 6
 
 nb_players_min 2

@@ -17,14 +17,14 @@ nb_players_min 2
 nb_players_max 4
 starting_squares a1 a12 l1 l12
 
-mineral_field 5000 b1 l2 a11 k12
-mineral_field 3500 k1 a2 l11 b12
+mineral_field 50000 b1 l2 a11 k12
+mineral_field 35000 k1 a2 l11 b12
 geyser 1250 b2 k2 b11 k11
-mineral_field 10000 g3 c6 j7 f10
-mineral_field 7000 g3 c6 j7 f10
+mineral_field 100000 g3 c6 j7 f10
+mineral_field 70000 g3 c6 j7 f10
 geyser 2500 g3 c6 j7 f10
-mineral_field 20000 f6 f7 g6 g7
-mineral_field 14000 f6 f7 g6 g7
+mineral_field 200000 f6 f7 g6 g7
+mineral_field 140000 f6 f7 g6 g7
 geyser 5000 f6 f7 g6 g7
 
 nb_meadows_by_square 0

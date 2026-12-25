@@ -36,195 +36,195 @@ south_north_bridges a1 c1 e1 g1 i1 k1 m1 o1 q1 s1
 
 
 #random_choice
-mineral_field 150 a1
+mineral_field 1500 a1
 #end_choice
-mineral_field 150 a2
+mineral_field 1500 a2
 #end_choice
-mineral_field 150 b1
+mineral_field 1500 b1
 #end_choice
-mineral_field 150 b2
+mineral_field 1500 b2
 #end_random_choice
 #random_choice
-mineral_field 225 c1
+mineral_field 2250 c1
 #end_choice
-mineral_field 225 c2
+mineral_field 2250 c2
 #end_choice
-mineral_field 225 d1
+mineral_field 2250 d1
 #end_choice
-mineral_field 225 d2
+mineral_field 2250 d2
 #end_random_choice
 #random_choice
-mineral_field 150 e1
+mineral_field 1500 e1
 #end_choice
-mineral_field 150 e2
+mineral_field 1500 e2
 #end_choice
-mineral_field 150 f1
+mineral_field 1500 f1
 #end_choice
-mineral_field 150 f2
+mineral_field 1500 f2
 #end_random_choice
 #random_choice
-mineral_field 225 g1
+mineral_field 2250 g1
 #end_choice
-mineral_field 225 g2
+mineral_field 2250 g2
 #end_choice
-mineral_field 225 h1
+mineral_field 2250 h1
 #end_choice
-mineral_field 225 h2
+mineral_field 2250 h2
 #end_random_choice
 #random_choice
-mineral_field 150 i1
+mineral_field 1500 i1
 #end_choice
-mineral_field 150 i2
+mineral_field 1500 i2
 #end_choice
-mineral_field 150 j1
+mineral_field 1500 j1
 #end_choice
-mineral_field 150 j2
+mineral_field 1500 j2
 #end_random_choice
 #random_choice
-mineral_field 225 k1
+mineral_field 2250 k1
 #end_choice
-mineral_field 225 k2
+mineral_field 2250 k2
 #end_choice
-mineral_field 225 l1
+mineral_field 2250 l1
 #end_choice
-mineral_field 225 l2
+mineral_field 2250 l2
 #end_random_choice
 #random_choice
-mineral_field 150 m1
+mineral_field 1500 m1
 #end_choice
-mineral_field 150 m2
+mineral_field 1500 m2
 #end_choice
-mineral_field 150 n1
+mineral_field 1500 n1
 #end_choice
-mineral_field 150 n2
+mineral_field 1500 n2
 #end_random_choice
 #random_choice
-mineral_field 225 o1
+mineral_field 2250 o1
 #end_choice
-mineral_field 225 o2
+mineral_field 2250 o2
 #end_choice
-mineral_field 225 p1
+mineral_field 2250 p1
 #end_choice
-mineral_field 225 p2
+mineral_field 2250 p2
 #end_random_choice
 #random_choice
-mineral_field 150 q1
+mineral_field 1500 q1
 #end_choice
-mineral_field 150 q2
+mineral_field 1500 q2
 #end_choice
-mineral_field 150 r1
+mineral_field 1500 r1
 #end_choice
-mineral_field 150 r2
+mineral_field 1500 r2
 #end_random_choice
 #random_choice
-mineral_field 225 s1
+mineral_field 2250 s1
 #end_choice
-mineral_field 225 s2
+mineral_field 2250 s2
 #end_choice
-mineral_field 225 t1
+mineral_field 2250 t1
 #end_choice
-mineral_field 225 t2
+mineral_field 2250 t2
 #end_random_choice
 #random_choice
-mineral_field 750 j1 k2
+mineral_field 7500 j1 k2
 #end_choice
-mineral_field 750 j2 k1
+mineral_field 7500 j2 k1
 #end_random_choice
 
 #random_choice
-mineral_field 50 a1
+mineral_field 500 a1
 #end_choice
-mineral_field 50 a2
+mineral_field 500 a2
 #end_choice
-mineral_field 50 b1
+mineral_field 500 b1
 #end_choice
-mineral_field 50 b2
+mineral_field 500 b2
 #end_random_choice
 #random_choice
-mineral_field 50 c1
+mineral_field 500 c1
 #end_choice
-mineral_field 50 c2
+mineral_field 500 c2
 #end_choice
-mineral_field 50 d1
+mineral_field 500 d1
 #end_choice
-mineral_field 50 d2
+mineral_field 500 d2
 #end_random_choice
 #random_choice
-mineral_field 50 e1
+mineral_field 500 e1
 #end_choice
-mineral_field 50 e2
+mineral_field 500 e2
 #end_choice
-mineral_field 50 f1
+mineral_field 500 f1
 #end_choice
-mineral_field 50 f2
+mineral_field 500 f2
 #end_random_choice
 #random_choice
-mineral_field 50 g1
+mineral_field 500 g1
 #end_choice
-mineral_field 50 g2
+mineral_field 500 g2
 #end_choice
-mineral_field 50 h1
+mineral_field 500 h1
 #end_choice
-mineral_field 50 h2
+mineral_field 500 h2
 #end_random_choice
 #random_choice
-mineral_field 50 i1
+mineral_field 500 i1
 #end_choice
-mineral_field 50 i2
+mineral_field 500 i2
 #end_choice
-mineral_field 50 j1
+mineral_field 500 j1
 #end_choice
-mineral_field 50 j2
+mineral_field 500 j2
 #end_random_choice
 #random_choice
-mineral_field 50 k1
+mineral_field 500 k1
 #end_choice
-mineral_field 50 k2
+mineral_field 500 k2
 #end_choice
-mineral_field 50 l1
+mineral_field 500 l1
 #end_choice
-mineral_field 50 l2
+mineral_field 500 l2
 #end_random_choice
 #random_choice
-mineral_field 50 m1
+mineral_field 500 m1
 #end_choice
-mineral_field 50 m2
+mineral_field 500 m2
 #end_choice
-mineral_field 50 n1
+mineral_field 500 n1
 #end_choice
-mineral_field 50 n2
+mineral_field 500 n2
 #end_random_choice
 #random_choice
-mineral_field 50 o1
+mineral_field 500 o1
 #end_choice
-mineral_field 50 o2
+mineral_field 500 o2
 #end_choice
-mineral_field 50 p1
+mineral_field 500 p1
 #end_choice
-mineral_field 50 p2
+mineral_field 500 p2
 #end_random_choice
 #random_choice
-mineral_field 50 q1
+mineral_field 500 q1
 #end_choice
-mineral_field 50 q2
+mineral_field 500 q2
 #end_choice
-mineral_field 50 r1
+mineral_field 500 r1
 #end_choice
-mineral_field 50 r2
+mineral_field 500 r2
 #end_random_choice
 #random_choice
-mineral_field 50 s1
+mineral_field 500 s1
 #end_choice
-mineral_field 50 s2
+mineral_field 500 s2
 #end_choice
-mineral_field 50 t1
+mineral_field 500 t1
 #end_choice
-mineral_field 50 t2
+mineral_field 500 t2
 #end_random_choice
 #random_choice
-mineral_field 150 j1 k2
+mineral_field 1500 j1 k2
 #end_choice
-mineral_field 150 j2 k1
+mineral_field 1500 j2 k1
 #end_random_choice
 
 nb_meadows_by_square 3

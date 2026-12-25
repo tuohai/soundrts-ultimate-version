@@ -57,16 +57,16 @@ south_north_paths j8 j9
 south_north_bridges b10 b6 j5 j1
 west_east_bridges a5 e5 f10 j10
 
-mineral_field 10000 f6
-mineral_field 20000 b3 h2 j8 d10
-mineral_field 300 f1 f11
-mineral_field 500 d5 e5 i5 j5 g10 h10 b7 b8
-mineral_field 500 b2 g2 j7 e10
-mineral_field 700 b2 g2 j7 e10
-mineral_field 350 d5 e5 i5 j5 g10 h10 b7 b8
-mineral_field 14000 b3 h2 j8 d10
-mineral_field 7000 f6
-mineral_field 150 a1 a11 k1 k11
+mineral_field 100000 f6
+mineral_field 200000 b3 h2 j8 d10
+mineral_field 3000 f1 f11
+mineral_field 5000 d5 e5 i5 j5 g10 h10 b7 b8
+mineral_field 5000 b2 g2 j7 e10
+mineral_field 7000 b2 g2 j7 e10
+mineral_field 3500 d5 e5 i5 j5 g10 h10 b7 b8
+mineral_field 140000 b3 h2 j8 d10
+mineral_field 70000 f6
+mineral_field 1500 a1 a11 k1 k11
 
 
 nb_meadows_by_square 0

@@ -66,21 +66,21 @@ south_north_paths i2 i3 i4 i5 i6 i9 i10 i11 i12 i13
 
 ; resources
 
-goldmines 300 d4 d12 l4 l12
-goldmines 1000 a1 a3 a5 a11 a13 a15 o1 o3 o5 o11 o13 o15
-goldmines 1500 g7 g9 i7 i9
-goldmines 750 b3 b5 b11 b13 n3 n5 n11 n13
-goldmines 750 b3 b5 b11 b13 n3 n5 n11 n13
-goldmines 2000 c5 c11 m5 m11
-goldmines 6000 f8 j8
+goldmines 3000 d4 d12 l4 l12
+goldmines 10000 a1 a3 a5 a11 a13 a15 o1 o3 o5 o11 o13 o15
+goldmines 15000 g7 g9 i7 i9
+goldmines 7500 b3 b5 b11 b13 n3 n5 n11 n13
+goldmines 7500 b3 b5 b11 b13 n3 n5 n11 n13
+goldmines 20000 c5 c11 m5 m11
+goldmines 60000 f8 j8
 
-woods 300 d4 d12 l4 l12
-woods 1000 a1 c1 e1 k1 m1 o1 a15 c15 e15 k15 m15 o15
-woods 750 f7 f9 g6 g10 i6 i10 j7 j9
-woods 750 f7 f9 g6 g10 i6 i10 j7 j9
-woods 1500 b4 b12 n4 n12
-woods 2000 c3 c13 m3 m13
-woods 6000 f8 j8
+woods 3000 d4 d12 l4 l12
+woods 10000 a1 c1 e1 k1 m1 o1 a15 c15 e15 k15 m15 o15
+woods 7500 f7 f9 g6 g10 i6 i10 j7 j9
+woods 7500 f7 f9 g6 g10 i6 i10 j7 j9
+woods 15000 b4 b12 n4 n12
+woods 20000 c3 c13 m3 m13
+woods 60000 f8 j8
 
 stone_mines 650 d4 d12 l4 l12
 orchard 125 d4 d12 l4 l12

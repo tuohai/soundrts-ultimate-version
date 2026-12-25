@@ -87,39 +87,39 @@ south_north_paths h7 h8 p7 p8
 
 
 
-mineral_field 75 a1 g1 a15 g15 i1 i15 o1 o15
-mineral_field 100 b4 b12 f4 f12 j4 j12 n4 n12
-mineral_field 150 c3 c5 c11 c13 e3 e5 e11 e13 k3 k5 k11 k13 m3 m5 m11 m13
-mineral_field 8000 a8 g8 i8 o8
+mineral_field 750 a1 g1 a15 g15 i1 i15 o1 o15
+mineral_field 1000 b4 b12 f4 f12 j4 j12 n4 n12
+mineral_field 1500 c3 c5 c11 c13 e3 e5 e11 e13 k3 k5 k11 k13 m3 m5 m11 m13
+mineral_field 80000 a8 g8 i8 o8
 
-mineral_field 50 a1 g1 a7 g7 a9 g9 a15 g15
-mineral_field 75 b4 b12 f4 f12 j4 j12 n4 n12
-mineral_field 100 c3 c5 c11 c13 e3 e5 e11 e13 k3 k5 k11 k13 m3 m5 m11 m13
-mineral_field 5600 a8 g8 i8 o8
+mineral_field 500 a1 g1 a7 g7 a9 g9 a15 g15
+mineral_field 750 b4 b12 f4 f12 j4 j12 n4 n12
+mineral_field 1000 c3 c5 c11 c13 e3 e5 e11 e13 k3 k5 k11 k13 m3 m5 m11 m13
+mineral_field 56000 a8 g8 i8 o8
 
 
 #random_choice
-mineral_field 75 d1 d7 d9 d15
+mineral_field 750 d1 d7 d9 d15
 #end_choice
-mineral_field 150 d4 d12
+mineral_field 1500 d4 d12
 #end_random_choice
 
 #random_choice
-mineral_field 50 a4 g4 a12 g12
+mineral_field 500 a4 g4 a12 g12
 #end_choice
-mineral_field 100 d4 d12
+mineral_field 1000 d4 d12
 #end_random_choice
 
 #random_choice
-mineral_field 75 l1 l7 l9 l15
+mineral_field 750 l1 l7 l9 l15
 #end_choice
-mineral_field 150 l4 l12
+mineral_field 1500 l4 l12
 #end_random_choice
 
 #random_choice
-mineral_field 50 i4 o4 i12 o12
+mineral_field 500 i4 o4 i12 o12
 #end_choice
-mineral_field 100 l4 l12
+mineral_field 1000 l4 l12
 #end_random_choice
 
 nb_meadows_by_square 3

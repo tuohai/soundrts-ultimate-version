@@ -58,54 +58,54 @@ south_north_bridges d8 f8 h8
 south_north_bridges c9 e9 g9 i9
 
 #random_choice
-gold_mine 100 a1
-gold_mine 200 a9
-gold_mine 500 i1
-forest 50 a1
-forest 100 a9
-forest 150 i1
+gold_mine 1000 a1
+gold_mine 2000 a9
+gold_mine 5000 i1
+forest 500 a1
+forest 1000 a9
+forest 1500 i1
 starting_squares a1
 #end_choice
-gold_mine 100 i1
-gold_mine 200 a1
-gold_mine 500 a9
-forest 50 i1
-forest 100 a1
-forest 150 a9
+gold_mine 1000 i1
+gold_mine 2000 a1
+gold_mine 5000 a9
+forest 500 i1
+forest 1000 a1
+forest 1500 a9
 starting_squares i1
 #end_choice
-gold_mine 100 a9
-gold_mine 200 i1
-gold_mine 500 a1
-forest 50 a9
-forest 100 i1
-forest 150 a1
+gold_mine 1000 a9
+gold_mine 2000 i1
+gold_mine 5000 a1
+forest 500 a9
+forest 1000 i1
+forest 1500 a1
 starting_squares a9
 #end_random_choice
 
 #random_choice
-gold_mine 100 i10
-gold_mine 200 i2
-gold_mine 500 a10
-forest 50 i10
-forest 100 i2
-forest 150 a10
+gold_mine 1000 i10
+gold_mine 2000 i2
+gold_mine 5000 a10
+forest 500 i10
+forest 1000 i2
+forest 1500 a10
 starting_squares i10
 #end_choice
-gold_mine 100 a10
-gold_mine 200 i10
-gold_mine 500 i2
-forest 50 a10
-forest 100 i10
-forest 150 i2
+gold_mine 1000 a10
+gold_mine 2000 i10
+gold_mine 5000 i2
+forest 500 a10
+forest 1000 i10
+forest 1500 i2
 starting_squares a10
 #end_choice
-gold_mine 100 i2
-gold_mine 200 a10
-gold_mine 500 i10
-forest 50 i2
-forest 100 a10
-forest 150 i10
+gold_mine 1000 i2
+gold_mine 2000 a10
+gold_mine 5000 i10
+forest 500 i2
+forest 1000 a10
+forest 1500 i10
 starting_squares i2
 #end_random_choice
 nb_meadows_by_square 3

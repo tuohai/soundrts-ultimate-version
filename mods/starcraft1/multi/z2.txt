@@ -35,13 +35,13 @@ south_north_paths a4 b4 c4 d4 e4 f4 g4
 south_north_paths a5 b5 c5 d5 e5 f5 g5
 south_north_paths a6 b6 c6 d6 e6 f6 g6
 
-mineral_field 50 a4 c2 d3 e7 g1
-mineral_field 100 a1 b2 d7 f5
-mineral_field 1000 e5
+mineral_field 500 a4 c2 d3 e7 g1
+mineral_field 1000 a1 b2 d7 f5
+mineral_field 10000 e5
 
-mineral_field 50 b6 c2 e5 f1 g7
-mineral_field 75 a7 b3 c5 g4
-mineral_field 700 e4
+mineral_field 500 b6 c2 e5 f1 g7
+mineral_field 750 a7 b3 c5 g4
+mineral_field 7000 e4
 
 nb_meadows_by_square 4
 nb_players_min 2

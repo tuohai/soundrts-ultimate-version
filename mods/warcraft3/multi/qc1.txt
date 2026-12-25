@@ -32,12 +32,12 @@ west_east_paths e5 e6 e7 e8 f5 f6 f7 f8 g5 g6 g7 g8
 south_north_paths e5 e6 e7 f5 f6 f7 g5 g6 g7 h5 h6 h7
 west_east_paths a1 a2 a3 b1 b2 b3 a10 a11 a12 b10 b11 b12 j1 j2 j3 k1 k2 k3 j10 j11 j12 k10 k11 k12
 south_north_paths a1 b1 c1 a2 b2 c2 j1 k1 l1 j2 k2 l2 a10 a11 b10 b11 c10 c11 j10 j11 k10 k11 l10 l11
-gold_mine 150 d3 e2 f1 g1 h2 i3 j4 k5 l6 l7 k8 j9 i10 h11 g12 f12 e11 d10 c9 b8 a7 a6 b5 c4
-forest 75 d1 e2 f3 g3 h2 i1 l4 k5 j6 j7 k8 l9 i12 h11 g10 f10 e11 d12 a9 b8 c7 c6 b5 a4
-forest 75 e2 h2 e11 h11 b5 b8 k5 k8
-gold_mine 150 f6 g6 f7 g7
-forest 75 f6 g6 f7 g7
-gold_mine 50 e5 e8 h5 h8 a1 b2 c3 a12 b11 c10 l1 k2 j3 l12 k11 j10
-forest 50 e5 e8 h5 h8 a3 b2 c1 a10 b11 c12 l3 k2 j1 l10 k11 j12
+gold_mine 1500 d3 e2 f1 g1 h2 i3 j4 k5 l6 l7 k8 j9 i10 h11 g12 f12 e11 d10 c9 b8 a7 a6 b5 c4
+forest 750 d1 e2 f3 g3 h2 i1 l4 k5 j6 j7 k8 l9 i12 h11 g10 f10 e11 d12 a9 b8 c7 c6 b5 a4
+forest 750 e2 h2 e11 h11 b5 b8 k5 k8
+gold_mine 1500 f6 g6 f7 g7
+forest 750 f6 g6 f7 g7
+gold_mine 500 e5 e8 h5 h8 a1 b2 c3 a12 b11 c10 l1 k2 j3 l12 k11 j10
+forest 500 e5 e8 h5 h8 a3 b2 c1 a10 b11 c12 l3 k2 j1 l10 k11 j12
 additional_meadows e3 h3 e10 h10 c5 c8 j5 j8
 remove_meadows f6 f7 g6 g7 d6 e6 d7 e7 d6 e6 d7 e7 h6 i6 h7 i7 h6 h7 i6 i7 f4 f5 f8 f9 g4 g5 g8 g9 f4 f5 f8 f9 g4 g5 g8 g9 e4 h4 e9 h9 e4 h4 e9 h9 d5 d8 i5 i8 d5 d8 i5 i8

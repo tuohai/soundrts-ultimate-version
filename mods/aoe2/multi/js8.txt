@@ -50,54 +50,54 @@ south_north_bridges d8 f8 h8
 south_north_bridges c9 e9 g9 i9
 
 #random_choice
-goldmines 100 a1
-goldmines 200 a9
-goldmines 500 i1
-woods 50 a1
-woods 100 a9
-woods 150 i1
+goldmines 1000 a1
+goldmines 2000 a9
+goldmines 5000 i1
+woods 500 a1
+woods 1000 a9
+woods 1500 i1
 starting_squares a1
 #end_choice
-goldmines 100 i1
-goldmines 200 a1
-goldmines 500 a9
-woods 50 i1
-woods 100 a1
-woods 150 a9
+goldmines 1000 i1
+goldmines 2000 a1
+goldmines 5000 a9
+woods 500 i1
+woods 1000 a1
+woods 1500 a9
 starting_squares i1
 #end_choice
-goldmines 100 a9
-goldmines 200 i1
-goldmines 500 a1
-woods 50 a9
-woods 100 i1
-woods 150 a1
+goldmines 1000 a9
+goldmines 2000 i1
+goldmines 5000 a1
+woods 500 a9
+woods 1000 i1
+woods 1500 a1
 starting_squares a9
 #end_random_choice
 
 #random_choice
-goldmines 100 i10
-goldmines 200 i2
-goldmines 500 a10
-woods 50 i10
-woods 100 i2
-woods 150 a10
+goldmines 1000 i10
+goldmines 2000 i2
+goldmines 5000 a10
+woods 500 i10
+woods 1000 i2
+woods 1500 a10
 starting_squares i10
 #end_choice
-goldmines 100 a10
-goldmines 200 i10
-goldmines 500 i2
-woods 50 a10
-woods 100 i10
-woods 150 i2
+goldmines 1000 a10
+goldmines 2000 i10
+goldmines 5000 i2
+woods 500 a10
+woods 1000 i10
+woods 1500 i2
 starting_squares a10
 #end_choice
-goldmines 100 i2
-goldmines 200 a10
-goldmines 500 i10
-woods 50 i2
-woods 100 a10
-woods 150 i10
+goldmines 1000 i2
+goldmines 2000 a10
+goldmines 5000 i10
+woods 500 i2
+woods 1000 a10
+woods 1500 i10
 
 
 ; AoE2 DE: stone/orchard on starts; wildlife ~3–4 squares away (herd distance)

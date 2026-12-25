@@ -29,15 +29,15 @@ south_north_bridges b13 c12 d11 e10 f9 g8 n2 m3 l4 k5 j6 i7
 south_north_bridges h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14
 
 ; resources
-goldmines 100 a1 a15 o1 o15 h1 h15 a8 o8
-goldmines 200 c3 e5 g7 c13 e11 g9 m3 k5 i7 m13 k11 i9
-goldmines 200 c8 e8 g8 h3 h5 h7 i8 k8 m8 h9 h11 h13
-goldmines 750 h8 h8
+goldmines 1000 a1 a15 o1 o15 h1 h15 a8 o8
+goldmines 2000 c3 e5 g7 c13 e11 g9 m3 k5 i7 m13 k11 i9
+goldmines 2000 c8 e8 g8 h3 h5 h7 i8 k8 m8 h9 h11 h13
+goldmines 7500 h8 h8
 
-woods 50 a1 a8 a15 h1 h15 o1 o8 o15
-woods 100 c3 e5 g7 c13 e11 g9 m3 k5 i7 m13 k11 i9
-woods 100 c8 e8 g8 h3 h5 h7 i8 k8 m8 h9 h11 h13
-woods 250 h8 h8
+woods 500 a1 a8 a15 h1 h15 o1 o8 o15
+woods 1000 c3 e5 g7 c13 e11 g9 m3 k5 i7 m13 k11 i9
+woods 1000 c8 e8 g8 h3 h5 h7 i8 k8 m8 h9 h11 h13
+woods 2500 h8 h8
 
 stone_mines 650 a1 a8 a15 h1 h15 o1 o8 o15
 orchard 125 a1 a8 a15 h1 h15 o1 o8 o15

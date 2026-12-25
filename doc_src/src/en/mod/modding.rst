@@ -2427,3 +2427,185 @@ Faction music (since 1.4.0.3)::
 
 Map overrides: ``map_music``, ``map_battle_music``, ``map_victory_sound``, ``map_defeat_sound``.
 Music files: ``ui/music/\<id\>.mp3`` or ``mods/\<mod\>/ui/music/\<id\>.mp3``.
+
+
+Classic RTS mods: new mechanics reference (Warcraft I/II/III, StarCraft I/II)
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+The bundled total-conversion mods (``warcraft1``, ``warcraft2``, ``warcraft3``,
+``starcraft`` + ``starcraft1`` / ``starcraft2``) reuse the vanilla engine and
+add the knobs below. Nothing is hardcoded to a faction or a game name: every
+behaviour is declared in ``rules.txt``. Map deposit quantities are written in
+player-visible resource units (``gold_mine 750`` = 750 gold), so keep map
+totals proportional to the mod's per-trip ``extraction_qty`` — the vanilla
+75-scale maps assume 1 unit per trip.
+
+Heroes (used by warcraft3; see also ``attribute``, ``xp_thresholds``,
+``revival_time`` and ``is_revivable`` above)::
+
+    def paladin
+    attribute strength 22 2.5
+    attr_bonus strength hp_max 25 mdg 1
+    revival_cost 100 0
+
+``attr_bonus <attribute> <stat> <amount> [<stat> <amount> ...]`` grants, per
+point of that hero attribute above its base, ``amount`` of each stat
+(recomputed idempotently on every level-up). ``revival_cost`` lists one amount
+per resource slot (``resource1`` first); it is paid from the player's stockpile
+when a revivable hero resurrects, and the corpse waits while the player cannot
+pay. A ``0`` slot is free.
+
+Melee procs and damage riders (on the attacking unit unless noted)::
+
+    bash_chance_percent 20
+    bash_damage_bonus 80
+    bash_stun_ms 1000
+    bash_stun_buff wc3_bash_stun
+    cleave_percent 35
+    cleave_radius 2
+    lifesteal_percent 30
+
+``bash_chance_percent`` (0-100) rolls on each melee hit; on a proc the victim
+takes ``bash_damage_bonus`` extra damage and gains the ``bash_stun_buff``
+buff class (its own duration governs the stun; ``bash_stun_ms`` only mirrors
+the duration for display). ``cleave_percent`` deals that percent of the melee
+damage additionally to nearby enemies within ``cleave_radius`` tiles.
+``lifesteal_percent`` returns that percent of melee damage dealt as HP to the
+attacker; it may also be declared on a buff (lifesteal aura).
+
+Buff percentages (on ``class buff``; negative values are allowed where a
+reduction is wanted)::
+
+    miss_chance_percent 35
+    spell_vuln_percent 35
+    damage_taken_percent 20
+    attack_slow_percent 40
+    speed_slow_percent 40
+
+``miss_chance_percent`` on the target lowers the attacker's hit chance.
+``spell_vuln_percent`` scales direct spell damage taken by the victim.
+``damage_taken_percent`` scales all damage taken (positive = more vulnerable,
+e.g. corruption / lock-on markers). ``attack_slow_percent`` stretches attack
+cooldowns (+100 = interval x2; negative = haste). ``speed_slow_percent`` is a
+signed percent speed modifier summed over active buffs — copy the sign
+convention of the bundled mod you are extending.
+
+Status flags (on ``class buff``)::
+
+    rooted 1
+    stop_actions 1
+    invulnerable 1
+    block_ranged 1
+    block_regen 1
+
+``rooted``: cannot move, may still attack. ``stop_actions``: movement, orders
+and attacks are frozen while the buff lasts (the buff itself still expires).
+``invulnerable``: immune to all damage. ``block_ranged``: immune to ranged
+damage only. ``block_regen``: suppresses shield/mana regeneration.
+
+Auras (on a unit or building)::
+
+    aura_radius 6
+    aura_buffs wc3_devotion_buff wc3_regen_buff
+    aura_enemy 0
+    aura_include_self 1
+    aura_target_types ground_unit
+
+``aura_radius`` is in tiles (0 = no aura). ``aura_buffs`` lists the buff
+classes refreshed on every unit inside the radius (``aura_buff`` is the
+single-buff alias). ``aura_enemy 1`` targets enemies instead of allies;
+``aura_include_self 1`` also affects the provider; ``aura_target_types``
+restricts the aura to the listed type names (empty = all units).
+
+True sight and undead::
+
+    true_sight 1
+    is_undead 1
+
+``true_sight`` reveals stealthed/cloaked enemies like a detector.
+``is_undead`` marks the unit so undead-targeting effects (heals that harm the
+undead, holy damage, ...) apply to it; declare it explicitly, never by
+inheritance accident.
+
+Population upkeep tax (in ``def parameters``, or per ``class faction``)::
+
+    upkeep_tiers 50 30 80 60
+    upkeep_resources resource1
+
+``upkeep_tiers`` is repeated ``<population_percent> <tax_percent>`` pairs: at
+or above a threshold the matching tax applies (the highest matching pair
+wins). ``upkeep_resources`` lists the taxed resource slots (default
+``resource1``). Only gathered income is taxed; starting resources, tributes
+and trigger grants are untouched.
+
+Merging two units (StarCraft archon-style)::
+
+    can_merge_into archon
+    merge_time 2
+
+Two friendly living units that both list the target merge after ``merge_time``
+seconds; the result's HP and shields are the sum of both (capped).
+
+Transport containers::
+
+    transport_passenger_types ground
+    attack_inside_chance 25
+
+``transport_passenger_types`` restricts who may board (``-name`` excludes a
+type; empty = unrestricted). ``attack_inside_chance`` (0-100, clamped) is the
+percent chance that an external hit striking the container instead hits a
+passenger inside.
+
+Gather pacing on a deposit::
+
+    gather_max_workers 5
+    gather_trip_interval_ms 1000
+
+``gather_max_workers`` caps how many workers the AI assigns to the point
+(manual dispatch may still exceed it so workers can queue).
+``gather_trip_interval_ms`` is the minimum milliseconds between two workers
+entering the same point (the warcraft3 gold mine uses 1000 so one mine never
+exceeds one trip per second). Per-deposit gather times use the dynamic
+pattern on the worker, e.g. ``gather_time_forest 3`` (same family as
+``gather_qty_<type>`` / ``gather_rate_<type>``).
+
+Out-of-combat regeneration delay::
+
+    hp_regen_out_of_combat_delay 6
+
+Seconds after the last combat before ``hp_regen`` resumes (0 = immediately,
+the legacy behaviour).
+
+Building add-ons (StarCraft-style)::
+
+    def techlab
+    addon_grants_train_barracks marauder
+    addon_grants_train_factory tank thor
+    addon_grants_train_starport medivac battlecruiser
+
+An addon (a building docked onto its host) may grant extra ``can_train``
+types either generically with ``addon_grants_train`` or per host kind with
+``addon_grants_train_barracks`` / ``addon_grants_train_factory`` /
+``addon_grants_train_starport``.
+
+Default building land (in ``def parameters``)::
+
+    default_building_land build_site
+
+Fallback land type for squares whose map entry spawns no building land; see
+``building-land-terrain.rst`` for the full land-type system.
+
+Skill/effect and buff radii, expiry explosions, costly healing::
+
+    debuff_radius 3
+    buff_radius 4
+    explode_harm 55
+    explode_radius 3
+    heal_mana_cost 2
+
+``buff_radius`` / ``debuff_radius`` (tiles) spread a skill's or effect's
+buffs/debuffs around the target. On a buff, ``explode_harm`` is the damage
+dealt when the buff expires in an explosion of ``explode_radius`` tiles.
+``heal_mana_cost`` is the mana spent per healing pulse (same scale as
+``mana_max``); with no mana for a pulse the heal simply does not happen.
+

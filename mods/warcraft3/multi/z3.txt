@@ -24,13 +24,13 @@ south_north_paths a11 a12 a13 a14 a15 a16 a17 a18 a19 a20
 south_north_paths a21 a22 a23 a24 a25 a26 a27 a28 a29 a30
 south_north_paths a31 a32 a33 a34 a35 a36 a37 a38 a39
 
-gold_mine 50 a3 a6 a8 a10
-gold_mine 100 a5 a15 a30 a33
-gold_mine 1000 a4 a20 a40
+gold_mine 500 a3 a6 a8 a10
+gold_mine 1000 a5 a15 a30 a33
+gold_mine 10000 a4 a20 a40
 
-forest 75 a2 a8 a16 a31 a22
-forest 200 a5 a22 a37 a39
-forest 1000 a25 a40
+forest 750 a2 a8 a16 a31 a22
+forest 2000 a5 a22 a37 a39
+forest 10000 a25 a40
 
 nb_meadows_by_square 6
 nb_players_min 2

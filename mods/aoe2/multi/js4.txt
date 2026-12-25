@@ -33,34 +33,34 @@ south_north_bridges b8 c7 d8
 
 ; resources
 
-goldmines 200 b1 b5 d1 d5
-goldmines 200 b6 b10 d6 d10
-goldmines 750 c3 c8
+goldmines 2000 b1 b5 d1 d5
+goldmines 2000 b6 b10 d6 d10
+goldmines 7500 c3 c8
 #random_choice
-goldmines 150 b2
+goldmines 1500 b2
 #end_choice
-goldmines 150 b4
+goldmines 1500 b4
 #end_random_choice
 #random_choice
-goldmines 150 b7
+goldmines 1500 b7
 #end_choice
-goldmines 150 b9
+goldmines 1500 b9
 #end_random_choice
 #random_choice
-goldmines 150 d2
+goldmines 1500 d2
 #end_choice
-goldmines 150 d4
+goldmines 1500 d4
 #end_random_choice
 #random_choice
-goldmines 150 d7
+goldmines 1500 d7
 #end_choice
-goldmines 150 d9
+goldmines 1500 d9
 #end_random_choice
 
-woods 75 a1 a5 e1 e5
-woods 75 a6 a10 e6 e10
-woods 75 b3 d3 b8 d8
-woods 150 c1 c5 c6 c10
+woods 750 a1 a5 e1 e5
+woods 750 a6 a10 e6 e10
+woods 750 b3 d3 b8 d8
+woods 1500 c1 c5 c6 c10
 
 stone_mines 650 b1 b5 d1 d5
 orchard 125 b1 b5 d1 d5

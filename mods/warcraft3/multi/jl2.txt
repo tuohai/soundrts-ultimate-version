@@ -41,11 +41,11 @@ south_north_bridges c1 c6 e1 e6
 
 
 
-gold_mine 75 c1 e7 a5 g3
-gold_mine 150 e2 c6 b3 f5
-forest 75 e1 c7 a3 g5
-forest 75 e2 c6 b3 f5
-forest 75 e2 c6 b3 f5
+gold_mine 750 c1 e7 a5 g3
+gold_mine 1500 e2 c6 b3 f5
+forest 750 e1 c7 a3 g5
+forest 750 e2 c6 b3 f5
+forest 750 e2 c6 b3 f5
 nb_meadows_by_square 2
 additional_meadows
 

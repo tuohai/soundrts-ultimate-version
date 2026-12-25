@@ -25,9 +25,9 @@ west_east_paths a1 c1 e1 a2 c2 e2 a3 c3 e3
 south_north_paths
 
 
-mineral_field 500 a1 a2 a3 c1 c2 c3 f1 f2 f3
+mineral_field 5000 a1 a2 a3 c1 c2 c3 f1 f2 f3
 
-mineral_field 350 a1 a2 a3 c1 c2 c3 f1 f2 f3
+mineral_field 3500 a1 a2 a3 c1 c2 c3 f1 f2 f3
 
 nb_meadows_by_square 3
 additional_meadows

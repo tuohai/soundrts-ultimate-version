@@ -23,16 +23,16 @@ south_north_paths d3 l3 d12 l12 c7 c8 m7 m8
 nb_meadows_by_square 0
 
 
-gold_mine 3000 h8
-forest 1000 h8 h8 h8
+gold_mine 30000 h8
+forest 10000 h8 h8 h8
 additional_meadows h8
 speed .5 1 h8
 cover .5 0 h8
 terrain marsh h8
 
 
-gold_mine 400 c8 d4 d12 h3 h13 l4 l12 m8
-forest 100 c8 d4 d12 h3 h13 l4 l12 m8
+gold_mine 4000 c8 d4 d12 h3 h13 l4 l12 m8
+forest 1000 c8 d4 d12 h3 h13 l4 l12 m8
 additional_meadows c8 d4 d12 h3 h13 l4 l12 m8
 additional_meadows c8 d4 d12 h3 h13 l4 l12 m8
 additional_meadows c8 d4 d12 h3 h13 l4 l12 m8
@@ -51,13 +51,13 @@ speed .1 .2 f8 j8 h6 h10
 
 
 high_grounds c7 c9 c4 d3 m7 m9 g3 i3 g13 i13 l13 m12 l3 m4 c12 d13 j6 j10 f6 f10
-forest 100 c7 c9 c4 d3 m7 m9 g3 i3 g13 i13 l13 m12 l3 m4 c12 d13 j6 j10 f6 f10
-forest 100 c7 c9 c4 d3 m7 m9 g3 i3 g13 i13 l13 m12 l3 m4 c12 d13 j6 j10 f6 f10
-forest 100 c7 c9 c4 d3 m7 m9 g3 i3 g13 i13 l13 m12 l3 m4 c12 d13 j6 j10 f6 f10
+forest 1000 c7 c9 c4 d3 m7 m9 g3 i3 g13 i13 l13 m12 l3 m4 c12 d13 j6 j10 f6 f10
+forest 1000 c7 c9 c4 d3 m7 m9 g3 i3 g13 i13 l13 m12 l3 m4 c12 d13 j6 j10 f6 f10
+forest 1000 c7 c9 c4 d3 m7 m9 g3 i3 g13 i13 l13 m12 l3 m4 c12 d13 j6 j10 f6 f10
 cover .5 0 c7 c9 c4 d3 m7 m9 g3 i3 g13 i13 l13 m12 l3 m4 c12 d13 j6 j10 f6 f10
 additional_meadows c7 c9 c4 d3 m7 m9 g3 i3 g13 i13 l13 m12 l3 m4 c12 d13 j6 j10 f6 f10
 additional_meadows c7 c9 c4 d3 m7 m9 g3 i3 g13 i13 l13 m12 l3 m4 c12 d13 j6 j10 f6 f10
-gold_mine 500 j6 j10 f6 f10
+gold_mine 5000 j6 j10 f6 f10
 
 
 nb_players_min 2

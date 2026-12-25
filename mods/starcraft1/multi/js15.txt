@@ -62,14 +62,14 @@ west_east_paths c3 d3 c4 d4 c5 d5
 south_north_paths c3 d3 e3 c4 d4 e4
 
 
-mineral_field 75 a1 a7 g7 g1
-mineral_field 125 a4 d7 g4 d1
-mineral_field 250 c3 c5 e3 e5
-mineral_field 750 d4 d4
-mineral_field 50 a1 a7 g7 g1
-mineral_field 75 a4 d7 g4 d1
-mineral_field 125 c3 c5 e3 e5
-mineral_field 250 d4 d4
+mineral_field 750 a1 a7 g7 g1
+mineral_field 1250 a4 d7 g4 d1
+mineral_field 2500 c3 c5 e3 e5
+mineral_field 7500 d4 d4
+mineral_field 500 a1 a7 g7 g1
+mineral_field 750 a4 d7 g4 d1
+mineral_field 1250 c3 c5 e3 e5
+mineral_field 2500 d4 d4
 
 nb_meadows_by_square 3
 additional_meadows d4

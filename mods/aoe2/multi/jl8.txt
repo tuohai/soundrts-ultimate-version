@@ -9,17 +9,17 @@ nb_players_min 2
 nb_players_max 2
 starting_squares b1 b6
 
-goldmine 300 a5 c2
-goldmine 100 b6
-goldmine 100 b1
-wood 100 a3 a4 b3 b4 c3 c4
-wood 100 a3 a4 b3 b4 c3 c4
-wood 100 a3 a4 b3 b4 c3 c4
-wood 100 a3 a4 b3 b4 c3 c4
-wood 100 a3 a4 b3 b4 c3 c4
-wood 100 a3 a4 b3 b4 c3 c4
-wood 100 a3 a4 b3 b4 c3 c4
-wood 75 a5 a5 a6 c1 c2 c2
+goldmine 3000 a5 c2
+goldmine 1000 b6
+goldmine 1000 b1
+wood 1000 a3 a4 b3 b4 c3 c4
+wood 1000 a3 a4 b3 b4 c3 c4
+wood 1000 a3 a4 b3 b4 c3 c4
+wood 1000 a3 a4 b3 b4 c3 c4
+wood 1000 a3 a4 b3 b4 c3 c4
+wood 1000 a3 a4 b3 b4 c3 c4
+wood 1000 a3 a4 b3 b4 c3 c4
+wood 750 a5 a5 a6 c1 c2 c2
 
 stone_mines 650 b1 b6
 orchard 125 b1 b6

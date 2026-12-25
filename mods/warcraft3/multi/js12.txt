@@ -44,13 +44,13 @@ south_north_paths j6 j7 j8 j9 f7 f8 f9 g8 i7 i8
 
 
 
-gold_mine 250 c3 c8 h3 h8
-gold_mine 750 b4 b7 i4 i7
-gold_mine 2250 a2 a9 j2 j9
+gold_mine 2500 c3 c8 h3 h8
+gold_mine 7500 b4 b7 i4 i7
+gold_mine 22500 a2 a9 j2 j9
 
-forest 75 c3 c8 h3 h8
-forest 250 b4 b7 i4 i7
-forest 750 a2 a9 j2 j9
+forest 750 c3 c8 h3 h8
+forest 2500 b4 b7 i4 i7
+forest 7500 a2 a9 j2 j9
 
 nb_meadows_by_square 3
 additional_meadows b4 b7 i4 i7 a2 a9 j2 j9

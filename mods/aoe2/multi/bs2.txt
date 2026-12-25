@@ -64,18 +64,18 @@ south_north_bridges f8 g8 h8
 
 ; home resources
 
-goldmines 200 f1 h13 a8 m6
-woods 150 h1 f13 a6 m8
+goldmines 2000 f1 h13 a8 m6
+woods 1500 h1 f13 a6 m8
 
 ; Central resources
 
-goldmines 1500 g7
-woods 500 g7
+goldmines 15000 g7
+woods 5000 g7
 
 ; Wilderness resources
 
-goldmines 200 c3 k3 c11 k11 e5 i5 e9 i9
-woods 150 c3 k3 c11 k11 e5 i5 e9 i9
+goldmines 2000 c3 k3 c11 k11 e5 i5 e9 i9
+woods 1500 c3 k3 c11 k11 e5 i5 e9 i9
 
 stone_mines 650 g1 g13 a7 m7
 orchard 125 g1 g13 a7 m7

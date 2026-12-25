@@ -15,8 +15,8 @@ west_east_paths a3 b3
 
 south_north_paths a1 b1 c1 a2 b2 c2
 
-goldmines 100 a1 c1
-woods 100 a1 c1
+goldmines 1000 a1 c1
+woods 1000 a1 c1
 
 stone_mines 650 a1 c1
 orchard 125 a1 c1

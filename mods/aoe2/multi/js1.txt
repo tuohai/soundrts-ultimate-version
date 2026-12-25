@@ -28,14 +28,14 @@ south_north_bridges k10 j9 i8 h7 g6
 
 
 ; resources
-goldmines 100 a11 k11 a1 k1
-goldmines 150  c9 e7 i9 g7
-goldmines 150  c3 e5 i3 g5
-goldmines 750 f6
+goldmines 1000 a11 k11 a1 k1
+goldmines 1500  c9 e7 i9 g7
+goldmines 1500  c3 e5 i3 g5
+goldmines 7500 f6
 
-woods 75 a11 c9 e7 k11 i9 g7
-woods 75 a1 c3 e5 k1 i3 g5
-woods 200 f6
+woods 750 a11 c9 e7 k11 i9 g7
+woods 750 a1 c3 e5 k1 i3 g5
+woods 2000 f6
 
 stone_mines 650 a11 a1 k11 k1
 orchard 125 a11 a1 k11 k1

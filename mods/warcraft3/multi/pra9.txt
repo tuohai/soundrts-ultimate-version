@@ -79,16 +79,16 @@ south_north_bridges c2 c13 m2 m13
 
 
 
-gold_mine 150 a3 a13 o3 o13 c1 c15 m1 m15
-gold_mine 200 a5 a11 o5 o11 e1 e15 k1 k15
-gold_mine 250 e6 e10 k6 k10 f5 j5 f11 j11
-gold_mine 500 h7 h9 g8 i8
-gold_mine 150 h1 h15 a8 o8
+gold_mine 1500 a3 a13 o3 o13 c1 c15 m1 m15
+gold_mine 2000 a5 a11 o5 o11 e1 e15 k1 k15
+gold_mine 2500 e6 e10 k6 k10 f5 j5 f11 j11
+gold_mine 5000 h7 h9 g8 i8
+gold_mine 1500 h1 h15 a8 o8
 
-forest 150 a3 a13 o3 o13 c1 c15 m1 m15
-forest 200 b4 b12 n4 n12 d2 d14 l2 l14
-forest 1000 h5 h11 e8 k8
-forest 150 h1 h15 a8 o8
+forest 1500 a3 a13 o3 o13 c1 c15 m1 m15
+forest 2000 b4 b12 n4 n12 d2 d14 l2 l14
+forest 10000 h5 h11 e8 k8
+forest 1500 h1 h15 a8 o8
 
 
 

@@ -57,9 +57,9 @@ additional_meadows i5 i5 i5 i5 i5 i5 i5 i5 i5 i5
 additional_meadows i6 i6 i6 i6 i6 i6 i6 i6 i6 i6
 additional_meadows i7 i7 i7 i7 i7 i7 i7 i7 i7 i7
 
-gold_mine 10000 g2 b5 e10 j7
-forest 10000 e2 b7 g10 j5
-forest 4500 f2 f10 b6 j6
+gold_mine 100000 g2 b5 e10 j7
+forest 100000 e2 b7 g10 j5
+forest 45000 f2 f10 b6 j6
 high_grounds e2 g2 f1 a6 b5 b7 j5 j7 k6 e10 g10 f11
 
 water e4 f4 g4 d5 e5 f5 g5 h5 d6 e6 g6 h6 d7 e7 f7 g7 h7 e8 f8 g8

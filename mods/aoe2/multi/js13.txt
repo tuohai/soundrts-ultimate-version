@@ -97,13 +97,13 @@ south_north_paths t16 t17 t18 t19 p17 p18 p19 q18 s17 s18
 
 ;resources
 
-goldmines 250 c3 c8 h3 h8 c13 c18 h13 h18 m3 m8 m13 m18 r3 r8 r13 r18
-goldmines 750 b4 b7 b14 b17 i4 i7 i14 i17 l4 l7 l14 l17 s4 s7 s14 s17
-goldmines 2250 a2 a9 a12 a19 j2 j9 j12 j19 k2 k12 k9 k19 t2 t12 t9 t19
+goldmines 2500 c3 c8 h3 h8 c13 c18 h13 h18 m3 m8 m13 m18 r3 r8 r13 r18
+goldmines 7500 b4 b7 b14 b17 i4 i7 i14 i17 l4 l7 l14 l17 s4 s7 s14 s17
+goldmines 22500 a2 a9 a12 a19 j2 j9 j12 j19 k2 k12 k9 k19 t2 t12 t9 t19
 
-woods 83 c3 c8 c13 c18 h3 h8 h13 h18 m3 m8 m13 m18 r3 r8 r13 r18
-woods 250 b4 b7 b14 b17 i4 i7 i14 i17 l4 l7 l14 l17 s4 s7 s14 s17
-woods 750 a2 a9 a12 a19 j2 j9 j12 j19 k2 k12 k9 k19 t2 t12 t9 t19
+woods 830 c3 c8 c13 c18 h3 h8 h13 h18 m3 m8 m13 m18 r3 r8 r13 r18
+woods 2500 b4 b7 b14 b17 i4 i7 i14 i17 l4 l7 l14 l17 s4 s7 s14 s17
+woods 7500 a2 a9 a12 a19 j2 j9 j12 j19 k2 k12 k9 k19 t2 t12 t9 t19
 
 stone_mines 650 c3 c13 c8 c18 h3 h13 h8 h18 m3 m8 m13 m18 r3 r8 r13 r18
 orchard 125 c3 c13 c8 c18 h3 h13 h8 h18 m3 m8 m13 m18 r3 r8 r13 r18

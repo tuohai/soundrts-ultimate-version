@@ -49,16 +49,16 @@ south_north_paths j8 j9
 south_north_bridges b10 b6 j5 j1
 west_east_bridges a5 e5 f10 j10 
 
-goldmines 10000 f6
-goldmines 20000 b3 h2 j8 d10
-goldmines 300 f1 f11
-goldmines 500 d5 e5 i5 j5 g10 h10 b7 b8
-goldmines 500 b2 g2 j7 e10
-woods 1000 b2 g2 j7 e10
-woods 500 d5 e5 i5 j5 g10 h10 b7 b8
-woods 20000 b3 h2 j8 d10
-woods 10000 f6
-woods 200 a1 a11 k1 k11
+goldmines 100000 f6
+goldmines 200000 b3 h2 j8 d10
+goldmines 3000 f1 f11
+goldmines 5000 d5 e5 i5 j5 g10 h10 b7 b8
+goldmines 5000 b2 g2 j7 e10
+woods 10000 b2 g2 j7 e10
+woods 5000 d5 e5 i5 j5 g10 h10 b7 b8
+woods 200000 b3 h2 j8 d10
+woods 100000 f6
+woods 2000 a1 a11 k1 k11
 
 stone_mines 650 b2 e10 j7 g2
 orchard 125 b2 e10 j7 g2

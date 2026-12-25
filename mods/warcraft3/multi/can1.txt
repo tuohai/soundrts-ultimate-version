@@ -58,16 +58,16 @@ south_north_bridges z2 z3 z4 z5 z6 z7 z8 z9 z10 z11 z12 z13 z14 z15 z16 z17 z18 
 south_north_bridges m2 m3 m4 m5 m6 m7 m8 m9 m10 m11 m12 m13 m14 m15 m16 m17 m18 m19 m20 m21 m22 m23 m24 m25 m26 m27 m28
 
 
-gold_mine 1000 c28 c3 d27 d4 e26 e5 f25 f6 g24 g7 h23 h8 i22 i9 k20 k11 l19 l12 n17 n14 o16 o15 p15 p16 r13 r18 s12 s19 t11 t20 u10 u21 v9 v22 w8 w23 x7 x24 y6 y25
-gold_mine 10000 e4 e27 k4 k27 o4 o27 w4 w27
-gold_mine 1000 c2 c29 m2 m29 y2 y29
-gold_mine 20000 b1 z1 b30 z30 m1 m30
-gold_mine 500 c14 d14 e14 f14 g14 h14 i14 k14 l14 n14 o14 p14 r14 s14 t14 u14 v14 w14 x14 y14
-forest 20000 b1 b30 m1 m30 z1 z30
-forest 5000 e4 e27 k4 k27 o4 o27 w4 w27
-forest 1000 c2 c29 m2 m29 y2 y29
-forest 1000 d3 d28 e4 e27 f5 f26 g6 g25 h7 h24 i8 i23 k10 k21 l11 l20 n13 n18 o14 o16 p15 p14 r17 r12 s18 s11 t19 t10 u20 u9 v21 v8 w22 w7 x23 x6 y24 y5
-forest 500 c16 d16 e16 f16 g16 h16 i16 k16 l16 n16 o16 p16 r16 s16 t16 u16 v16 w16 x16 y16
+gold_mine 10000 c28 c3 d27 d4 e26 e5 f25 f6 g24 g7 h23 h8 i22 i9 k20 k11 l19 l12 n17 n14 o16 o15 p15 p16 r13 r18 s12 s19 t11 t20 u10 u21 v9 v22 w8 w23 x7 x24 y6 y25
+gold_mine 100000 e4 e27 k4 k27 o4 o27 w4 w27
+gold_mine 10000 c2 c29 m2 m29 y2 y29
+gold_mine 200000 b1 z1 b30 z30 m1 m30
+gold_mine 5000 c14 d14 e14 f14 g14 h14 i14 k14 l14 n14 o14 p14 r14 s14 t14 u14 v14 w14 x14 y14
+forest 200000 b1 b30 m1 m30 z1 z30
+forest 50000 e4 e27 k4 k27 o4 o27 w4 w27
+forest 10000 c2 c29 m2 m29 y2 y29
+forest 10000 d3 d28 e4 e27 f5 f26 g6 g25 h7 h24 i8 i23 k10 k21 l11 l20 n13 n18 o14 o16 p15 p14 r17 r12 s18 s11 t19 t10 u20 u9 v21 v8 w22 w7 x23 x6 y24 y5
+forest 5000 c16 d16 e16 f16 g16 h16 i16 k16 l16 n16 o16 p16 r16 s16 t16 u16 v16 w16 x16 y16
 
 nb_meadows_by_square 3
 additional_meadows b1 b1 b1 b1 b1 b1 b1 b1 b1 b1 b1 b1 b1 b1 b1 b1 b1 b1 b1 b1

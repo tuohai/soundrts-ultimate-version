@@ -26,12 +26,12 @@ west_east_bridges a3 b3 c3 d3
 
 south_north_paths a1 b1 c1 d1 e1 a2 b2 c2 d2 e2
 
-gold_mine 50 a1 a3 d3 e2 c3
-gold_mine 150 b2 b3 c2 e1
-gold_mine 100 c1 c3 d2 d3
+gold_mine 500 a1 a3 d3 e2 c3
+gold_mine 1500 b2 b3 c2 e1
+gold_mine 1000 c1 c3 d2 d3
 
-forest 50 a1 a3 d2 e3 c1
-forest 50 c3 c1 d2 b1 a2 a3
+forest 500 a1 a3 d2 e3 c1
+forest 500 c3 c1 d2 b1 a2 a3
 
 nb_meadows_by_square 2
 nb_players_min 2

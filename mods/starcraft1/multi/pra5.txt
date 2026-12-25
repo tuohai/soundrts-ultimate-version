@@ -77,13 +77,13 @@ south_north_bridges i2 i7 i12 i17
 
 
 
-mineral_field 350 a4 a9 a14 a19 k4 k9 k14 k19
-mineral_field 75 b2 b7 b12 b17 j2 j7 j12 j17
-mineral_field 200 f3 f8 f13 f18
+mineral_field 3500 a4 a9 a14 a19 k4 k9 k14 k19
+mineral_field 750 b2 b7 b12 b17 j2 j7 j12 j17
+mineral_field 2000 f3 f8 f13 f18
 
-mineral_field 100 a3 a8 a13 a18 k3 k8 k13 k18
-mineral_field 50 b2 b7 b12 b17 j2 j7 j12 j17
-mineral_field 75 e5 e10 e15 e20 g5 g10 g15 g20
+mineral_field 1000 a3 a8 a13 a18 k3 k8 k13 k18
+mineral_field 500 b2 b7 b12 b17 j2 j7 j12 j17
+mineral_field 750 e5 e10 e15 e20 g5 g10 g15 g20
 
 
 

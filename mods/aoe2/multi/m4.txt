@@ -88,14 +88,14 @@ terrain ocean d18 e18 f18 g18 h18 i18 r18 s18 t18 u18 v18 w18 d19 i19 r19 w19 d2
 
 high_grounds f6 f7 g6 g7 t6 t7 u6 u7 m13 n13 m14 n14 f20 f21 g20 g21 t20 t21 u20 u21
 
-goldmines 10000 k11 p11 k16 p16
-goldmines 15000 m6 u13 f14 n21
-goldmines 5000 g6 t6 g21 t21
-goldmines 20000 m13 n14
-woods 10000 b2 y2 b25 y25
-woods 15000 n6 f13 u14 m21
-woods 5000 f7 u7 f20 u20
-woods 20000 n13 m14
+goldmines 100000 k11 p11 k16 p16
+goldmines 150000 m6 u13 f14 n21
+goldmines 50000 g6 t6 g21 t21
+goldmines 200000 m13 n14
+woods 100000 b2 y2 b25 y25
+woods 150000 n6 f13 u14 m21
+woods 50000 f7 u7 f20 u20
+woods 200000 n13 m14
 orchard 20000 g7 t7 g20 t20
 
 stone_mines 650 f6 u6 f21 u21

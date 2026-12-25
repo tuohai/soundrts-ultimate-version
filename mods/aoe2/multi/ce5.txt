@@ -15,16 +15,16 @@ west_east_bridges a2 a3 c2 c3
 south_north_paths a1 a2 a3 d1 d2 d3
 south_north_bridges b1 b3 c1 c3
 #random_choice
-goldmines 150 a2 b4 c1 d3
+goldmines 1500 a2 b4 c1 d3
 #end_choice
-goldmines 450 a3 b1 c4 d2
+goldmines 4500 a3 b1 c4 d2
 #end_random_choice
 #random_choice
-woods 75 a2 b4 c1 d3
+woods 750 a2 b4 c1 d3
 #end_choice
-woods 390 a3 b1 c4 d2
+woods 3900 a3 b1 c4 d2
 #end_choice
-woods 400 a2 b4 c1 d3
+woods 4000 a2 b4 c1 d3
 
 
 ; AoE2 DE: stone/orchard on starts; wildlife ~3–4 squares away (herd distance)

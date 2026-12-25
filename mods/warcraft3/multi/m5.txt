@@ -17,15 +17,15 @@ nb_players_min 2
 nb_players_max 4
 starting_squares a1 a12 l1 l12
 
-gold_mine 5000 b1 l2 a11 k12
-forest 5000 k1 a2 l11 b12
-forest 2250 b2 k2 b11 k11
-gold_mine 10000 g3 c6 j7 f10
-forest 10000 g3 c6 j7 f10
-forest 4500 g3 c6 j7 f10
-gold_mine 20000 f6 f7 g6 g7
-forest 20000 f6 f7 g6 g7
-forest 9000 f6 f7 g6 g7
+gold_mine 50000 b1 l2 a11 k12
+forest 50000 k1 a2 l11 b12
+forest 22500 b2 k2 b11 k11
+gold_mine 100000 g3 c6 j7 f10
+forest 100000 g3 c6 j7 f10
+forest 45000 g3 c6 j7 f10
+gold_mine 200000 f6 f7 g6 g7
+forest 200000 f6 f7 g6 g7
+forest 90000 f6 f7 g6 g7
 
 nb_meadows_by_square 0
 additional_meadows a1 a1 a1 a1 a1 a1 a1 a1 a1 a1 a1 a1 a1 a1 a1 a1 a1 a1 a1 a1 l1 l1 l1 l1 l1 l1 l1 l1 l1 l1 l1 l1 l1 l1 l1 l1 l1 l1 l1 l1 a12 a12 a12 a12 a12 a12 a12 a12 a12 a12 a12 a12 a12 a12 a12 a12 a12 a12 a12 a12 l12 l12 l12 l12 l12 l12 l12 l12 l12 l12 l12 l12 l12 l12 l12 l12 l12 l12 l12 l12

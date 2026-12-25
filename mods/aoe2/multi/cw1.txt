@@ -90,22 +90,22 @@ south_north_bridges x5 x9 x10 x18 x19
 
 ; resources
 ; gold
-goldmines 250 a2 b7 f1 g6 j24 m13 o15 t12
-goldmines 150 c1 a5 e7 g3 h1 i15 j20 k1 l11 o5 p9
-goldmines 50 e1 a3 c7 g5 h17 l14 x10 k20 n10 
-goldmines 750 d4 f15 h4 l5 p2 r20 t10 v14  w13 c12 c14 c17
-goldmines 6000 k11
-goldmines 75 a1 a23 b18 x15 f13 l19 g3 g21 i23 j2 k21 n16 p9 r2 x23
+goldmines 2500 a2 b7 f1 g6 j24 m13 o15 t12
+goldmines 1500 c1 a5 e7 g3 h1 i15 j20 k1 l11 o5 p9
+goldmines 500 e1 a3 c7 g5 h17 l14 x10 k20 n10 
+goldmines 7500 d4 f15 h4 l5 p2 r20 t10 v14  w13 c12 c14 c17
+goldmines 60000 k11
+goldmines 750 a1 a23 b18 x15 f13 l19 g3 g21 i23 j2 k21 n16 p9 r2 x23
 
 ; woods
-woods 75 a1 a7 g7 g1 i1 i12 i20 k7 l14 l15 l17 l20 r5 u6 u8
-woods 250 e1 c7 a3 g5
-woods 75 e2 c6 b3 f5 a3 a23 b16 x17 f13 l21 g1 g21 i23 j2 k21 n17 p10 r2 x23
-woods 90 e2 c6 b3 f5 g5 h5 i5 k5 o5 s5 t5 u10
-woods 175 c1 a16 e17 x13 x24 w12 q1 q3 t11 t13 t10 t6
-woods 150 d4 d4 h4 l4 t4 u4 w4 w21 i20 g24 o6 q10
-woods 6000 k11
-woods 700 a6 a10 b11 c9 g6 g8 h11 l14 n16 p11 r6 t4 u2 v16
+woods 750 a1 a7 g7 g1 i1 i12 i20 k7 l14 l15 l17 l20 r5 u6 u8
+woods 2500 e1 c7 a3 g5
+woods 750 e2 c6 b3 f5 a3 a23 b16 x17 f13 l21 g1 g21 i23 j2 k21 n17 p10 r2 x23
+woods 900 e2 c6 b3 f5 g5 h5 i5 k5 o5 s5 t5 u10
+woods 1750 c1 a16 e17 x13 x24 w12 q1 q3 t11 t13 t10 t6
+woods 1500 d4 d4 h4 l4 t4 u4 w4 w21 i20 g24 o6 q10
+woods 60000 k11
+woods 7000 a6 a10 b11 c9 g6 g8 h11 l14 n16 p11 r6 t4 u2 v16
 
 stone_mines 650 a2 a24 b17 x16 f12 l20 g2 g20 i24 j1 k20 n18 p10 r1 x24
 orchard 125 a2 a24 b17 x16 f12 l20 g2 g20 i24 j1 k20 n18 p10 r1 x24

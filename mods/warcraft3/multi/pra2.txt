@@ -87,39 +87,39 @@ south_north_paths h7 h8 p7 p8
 
 
 
-gold_mine 75 a1 g1 a15 g15 i1 i15 o1 o15
-gold_mine 100 b4 b12 f4 f12 j4 j12 n4 n12
-gold_mine 150 c3 c5 c11 c13 e3 e5 e11 e13 k3 k5 k11 k13 m3 m5 m11 m13
-gold_mine 8000 a8 g8 i8 o8
+gold_mine 750 a1 g1 a15 g15 i1 i15 o1 o15
+gold_mine 1000 b4 b12 f4 f12 j4 j12 n4 n12
+gold_mine 1500 c3 c5 c11 c13 e3 e5 e11 e13 k3 k5 k11 k13 m3 m5 m11 m13
+gold_mine 80000 a8 g8 i8 o8
 
-forest 75 a1 g1 a7 g7 a9 g9 a15 g15
-forest 100 b4 b12 f4 f12 j4 j12 n4 n12
-forest 150 c3 c5 c11 c13 e3 e5 e11 e13 k3 k5 k11 k13 m3 m5 m11 m13
-forest 8000 a8 g8 i8 o8
+forest 750 a1 g1 a7 g7 a9 g9 a15 g15
+forest 1000 b4 b12 f4 f12 j4 j12 n4 n12
+forest 1500 c3 c5 c11 c13 e3 e5 e11 e13 k3 k5 k11 k13 m3 m5 m11 m13
+forest 80000 a8 g8 i8 o8
 
 
 #random_choice
-gold_mine 75 d1 d7 d9 d15
+gold_mine 750 d1 d7 d9 d15
 #end_choice
-gold_mine 150 d4 d12
+gold_mine 1500 d4 d12
 #end_random_choice
 
 #random_choice
-forest 75 a4 g4 a12 g12
+forest 750 a4 g4 a12 g12
 #end_choice
-forest 150 d4 d12
+forest 1500 d4 d12
 #end_random_choice
 
 #random_choice
-gold_mine 75 l1 l7 l9 l15
+gold_mine 750 l1 l7 l9 l15
 #end_choice
-gold_mine 150 l4 l12
+gold_mine 1500 l4 l12
 #end_random_choice
 
 #random_choice
-forest 75 i4 o4 i12 o12
+forest 750 i4 o4 i12 o12
 #end_choice
-forest 150 l4 l12
+forest 1500 l4 l12
 #end_random_choice
 
 nb_meadows_by_square 3

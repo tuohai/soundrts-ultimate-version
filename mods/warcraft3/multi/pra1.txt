@@ -66,20 +66,20 @@ south_north_paths g1 g2 g3 g5 g6 g8 g9 g10
 
 
 
-gold_mine 200 a1 a11 l1 l11
-gold_mine 125 c3 c9 j3 j9
-gold_mine 100 a3 a9 l3 l9
-gold_mine 500 a6 l6
-gold_mine 800 e5 e7 h5 h7
-gold_mine 1000 f6 g6
+gold_mine 2000 a1 a11 l1 l11
+gold_mine 1250 c3 c9 j3 j9
+gold_mine 1000 a3 a9 l3 l9
+gold_mine 5000 a6 l6
+gold_mine 8000 e5 e7 h5 h7
+gold_mine 10000 f6 g6
 
-forest 200 a1 a11 l1 l11
-forest 125 c3 c9 j3 j9
-forest 100 c1 c11 j1 j11
-forest 150 e2 e10 h2 h10
-forest 500 a6 l6
-forest 800 e5 e7 h5 h7
-forest 1000 f6 g6
+forest 2000 a1 a11 l1 l11
+forest 1250 c3 c9 j3 j9
+forest 1000 c1 c11 j1 j11
+forest 1500 e2 e10 h2 h10
+forest 5000 a6 l6
+forest 8000 e5 e7 h5 h7
+forest 10000 f6 g6
 
 nb_meadows_by_square 4
 additional_meadows a1 a1 a1 a1 a11 a11 a11 a11 l1 l1 l1 l1 l11 l11 l11 l11

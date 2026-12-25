@@ -79,16 +79,16 @@ south_north_bridges c2 c13 m2 m13
 
 
 
-mineral_field 150 a3 a13 o3 o13 c1 c15 m1 m15
-mineral_field 200 a5 a11 o5 o11 e1 e15 k1 k15
-mineral_field 250 e6 e10 k6 k10 f5 j5 f11 j11
-mineral_field 500 h7 h9 g8 i8
-mineral_field 150 h1 h15 a8 o8
+mineral_field 1500 a3 a13 o3 o13 c1 c15 m1 m15
+mineral_field 2000 a5 a11 o5 o11 e1 e15 k1 k15
+mineral_field 2500 e6 e10 k6 k10 f5 j5 f11 j11
+mineral_field 5000 h7 h9 g8 i8
+mineral_field 1500 h1 h15 a8 o8
 
-mineral_field 100 a3 a13 o3 o13 c1 c15 m1 m15
-mineral_field 150 b4 b12 n4 n12 d2 d14 l2 l14
-mineral_field 700 h5 h11 e8 k8
-mineral_field 100 h1 h15 a8 o8
+mineral_field 1000 a3 a13 o3 o13 c1 c15 m1 m15
+mineral_field 1500 b4 b12 n4 n12 d2 d14 l2 l14
+mineral_field 7000 h5 h11 e8 k8
+mineral_field 1000 h1 h15 a8 o8
 
 
 

@@ -2156,3 +2156,190 @@ Musica di fazione (da 1.4.0.3)::
 
 Override di mappa: ``map_music``, ``map_battle_music``, ``map_victory_sound``, ``map_defeat_sound``.
 File musicali: ``ui/music/\<id\>.mp3`` o ``mods/\<mod\>/ui/music/\<id\>.mp3``.
+
+
+Mod RTS classici: riferimento alle nuove meccaniche (Warcraft I/II/III, StarCraft I/II)
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+I mod di conversione totale inclusi (``warcraft1``, ``warcraft2``,
+``warcraft3``, ``starcraft`` + ``starcraft1`` / ``starcraft2``) riusano il
+motore originale e aggiungono i parametri seguenti. Nulla è fissato a una
+fazione o a un nome di gioco: tutto è dichiarato in ``rules.txt``. Le quantità
+dei depositi nelle mappe usano unità visibili al giocatore (``gold_mine 750`` =
+750 oro); mantieni i totali proporzionati all'``extraction_qty`` per viaggio
+del mod: le mappe originali a scala 75 presuppongono 1 unità per viaggio.
+
+Eroi (usati da warcraft3; vedi anche ``attribute``, ``xp_thresholds``,
+``revival_time`` e ``is_revivable`` sopra)::
+
+    def paladin
+    attribute strength 22 2.5
+    attr_bonus strength hp_max 25 mdg 1
+    revival_cost 100 0
+
+``attr_bonus <attributo> <stat> <quantità> [<stat> <quantità> ...]`` concede,
+per ogni punto dell'attributo dell'eroe sopra la sua base, ``quantità`` di
+ciascuna stat (ricalcolato in modo idempotente a ogni livello). ``revival_cost``
+elenca una quantità per slot di risorsa (il primo è ``resource1``); viene pagata
+dal deposito del giocatore alla resurrezione e il cadavere attende se il
+giocatore non può pagare. Uno slot a ``0`` è gratuito.
+
+Proc in mischia e danni aggiunti (sull'unità attaccante salvo diversa
+indicazione)::
+
+    bash_chance_percent 20
+    bash_damage_bonus 80
+    bash_stun_ms 1000
+    bash_stun_buff wc3_bash_stun
+    cleave_percent 35
+    cleave_radius 2
+    lifesteal_percent 30
+
+``bash_chance_percent`` (0-100) si tira a ogni colpo in mischia; all'attivazione
+la vittima subisce ``bash_damage_bonus`` danni extra e ottiene il buff
+``bash_stun_buff`` (la sua durata governa lo stordimento; ``bash_stun_ms`` lo
+rispecchia solo a schermo). ``cleave_percent`` infligge quella percentuale del
+danno in mischia anche ai nemici vicini entro ``cleave_radius`` caselle.
+``lifesteal_percent`` restituisce quella percentuale del danno in mischia
+inflitto come PV all'attaccante; può anche essere dichiarato su un buff (aura
+di drenaggio).
+
+Percentuali dei buff (su ``class buff``; valori negativi per le riduzioni)::
+
+    miss_chance_percent 35
+    spell_vuln_percent 35
+    damage_taken_percent 20
+    attack_slow_percent 40
+    speed_slow_percent 40
+
+``miss_chance_percent`` sul bersaglio riduce la probabilità di colpo
+dell'attaccante. ``spell_vuln_percent`` scala il danno diretto da incantesimi
+subito. ``damage_taken_percent`` scala tutti i danni subiti (positivo = più
+vulnerabile, es. marcatori di corruzione/blocco). ``attack_slow_percent``
+allunga i tempi di attacco (+100 = intervallo x2; negativo = rapidità).
+``speed_slow_percent`` è un modificatore percentuale con segno alla velocità,
+sommato sui buff attivi: copia la convenzione di segno del mod che stai
+estendendo.
+
+Flag di stato (su ``class buff``)::
+
+    rooted 1
+    stop_actions 1
+    invulnerable 1
+    block_ranged 1
+    block_regen 1
+
+``rooted``: non può muoversi, può ancora attaccare. ``stop_actions``: con il
+buff attivo movimento, ordini e attacchi sono congelati (il buff scade comunque).
+``invulnerable``: immune a tutti i danni. ``block_ranged``: immune solo ai danni
+a distanza. ``block_regen``: sopprime la rigenerazione di scudo/mana.
+
+Aure (su un'unità o un edificio)::
+
+    aura_radius 6
+    aura_buffs wc3_devotion_buff wc3_regen_buff
+    aura_enemy 0
+    aura_include_self 1
+    aura_target_types ground_unit
+
+``aura_radius`` è in caselle (0 = nessuna aura). ``aura_buffs`` elenca le classi
+di buff rinnovate su ogni unità nel raggio (``aura_buff`` è l'alias per un
+singolo buff). ``aura_enemy 1`` colpisce i nemici invece degli alleati;
+``aura_include_self 1`` include anche il fornitore; ``aura_target_types``
+limita l'aura ai tipi elencati (vuoto = tutte le unità).
+
+Vista vera e non-morti::
+
+    true_sight 1
+    is_undead 1
+
+``true_sight`` rivela i nemici stealth/invisibili come un rilevatore.
+``is_undead`` marca l'unità affinché gli effetti anti-non-morti (cure che
+danneggiano i non-morti, danno sacro...) le si applichino; dichiaralo
+esplicitamente, mai per ereditarietà accidentale.
+
+Tassa di mantenimento della popolazione (in ``def parameters`` o in una
+``class faction``)::
+
+    upkeep_tiers 50 30 80 60
+    upkeep_resources resource1
+
+``upkeep_tiers`` ripete coppie ``<percentuale di popolazione> <percentuale di
+tassa>``: raggiunta una soglia si applica la sua tassa (vince la coppia più
+alta che corrisponde). ``upkeep_resources`` elenca gli slot tassati (default
+``resource1``). Solo il reddito da raccolta è tassato; risorse iniziali,
+tributi e concessioni da trigger sono intatti.
+
+Fusione di due unità (stile arcón di StarCraft)::
+
+    can_merge_into archon
+    merge_time 2
+
+Due unità alleate vive che elencano lo stesso obiettivo si fondono dopo
+``merge_time`` secondi; PV e scudi del risultato sono la somma di entrambe
+(con tetto).
+
+Contenitori da trasporto::
+
+    transport_passenger_types ground
+    attack_inside_chance 25
+
+``transport_passenger_types`` limita chi può imbarcarsi (``-nome`` esclude un
+tipo; vuoto = illimitato). ``attack_inside_chance`` (0-100, limitato) è la
+percentuale di probabilità che un colpo esterno sul contenitore colpisca invece
+un passeggero all'interno.
+
+Ritmo di raccolta su un deposito::
+
+    gather_max_workers 5
+    gather_trip_interval_ms 1000
+
+``gather_max_workers`` limita quanti lavoratori assegna l'IA al punto (l'invio
+manuale può ancora superarlo per fare la coda). ``gather_trip_interval_ms`` è
+il minimo di millisecondi tra l'ingresso di due lavoratori nello stesso punto
+(la miniera d'oro di warcraft3 usa 1000 così una miniera non supera mai un
+viaggio al secondo). I tempi di raccolta per deposito usano il pattern
+dinamico sul lavoratore, es. ``gather_time_forest 3`` (stessa famiglia di
+``gather_qty_<tipo>`` / ``gather_rate_<tipo>``).
+
+Ritardo di rigenerazione fuori combattimento::
+
+    hp_regen_out_of_combat_delay 6
+
+Secondi dopo l'ultimo combattimento prima che ``hp_regen`` riprenda (0 =
+immediato, comportamento legacy).
+
+Annessi degli edifici (stile StarCraft)::
+
+    def techlab
+    addon_grants_train_barracks marauder
+    addon_grants_train_factory tank thor
+    addon_grants_train_starport medivac battlecruiser
+
+Un annesso (edificio agganciato al suo ospite) può concedere tipi extra di
+``can_train`` genericamente con ``addon_grants_train`` o per tipo di ospite con
+``addon_grants_train_barracks`` / ``addon_grants_train_factory`` /
+``addon_grants_train_starport``.
+
+Terreno edificabile predefinito (in ``def parameters``)::
+
+    default_building_land build_site
+
+Tipo di terreno di riserva per le caselle la cui voce di mappa non genera
+terreno edificabile; vedi ``building-land-terrain.rst`` per l'intero sistema
+dei tipi di terreno.
+
+Raggi di abilità/effetto e buff, esplosioni alla scadenza, cure a costo di mana::
+
+    debuff_radius 3
+    buff_radius 4
+    explode_harm 55
+    explode_radius 3
+    heal_mana_cost 2
+
+``buff_radius`` / ``debuff_radius`` (caselle) estendono buff/debuff di
+un'abilità o effetto attorno al bersaglio. Su un buff, ``explode_harm`` è il
+danno alla scadenza in un'esplosione di ``explode_radius`` caselle.
+``heal_mana_cost`` è il mana speso per impulso di cura (stessa scala di
+``mana_max``); senza mana per un impulso la cura semplicemente non avviene.
+

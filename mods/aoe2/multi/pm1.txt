@@ -7,16 +7,16 @@ west_east_paths a1 b1 c1 d1 e1 f1 g1 h1 i1 j1 k1 l1 m1 n1
 west_east_bridges a2 b2 c2 d2 e2 f2 g2 h2 i2 j2 k2 l2 m2 n2
 south_north_paths d1 e1
 south_north_bridges n1
-goldmines 10 a1 b1 c1 d1
-goldmines 20 e1 f1
-goldmines 50 g1 h1 i1 j1
-goldmines 1 k1 l1 m1 n1 o1
-goldmines 1000 a2 b2 c2 e2 f2 g2 h2 i2 j2 k2 l2 m2 n2 o2
-goldmines 10000 d2
-woods 1 a1 b1 c1
-woods 10 d1 e1 f1 g1 h1 i1 j1 k1 l1 m1 n1 o1
-woods 1000 a2 b2 c2 e2 f2 g2 h2 i2 j2 k2 l2 m2 n2 o2
-woods 10000 d2
+goldmines 100 a1 b1 c1 d1
+goldmines 200 e1 f1
+goldmines 500 g1 h1 i1 j1
+goldmines 10 k1 l1 m1 n1 o1
+goldmines 10000 a2 b2 c2 e2 f2 g2 h2 i2 j2 k2 l2 m2 n2 o2
+goldmines 100000 d2
+woods 10 a1 b1 c1
+woods 100 d1 e1 f1 g1 h1 i1 j1 k1 l1 m1 n1 o1
+woods 10000 a2 b2 c2 e2 f2 g2 h2 i2 j2 k2 l2 m2 n2 o2
+woods 100000 d2
 
 ; AoE2: extra stone / berry patches beyond starts
 stone_mines 350 d1 e1 i1 j1 n1 o1

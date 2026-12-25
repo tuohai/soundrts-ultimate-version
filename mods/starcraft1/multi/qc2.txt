@@ -26,5 +26,5 @@ west_east_paths  a1 b1 d1 e1 g1 h1 j1 k1 a2 b2 d2 e2 g2 h2 j2 k2 a3 b3 d3 e3 g3 
 south_north_paths  a1 a2 a4 a5 a7 a8 a10 a11 b1 b2 b4 b5 b7 b8 b10 b11 c1 c2 c4 c5 c7 c8 c10 c11 d1 d2 d4 d5 d7 d8 d10 d11 e1 e2 e4 e5 e7 e8 e10 e11 f1 f2 f4 f5 f7 f8 f10 f11 g1 g2 g4 g5 g7 g8 g10 g11 h1 h2 h4 h5 h7 h8 h10 h11 i1 i2 i4 i5 i7 i8 i10 i11 j1 j2 j4 j5 j7 j8 j10 j11 k1 k2 k4 k5 k7 k8 k10 k11 l1 l2 l4 l5 l7 l8 l10 l11
 west_east_paths c2 f2 i2 c11 f11 i11
 south_north_paths b3 b6 b9 k3 k6 k9
-mineral_field 250 a1 l1 a12 l12 a5 a8 l5 l8 e1 h1 e12 h12 f6 g6 f7 g7
-mineral_field 100 a1 l1 a12 l12 a5 a8 l5 l8 e1 h1 e12 h12 f6 g6 f7 g7
+mineral_field 2500 a1 l1 a12 l12 a5 a8 l5 l8 e1 h1 e12 h12 f6 g6 f7 g7
+mineral_field 1000 a1 l1 a12 l12 a5 a8 l5 l8 e1 h1 e12 h12 f6 g6 f7 g7

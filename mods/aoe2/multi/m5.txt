@@ -10,14 +10,14 @@ nb_players_max 4
 starting_squares a1 a12 l1 l12
 global_population_limit 10000
 
-goldmine 5000 b1 l2 a11 k12
-woods 5000 k1 a2 l11 b12
+goldmine 50000 b1 l2 a11 k12
+woods 50000 k1 a2 l11 b12
 orchard 5000 b2 k2 b11 k11
-goldmine 10000 g3 c6 j7 f10
-woods 10000 g3 c6 j7 f10
+goldmine 100000 g3 c6 j7 f10
+woods 100000 g3 c6 j7 f10
 orchard 10000 g3 c6 j7 f10
-goldmine 20000 f6 f7 g6 g7
-woods 20000 f6 f7 g6 g7
+goldmine 200000 f6 f7 g6 g7
+woods 200000 f6 f7 g6 g7
 orchard 20000 f6 f7 g6 g7
 
 stone_mines 650 a1 a12 l1 l12

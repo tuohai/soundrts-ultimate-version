@@ -41,34 +41,34 @@ south_north_bridges b8 c7 d8
 
 
 
-mineral_field 200 b1 b5 d1 d5
-mineral_field 200 b6 b10 d6 d10
-mineral_field 750 c3 c8
+mineral_field 2000 b1 b5 d1 d5
+mineral_field 2000 b6 b10 d6 d10
+mineral_field 7500 c3 c8
 #random_choice
-mineral_field 150 b2
+mineral_field 1500 b2
 #end_choice
-mineral_field 150 b4
+mineral_field 1500 b4
 #end_random_choice
 #random_choice
-mineral_field 150 b7
+mineral_field 1500 b7
 #end_choice
-mineral_field 150 b9
+mineral_field 1500 b9
 #end_random_choice
 #random_choice
-mineral_field 150 d2
+mineral_field 1500 d2
 #end_choice
-mineral_field 150 d4
+mineral_field 1500 d4
 #end_random_choice
 #random_choice
-mineral_field 150 d7
+mineral_field 1500 d7
 #end_choice
-mineral_field 150 d9
+mineral_field 1500 d9
 #end_random_choice
 
-mineral_field 50 a1 a5 e1 e5
-mineral_field 50 a6 a10 e6 e10
-mineral_field 50 b3 d3 b8 d8
-mineral_field 100 c1 c5 c6 c10
+mineral_field 500 a1 a5 e1 e5
+mineral_field 500 a6 a10 e6 e10
+mineral_field 500 b3 d3 b8 d8
+mineral_field 1000 c1 c5 c6 c10
 
 nb_meadows_by_square 2
 additional_meadows a1 a5 e1 e5

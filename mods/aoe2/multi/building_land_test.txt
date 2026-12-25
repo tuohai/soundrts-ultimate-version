@@ -40,7 +40,7 @@ west_east_paths d3
 south_north_paths a1 a2
 south_north_paths e1 e2
 
-goldmine 500 a1 e1 a3 e3
+goldmine 5000 a1 e1 a3 e3
 
 building_land build_site
 nb_meadows_by_square 0
@@ -53,7 +53,7 @@ global_population_limit 50
 additional_build_sites a1 e1 a3 e3 c1 c2 d2 e2
 additional_meadows d1 d2
 high_grounds c2
-woods 50 e2
+woods 500 e2
 
 stone_mines 650 a1 e1 a3 e3
 orchard 125 a1 e1 a3 e3

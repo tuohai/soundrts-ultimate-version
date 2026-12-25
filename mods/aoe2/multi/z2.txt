@@ -27,13 +27,13 @@ south_north_paths a4 b4 c4 d4 e4 f4 g4
 south_north_paths a5 b5 c5 d5 e5 f5 g5
 south_north_paths a6 b6 c6 d6 e6 f6 g6
 
-goldmines 50 a4 c2 d3 e7 g1
-goldmines 100 a1 b2 d7 f5 
-goldmines 1000 e5
+goldmines 500 a4 c2 d3 e7 g1
+goldmines 1000 a1 b2 d7 f5 
+goldmines 10000 e5
 
-woods 50 b6 c2 e5 f1 g7
-woods 100 a7 b3 c5 g4
-woods 1000 e4
+woods 500 b6 c2 e5 f1 g7
+woods 1000 a7 b3 c5 g4
+woods 10000 e4
 
 stone_mines 650 a1 a7 b1 b7 c1 c7
 orchard 125 a1 a7 b1 b7 c1 c7

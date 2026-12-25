@@ -36,195 +36,195 @@ south_north_bridges a1 c1 e1 g1 i1 k1 m1 o1 q1 s1
 
 
 #random_choice
-gold_mine 150 a1
+gold_mine 1500 a1
 #end_choice
-gold_mine 150 a2
+gold_mine 1500 a2
 #end_choice
-gold_mine 150 b1
+gold_mine 1500 b1
 #end_choice
-gold_mine 150 b2
+gold_mine 1500 b2
 #end_random_choice
 #random_choice
-gold_mine 225 c1
+gold_mine 2250 c1
 #end_choice
-gold_mine 225 c2
+gold_mine 2250 c2
 #end_choice
-gold_mine 225 d1
+gold_mine 2250 d1
 #end_choice
-gold_mine 225 d2
+gold_mine 2250 d2
 #end_random_choice
 #random_choice
-gold_mine 150 e1
+gold_mine 1500 e1
 #end_choice
-gold_mine 150 e2
+gold_mine 1500 e2
 #end_choice
-gold_mine 150 f1
+gold_mine 1500 f1
 #end_choice
-gold_mine 150 f2
+gold_mine 1500 f2
 #end_random_choice
 #random_choice
-gold_mine 225 g1
+gold_mine 2250 g1
 #end_choice
-gold_mine 225 g2
+gold_mine 2250 g2
 #end_choice
-gold_mine 225 h1
+gold_mine 2250 h1
 #end_choice
-gold_mine 225 h2
+gold_mine 2250 h2
 #end_random_choice
 #random_choice
-gold_mine 150 i1
+gold_mine 1500 i1
 #end_choice
-gold_mine 150 i2
+gold_mine 1500 i2
 #end_choice
-gold_mine 150 j1
+gold_mine 1500 j1
 #end_choice
-gold_mine 150 j2
+gold_mine 1500 j2
 #end_random_choice
 #random_choice
-gold_mine 225 k1
+gold_mine 2250 k1
 #end_choice
-gold_mine 225 k2
+gold_mine 2250 k2
 #end_choice
-gold_mine 225 l1
+gold_mine 2250 l1
 #end_choice
-gold_mine 225 l2
+gold_mine 2250 l2
 #end_random_choice
 #random_choice
-gold_mine 150 m1
+gold_mine 1500 m1
 #end_choice
-gold_mine 150 m2
+gold_mine 1500 m2
 #end_choice
-gold_mine 150 n1
+gold_mine 1500 n1
 #end_choice
-gold_mine 150 n2
+gold_mine 1500 n2
 #end_random_choice
 #random_choice
-gold_mine 225 o1
+gold_mine 2250 o1
 #end_choice
-gold_mine 225 o2
+gold_mine 2250 o2
 #end_choice
-gold_mine 225 p1
+gold_mine 2250 p1
 #end_choice
-gold_mine 225 p2
+gold_mine 2250 p2
 #end_random_choice
 #random_choice
-gold_mine 150 q1
+gold_mine 1500 q1
 #end_choice
-gold_mine 150 q2
+gold_mine 1500 q2
 #end_choice
-gold_mine 150 r1
+gold_mine 1500 r1
 #end_choice
-gold_mine 150 r2
+gold_mine 1500 r2
 #end_random_choice
 #random_choice
-gold_mine 225 s1
+gold_mine 2250 s1
 #end_choice
-gold_mine 225 s2
+gold_mine 2250 s2
 #end_choice
-gold_mine 225 t1
+gold_mine 2250 t1
 #end_choice
-gold_mine 225 t2
+gold_mine 2250 t2
 #end_random_choice
 #random_choice
-gold_mine 750 j1 k2
+gold_mine 7500 j1 k2
 #end_choice
-gold_mine 750 j2 k1
+gold_mine 7500 j2 k1
 #end_random_choice
 
 #random_choice
-forest 50 a1
+forest 500 a1
 #end_choice
-forest 50 a2
+forest 500 a2
 #end_choice
-forest 50 b1
+forest 500 b1
 #end_choice
-forest 50 b2
+forest 500 b2
 #end_random_choice
 #random_choice
-forest 75 c1
+forest 750 c1
 #end_choice
-forest 75 c2
+forest 750 c2
 #end_choice
-forest 75 d1
+forest 750 d1
 #end_choice
-forest 75 d2
+forest 750 d2
 #end_random_choice
 #random_choice
-forest 50 e1
+forest 500 e1
 #end_choice
-forest 50 e2
+forest 500 e2
 #end_choice
-forest 50 f1
+forest 500 f1
 #end_choice
-forest 50 f2
+forest 500 f2
 #end_random_choice
 #random_choice
-forest 75 g1
+forest 750 g1
 #end_choice
-forest 75 g2
+forest 750 g2
 #end_choice
-forest 75 h1
+forest 750 h1
 #end_choice
-forest 75 h2
+forest 750 h2
 #end_random_choice
 #random_choice
-forest 50 i1
+forest 500 i1
 #end_choice
-forest 50 i2
+forest 500 i2
 #end_choice
-forest 50 j1
+forest 500 j1
 #end_choice
-forest 50 j2
+forest 500 j2
 #end_random_choice
 #random_choice
-forest 75 k1
+forest 750 k1
 #end_choice
-forest 75 k2
+forest 750 k2
 #end_choice
-forest 75 l1
+forest 750 l1
 #end_choice
-forest 75 l2
+forest 750 l2
 #end_random_choice
 #random_choice
-forest 50 m1
+forest 500 m1
 #end_choice
-forest 50 m2
+forest 500 m2
 #end_choice
-forest 50 n1
+forest 500 n1
 #end_choice
-forest 50 n2
+forest 500 n2
 #end_random_choice
 #random_choice
-forest 75 o1
+forest 750 o1
 #end_choice
-forest 75 o2
+forest 750 o2
 #end_choice
-forest 75 p1
+forest 750 p1
 #end_choice
-forest 75 p2
+forest 750 p2
 #end_random_choice
 #random_choice
-forest 50 q1
+forest 500 q1
 #end_choice
-forest 50 q2
+forest 500 q2
 #end_choice
-forest 50 r1
+forest 500 r1
 #end_choice
-forest 50 r2
+forest 500 r2
 #end_random_choice
 #random_choice
-forest 75 s1
+forest 750 s1
 #end_choice
-forest 75 s2
+forest 750 s2
 #end_choice
-forest 75 t1
+forest 750 t1
 #end_choice
-forest 75 t2
+forest 750 t2
 #end_random_choice
 #random_choice
-forest 200 j1 k2
+forest 2000 j1 k2
 #end_choice
-forest 200 j2 k1
+forest 2000 j2 k1
 #end_random_choice
 
 nb_meadows_by_square 3

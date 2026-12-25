@@ -57,8 +57,8 @@ additional_meadows i5 i5 i5 i5 i5 i5 i5 i5 i5 i5
 additional_meadows i6 i6 i6 i6 i6 i6 i6 i6 i6 i6
 additional_meadows i7 i7 i7 i7 i7 i7 i7 i7 i7 i7
 
-mineral_field 10000 g2 b5 e10 j7
-mineral_field 7000 e2 b7 g10 j5
+mineral_field 100000 g2 b5 e10 j7
+mineral_field 70000 e2 b7 g10 j5
 geyser 2500 f2 f10 b6 j6
 high_grounds e2 g2 f1 a6 b5 b7 j5 j7 k6 e10 g10 f11
 

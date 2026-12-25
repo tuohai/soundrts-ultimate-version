@@ -72,18 +72,18 @@ south_north_bridges f8 g8 h8
 
 
 
-mineral_field 200 f1 h13 a8 m6
-mineral_field 100 h1 f13 a6 m8
+mineral_field 2000 f1 h13 a8 m6
+mineral_field 1000 h1 f13 a6 m8
 
 
 
-mineral_field 1500 g7
-mineral_field 350 g7
+mineral_field 15000 g7
+mineral_field 3500 g7
 
 
 
-mineral_field 200 c3 k3 c11 k11 e5 i5 e9 i9
-mineral_field 100 c3 k3 c11 k11 e5 i5 e9 i9
+mineral_field 2000 c3 k3 c11 k11 e5 i5 e9 i9
+mineral_field 1000 c3 k3 c11 k11 e5 i5 e9 i9
 
 nb_meadows_by_square 2
 

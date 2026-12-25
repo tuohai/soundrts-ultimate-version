@@ -52,8 +52,8 @@ south_north_paths k4 k5 k7 k8
 south_north_paths l4 l5 l7 l8
 
 
-gold_mine 800 a4 a9 d1 d12 i1 i12 l4 l9
-forest 750 a6 a7 f1 f12 g1 g12 l6 l7
+gold_mine 8000 a4 a9 d1 d12 i1 i12 l4 l9
+forest 7500 a6 a7 f1 f12 g1 g12 l6 l7
 
 
 nb_meadows_by_square 2

@@ -21,12 +21,12 @@ nb_columns 15
 west_east_paths a1 b1 c1 d1 e1 f1 g1 i1 j1 k1 l1 m1 n1 a2 b2 c2 d2 e2 f2 g2 h2 i2 j2 k2 l2 m2 n2 a3 b3 c3 d3 e3 f3 g3 h3 i3 j3 k3 l3 m3 n3
 west_east_bridges
 south_north_paths a1 b1 c1 d1 e1 f1 g1 h1 i1 j1 k1 l1 m1 n1 o1 a2 b2 c2 d2 e2 f2 g2 h2 i2 j2 k2 l2 m2 n2 o2
-gold_mine 50 a1 b1 c1 d1 e1 f1 g1 h1 i1 j1 k1 l1 m1 n1 o1 a3 b3 c3 d3 e3 f3 g3 h3 i3 j3 k3 l3 m3 n3 o3
-gold_mine 5000 o2
-gold_mine 100 a2 b2 c2 d2 e2 f2 g2 h2 i2 j2 k2 l2 m2 n2
-forest 50 o1 o3 b1 b3 h3 g3 h1 g1 l1 l3 m1 n3
-forest 5000 o2
-forest 1000 b2 d2 g2 j2 l2 n2
+gold_mine 500 a1 b1 c1 d1 e1 f1 g1 h1 i1 j1 k1 l1 m1 n1 o1 a3 b3 c3 d3 e3 f3 g3 h3 i3 j3 k3 l3 m3 n3 o3
+gold_mine 50000 o2
+gold_mine 1000 a2 b2 c2 d2 e2 f2 g2 h2 i2 j2 k2 l2 m2 n2
+forest 500 o1 o3 b1 b3 h3 g3 h1 g1 l1 l3 m1 n3
+forest 50000 o2
+forest 10000 b2 d2 g2 j2 l2 n2
 nb_meadows_by_square 1
 additional_meadows o2
 remove_meadows a1 b1 c1 a3 b3 c3

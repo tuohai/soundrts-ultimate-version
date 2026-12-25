@@ -71,15 +71,15 @@ south_north_paths p2 p3 p6 p7 p10 p11 p14 p15
 
 
 
-mineral_field 200 a3 a7 a11 a15 p3 p7 p11 p15
-mineral_field 400 d3 d7 d11 d15 m3 m7 m11 m15
-mineral_field 800 g2 g4 g6 g8 g10 g12 g14 g16 j2 j4 j6 j8 j10 j12 j14 j16
-mineral_field 1600 g5 j5 g13 j13
+mineral_field 2000 a3 a7 a11 a15 p3 p7 p11 p15
+mineral_field 4000 d3 d7 d11 d15 m3 m7 m11 m15
+mineral_field 8000 g2 g4 g6 g8 g10 g12 g14 g16 j2 j4 j6 j8 j10 j12 j14 j16
+mineral_field 16000 g5 j5 g13 j13
 
-mineral_field 350 a3 a7 a11 a15 p3 p7 p11 p15
-mineral_field 175 c2 c4 c6 c8 c10 c12 c14 c16 n2 n4 n6 n8 n10 n12 n14 n16
-mineral_field 100 f3 f7 f11 f15 k3 k7 k11 k15
-mineral_field 700 g5 j5 g13 j13
+mineral_field 3500 a3 a7 a11 a15 p3 p7 p11 p15
+mineral_field 1750 c2 c4 c6 c8 c10 c12 c14 c16 n2 n4 n6 n8 n10 n12 n14 n16
+mineral_field 1000 f3 f7 f11 f15 k3 k7 k11 k15
+mineral_field 7000 g5 j5 g13 j13
 
 
 

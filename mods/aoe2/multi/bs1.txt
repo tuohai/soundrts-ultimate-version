@@ -108,29 +108,29 @@ south_north_paths f10
 
 ; home resources
 
-goldmines 200 f4 h10 d8 j6
-woods 150 f4 h10 d8 j6
+goldmines 2000 f4 h10 d8 j6
+woods 1500 f4 h10 d8 j6
 
 ; Central resources
 
-goldmines 1500 g7
-woods 500 g7 g7
+goldmines 15000 g7
+woods 5000 g7 g7
 
 ; Frontier resources
 
-goldmines 150 a1 g1 m1 a7 m7 a13 g13 m13
-goldmines 200 d2 j2 d12 j12
+goldmines 1500 a1 g1 m1 a7 m7 a13 g13 m13
+goldmines 2000 d2 j2 d12 j12
 
 ; Outer ring
-woods 75 b1 e1 i1 l1
-woods 75 b13 e13 i13 l13
-woods 75 a2 a5 a9 a12
-woods 75 m2 m5 m9 m12
+woods 750 b1 e1 i1 l1
+woods 750 b13 e13 i13 l13
+woods 750 a2 a5 a9 a12
+woods 750 m2 m5 m9 m12
 
-woods 75 c2 k2
-woods 75 c12 k12
-woods 75 b3 b11
-woods 75 l3 l11
+woods 750 c2 k2
+woods 750 c12 k12
+woods 750 b3 b11
+woods 750 l3 l11
 
 stone_mines 650 f4 h10 d8 j6
 orchard 125 f4 h10 d8 j6

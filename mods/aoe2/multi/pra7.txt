@@ -54,9 +54,9 @@ south_north_paths k1 k2 k13 k14
 
 
 ; resources
-goldmines 2500 f2 j2 f14 j14 b6 n6  b10 n10
+goldmines 25000 f2 j2 f14 j14 b6 n6  b10 n10
 
-woods 2500 f2 j2 f14 j14 b6 n6  b10 n10
+woods 25000 f2 j2 f14 j14 b6 n6  b10 n10
 
 stone_mines 650 f2 j2 f14 j14 b6 b10 n6 n10
 orchard 125 f2 j2 f14 j14 b6 b10 n6 n10

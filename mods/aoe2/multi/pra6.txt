@@ -66,16 +66,16 @@ south_north_bridges a5 b5 c5 d5 e5 f5 g5 h5 i5 j5 k5 l5 m5 n5 o5 p5 q5 r5 s5 t5 
 
 
 ; resources
-goldmines 75 a5 a6 g5 g6 h5 h6 n5 n6 o5 o6 u5 u6
-goldmines 150 b5 b6 f5 f6 i5 i6 m5 m6 p5 p6 t5 t6
-goldmines 300 c5 c6 e5 e6 j5 j6 l5 l6 q5 q6 s5 s6
-goldmines 600 d5 d6 k5 k6 r5 r6
+goldmines 750 a5 a6 g5 g6 h5 h6 n5 n6 o5 o6 u5 u6
+goldmines 1500 b5 b6 f5 f6 i5 i6 m5 m6 p5 p6 t5 t6
+goldmines 3000 c5 c6 e5 e6 j5 j6 l5 l6 q5 q6 s5 s6
+goldmines 6000 d5 d6 k5 k6 r5 r6
 
-woods 50 a4 a7 g4 g7 h4 h7 n4 n7 o4 o7 u4 u7
-woods 45 d4 d7 k4 k7 r4 r7
-woods 75 b3 b8 c3 c8 e3 e8 f3 f8 i3 i8 j3 j8 l3 l8 m3 m8 p3 p8 q3 q8 s3 s8 t3 t8
-woods 150 a2 b2 c2 d2 e2 f2 g2 h2 i2 j2 k2 l2 m2 n2 o2 p2 q2 r2 s2 t2 u2 a9 b9 c9 d9 e9 f9 g9 h9 i9 j9 k9 l9 m9 n9 o9 p9 q9 r9 s9 t9 u9
-woods 200 a1 b1 c1 d1 e1 f1 g1 h1 i1 j1 k1 l1 m1 n1 o1 p1 q1 r1 s1 t1 u1 a10 b10 c10 d10 e10 f10 g10 h10 i10 j10 k10 l10 m10 n10 o10 p10 q10 r10 s10 t10 u10
+woods 500 a4 a7 g4 g7 h4 h7 n4 n7 o4 o7 u4 u7
+woods 450 d4 d7 k4 k7 r4 r7
+woods 750 b3 b8 c3 c8 e3 e8 f3 f8 i3 i8 j3 j8 l3 l8 m3 m8 p3 p8 q3 q8 s3 s8 t3 t8
+woods 1500 a2 b2 c2 d2 e2 f2 g2 h2 i2 j2 k2 l2 m2 n2 o2 p2 q2 r2 s2 t2 u2 a9 b9 c9 d9 e9 f9 g9 h9 i9 j9 k9 l9 m9 n9 o9 p9 q9 r9 s9 t9 u9
+woods 2000 a1 b1 c1 d1 e1 f1 g1 h1 i1 j1 k1 l1 m1 n1 o1 p1 q1 r1 s1 t1 u1 a10 b10 c10 d10 e10 f10 g10 h10 i10 j10 k10 l10 m10 n10 o10 p10 q10 r10 s10 t10 u10
 
 stone_mines 650 d1 d10 k1 k10 r1 r10
 orchard 125 d1 d10 k1 k10 r1 r10

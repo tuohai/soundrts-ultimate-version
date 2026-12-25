@@ -23,12 +23,12 @@ nb_lines 6
 west_east_paths a1 a2 a3 a4 a5 a6 c1 c2 c3 c4 c5 c6 e1 e2 e3 e4 e5 e6
 south_north_paths
 
-gold_mine 100 a1 a2 a3 a4 a5 a6
-gold_mine 100 c1 c2 c3 c4 c5 c6
-gold_mine 100 f1 f2 f3 f4 f5 f6
-forest 100 a1 a2 a3 a4 a5 a6
-forest 100 c1 c2 c3 c4 c5 c6
-forest 100 f1 f2 f3 f4 f5 f6
+gold_mine 1000 a1 a2 a3 a4 a5 a6
+gold_mine 1000 c1 c2 c3 c4 c5 c6
+gold_mine 1000 f1 f2 f3 f4 f5 f6
+forest 1000 a1 a2 a3 a4 a5 a6
+forest 1000 c1 c2 c3 c4 c5 c6
+forest 1000 f1 f2 f3 f4 f5 f6
 
 
 nb_meadows_by_square 4

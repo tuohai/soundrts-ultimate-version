@@ -69,19 +69,19 @@ south_north_bridges a5 k6
 south_north_bridges f5 f6
 
 
-gold_mine 100 d2 j4 b8 h10
-gold_mine 200 b5 g2 e10 j7
-gold_mine 300 e3 i5 c7 g9
-gold_mine 400 b1 k2 a10 j11
-gold_mine 500 a5 g1 e11 k7
-gold_mine 1500 f6
+gold_mine 1000 d2 j4 b8 h10
+gold_mine 2000 b5 g2 e10 j7
+gold_mine 3000 e3 i5 c7 g9
+gold_mine 4000 b1 k2 a10 j11
+gold_mine 5000 a5 g1 e11 k7
+gold_mine 15000 f6
 
-forest 50 d2 j4 b8 h10
-forest 100 b5 g2 e10 j7
-forest 150 e3 i5 c7 g9
-forest 200 b1 k2 a10 j11
-forest 250 a5 g1 e11 k7
-forest 750 f6
+forest 500 d2 j4 b8 h10
+forest 1000 b5 g2 e10 j7
+forest 1500 e3 i5 c7 g9
+forest 2000 b1 k2 a10 j11
+forest 2500 a5 g1 e11 k7
+forest 7500 f6
 
 nb_meadows_by_square 4
 

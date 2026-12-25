@@ -15,8 +15,8 @@ south_north_paths d3 l3 d12 l12 c7 c8 m7 m8
 nb_meadows_by_square 0
 
 ; central marsh
-goldmines 3000 h8
-woods 1000 h8 h8 h8
+goldmines 30000 h8
+woods 10000 h8 h8 h8
 additional_meadows h8
 speed .5 1 h8
 cover .5 0 h8
@@ -24,8 +24,8 @@ terrain marsh h8
 computer_only 0 0 0 0 h8 dragon 7 zombie 7 skeleton j6 3 archer j10 3 archer f6 3 archer f10 3 archer
 
 ; starting squares
-goldmines 400 c8 d4 d12 h3 h13 l4 l12 m8
-woods 100 c8 d4 d12 h3 h13 l4 l12 m8
+goldmines 4000 c8 d4 d12 h3 h13 l4 l12 m8
+woods 1000 c8 d4 d12 h3 h13 l4 l12 m8
 additional_meadows c8 d4 d12 h3 h13 l4 l12 m8
 additional_meadows c8 d4 d12 h3 h13 l4 l12 m8
 additional_meadows c8 d4 d12 h3 h13 l4 l12 m8
@@ -48,13 +48,13 @@ speed .1 .2 f8 j8 h6 h10
 
 ; dense woods
 high_grounds c7 c9 c4 d3 m7 m9 g3 i3 g13 i13 l13 m12 l3 m4 c12 d13 j6 j10 f6 f10
-woods 100 c7 c9 c4 d3 m7 m9 g3 i3 g13 i13 l13 m12 l3 m4 c12 d13 j6 j10 f6 f10
-woods 100 c7 c9 c4 d3 m7 m9 g3 i3 g13 i13 l13 m12 l3 m4 c12 d13 j6 j10 f6 f10
-woods 100 c7 c9 c4 d3 m7 m9 g3 i3 g13 i13 l13 m12 l3 m4 c12 d13 j6 j10 f6 f10
+woods 1000 c7 c9 c4 d3 m7 m9 g3 i3 g13 i13 l13 m12 l3 m4 c12 d13 j6 j10 f6 f10
+woods 1000 c7 c9 c4 d3 m7 m9 g3 i3 g13 i13 l13 m12 l3 m4 c12 d13 j6 j10 f6 f10
+woods 1000 c7 c9 c4 d3 m7 m9 g3 i3 g13 i13 l13 m12 l3 m4 c12 d13 j6 j10 f6 f10
 cover .5 0 c7 c9 c4 d3 m7 m9 g3 i3 g13 i13 l13 m12 l3 m4 c12 d13 j6 j10 f6 f10
 additional_meadows c7 c9 c4 d3 m7 m9 g3 i3 g13 i13 l13 m12 l3 m4 c12 d13 j6 j10 f6 f10
 additional_meadows c7 c9 c4 d3 m7 m9 g3 i3 g13 i13 l13 m12 l3 m4 c12 d13 j6 j10 f6 f10
-goldmines 500 j6 j10 f6 f10
+goldmines 5000 j6 j10 f6 f10
 
 stone_mines 650 c8 d4 d12 h3 h13 l4 l12 m8
 orchard 125 c8 d4 d12 h3 h13 l4 l12 m8

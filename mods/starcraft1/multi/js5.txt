@@ -84,159 +84,159 @@ south_north_bridges d4 e3 e5 f2 f4 f6
 
 
 #random_choice
-mineral_field 250 a1
-mineral_field 150 b1
-mineral_field 50 b1
+mineral_field 2500 a1
+mineral_field 1500 b1
+mineral_field 500 b1
 additional_meadows b1
 starting_squares b1
 #end_choice
-mineral_field 250 b1
-mineral_field 150 a1
-mineral_field 50 a1
+mineral_field 2500 b1
+mineral_field 1500 a1
+mineral_field 500 a1
 additional_meadows a1
 starting_squares a1
 #end_random_choice
 #random_choice
-mineral_field 250 b7
-mineral_field 150 a8
-mineral_field 50 a8
+mineral_field 2500 b7
+mineral_field 1500 a8
+mineral_field 500 a8
 additional_meadows a8
 starting_squares a8
 #end_choice
-mineral_field 250 a8
-mineral_field 150 b7
-mineral_field 50 b7
+mineral_field 2500 a8
+mineral_field 1500 b7
+mineral_field 500 b7
 additional_meadows b7
 starting_squares b7
 #end_random_choice
 #random_choice
-mineral_field 250 h2
-mineral_field 150 g1
-mineral_field 50 g1
+mineral_field 2500 h2
+mineral_field 1500 g1
+mineral_field 500 g1
 additional_meadows g1
 starting_squares g1
 #end_choice
-mineral_field 250 g1
-mineral_field 150 h2
-mineral_field 50 h2
+mineral_field 2500 g1
+mineral_field 1500 h2
+mineral_field 500 h2
 additional_meadows h2
 starting_squares h2
 #end_random_choice
 #random_choice
-mineral_field 250 g8
-mineral_field 150 h8
-mineral_field 50 h8
+mineral_field 2500 g8
+mineral_field 1500 h8
+mineral_field 500 h8
 additional_meadows h8
 starting_squares h8
 #end_choice
-mineral_field 250 h8
-mineral_field 150 g8
-mineral_field 50 g8
+mineral_field 2500 h8
+mineral_field 1500 g8
+mineral_field 500 g8
 additional_meadows g8
 starting_squares g8
 #end_random_choice
 #random_choice
-mineral_field 250 a4
-mineral_field 150 a5
-mineral_field 50 a5
+mineral_field 2500 a4
+mineral_field 1500 a5
+mineral_field 500 a5
 additional_meadows a5
 starting_squares a5
 #end_choice
-mineral_field 250 a5
-mineral_field 150 a4
-mineral_field 50 a4
+mineral_field 2500 a5
+mineral_field 1500 a4
+mineral_field 500 a4
 additional_meadows a4
 starting_squares a4
 #end_random_choice
 #random_choice
-mineral_field 250 h4
-mineral_field 150 h5
-mineral_field 50 h5
+mineral_field 2500 h4
+mineral_field 1500 h5
+mineral_field 500 h5
 additional_meadows h5
 starting_squares h5
 #end_choice
-mineral_field 250 h5
-mineral_field 150 h4
-mineral_field 50 h4
+mineral_field 2500 h5
+mineral_field 1500 h4
+mineral_field 500 h4
 additional_meadows h4
 starting_squares h4
 #end_random_choice
 #random_choice
-mineral_field 250 e1
-mineral_field 150 d1
-mineral_field 50 d1
+mineral_field 2500 e1
+mineral_field 1500 d1
+mineral_field 500 d1
 additional_meadows d1
 starting_squares d1
 #end_choice
-mineral_field 250 d1
-mineral_field 150 e1
-mineral_field 50 e1
+mineral_field 2500 d1
+mineral_field 1500 e1
+mineral_field 500 e1
 additional_meadows e1
 starting_squares e1
 #end_random_choice
 #random_choice
-mineral_field 250 e8
-mineral_field 150 d8
-mineral_field 50 d8
+mineral_field 2500 e8
+mineral_field 1500 d8
+mineral_field 500 d8
 additional_meadows d8
 starting_squares d8
 #end_choice
-mineral_field 250 d8
-mineral_field 150 e8
-mineral_field 50 e8
+mineral_field 2500 d8
+mineral_field 1500 e8
+mineral_field 500 e8
 additional_meadows e8
 starting_squares e8
 #end_random_choice
 
 
 #random_choice
-mineral_field 75 a2
+mineral_field 750 a2
 #end_choice
-mineral_field 75 b2
+mineral_field 750 b2
 #end_random_choice
 #random_choice
-mineral_field 75 b4
+mineral_field 750 b4
 #end_choice
-mineral_field 75 b5
+mineral_field 750 b5
 #end_random_choice
 #random_choice
-mineral_field 75 a7
+mineral_field 750 a7
 #end_choice
-mineral_field 75 b8
+mineral_field 750 b8
 #end_random_choice
 #random_choice
-mineral_field 75 d7
+mineral_field 750 d7
 #end_choice
-mineral_field 75 e7
+mineral_field 750 e7
 #end_random_choice
 #random_choice
-mineral_field 75 g7
+mineral_field 750 g7
 #end_choice
-mineral_field 75 h7
+mineral_field 750 h7
 #end_random_choice
 #random_choice
-mineral_field 75 g4
+mineral_field 750 g4
 #end_choice
-mineral_field 75 g5
+mineral_field 750 g5
 #end_random_choice
 #random_choice
-mineral_field 75 g2
+mineral_field 750 g2
 #end_choice
-mineral_field 75 h1
+mineral_field 750 h1
 #end_random_choice
 #random_choice
-mineral_field 75 e2
+mineral_field 750 e2
 #end_choice
-mineral_field 75 d2
+mineral_field 750 d2
 #end_random_choice
 
 
 #random_choice
-mineral_field 500 d4 e5
-mineral_field 100 d5 e4
+mineral_field 5000 d4 e5
+mineral_field 1000 d5 e4
 #end_choice
-mineral_field 500 d5 e4
-mineral_field 100 d4 e5
+mineral_field 5000 d5 e4
+mineral_field 1000 d4 e5
 #end_random_choice
 
 nb_meadows_by_square 2

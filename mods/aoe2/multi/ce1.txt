@@ -13,10 +13,10 @@ nb_lines 6
 west_east_paths a1 a2 a3 a4 a5 a6 b1 b2 b3 b4 b5 b6
 south_north_paths a1 a2 a4 a5 b1 b2 b4 b5 c1 c2 c4 c5
 south_north_bridges a3 b3 c3
-goldmines 100 a1 a6 b1 b6 c1 c6
-goldmines 2000 b3 b4
-woods 100 a2 a5 b2 b5 c2 c5
-woods 1000 a3 a4 c3 c4
+goldmines 1000 a1 a6 b1 b6 c1 c6
+goldmines 20000 b3 b4
+woods 1000 a2 a5 b2 b5 c2 c5
+woods 10000 a3 a4 c3 c4
 
 stone_mines 650 b1 b6
 orchard 125 b1 b6

@@ -24,8 +24,8 @@ south_north_paths b4 b5 c4 d4 e4 e5
 south_north_bridges a1 a2 a3 a4 a5
 south_north_bridges f1 f2 f3 f4 f5
 
-goldmines 150 c2 d2 c5 d5
-woods 150 a1 f1 a6 f6
+goldmines 1500 c2 d2 c5 d5
+woods 1500 a1 f1 a6 f6
 
 stone_mines 650 c3 d3 c4 d4
 orchard 125 c3 d3 c4 d4

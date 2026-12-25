@@ -37,15 +37,15 @@ south_north_bridges b13 c12 d11 e10 f9 g8 n2 m3 l4 k5 j6 i7
 south_north_bridges h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14
 
 
-mineral_field 100 a1 a15 o1 o15 h1 h15 a8 o8
-mineral_field 200 c3 e5 g7 c13 e11 g9 m3 k5 i7 m13 k11 i9
-mineral_field 200 c8 e8 g8 h3 h5 h7 i8 k8 m8 h9 h11 h13
-mineral_field 750 h8 h8
+mineral_field 1000 a1 a15 o1 o15 h1 h15 a8 o8
+mineral_field 2000 c3 e5 g7 c13 e11 g9 m3 k5 i7 m13 k11 i9
+mineral_field 2000 c8 e8 g8 h3 h5 h7 i8 k8 m8 h9 h11 h13
+mineral_field 7500 h8 h8
 
-mineral_field 50 a1 a8 a15 h1 h15 o1 o8 o15
-mineral_field 75 c3 e5 g7 c13 e11 g9 m3 k5 i7 m13 k11 i9
-mineral_field 75 c8 e8 g8 h3 h5 h7 i8 k8 m8 h9 h11 h13
-mineral_field 175 h8 h8
+mineral_field 500 a1 a8 a15 h1 h15 o1 o8 o15
+mineral_field 750 c3 e5 g7 c13 e11 g9 m3 k5 i7 m13 k11 i9
+mineral_field 750 c8 e8 g8 h3 h5 h7 i8 k8 m8 h9 h11 h13
+mineral_field 1750 h8 h8
 
 nb_meadows_by_square 3
 remove_meadows a2 a2 a2 a14 a14 a14 o14 o14 o14 o2 o2 o2 b2 b2 b2 b14 b14 b14 n14 n14 n14 n2 n2 n2

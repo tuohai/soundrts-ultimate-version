@@ -16,24 +16,24 @@ west_east_paths a1 b1 a2 b2
 west_east_bridges a3 b3
 south_north_paths a1 a2 b1 b2
 south_north_bridges c1 c2
-goldmines 100 a2 b2 c2
-goldmines 500 a2 b2 c2
-goldmines 750 a2 b2 c2
 goldmines 1000 a2 b2 c2
-goldmines 1500 a2 b2 c2
-goldmines 2000 a2 b2 c2
 goldmines 5000 a2 b2 c2
-goldmines 10000 c2
+goldmines 7500 a2 b2 c2
+goldmines 10000 a2 b2 c2
+goldmines 15000 a2 b2 c2
+goldmines 20000 a2 b2 c2
+goldmines 50000 a2 b2 c2
+goldmines 100000 c2
 
-woods 100 a2 b2 c2
-
-woods 500 a2 b2 c2
-woods 750 a2 b2 c2
 woods 1000 a2 b2 c2
-woods 1500 a2 b2 c2
-woods 2000 a2 b2 c2
+
 woods 5000 a2 b2 c2
-woods 10000 c2
+woods 7500 a2 b2 c2
+woods 10000 a2 b2 c2
+woods 15000 a2 b2 c2
+woods 20000 a2 b2 c2
+woods 50000 a2 b2 c2
+woods 100000 c2
 
 stone_mines 650 a1 c1
 orchard 125 a1 c1

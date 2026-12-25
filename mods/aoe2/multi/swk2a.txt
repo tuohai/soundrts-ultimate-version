@@ -23,9 +23,9 @@ south_north_paths a1 a2 c1 c2
 south_north_bridges b1 b2
 
 ; resources
-goldmines 5 a1 c1 b2 a3 c3
+goldmines 50 a1 c1 b2 a3 c3
 
-woods 5 a1 c1 b2 a3 c3
+woods 50 a1 c1 b2 a3 c3
 
 stone_mines 650 a1 c1 b2 a3 c3
 orchard 125 a1 c1 b2 a3 c3

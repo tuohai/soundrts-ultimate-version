@@ -34,14 +34,14 @@ south_north_paths d1 f1 d2 f2 a4 c4 d4 f4 g4 i4 a5 c5 d5 f5 g5 i5 d7 f7 d8 f8
 south_north_bridges e1 e3 e4 e5 e6 e8
 
 ; resources
-goldmines 75 e2 b5 e8 h5
-goldmines 100 d1 a6 f9 i3
-goldmines 150 f3 c4 d7 g6
-goldmines 300 e5
-woods 75 e1 a5 e9 i5
-woods 100 f2 c4 d8 h6
-woods 125 e2 b5 e8 h5
-woods 250 e5
+goldmines 750 e2 b5 e8 h5
+goldmines 1000 d1 a6 f9 i3
+goldmines 1500 f3 c4 d7 g6
+goldmines 3000 e5
+woods 750 e1 a5 e9 i5
+woods 1000 f2 c4 d8 h6
+woods 1250 e2 b5 e8 h5
+woods 2500 e5
 
 stone_mines 650 e2 b5 e8 h5
 orchard 125 e2 b5 e8 h5

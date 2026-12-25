@@ -55,8 +55,8 @@ south_north_paths k1 k2 k3 k4 k5 k6 k7 k8 k9 k10
 west_east_bridges f2 e10
 south_north_bridges b5 j6
 #end_choice
-gold_mine 100 g2 e10 b5 j7
-forest 100 g2 e10 b5 j7
+gold_mine 1000 g2 e10 b5 j7
+forest 1000 g2 e10 b5 j7
 #end_random_choice
 
 #random_choice
@@ -64,27 +64,27 @@ west_east_bridges e6 f6
 south_north_bridges f5 f6
 additional_meadows f6 f6 f6 f6 f6 f6 f6 f6
 #end_choice
-gold_mine 100 d6 h6 f4 f8
-forest 100 d6 h6 f4 f8
+gold_mine 1000 d6 h6 f4 f8
+forest 1000 d6 h6 f4 f8
 additional_meadows d6 h6 f4 f8 d6 h6 f4 f8 d6 h6 f4 f8 d6 h6 f4 f8 d6 h6 f4 f8
 #end_random_choice
 
 
 
 
-gold_mine 1000 b2 b10 j2 j10
-gold_mine 600 e6 g6 f5 f7
-gold_mine 200 c1 c11 i1 i11 a3 k3 a9 k9
-gold_mine 150 e5 e7 g5 g7
-gold_mine 75 f3 f9 c6 h6
-gold_mine 100 a6 k6 f1 f11
+gold_mine 10000 b2 b10 j2 j10
+gold_mine 6000 e6 g6 f5 f7
+gold_mine 2000 c1 c11 i1 i11 a3 k3 a9 k9
+gold_mine 1500 e5 e7 g5 g7
+gold_mine 750 f3 f9 c6 h6
+gold_mine 1000 a6 k6 f1 f11
 
-forest 1000 b2 b10 j2 j10
-forest 600 e6 g6 f5 f7
-forest 200 c1 c11 i1 i11 a3 k3 a9 k9
-forest 150 e5 e7 g5 g7
-forest 75 f3 f9 c6 h6
-forest 100 a6 k6 f1 f11
+forest 10000 b2 b10 j2 j10
+forest 6000 e6 g6 f5 f7
+forest 2000 c1 c11 i1 i11 a3 k3 a9 k9
+forest 1500 e5 e7 g5 g7
+forest 750 f3 f9 c6 h6
+forest 1000 a6 k6 f1 f11
 
 
 

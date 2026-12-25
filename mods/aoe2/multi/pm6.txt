@@ -17,11 +17,11 @@ west_east_bridges n1 o1 p1 q1 r1 s1
 nb_meadows_by_square 2
 additional_meadows a1 j1 t1
 remove_meadows d1
-goldmines 1000 a1 b1 c1 e1 f1 g1 h1 i1 j1 k1 l1 m1 n1 o1 p1 q1 r1 s1 t1
-goldmines 10000 d1
+goldmines 10000 a1 b1 c1 e1 f1 g1 h1 i1 j1 k1 l1 m1 n1 o1 p1 q1 r1 s1 t1
+goldmines 100000 d1
 
-woods 1000 a1 b1 c1 d1 e1 f1 g1 h1 i1 j1 k1 l1 m1 n1 o1 p1 r1 s1 t1
-woods 10000 d1
+woods 10000 a1 b1 c1 d1 e1 f1 g1 h1 i1 j1 k1 l1 m1 n1 o1 p1 r1 s1 t1
+woods 100000 d1
 
 stone_mines 650 a1 j1 t1
 orchard 125 a1 j1 t1

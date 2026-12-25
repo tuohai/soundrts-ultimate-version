@@ -16,8 +16,8 @@ west_east_paths a1 b1 a2 b2 a3 b3 a4 b4
 west_east_bridges c1 c2 c3 c4
 south_north_paths a1 a2 b1 b2 c1 c2 d1 d2
 south_north_bridges a3 b3 c3 d3
-gold_mine 1000 a1 b1 c1 d1 a2 b2 c2 d2 a3 b3 c3 d3 a4 b4 c4 d4
-forest 1000 a1 b1 c1 d1 a2 b2 c2 d2
+gold_mine 10000 a1 b1 c1 d1 a2 b2 c2 d2 a3 b3 c3 d3 a4 b4 c4 d4
+forest 10000 a1 b1 c1 d1 a2 b2 c2 d2
 nb_meadows_by_square 4
 additional_meadows a1 a4 d1 d4
 remove_meadows c1

@@ -36,13 +36,13 @@ south_north_bridges c1 c4
 
 
 
-mineral_field 200 b1 b5 d1 d5
-mineral_field 150 b2 d4
-mineral_field 750 c3
+mineral_field 2000 b1 b5 d1 d5
+mineral_field 1500 b2 d4
+mineral_field 7500 c3
 
-mineral_field 50 a1 a5 e1 e5
-mineral_field 50 b3 d3
-mineral_field 75 c1 c5
+mineral_field 500 a1 a5 e1 e5
+mineral_field 500 b3 d3
+mineral_field 750 c1 c5
 
 nb_meadows_by_square 2
 additional_meadows a1 a5 e1 e5

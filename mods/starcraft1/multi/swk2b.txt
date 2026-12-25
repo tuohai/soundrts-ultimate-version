@@ -31,8 +31,8 @@ south_north_paths a2 c1
 south_north_bridges b1 b2
 
 
-mineral_field 1000 b2
-mineral_field 350 b2
+mineral_field 10000 b2
+mineral_field 3500 b2
 
 nb_meadows_by_square 10
 

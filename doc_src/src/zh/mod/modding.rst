@@ -2587,3 +2587,169 @@ Menu and game music (since 1.4.0.2)
         team_trade_capacity_pct 50
 
 
+
+
+经典 RTS 模组新增机制参数（魔兽争霸 I/II/III、星际争霸 I/II）
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+随游戏发布的整体转换模组（``warcraft1``、``warcraft2``、``warcraft3``、
+``starcraft`` + ``starcraft1`` / ``starcraft2``）复用原版引擎，并新增下述旋钮。
+引擎不硬编码任何种族或游戏概念，所有行为都写在 ``rules.txt`` 里声明。
+地图矿点的数量使用玩家可见的资源单位（``gold_mine 750`` = 750 金），须与
+模组的单趟产量 ``extraction_qty`` 成比例——原版地图的 75 尺度是以每趟
+1 单位为前提的。
+
+英雄（``warcraft3`` 使用；另见上文的 ``attribute``、``xp_thresholds``、
+``revival_time`` 与 ``is_revivable``）::
+
+    def paladin
+    attribute strength 22 2.5
+    attr_bonus strength hp_max 25 mdg 1
+    revival_cost 100 0
+
+``attr_bonus <主属性> <属性> <数值> [<属性> <数值> ...]`` 表示该英雄主属性
+每高于基础值一点，就提供各属性 ``数值`` 点加成（每次升级幂等重算）。
+``revival_cost`` 按资源槽逐一列出金额（首项对应 ``resource1``），复活时从
+玩家库存扣除，付不起时尸体等待。金额为 ``0`` 的槽位免费。
+
+近战触发与伤害附加（默认写在攻击者身上）::
+
+    bash_chance_percent 20
+    bash_damage_bonus 80
+    bash_stun_ms 1000
+    bash_stun_buff wc3_bash_stun
+    cleave_percent 35
+    cleave_radius 2
+    lifesteal_percent 30
+
+``bash_chance_percent``（0-100）每次近战命中时判定；触发时目标额外承受
+``bash_damage_bonus`` 点伤害，并获得 ``bash_stun_buff`` 指定的 buff 类
+（眩晕时长由该 buff 自身时长决定，``bash_stun_ms`` 仅用于界面展示）。
+``cleave_percent`` 使 ``cleave_radius`` 格（以格计）内的附近敌人额外承受
+近战伤害的该百分比。``lifesteal_percent`` 按所造成近战伤害的百分比返还
+生命给攻击者；也可以写在 buff 上（吸血光环）。
+
+buff 百分比（写在 ``class buff`` 上；需要减益时可写负数）::
+
+    miss_chance_percent 35
+    spell_vuln_percent 35
+    damage_taken_percent 20
+    attack_slow_percent 40
+    speed_slow_percent 40
+
+目标身上的 ``miss_chance_percent`` 降低攻击者的命中概率。
+``spell_vuln_percent`` 按百分比缩放目标承受的直接法术伤害。
+``damage_taken_percent`` 缩放目标承受的全部伤害（正数 = 更易受伤，如腐蚀 /
+锁定标记）。``attack_slow_percent`` 拉长攻击间隔（+100 = 间隔翻倍；负数 =
+加速）。``speed_slow_percent`` 是对所有生效 buff 求和的有符号移速百分比
+——请沿用所扩展模组的符号约定示例。
+
+状态标志（写在 ``class buff`` 上）::
+
+    rooted 1
+    stop_actions 1
+    invulnerable 1
+    block_ranged 1
+    block_regen 1
+
+``rooted``：不能移动，仍可攻击。``stop_actions``：buff 持续期间移动、指令与
+攻击全部冻结（buff 本身仍会到期）。``invulnerable``：免疫全部伤害。
+``block_ranged``：仅免疫远程伤害。``block_regen``：压制护盾/法力回复。
+
+光环（写在单位或建筑上）::
+
+    aura_radius 6
+    aura_buffs wc3_devotion_buff wc3_regen_buff
+    aura_enemy 0
+    aura_include_self 1
+    aura_target_types ground_unit
+
+``aura_radius`` 以格计（0 = 无光环）。``aura_buffs`` 列出在半径内对每个单位
+刷新的 buff 类（``aura_buff`` 是单 buff 的别名写法）。``aura_enemy 1`` 改为
+作用于敌人而非友军；``aura_include_self 1`` 同时作用于光环提供者自身；
+``aura_target_types`` 把光环限制在列出的类型名内（留空 = 全部单位）。
+
+真视与亡灵::
+
+    true_sight 1
+    is_undead 1
+
+``true_sight`` 如探测器般揭示隐形/潜行敌人。``is_undead`` 标记该单位以便
+亡灵针对效果（治疗反伤亡灵、神圣伤害等）对其生效；必须显式声明，不要
+靠继承误带。
+
+人口维护税（写在 ``def parameters`` 中，或某个 ``class faction`` 中）::
+
+    upkeep_tiers 50 30 80 60
+    upkeep_resources resource1
+
+``upkeep_tiers`` 由重复的 ``<人口百分比> <税率百分比>`` 数对组成：当前人口
+百分比达到阈值即适用相应税率（取命中的最高档）。``upkeep_resources`` 列出
+被征税的资源槽（缺省 ``resource1``）。仅采集收入被征税；初始资源、贡品与
+触发器发放不受影响。
+
+两单位合并（星际执政官式）::
+
+    can_merge_into archon
+    merge_time 2
+
+两名友军存活单位若都列出同一目标类型，则在 ``merge_time`` 秒后合并；
+新形态生命与护盾为两者之和（封顶）。
+
+运输容器::
+
+    transport_passenger_types ground
+    attack_inside_chance 25
+
+``transport_passenger_types`` 限制可登载的单位（``-名称`` 表示排除某类型；
+留空 = 不限）。``attack_inside_chance``（0-100，自动钳制）是容器外部命中
+改为命中内部乘客的百分比概率。
+
+矿点采集节奏（写在矿床上）::
+
+    gather_max_workers 5
+    gather_trip_interval_ms 1000
+
+``gather_max_workers`` 限制 AI 派往该点的工人数量（手动派工仍可超员排队）。
+``gather_trip_interval_ms`` 是两名工人进入同一矿点之间的最小间隔毫秒数
+（魔兽3金矿用 1000，使单矿出矿节奏不超过每秒一趟）。按矿种的采集时间用
+工人身上的动态模式书写，如 ``gather_time_forest 3``（与 ``gather_qty_<类型>``
+/ ``gather_rate_<类型>`` 同族）。
+
+脱战回复延迟::
+
+    hp_regen_out_of_combat_delay 6
+
+最后一次战斗后经多少秒才恢复 ``hp_regen``（0 = 立即，沿用旧行为）。
+
+建筑附件（星际式）::
+
+    def techlab
+    addon_grants_train_barracks marauder
+    addon_grants_train_factory tank thor
+    addon_grants_train_starport medivac battlecruiser
+
+附件（停靠在宿主建筑上的建筑）可通过通用写法 ``addon_grants_train``，或按
+宿主种类用 ``addon_grants_train_barracks`` / ``addon_grants_train_factory`` /
+``addon_grants_train_starport``，为宿主额外授予 ``can_train`` 类型。
+
+默认建筑用地（写在 ``def parameters`` 中）::
+
+    default_building_land build_site
+
+地图条目未生成建筑用地时的兜底用地类型；完整用地类型系统见
+``building-land-terrain.rst``。
+
+技能/效果与 buff 半径、到期爆炸、耗蓝治疗::
+
+    debuff_radius 3
+    buff_radius 4
+    explode_harm 55
+    explode_radius 3
+    heal_mana_cost 2
+
+``buff_radius`` / ``debuff_radius``（以格计）把技能或效果的 buff/debuff
+扩散到目标周围。buff 的 ``explode_harm`` 是到期爆炸时造成的伤害，爆炸半径
+为 ``explode_radius`` 格。``heal_mana_cost`` 是每次治疗脉冲消耗的法力
+（与 ``mana_max`` 同尺度）；法力不足以支付一次脉冲时治疗直接不生效。
+

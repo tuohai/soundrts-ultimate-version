@@ -63,15 +63,15 @@ south_north_paths p2 p3 p6 p7 p10 p11 p14 p15
 
 ; resources
 
-goldmines 200 a3 a7 a11 a15 p3 p7 p11 p15
-goldmines 400 d3 d7 d11 d15 m3 m7 m11 m15
-goldmines 800 g2 g4 g6 g8 g10 g12 g14 g16 j2 j4 j6 j8 j10 j12 j14 j16
-goldmines 1600 g5 j5 g13 j13
+goldmines 2000 a3 a7 a11 a15 p3 p7 p11 p15
+goldmines 4000 d3 d7 d11 d15 m3 m7 m11 m15
+goldmines 8000 g2 g4 g6 g8 g10 g12 g14 g16 j2 j4 j6 j8 j10 j12 j14 j16
+goldmines 16000 g5 j5 g13 j13
 
-woods 500 a3 a7 a11 a15 p3 p7 p11 p15
-woods 250 c2 c4 c6 c8 c10 c12 c14 c16 n2 n4 n6 n8 n10 n12 n14 n16
-woods 125 f3 f7 f11 f15 k3 k7 k11 k15
-woods 1000 g5 j5 g13 j13
+woods 5000 a3 a7 a11 a15 p3 p7 p11 p15
+woods 2500 c2 c4 c6 c8 c10 c12 c14 c16 n2 n4 n6 n8 n10 n12 n14 n16
+woods 1250 f3 f7 f11 f15 k3 k7 k11 k15
+woods 10000 g5 j5 g13 j13
 
 stone_mines 650 a3 a7 a11 a15 p3 p7 p11 p15
 orchard 125 a3 a7 a11 a15 p3 p7 p11 p15

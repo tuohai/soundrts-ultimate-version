@@ -23,8 +23,8 @@ west_east_paths a3 b3
 
 south_north_paths a1 b1 c1 a2 b2 c2
 
-gold_mine 100 a1 c1
-forest 100 a1 c1
+gold_mine 1000 a1 c1
+forest 1000 a1 c1
 
 nb_meadows_by_square 5
 nb_players_min 2

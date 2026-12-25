@@ -105,13 +105,13 @@ south_north_paths t16 t17 t18 t19 p17 p18 p19 q18 s17 s18
 
 
 
-gold_mine 250 c3 c8 h3 h8 c13 c18 h13 h18 m3 m8 m13 m18 r3 r8 r13 r18
-gold_mine 750 b4 b7 b14 b17 i4 i7 i14 i17 l4 l7 l14 l17 s4 s7 s14 s17
-gold_mine 2250 a2 a9 a12 a19 j2 j9 j12 j19 k2 k12 k9 k19 t2 t12 t9 t19
+gold_mine 2500 c3 c8 h3 h8 c13 c18 h13 h18 m3 m8 m13 m18 r3 r8 r13 r18
+gold_mine 7500 b4 b7 b14 b17 i4 i7 i14 i17 l4 l7 l14 l17 s4 s7 s14 s17
+gold_mine 22500 a2 a9 a12 a19 j2 j9 j12 j19 k2 k12 k9 k19 t2 t12 t9 t19
 
-forest 75 c3 c8 c13 c18 h3 h8 h13 h18 m3 m8 m13 m18 r3 r8 r13 r18
-forest 250 b4 b7 b14 b17 i4 i7 i14 i17 l4 l7 l14 l17 s4 s7 s14 s17
-forest 750 a2 a9 a12 a19 j2 j9 j12 j19 k2 k12 k9 k19 t2 t12 t9 t19
+forest 750 c3 c8 c13 c18 h3 h8 h13 h18 m3 m8 m13 m18 r3 r8 r13 r18
+forest 2500 b4 b7 b14 b17 i4 i7 i14 i17 l4 l7 l14 l17 s4 s7 s14 s17
+forest 7500 a2 a9 a12 a19 j2 j9 j12 j19 k2 k12 k9 k19 t2 t12 t9 t19
 
 nb_meadows_by_square 3
 additional_meadows b4 b7 b14 b17 i4 i7 i14 i17 a2 a9 a12 a19 j2 j9 j12 j19 l4 l7 l14 l17 s4 s7 s14 s17 k2 k9 k12 k19 t2 t12 t9 t19
