@@ -122,6 +122,55 @@ def test_title_gates_on_no_number():
     assert "if self.number and unit_should_show_number(self.model):" in src
 
 
+def test_title_announces_map_select_number_for_numbered_npc_targets():
+    """按刷出序号判定的 NPC（第 1..9 个步兵/信使）须在 Tab 播报中报出编号。"""
+    src = _source("soundrts", "clientgameentity", "properties.py")
+    assert "def _map_select_number_msg(view):" in src
+    assert "title += _map_select_number_msg(self)" in src
+
+    from soundrts.clientgameentity.properties import _map_select_number_msg
+    from soundrts.lib.msgs import nb2msg
+
+    class Player:
+        is_script_npc = True
+
+    class Interface:
+        def __init__(self):
+            self.dobjets = {}
+
+    class Model:
+        def __init__(self, i):
+            self.id = i
+            self.player = Player()
+            self.type_name = "demo_marker_footman"
+            self.number = i
+            self.map_select_square = "29,29"
+            self.map_select_index = i
+            self.map_select_global_index = i
+
+    class View:
+        def __init__(self, model, interface):
+            self.model = model
+            self.interface = interface
+
+    interface = Interface()
+    models = [Model(i) for i in range(1, 10)]
+    views = [View(model, interface) for model in models]
+    for view in views:
+        interface.dobjets[view.model.id] = view
+    for i, view in enumerate(views, 1):
+        assert _map_select_number_msg(view) == nb2msg(i)
+
+    # 同类型只有 1 个时不报号。
+    interface.dobjets = {views[0].model.id: views[0]}
+    assert _map_select_number_msg(views[0]) == []
+
+    # 真人单位不重复播报刷出编号。
+    interface.dobjets = {view.model.id: view for view in views}
+    models[0].player = type("Human", (), {"is_script_npc": False})()
+    assert _map_select_number_msg(views[0]) == []
+
+
 def test_summary_only_omits_for_no_number():
     src = _source("soundrts", "clientgame", "game_unit_control.py")
     assert "summary_omit_single_count" in src

@@ -1,0 +1,256 @@
+; coding: utf-8
+; warcraft1 localized menu labels (sk)
+
+
+8140 Kostol
+8141 Chrám
+8170 Postavte radnicu a naverbujte armádu.
+8171 Ťažte zlato a drevo.
+776003 Warcraft 1: Orcovia a ľudia
+8003 Človek
+8004 Orc
+8006 Zlato
+8007 Drevo
+8010 Zlatá baňa
+8011 Les
+
+8100 Radnica
+8101 Farma
+8103 Kasárne
+8104 Stajňa
+8105 Drevo píla
+8106 Kováč
+8107 Veža
+8108 Sedliak
+8109 Robotník
+8110 Pešiak
+8111 Grunt
+8112 Lukostrelca
+8113 Kopijník
+8114 Rytier
+8115 Nájazdník
+8116 Paladín
+8117 Ogrunov Mág
+8118 Sväté svetlo
+8119 Ohňová guľa
+8120 Vylepšenie zbraní
+8121 Vylepšené drevo
+8173 Hrad
+8174 Pevnosť
+
+7201 Prvá potyčka
+7202 Ťažte zlato a drevo, postavte Kasárne a vycvičte vojakov.
+7203 Založte mesto a zhromaždite armádu.
+7399 Dosiahnutý limit obyvateľov.
+
+
+; Multiplayer map names
+960001 b1
+960101 b1 (ui-sk)
+960002 b2
+960102 b2 (ui-sk)
+960003 bs1
+960103 bs1 (ui-sk)
+960004 bs2
+960104 bs2 (ui-sk)
+960005 can1
+960105 can1 (ui-sk)
+960006 can2
+960106 can2 (ui-sk)
+960007 can3
+960107 can3 (ui-sk)
+960008 can4
+960108 can4 (ui-sk)
+960009 can5
+960109 can5 (ui-sk)
+960010 ce1
+960110 ce1 (ui-sk)
+960011 ce2
+960111 ce2 (ui-sk)
+960012 ce3
+960112 ce3 (ui-sk)
+960013 ce4
+960113 ce4 (ui-sk)
+960014 ce5
+960114 ce5 (ui-sk)
+960015 cw1-mm
+960115 cw1-mm (ui-sk)
+960016 cw1
+960116 cw1 (ui-sk)
+960017 jl1
+960117 jl1 (ui-sk)
+960018 jl2
+960118 jl2 (ui-sk)
+960019 jl3
+960119 jl3 (ui-sk)
+960020 jl5
+960120 jl5 (ui-sk)
+960021 jl6
+960121 jl6 (ui-sk)
+960022 jl7
+960122 jl7 (ui-sk)
+960023 jl8
+960123 jl8 (ui-sk)
+960024 js1
+960124 js1 (ui-sk)
+960025 js10
+960125 js10 (ui-sk)
+960026 js11
+960126 js11 (ui-sk)
+960027 js12
+960127 js12 (ui-sk)
+960028 js13
+960128 js13 (ui-sk)
+960029 js14
+960129 js14 (ui-sk)
+960030 js15
+960130 js15 (ui-sk)
+960031 js2
+960131 js2 (ui-sk)
+960032 js3
+960132 js3 (ui-sk)
+960033 js4
+960133 js4 (ui-sk)
+960034 js5
+960134 js5 (ui-sk)
+960035 js6
+960135 js6 (ui-sk)
+960036 js7
+960136 js7 (ui-sk)
+960037 js8
+960137 js8 (ui-sk)
+960038 js9
+960138 js9 (ui-sk)
+960039 kel1
+960139 kel1 (ui-sk)
+960040 kel2
+960140 kel2 (ui-sk)
+960041 kel3
+960141 kel3 (ui-sk)
+960042 kel4
+960142 kel4 (ui-sk)
+960043 kel5
+960143 kel5 (ui-sk)
+960044 kel6
+960144 kel6 (ui-sk)
+960045 m1
+960145 m1 (ui-sk)
+960046 m2
+960146 m2 (ui-sk)
+960047 m3
+960147 m3 (ui-sk)
+960048 m4
+960148 m4 (ui-sk)
+960049 m5
+960149 m5 (ui-sk)
+960050 mb1
+960150 mb1 (ui-sk)
+960051 mb2
+960151 mb2 (ui-sk)
+960052 mb3
+960152 mb3 (ui-sk)
+960053 mb4
+960153 mb4 (ui-sk)
+960054 mb5
+960154 mb5 (ui-sk)
+960055 mb6
+960155 mb6 (ui-sk)
+960056 mb7
+960156 mb7 (ui-sk)
+960057 mb8
+960157 mb8 (ui-sk)
+960058 mb9
+960158 mb9 (ui-sk)
+960059 ms1000
+960159 ms1000 (ui-sk)
+960060 ms200
+960160 ms200 (ui-sk)
+960061 ms500
+960161 ms500 (ui-sk)
+960062 onj1
+960162 onj1 (ui-sk)
+960063 pm1
+960163 pm1 (ui-sk)
+960064 pm2
+960164 pm2 (ui-sk)
+960065 pm3
+960165 pm3 (ui-sk)
+960066 pm4
+960166 pm4 (ui-sk)
+960067 pm5
+960167 pm5 (ui-sk)
+960068 pm6
+960168 pm6 (ui-sk)
+960069 pra1
+960169 pra1 (ui-sk)
+960070 pra10
+960170 pra10 (ui-sk)
+960071 pra11
+960171 pra11 (ui-sk)
+960072 pra2
+960172 pra2 (ui-sk)
+960073 pra3
+960173 pra3 (ui-sk)
+960074 pra4
+960174 pra4 (ui-sk)
+960075 pra5
+960175 pra5 (ui-sk)
+960076 pra6
+960176 pra6 (ui-sk)
+960077 pra7
+960177 pra7 (ui-sk)
+960078 pra8
+960178 pra8 (ui-sk)
+960079 pra9
+960179 pra9 (ui-sk)
+960080 qc1
+960180 qc1 (ui-sk)
+960081 qc2
+960181 qc2 (ui-sk)
+960082 qc3
+960182 qc3 (ui-sk)
+960083 sg1
+960183 sg1 (ui-sk)
+960084 sg2
+960184 sg2 (ui-sk)
+960085 sg3
+960185 sg3 (ui-sk)
+960086 sg4
+960186 sg4 (ui-sk)
+960087 swk1
+960187 swk1 (ui-sk)
+960088 swk2a
+960188 swk2a (ui-sk)
+960089 swk2b
+960189 swk2b (ui-sk)
+960090 swk2c
+960190 swk2c (ui-sk)
+960091 z1
+960191 z1 (ui-sk)
+960092 z2
+960192 z2 (ui-sk)
+960093 z3
+960193 z3 (ui-sk)
+960094 z4
+960194 z4 (ui-sk)
+960095 z5-mm
+960195 z5-mm (ui-sk)
+960096 z5
+960196 z5 (ui-sk)
+8300 Katapult
+8301 Klerik
+8302 Vyvolávač
+8303 Čarodejník
+8304 Summon Elemental
+8305 Summon Daemon
+8306 Weapons 2
+8307 Armor 1
+
+; canonical mechanics completion
+8400 Paralyzovať
+8401 Neviditeľnosť
+8402 Liečenie
+8403 Prebudiť mŕtvych
+8404 Smrteľné kúzlo
+8405 Veštenie
+8406 Zombie

@@ -152,3 +152,100 @@ def test_depleted_production_qty_zero_stops():
     building.source_qty_max = 100
     building.notify = lambda *_: None
     assert apply_extractor_production(building, 8) == 0
+
+
+def test_wc3_gold_mine_entry_slot_and_pacing():
+    """WC3 canonical gold mine: 1 worker inside at a time, entries paced
+    1 s apart, AI crew capped at 5 rotating workers (10 gold/s saturated)."""
+    from soundrts.world_extractor import (
+        gather_entry_allowed,
+        gather_max_workers_of,
+        gather_slots_of,
+        gather_target_wants_more_workers,
+        gather_trip_interval_ms_of,
+        stamp_gather_entry,
+    )
+
+    class _Mine:
+        gather_slots = 1
+        gather_max_workers = 5
+        gather_trip_interval_ms = 1000
+        place = None
+        world = None
+
+    class _Order:
+        keyword = "gather"
+        mode = "go_gather"
+        target = None
+
+    class _Unit:
+        def __init__(self, order):
+            self.orders = [order]
+            self.player = types.SimpleNamespace(ai_gather_time_percent=100)
+
+    class _Player:
+        def __init__(self, units):
+            self.units = units
+
+    class _World:
+        def __init__(self, players):
+            self.players = players
+
+    mine = _Mine()
+    assert gather_slots_of(mine) == 1
+    assert gather_max_workers_of(mine) == 5
+    assert gather_trip_interval_ms_of(mine) == 1000
+
+    orders = []
+    units = []
+    for _ in range(6):
+        o = _Order()
+        o.target = mine
+        orders.append(o)
+        units.append(_Unit(o))
+    mine.world = _World([_Player(units)])
+
+    # Empty mine: first entry allowed; pacing stamps arm the 1 s gate.
+    assert gather_entry_allowed(mine, units[0], 10_000) is True
+    stamp_gather_entry(mine, 10_000)
+    assert gather_entry_allowed(mine, units[1], 10_500) is False
+    assert gather_entry_allowed(mine, units[1], 11_000) is True
+
+    # Single entry slot: while worker 0 extracts, nobody else may enter,
+    # even after the pacing interval has elapsed.
+    orders[0].mode = "gather"
+    assert gather_entry_allowed(mine, units[1], 12_000) is False
+    orders[0].mode = "bring_back"
+    assert gather_entry_allowed(mine, units[1], 12_000) is True
+
+    # AI crew cap: 5 assigned workers saturate the mine; the 6th is refused
+    # (manual orders still queue — they bypass this AI helper entirely).
+    orders[0].mode = "gather"
+    orders[1].mode = "gather"
+    assert gather_target_wants_more_workers(mine, units[5]) is False
+    # Releasing one assigned worker drops the crew below the cap of 5.
+    orders[0].mode = "bring_back"
+    orders[0].keyword = "stop"
+    assert gather_target_wants_more_workers(mine, units[5]) is True
+
+
+def test_gather_pacing_scales_with_ai_gather_percent():
+    from soundrts.world_extractor import gather_entry_allowed, stamp_gather_entry
+
+    class _Mine:
+        gather_slots = 1
+        gather_trip_interval_ms = 1000
+        place = None
+        world = None
+
+    class _Unit:
+        orders = []
+
+        def __init__(self, pct):
+            self.player = types.SimpleNamespace(ai_gather_time_percent=pct)
+
+    mine = _Mine()
+    stamp_gather_entry(mine, 5_000)
+    fast = _Unit(50)  # intermediate+ AI: twice as fast cadence
+    assert gather_entry_allowed(mine, fast, 5_400) is False
+    assert gather_entry_allowed(mine, fast, 5_500) is True

@@ -1,0 +1,262 @@
+; warcraft2 — five standard AI difficulties per faction rule-driven.
+; Tiers: beginner, intermediate, advanced, expert, nightmare
+; easy -> beginner, aggressive -> intermediate (legacy aliases).
+; ``clear`` drops res/ai.txt so no tier falls back to another mod.
+
+clear
+
+; ===========================================================================
+; BEGINNER
+; ===========================================================================
+
+def wc2_human_beginner
+defeat_score 10
+counter_skill 25
+watchdog 900
+workers 8
+attack_ratio 200
+label wc2_human_beginner_loop
+get 5 peasant 1 farm 1 barracks
+get 7 peasant 2 footman
+get 3 peasant 1 farm 3 footman
+goto wc2_human_beginner_loop
+
+def wc2_orc_beginner
+defeat_score 10
+counter_skill 25
+watchdog 900
+workers 8
+attack_ratio 200
+label wc2_orc_beginner_loop
+get 5 peon 1 farm 1 barracks
+get 7 peon 2 grunt
+get 3 peon 1 farm 3 grunt
+goto wc2_orc_beginner_loop
+
+; ===========================================================================
+; INTERMEDIATE
+; ===========================================================================
+
+def wc2_human_intermediate
+defeat_score 20
+counter_skill 50
+train_time 90
+research_time 90
+build_time 90
+gather_time 90
+watchdog 660
+constant_attacks 1
+research 1
+workers 12
+expand 1
+attack_ratio 150
+label wc2_human_intermediate_loop
+get 6 peasant 1 farm 1 barracks
+get 9 peasant 3 footman
+get 1 oil_rig 1 farm
+get 1 stable 1 knight
+get 6 peasant 1 farm 4 footman 5 archer
+goto wc2_human_intermediate_loop
+
+def wc2_orc_intermediate
+defeat_score 20
+counter_skill 50
+train_time 90
+research_time 90
+build_time 90
+gather_time 90
+watchdog 660
+constant_attacks 1
+research 1
+workers 12
+expand 1
+attack_ratio 150
+label wc2_orc_intermediate_loop
+get 6 peon 1 farm 1 barracks
+get 9 peon 3 grunt
+get 1 oil_rig 1 farm
+get 1 temple_of_the_damned 1 death_knight
+get 6 peon 1 farm 4 grunt 5 spearman
+goto wc2_orc_intermediate_loop
+
+; ===========================================================================
+; ADVANCED
+; ===========================================================================
+
+def wc2_human_advanced
+defeat_score 40
+counter_skill 75
+train_time 75
+research_time 75
+build_time 75
+gather_time 75
+unit_hp 105
+watchdog 540
+constant_attacks 1
+research 1
+workers 16
+expand 2
+attack_ratio 120
+label wc2_human_advanced_loop
+get 7 peasant 1 farm 1 barracks
+get 11 peasant 4 footman
+get 1 oil_rig 1 farm
+get 1 farm 1 stable 2 knight
+attack
+get 1 farm 1 blacksmith
+attack
+get 1 wc2_weapons_1
+get 9 peasant 2 farm 5 knight 6 mage
+goto wc2_human_advanced_loop
+
+def wc2_orc_advanced
+defeat_score 40
+counter_skill 75
+train_time 75
+research_time 75
+build_time 75
+gather_time 75
+unit_hp 105
+watchdog 540
+constant_attacks 1
+research 1
+workers 16
+expand 2
+attack_ratio 120
+label wc2_orc_advanced_loop
+get 7 peon 1 farm 1 barracks
+get 11 peon 4 grunt
+get 1 oil_rig 1 farm
+get 1 farm 1 temple_of_the_damned 2 death_knight
+attack
+get 1 farm 1 shipyard 2 battleship
+attack
+get 1 wc2_weapons_1
+get 9 peon 2 farm 5 catapult 6 spearman
+goto wc2_orc_advanced_loop
+
+; ===========================================================================
+; EXPERT
+; ===========================================================================
+
+def wc2_human_expert
+defeat_score 80
+counter_skill 90
+train_time 60
+research_time 60
+build_time 60
+gather_time 60
+unit_hp 110
+watchdog 420
+constant_attacks 1
+research 1
+workers 20
+expand 3
+attack_ratio 100
+label wc2_human_expert_loop
+get 8 peasant 1 farm 1 barracks
+get 13 peasant 5 footman
+get 1 oil_rig 1 farm
+get 1 farm 1 stable 2 knight
+attack
+get 1 farm 1 blacksmith
+attack
+get 1 farm 1 shipyard 2 battleship
+attack
+get 1 wc2_weapons_1
+get 12 peasant 2 farm 6 battleship 7 knight 1 tower
+attack
+goto wc2_human_expert_loop
+
+def wc2_orc_expert
+defeat_score 80
+counter_skill 90
+train_time 60
+research_time 60
+build_time 60
+gather_time 60
+unit_hp 110
+watchdog 420
+constant_attacks 1
+research 1
+workers 20
+expand 3
+attack_ratio 100
+label wc2_orc_expert_loop
+get 8 peon 1 farm 1 barracks
+get 13 peon 5 grunt
+get 1 oil_rig 1 farm
+get 1 farm 1 temple_of_the_damned 2 death_knight
+attack
+get 1 farm 1 shipyard 2 battleship
+attack
+get 1 farm 1 blacksmith
+attack
+get 1 wc2_weapons_1
+get 12 peon 2 farm 6 death_knight 7 catapult 1 tower
+attack
+goto wc2_orc_expert_loop
+
+; ===========================================================================
+; NIGHTMARE
+; ===========================================================================
+
+def wc2_human_nightmare
+defeat_score 200
+counter_skill 100
+train_time 50
+research_time 50
+build_time 50
+gather_time 50
+unit_hp 120
+watchdog 300
+constant_attacks 1
+research 1
+workers 24
+expand 4
+attack_ratio 80
+label wc2_human_nightmare_loop
+get 9 peasant 1 farm 1 barracks
+get 15 peasant 6 footman
+get 1 oil_rig 1 farm
+get 1 farm 1 stable 3 knight
+attack
+get 1 farm 1 blacksmith
+attack
+get 1 farm 1 shipyard 3 battleship
+attack
+get 1 farm 1 altar_of_storms
+attack
+get 1 wc2_weapons_1
+get 15 peasant 3 farm 7 mage 8 knight 9 battleship 1 tower
+attack
+goto wc2_human_nightmare_loop
+
+def wc2_orc_nightmare
+defeat_score 200
+counter_skill 100
+train_time 50
+research_time 50
+build_time 50
+gather_time 50
+unit_hp 120
+watchdog 300
+constant_attacks 1
+research 1
+workers 24
+expand 4
+attack_ratio 80
+label wc2_orc_nightmare_loop
+get 9 peon 1 farm 1 barracks
+get 15 peon 6 grunt
+get 1 oil_rig 1 farm
+get 1 farm 1 temple_of_the_damned 3 death_knight
+attack
+get 1 farm 1 shipyard 3 battleship
+attack
+get 1 farm 1 blacksmith
+attack
+get 1 wc2_weapons_1
+get 15 peon 3 farm 7 death_knight 8 battleship 9 catapult 1 tower
+attack
+goto wc2_orc_nightmare_loop

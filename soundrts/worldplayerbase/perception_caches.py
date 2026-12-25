@@ -43,7 +43,13 @@ class PerceptionCachesMixin:
         world (unit-test stubs) so that the perception code never has to
         guard against a missing attribute.
         """
-        caches = getattr(getattr(self, "world", None), "_perception_caches", None)
+        # World.__init__ always sets _perception_caches; direct reads with
+        # try/except fallbacks replace two getattr() calls per access
+        # (1.1M accesses / 2min cw1 profile).
+        try:
+            caches = self.world._perception_caches
+        except AttributeError:
+            return shared_perception_caches()
         if caches is None:
             caches = shared_perception_caches()
         return caches

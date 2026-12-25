@@ -1,0 +1,34 @@
+
+
+
+
+
+
+; pm3 — starcraft1 multiplayer skirmish map
+; Ported from res/multi/pm3.txt topology with starcraft1 economy.
+title 960065
+
+building_land build_site
+starting_units townhall 1 peasant 6
+starting_resources 200 100
+global_population_limit 200
+
+starting_squares a1 a3
+
+square_width 12
+nb_lines 3
+nb_columns 15
+west_east_paths a1 b1 c1 d1 e1 f1 g1 i1 j1 k1 l1 m1 n1 a2 b2 c2 d2 e2 f2 g2 h2 i2 j2 k2 l2 m2 n2 a3 b3 c3 d3 e3 f3 g3 h3 i3 j3 k3 l3 m3 n3
+west_east_bridges
+south_north_paths a1 b1 c1 d1 e1 f1 g1 h1 i1 j1 k1 l1 m1 n1 o1 a2 b2 c2 d2 e2 f2 g2 h2 i2 j2 k2 l2 m2 n2 o2
+mineral_field 50 a1 b1 c1 d1 e1 f1 g1 h1 i1 j1 k1 l1 m1 n1 o1 a3 b3 c3 d3 e3 f3 g3 h3 i3 j3 k3 l3 m3 n3 o3
+mineral_field 5000 o2
+mineral_field 100 a2 b2 c2 d2 e2 f2 g2 h2 i2 j2 k2 l2 m2 n2
+mineral_field 50 o1 o3 b1 b3 h3 g3 h1 g1 l1 l3 m1 n3
+mineral_field 3500 o2
+mineral_field 700 b2 d2 g2 j2 l2 n2
+nb_meadows_by_square 1
+additional_meadows o2
+remove_meadows a1 b1 c1 a3 b3 c3
+nb_players_min 2
+nb_players_max 2

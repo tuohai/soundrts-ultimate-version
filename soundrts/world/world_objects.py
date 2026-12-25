@@ -116,7 +116,7 @@ class WorldObjectsMixin:
             rules_build = _raw_class_attr(uc, "_rules_can_build", None)
             if rules_build and t in rules_build:
                 return True
-            for a in ("can_build", "can_train", "can_upgrade_to", "can_research", "can_advance"):
+            for a in ("can_build", "can_train", "can_upgrade_to", "can_merge_into", "can_research", "can_advance"):
                 if t in _raw_class_attr(uc, a, ()):
                     return True
             for attr in ("can_use", "can_use_skill", "can_use_tech"):
@@ -124,9 +124,8 @@ class WorldObjectsMixin:
                     effect = rules.get(ability, "effect")
                     if effect and "summon" in effect[:1] and t in effect:
                         return True
-            if getattr(uc, "morph_as_train", 0):
-                if t in _raw_class_attr(uc, "can_change_to", ()):
-                    return True
+            if t in _raw_class_attr(uc, "can_change_to", ()):
+                return True
 
         if t.__class__ != str:
             t = t.__name__

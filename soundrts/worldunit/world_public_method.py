@@ -205,6 +205,13 @@ def skill_can_harm(caster, skill_cls, victim):
     """技能 harm_target_type 过滤：未配置时保持旧行为（仅敌人）。"""
     if victim is None or not getattr(victim, "is_vulnerable", False):
         return False
+    try:
+        from ..worldbuff import has_buff_flag
+
+        if has_buff_flag(victim, "invulnerable"):
+            return False
+    except Exception:
+        pass
     if getattr(victim, "player", None) is None or victim.hp <= 0:
         return False
 

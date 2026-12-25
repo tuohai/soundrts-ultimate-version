@@ -1,0 +1,39 @@
+
+
+
+
+
+
+
+; sg3 — warcraft1 multiplayer skirmish map
+; Ported from res/multi/sg3.txt topology with warcraft1 economy.
+title 960085
+
+building_land meadow
+starting_units townhall 1 peasant 5
+starting_resources 250 100
+global_population_limit 100
+
+square_width 15
+nb_columns 13
+nb_lines 2
+west_east_paths a1 b1 c1 d1 e1 f1 g1 h1 i1 j1 k1 l1 a2 b2 c2 d2 e2 f2 g2 h2 i2 j2 k2 l2
+
+south_north_paths a1 g1 m1
+
+gold_mine 10000 a1 a2 m1 m2
+gold_mine 2000 c1 c2 k1 k2
+gold_mine 3000 d1 d2 j1 j2
+gold_mine 4000 e1 e2 i1 i2
+gold_mine 5000 f1 f2 h1 h2
+
+forest 5000 a1 a2 m1 m2
+forest 1000 c1 c2 d1 d2 k1 k2 j1 j2
+forest 2000 e1 e2 f1 f2 i1 i2 h1 h2
+
+nb_meadows_by_square 3
+
+
+nb_players_min 2
+nb_players_max 4
+starting_squares b1 b2 l1 l2

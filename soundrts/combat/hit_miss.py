@@ -316,6 +316,15 @@ class HitMissMixin:
 
         # 计算最终命中率
         hit_chance = cover - total_dodge
+        # Faerie Fire: miss_chance_percent markers on the target make
+        # attackers miss more often (applies to weapons and spells alike
+        # through this shared roll).
+        try:
+            from ..worldbuff import miss_chance_percent_total
+
+            hit_chance -= miss_chance_percent_total(target)
+        except Exception:
+            pass
         hit_chance = max(min(hit_chance, 100), 0)  # 限制在0-100范围内
 
         # 投掷随机数判定是否命中

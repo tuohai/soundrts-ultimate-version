@@ -1,0 +1,341 @@
+; coding: utf-8
+; starcraft1 localized menu labels (vi)
+
+
+776001 StarCraft 1: Chiến tranh Mở ấp
+8003 Terran
+8004 Protoss
+8005 Zerg
+8006 Khoáng Sản
+8007 khí Vespene
+
+8100 Trung Tâm Chỉ Huy
+8101 Kho Hậu Cần
+8102 Nhà Lọc Dầu
+8103 Doanh Trại
+8104 Khoang Kỹ Thuật
+8105 Nhà Máy
+8106 Cảng V sao
+8107 Hầm Trú Ẩn
+8108 SCV
+8109 Thủy Bing
+8110 Lính Phun Lửa
+8111 Kền Kền
+8112 Xe Tăng Công Thành
+8113 Goliath
+8114 Bóng Ma
+8115 Tàu Khoa Học
+8116 Tuần Dương Hạm
+8117 Chiếu Xạ
+8118 EMP Sóng xung kích
+8119 Vũ khí bộ binh
+
+8120 Nexus
+8121 Trụ Năng Lượng
+8122 Máy Hấp Thụ
+8123 Cổng
+8124 Lò Rèn
+8125 Lõi Điều Khiển
+8126 Cổng V sao
+8127 Robot Cơ sở
+8128 Hiệp Sĩ Templar Lưu trữ
+8129 Hạm Đội Ngọn đèn
+8130 Quang Tử Pháo
+8131 Thăm Dò
+8132 Zealot
+8133 Dragoon
+8134 Cao Cấp Hiệp Sĩ Templar
+8135 Bóng Tối Hiệp Sĩ Templar
+8136 Kẻ Tàn Phá
+8137 Cướp Biển
+8138 Tàu Sân Bay
+8139 Psi Bão
+8140 Vũ khí mặt đất Protoss
+8141 Plasma Khiên
+
+8142 Trạm Ương
+8143 Máy Chiết Xuất
+8144 Bể Ương Bể
+8145 Hang Ổ
+8146 Hydralisk Hang ổ
+8147 Kẻ Rình Rập Hang ổ
+8148 Ultralisk Hang
+8149 Kẻ Ô Uế Gò
+8150 Tháp Nhọn
+8151 Cao Cấp Tháp Nhọn
+8152 Chìm Thuộc địa
+8153 Drone
+8154 Chúa Tể
+8155 Zergling
+8156 Hydralisk
+8157 Kẻ Rình Rập
+8158 Ultralisk
+8159 Kẻ Ô Uế
+8160 Mutalisk
+8161 Người Bảo Vệ
+8162 Kẻ Nuốt Chửng
+8163 Nữ Hoàng
+8164 Bóng Tối Bầy Đàn
+8165 Đòn cận chiến Zerg
+
+8170 Xây Trung Tâm Chỉ Huy và huấn luyện đội quân.
+8171 Thu thập khoáng sản và khí Vespene.
+8172 Phá hủy căn cứ địch.
+
+7201 Giao tranh Chiến tranh Mở ấp
+7202 Thu thập khoáng sản và Vespene, xây Doanh Trại và huấn luyện Thủy Bing.
+7203 Thiết lập tiền đồn Terran của bạn.
+7240 Psi Trường
+7241 Chất Nhầy
+7399 Đã đạt giới hạn dân số.
+
+
+; Multiplayer map names
+960001 b1
+960101 b1 (ui-vi)
+960002 b2
+960102 b2 (ui-vi)
+960003 bs1
+960103 bs1 (ui-vi)
+960004 bs2
+960104 bs2 (ui-vi)
+960005 can1
+960105 can1 (ui-vi)
+960006 can2
+960106 can2 (ui-vi)
+960007 can3
+960107 can3 (ui-vi)
+960008 can4
+960108 can4 (ui-vi)
+960009 can5
+960109 can5 (ui-vi)
+960010 ce1
+960110 ce1 (ui-vi)
+960011 ce2
+960111 ce2 (ui-vi)
+960012 ce3
+960112 ce3 (ui-vi)
+960013 ce4
+960113 ce4 (ui-vi)
+960014 ce5
+960114 ce5 (ui-vi)
+960015 cw1-mm
+960115 cw1-mm (ui-vi)
+960016 cw1
+960116 cw1 (ui-vi)
+960017 jl1
+960117 jl1 (ui-vi)
+960018 jl2
+960118 jl2 (ui-vi)
+960019 jl3
+960119 jl3 (ui-vi)
+960020 jl5
+960120 jl5 (ui-vi)
+960021 jl6
+960121 jl6 (ui-vi)
+960022 jl7
+960122 jl7 (ui-vi)
+960023 jl8
+960123 jl8 (ui-vi)
+960024 js1
+960124 js1 (ui-vi)
+960025 js10
+960125 js10 (ui-vi)
+960026 js11
+960126 js11 (ui-vi)
+960027 js12
+960127 js12 (ui-vi)
+960028 js13
+960128 js13 (ui-vi)
+960029 js14
+960129 js14 (ui-vi)
+960030 js15
+960130 js15 (ui-vi)
+960031 js2
+960131 js2 (ui-vi)
+960032 js3
+960132 js3 (ui-vi)
+960033 js4
+960133 js4 (ui-vi)
+960034 js5
+960134 js5 (ui-vi)
+960035 js6
+960135 js6 (ui-vi)
+960036 js7
+960136 js7 (ui-vi)
+960037 js8
+960137 js8 (ui-vi)
+960038 js9
+960138 js9 (ui-vi)
+960039 kel1
+960139 kel1 (ui-vi)
+960040 kel2
+960140 kel2 (ui-vi)
+960041 kel3
+960141 kel3 (ui-vi)
+960042 kel4
+960142 kel4 (ui-vi)
+960043 kel5
+960143 kel5 (ui-vi)
+960044 kel6
+960144 kel6 (ui-vi)
+960045 m1
+960145 m1 (ui-vi)
+960046 m2
+960146 m2 (ui-vi)
+960047 m3
+960147 m3 (ui-vi)
+960048 m4
+960148 m4 (ui-vi)
+960049 m5
+960149 m5 (ui-vi)
+960050 mb1
+960150 mb1 (ui-vi)
+960051 mb2
+960151 mb2 (ui-vi)
+960052 mb3
+960152 mb3 (ui-vi)
+960053 mb4
+960153 mb4 (ui-vi)
+960054 mb5
+960154 mb5 (ui-vi)
+960055 mb6
+960155 mb6 (ui-vi)
+960056 mb7
+960156 mb7 (ui-vi)
+960057 mb8
+960157 mb8 (ui-vi)
+960058 mb9
+960158 mb9 (ui-vi)
+960059 ms1000
+960159 ms1000 (ui-vi)
+960060 ms200
+960160 ms200 (ui-vi)
+960061 ms500
+960161 ms500 (ui-vi)
+960062 onj1
+960162 onj1 (ui-vi)
+960063 pm1
+960163 pm1 (ui-vi)
+960064 pm2
+960164 pm2 (ui-vi)
+960065 pm3
+960165 pm3 (ui-vi)
+960066 pm4
+960166 pm4 (ui-vi)
+960067 pm5
+960167 pm5 (ui-vi)
+960068 pm6
+960168 pm6 (ui-vi)
+960069 pra1
+960169 pra1 (ui-vi)
+960070 pra10
+960170 pra10 (ui-vi)
+960071 pra11
+960171 pra11 (ui-vi)
+960072 pra2
+960172 pra2 (ui-vi)
+960073 pra3
+960173 pra3 (ui-vi)
+960074 pra4
+960174 pra4 (ui-vi)
+960075 pra5
+960175 pra5 (ui-vi)
+960076 pra6
+960176 pra6 (ui-vi)
+960077 pra7
+960177 pra7 (ui-vi)
+960078 pra8
+960178 pra8 (ui-vi)
+960079 pra9
+960179 pra9 (ui-vi)
+960080 qc1
+960180 qc1 (ui-vi)
+960081 qc2
+960181 qc2 (ui-vi)
+960082 qc3
+960182 qc3 (ui-vi)
+960083 sg1
+960183 sg1 (ui-vi)
+960084 sg2
+960184 sg2 (ui-vi)
+960085 sg3
+960185 sg3 (ui-vi)
+960086 sg4
+960186 sg4 (ui-vi)
+960087 swk1
+960187 swk1 (ui-vi)
+960088 swk2a
+960188 swk2a (ui-vi)
+960089 swk2b
+960189 swk2b (ui-vi)
+960090 swk2c
+960190 swk2c (ui-vi)
+960091 z1
+960191 z1 (ui-vi)
+960092 z2
+960192 z2 (ui-vi)
+960093 z3
+960193 z3 (ui-vi)
+960094 z4
+960194 z4 (ui-vi)
+960095 z5-mm
+960195 z5-mm (ui-vi)
+960096 z5
+960196 z5 (ui-vi)
+8300 Academy
+8301 Armory
+8302 Science Facility
+8303 Missile Turret
+8304 Citadel of Adun
+8305 Observatory
+8306 Robotics Support Bay
+8307 Arbiter Tribunal
+8308 Evolution Chamber
+8309 Spore Colony
+8310 Quân y
+8311 Bóng ma
+8312 Dropship
+8313 Nữ chiến thần
+8314 Archon
+8315 Dark Archon
+8316 Quan sát viên
+8317 Shuttle
+8318 Scout
+8319 Arbiter
+8320 Scourge
+8321 Stim Pack
+8322 Restoration
+8323 Stasis Field
+8324 EMP Shockwave Research
+8325 Irradiate Research
+8326 Infantry Armor 1
+8327 Infantry Armor 2
+8328 Infantry Armor 3
+8329 Vehicle Weapons 1
+8330 Ship Weapons 1
+8331 Vehicle Plating 1
+8332 Leg Enhancements
+8333 Cloaked Wraith
+8334 Cloaked Ghost
+8335 Burrowed Lurker
+8336 Cloaking Field
+8337 Personal Cloaking
+8338 Đạn U-238
+8339 Nạp Điện Singular
+8340 Gai Rãnh
+
+; canonical mechanics completion
+8400 Khóa chặt
+8401 Đèn chớp quang học
+8402 Dịch bệnh
+8403 Phản hồi
+8404 Điều khiển tâm trí
+8405 Xoáy nước
+8406 Triệu hồi
+8407 Mạng gây rối
+8408 Bẫy
+8409 Sinh con
+8410 Pháo Yamato
+8411 Quét máy quét
+8412 Tấn công hạt nhân

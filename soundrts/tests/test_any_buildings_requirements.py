@@ -203,20 +203,23 @@ def test_castle_upgrade_uses_castle_age_buildings_group():
 
 
 def test_vanilla_imperial_and_castle_groups():
+    """Base res follows 1.3.8.1: no phase ages, townhall chain gates tiers."""
     from soundrts.lib.resource import res
 
     res.load_rules_and_ai()
-    assert list(rules.unit_class("imperial_age").requirements) == [
-        "castle_age",
-        "any_buildings",
-        "2",
-        "castle_age_buildings",
-    ]
+    assert rules.unit_class("imperial_age") is None
+    assert rules.unit_class("castle_age") is None
+    assert rules.unit_class("feudal_age") is None
     assert list(rules.unit_class("castle").requirements) == [
-        "any_buildings",
-        "2",
-        "castle_age_buildings",
+        "barracks",
+        "lumbermill",
+        "blacksmith",
+        "stables",
     ]
-    names = set(buildings_of_group("castle_age_buildings"))
+    assert list(rules.class_rules_attr(rules.unit_class("townhall"), "can_upgrade_to", ())) == [
+        "keep"
+    ]
+    names = set(buildings_of_group("keep_buildings"))
     assert {"stables", "workshop", "temple"}.issubset(names)
     assert "barracks" not in names
+    assert "barracks" in set(buildings_of_group("townhall_buildings"))

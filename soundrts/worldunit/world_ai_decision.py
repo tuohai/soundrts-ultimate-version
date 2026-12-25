@@ -62,8 +62,12 @@ class CreatureAIDecision(Entity):
     last_attacker = None
 
     def _is_neutral_target(self, other):
-        p = getattr(other, "player", None)
-        return p is not None and getattr(p, "neutral", False)
+        # Entity.player class default None; Player.neutral always exists.
+        try:
+            p = other.player
+        except AttributeError:
+            return False
+        return p is not None and p.neutral
 
     def _is_wildlife_animal(self, other):
         """Living huntable/herdable/claimable unit (wild or owned livestock)."""
@@ -313,7 +317,10 @@ class CreatureAIDecision(Entity):
     def _same_unit_target(a, b):
         if a is None or b is None:
             return False
-        return getattr(a, "id", None) == getattr(b, "id", None)
+        try:
+            return a.id == b.id
+        except AttributeError:
+            return getattr(a, "id", None) == getattr(b, "id", None)
 
     def _player_ordered_attack_on(self, other):
         """玩家是否对该单位下达了明确攻击意图的命令。
@@ -325,14 +332,23 @@ class CreatureAIDecision(Entity):
         if not orders:
             return False
         order = orders[0]
-        if not CreatureAIDecision._same_unit_target(
-            getattr(order, "target", None), other
-        ):
+        try:
+            _target = order.target
+        except AttributeError:
+            _target = None
+        if not CreatureAIDecision._same_unit_target(_target, other):
             return False
-        keyword = getattr(order, "keyword", None)
+        try:
+            keyword = order.keyword
+        except AttributeError:
+            keyword = None
         if keyword == "attack":
             return True
-        return bool(getattr(order, "is_imperative", False)) and keyword == "go"
+        try:
+            _imperative = order.is_imperative
+        except AttributeError:
+            _imperative = False
+        return bool(_imperative) and keyword == "go"
     # D-Phase 2 §4.3: decision_cache 现在用 (id, bucket) tuple key 替代
     # f"decision_{id}_{bucket}" 字符串 (decide 调 1.1M 次, f-string format
     # 每次 ~1us = ~1s 浪费). 同时 _decision_cache_bucket 用 sentinel 跟踪
@@ -360,12 +376,12 @@ class CreatureAIDecision(Entity):
                 leader = self._herd_leader
             except AttributeError:
                 leader = None
-            if (
-                leader is not None
-                and getattr(leader, "place", None) is not None
-                and getattr(leader, "hp", 0) > 0
-            ):
-                return
+            if leader is not None:
+                try:
+                    if leader.place is not None and leader.hp > 0:
+                        return
+                except AttributeError:
+                    pass
         # 动态降频：根据单位状态/AI模式调整决策频率，减少重负载路径调用
         current_time = self.world.time
         dt = current_time - self._last_decide_time
@@ -436,10 +452,15 @@ class CreatureAIDecision(Entity):
             # 获取容器的实际位置（确保是Square对象而不是Inside对象）
             container_place = self.place.container.place
             # 如果容器也在另一个容器内，需要找到最终的Square位置
-            while getattr(container_place, "container", None) is not None and getattr(
-                container_place, "outside", None
-            ) is not None:
-                container_place = container_place.outside
+            while True:
+                try:
+                    _cont = container_place.container
+                    _outside = container_place.outside
+                except AttributeError:
+                    break
+                if _cont is None or _outside is None:
+                    break
+                container_place = _outside
             self._choose_enemy(container_place)
             return
 
@@ -456,9 +477,13 @@ class CreatureAIDecision(Entity):
         # 时带 imperative，普通命令排在后面。开关仍开着，空闲后本钩子再下一道。
         # auto_explore 默认 False（类属性），绝大多数单位此处只是一次假值判断。
         if self.auto_explore and self.speed > 0 and not self.orders:
+            try:
+                _auto_imp = self.auto_explore_imperative
+            except AttributeError:
+                _auto_imp = False
             self.take_order(
                 ["auto_explore"],
-                imperative=bool(getattr(self, "auto_explore_imperative", False)),
+                imperative=bool(_auto_imp),
             )
             return
 
@@ -511,7 +536,13 @@ class CreatureAIDecision(Entity):
                 # Do NOT restore "any living is_creature enemy sticks" — farms
                 # (menace 0) must fall through so _choose_enemy can switch to
                 # combat units. Fighting menace>0 still early-returns (hot path).
-                if valid and getattr(target, "menace", 0):
+                _tmenace = 0
+                if valid:
+                    try:
+                        _tmenace = target.menace
+                    except AttributeError:
+                        _tmenace = 0
+                if valid and _tmenace:
                     self._attack(target)
                     return
                 if not valid:
@@ -531,20 +562,32 @@ class CreatureAIDecision(Entity):
         # to them prevents switching to attacking combat units (1.3.8.1 parity).
         # Same-square engage: only is_an_enemy / neutral，不跑 can_attack→near_enough。
         # menace is 5s-cached → cheap; common path (fighting units) still early-returns.
-        action = getattr(self, "action", None)
+        try:
+            action = self.action
+        except AttributeError:
+            action = None
+        cur = None
         if action is not None:
-            cur = getattr(action, "target", None)
-            if (
-                cur is not None
-                and getattr(cur, "is_creature", False)
-                and cur.place is not None
-                and cur.hp > 0
-                and self.is_an_enemy(cur)
-            ):
+            try:
+                cur = action.target
+                if (
+                    cur is not None
+                    and cur.is_creature
+                    and cur.place is not None
+                    and cur.hp > 0
+                    and self.is_an_enemy(cur)
+                ):
+                    pass
+                else:
+                    cur = None
+            except AttributeError:
+                cur = None
+        if cur is not None:
+            if True:
                 if self._is_approach_only_target(cur):
                     if not self._player_ordered_attack_on(cur):
                         cur = None
-                if cur is not None and getattr(cur, "menace", 0):
+                if cur is not None and cur.menace:
                     if cur.place is self.place:
                         decision_cache[cache_key] = {"action": "attack", "target": cur}
                         return
@@ -602,7 +645,7 @@ class CreatureAIDecision(Entity):
             # 不主动跨格追击；保留反击路径给 last_attacker 兜底。
             from ..world_formation import formations_enabled
             if (
-                int(getattr(self, "agro_on_sight", 0) or 0) == 1
+                int(self.agro_on_sight or 0) == 1
                 and formations_enabled()
             ):
                 target = self._stand_ground_target()
@@ -789,17 +832,22 @@ class CreatureAIDecision(Entity):
 
     def _is_chaseable_enemy(self, obj):
         """追击可选目标：敌对、可伤、非中立；不要求当前格/射程内。"""
-        if obj is None or getattr(obj, "place", None) is None:
-            return False
-        if not getattr(obj, "player", None) or not getattr(obj, "is_vulnerable", False):
-            return False
-        if getattr(obj, "is_inside", False) or getattr(obj, "hp", 0) <= 0:
+        # Entity class defaults (place/player/is_vulnerable/hp) + is_inside
+        # property make direct reads exact; duck-typed stubs keep the old
+        # missing-attribute behaviour via try/except.
+        try:
+            if obj is None or obj.place is None:
+                return False
+            if not obj.player or not obj.is_vulnerable:
+                return False
+            if obj.is_inside or obj.hp <= 0:
+                return False
+        except AttributeError:
             return False
         if not self.is_an_enemy(obj) or self._is_approach_only_target(obj):
             return False
         # 武器根本上打不了的类型（如纯近战对空）不追
-        can_if = getattr(self, "can_attack_if_in_range", None)
-        if callable(can_if) and not can_if(obj):
+        if not self.can_attack_if_in_range(obj):
             return False
         return True
 
@@ -914,15 +962,24 @@ class CreatureAIDecision(Entity):
         """
         if attacker is None:
             return False
-        attacker_place = getattr(attacker, "place", None)
+        try:
+            attacker_place = attacker.place
+        except AttributeError:
+            attacker_place = None
         if attacker_place is None:
             return False
-        my_place = getattr(self, "place", None)
+        try:
+            my_place = self.place
+        except AttributeError:
+            my_place = None
         if my_place is not None and attacker_place is my_place:
             return True
         # Different square: only reachable if it is already within weapon
         # range (ranged units shooting at a neighbouring tower).
-        near_enough = getattr(self, "_near_enough_to_aim", None)
+        try:
+            near_enough = self._near_enough_to_aim
+        except AttributeError:
+            near_enough = None
         if not callable(near_enough):
             return True  # cannot tell -> keep the old behaviour
         try:
@@ -933,25 +990,46 @@ class CreatureAIDecision(Entity):
             return True
         # Out of reach: forget the attacker so the next decide() does not
         # rebuild the same dead-end action.  Being hit again re-arms it.
-        if getattr(self, "last_attacker", None) is attacker:
+        try:
+            _last = self.last_attacker
+        except AttributeError:
+            _last = None
+        if _last is attacker:
             self.last_attacker = None
         return False
 
     def _stand_ground_target(self):
         """Stand ground: first enemy already in true weapon range. Never walk."""
         candidates = []
-        last = getattr(self, "last_attacker", None)
+        try:
+            last = self.last_attacker
+        except AttributeError:
+            last = None
         if last is not None:
             candidates.append(last)
-        action = getattr(self, "action", None)
-        cur = getattr(action, "target", None) if action is not None else None
+        try:
+            action = self.action
+        except AttributeError:
+            action = None
+        cur = None
+        if action is not None:
+            try:
+                cur = action.target
+            except AttributeError:
+                cur = None
         if cur is not None:
             candidates.append(cur)
-        place = getattr(self, "place", None)
+        try:
+            place = self.place
+        except AttributeError:
+            place = None
         if place is not None:
             known = ()
-            player = getattr(self, "player", None)
-            if player is not None and hasattr(player, "known_enemies"):
+            try:
+                player = self.player
+            except AttributeError:
+                player = None
+            if player is not None:
                 try:
                     known = player.known_enemies(place) or ()
                 except Exception:
@@ -959,7 +1037,10 @@ class CreatureAIDecision(Entity):
             if known:
                 candidates.extend(known)
             else:
-                candidates.extend(getattr(place, "objects", ()) or ())
+                try:
+                    candidates.extend(place.objects or ())
+                except AttributeError:
+                    pass
         seen = set()
         for enemy in candidates:
             if enemy is None:
@@ -970,9 +1051,12 @@ class CreatureAIDecision(Entity):
             seen.add(eid)
             if enemy is self:
                 continue
-            if int(getattr(enemy, "hp", 0) or 0) <= 0:
-                continue
-            if getattr(enemy, "place", None) is None:
+            try:
+                if int(enemy.hp or 0) <= 0:
+                    continue
+                if enemy.place is None:
+                    continue
+            except AttributeError:
                 continue
             try:
                 if not self.is_an_enemy(enemy):
@@ -992,9 +1076,14 @@ class CreatureAIDecision(Entity):
         if other is None or other.place is None or other.hp <= 0:
             return False
         # Protoss (etc.): unpowered buildings neither train nor shoot
-        if getattr(self, "is_a_building", False) and getattr(
-            self, "loses_power_without_field", 0
-        ):
+        # Entity(class)/Creature(class) defaults; try/except for duck stubs.
+        try:
+            _is_bldg = self.is_a_building
+            _loses_pw = self.loses_power_without_field
+        except AttributeError:
+            _is_bldg = False
+            _loses_pw = 0
+        if _is_bldg and _loses_pw:
             if not building_can_operate(self):
                 return False
         if not self.is_an_enemy(other):
@@ -1003,7 +1092,12 @@ class CreatureAIDecision(Entity):
         if self._is_approach_only_target(other):
             if not self._player_ordered_attack_on(other):
                 return False
-        treaty_until = getattr(self.world, "treaty_until_time", 0) or 0
+        # World.__init__ always sets treaty_until_time (world_core.py);
+        # try/except keeps duck-typed test worlds working without getattr.
+        try:
+            treaty_until = self.world.treaty_until_time or 0
+        except AttributeError:
+            treaty_until = 0
         if treaty_until > 0 and self.world.time < treaty_until:
             op = other.player
             if op is not None and self.player.player_is_an_enemy(op):
@@ -1021,7 +1115,10 @@ class CreatureAIDecision(Entity):
         is_same_place = other.place is self.place
         # 如果是近战单位（射程为0）且在同一区域，允许攻击
         if is_same_place and (mdg_range == 0 or rdg_range == 0):
-            minimal = getattr(self, 'minimal_damage', 0)
+            try:
+                minimal = self.minimal_damage
+            except AttributeError:
+                minimal = 0
             if mdg_range == 0:
                 if self._get_melee_damage_vs(other) > 0 or minimal > 0:
                     return True

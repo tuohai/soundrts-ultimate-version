@@ -1,0 +1,341 @@
+; coding: utf-8
+; starcraft1 localized menu labels (de)
+
+
+776001 StarCraft 1: Brutkrieg
+8003 Terraner
+8004 Protoss
+8005 Zerg
+8006 Mineralien
+8007 Vespengas
+
+8100 Kommandozentrum
+8101 Versorgungslager
+8102 Raffinerie
+8103 Kaserne
+8104 Ingenieurbaucht
+8105 Fabrik
+8106 Sternhafen
+8107 Bunker
+8108 SCV
+8109 Marine
+8110 Flammenwerfer
+8111 Geier
+8112 Belagerungspanzer
+8113 Goliath
+8114 Gespenst
+8115 Wissenschaftsschiff
+8116 Schlachtkreuzer
+8117 Bestrahlen
+8118 EMP Schockwelle
+8119 Infanteriewaffen
+
+8120 Nexus
+8121 Pylon
+8122 Assimilator
+8123 Tor
+8124 Schmiede
+8125 Kybernetikkern
+8126 Sternentor
+8127 Robotik Anlage
+8128 Templer Archiv
+8129 Flotten Leuchtfeuer
+8130 Photonen Kanone
+8131 Sonde
+8132 Zealot
+8133 Dragoon
+8134 Hoher Templer
+8135 Dunkel Templer
+8136 Zerstörer
+8137 Korsar
+8138 Träger
+8139 Psi Sturm
+8140 Protoss-Bodenwaffen
+8141 Plasma Schilde
+
+8142 Brutstätte
+8143 Extraktor
+8144 Laich Teich
+8145 Bau
+8146 Hydralisk Bau
+8147 Lauerer Bau
+8148 Ultralisk Höhle
+8149 Entweiher Hügel
+8150 Turm
+8151 Großer Turm
+8152 Versunkene Kolonie
+8153 Drohne
+8154 Herrscher
+8155 Zergling
+8156 Hydralisk
+8157 Lauerer
+8158 Ultralisk
+8159 Entweiher
+8160 Mutalisk
+8161 Wächter
+8162 Verschlinger
+8163 Königin
+8164 Dunkel Schwarm
+8165 Zerg-Nahkampf
+
+8170 Baue ein Kommandozentrum und bilde eine Armee aus.
+8171 Sammle Mineralien und Vespengas.
+8172 Zerstöre die feindliche Basis.
+
+7201 Brutkrieg-Gefecht
+7202 Sammle Mineralien und Gas, baue eine Kaserne und bilde Marines aus.
+7203 Gründe deinen Terraner-Außenposten.
+7240 Psi feld
+7241 Krankheit
+7399 Bevölkerungsgrenze erreicht.
+
+
+; Multiplayer map names
+960001 b1
+960101 b1 (ui-de)
+960002 b2
+960102 b2 (ui-de)
+960003 bs1
+960103 bs1 (ui-de)
+960004 bs2
+960104 bs2 (ui-de)
+960005 can1
+960105 can1 (ui-de)
+960006 can2
+960106 can2 (ui-de)
+960007 can3
+960107 can3 (ui-de)
+960008 can4
+960108 can4 (ui-de)
+960009 can5
+960109 can5 (ui-de)
+960010 ce1
+960110 ce1 (ui-de)
+960011 ce2
+960111 ce2 (ui-de)
+960012 ce3
+960112 ce3 (ui-de)
+960013 ce4
+960113 ce4 (ui-de)
+960014 ce5
+960114 ce5 (ui-de)
+960015 cw1-mm
+960115 cw1-mm (ui-de)
+960016 cw1
+960116 cw1 (ui-de)
+960017 jl1
+960117 jl1 (ui-de)
+960018 jl2
+960118 jl2 (ui-de)
+960019 jl3
+960119 jl3 (ui-de)
+960020 jl5
+960120 jl5 (ui-de)
+960021 jl6
+960121 jl6 (ui-de)
+960022 jl7
+960122 jl7 (ui-de)
+960023 jl8
+960123 jl8 (ui-de)
+960024 js1
+960124 js1 (ui-de)
+960025 js10
+960125 js10 (ui-de)
+960026 js11
+960126 js11 (ui-de)
+960027 js12
+960127 js12 (ui-de)
+960028 js13
+960128 js13 (ui-de)
+960029 js14
+960129 js14 (ui-de)
+960030 js15
+960130 js15 (ui-de)
+960031 js2
+960131 js2 (ui-de)
+960032 js3
+960132 js3 (ui-de)
+960033 js4
+960133 js4 (ui-de)
+960034 js5
+960134 js5 (ui-de)
+960035 js6
+960135 js6 (ui-de)
+960036 js7
+960136 js7 (ui-de)
+960037 js8
+960137 js8 (ui-de)
+960038 js9
+960138 js9 (ui-de)
+960039 kel1
+960139 kel1 (ui-de)
+960040 kel2
+960140 kel2 (ui-de)
+960041 kel3
+960141 kel3 (ui-de)
+960042 kel4
+960142 kel4 (ui-de)
+960043 kel5
+960143 kel5 (ui-de)
+960044 kel6
+960144 kel6 (ui-de)
+960045 m1
+960145 m1 (ui-de)
+960046 m2
+960146 m2 (ui-de)
+960047 m3
+960147 m3 (ui-de)
+960048 m4
+960148 m4 (ui-de)
+960049 m5
+960149 m5 (ui-de)
+960050 mb1
+960150 mb1 (ui-de)
+960051 mb2
+960151 mb2 (ui-de)
+960052 mb3
+960152 mb3 (ui-de)
+960053 mb4
+960153 mb4 (ui-de)
+960054 mb5
+960154 mb5 (ui-de)
+960055 mb6
+960155 mb6 (ui-de)
+960056 mb7
+960156 mb7 (ui-de)
+960057 mb8
+960157 mb8 (ui-de)
+960058 mb9
+960158 mb9 (ui-de)
+960059 ms1000
+960159 ms1000 (ui-de)
+960060 ms200
+960160 ms200 (ui-de)
+960061 ms500
+960161 ms500 (ui-de)
+960062 onj1
+960162 onj1 (ui-de)
+960063 pm1
+960163 pm1 (ui-de)
+960064 pm2
+960164 pm2 (ui-de)
+960065 pm3
+960165 pm3 (ui-de)
+960066 pm4
+960166 pm4 (ui-de)
+960067 pm5
+960167 pm5 (ui-de)
+960068 pm6
+960168 pm6 (ui-de)
+960069 pra1
+960169 pra1 (ui-de)
+960070 pra10
+960170 pra10 (ui-de)
+960071 pra11
+960171 pra11 (ui-de)
+960072 pra2
+960172 pra2 (ui-de)
+960073 pra3
+960173 pra3 (ui-de)
+960074 pra4
+960174 pra4 (ui-de)
+960075 pra5
+960175 pra5 (ui-de)
+960076 pra6
+960176 pra6 (ui-de)
+960077 pra7
+960177 pra7 (ui-de)
+960078 pra8
+960178 pra8 (ui-de)
+960079 pra9
+960179 pra9 (ui-de)
+960080 qc1
+960180 qc1 (ui-de)
+960081 qc2
+960181 qc2 (ui-de)
+960082 qc3
+960182 qc3 (ui-de)
+960083 sg1
+960183 sg1 (ui-de)
+960084 sg2
+960184 sg2 (ui-de)
+960085 sg3
+960185 sg3 (ui-de)
+960086 sg4
+960186 sg4 (ui-de)
+960087 swk1
+960187 swk1 (ui-de)
+960088 swk2a
+960188 swk2a (ui-de)
+960089 swk2b
+960189 swk2b (ui-de)
+960090 swk2c
+960190 swk2c (ui-de)
+960091 z1
+960191 z1 (ui-de)
+960092 z2
+960192 z2 (ui-de)
+960093 z3
+960193 z3 (ui-de)
+960094 z4
+960194 z4 (ui-de)
+960095 z5-mm
+960195 z5-mm (ui-de)
+960096 z5
+960196 z5 (ui-de)
+8300 Academy
+8301 Armory
+8302 Science Facility
+8303 Missile Turret
+8304 Citadel of Adun
+8305 Observatory
+8306 Robotics Support Bay
+8307 Arbiter Tribunal
+8308 Evolution Chamber
+8309 Spore Colony
+8310 Medic
+8311 Ghost
+8312 Dropship
+8313 Walküre
+8314 Archon
+8315 Dark Archon
+8316 Beobachter
+8317 Shuttle
+8318 Scout
+8319 Arbiter
+8320 Scourge
+8321 Stim Pack
+8322 Restoration
+8323 Stasis Field
+8324 EMP Shockwave Research
+8325 Irradiate Research
+8326 Infantry Armor 1
+8327 Infantry Armor 2
+8328 Infantry Armor 3
+8329 Vehicle Weapons 1
+8330 Ship Weapons 1
+8331 Vehicle Plating 1
+8332 Leg Enhancements
+8333 Cloaked Wraith
+8334 Cloaked Ghost
+8335 Burrowed Lurker
+8336 Cloaking Field
+8337 Personal Cloaking
+8338 U-238-Munition
+8339 Singularity Charge
+8340 Grooved Spines
+
+; canonical mechanics completion
+8400 Stilllegung
+8401 Optische Leuchtfackel
+8402 Seuche
+8403 Rückkopplung
+8404 Gedankenkontrolle
+8405 Mahlstrom
+8406 Rückruf
+8407 Störnetz
+8408 Fesseln
+8409 Brut erzeugen
+8410 Yamato-Kanone
+8411 Scan
+8412 Atomschlag

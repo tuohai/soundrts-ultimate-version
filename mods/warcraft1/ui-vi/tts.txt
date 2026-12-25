@@ -1,0 +1,256 @@
+; coding: utf-8
+; warcraft1 localized menu labels (vi)
+
+
+8140 Nhà Thờ
+8141 Đền Thờ
+8170 Xây Tòa Thị Chính và tuyển quân.
+8171 Thu thập vàng và gỗ.
+776003 Warcraft 1: Orc và Nhân loại
+8003 Nhân Loại
+8004 Orc
+8006 Vàng
+8007 Gỗ
+8010 Mỏ vàng
+8011 Rừng
+
+8100 Tòa Thị Chính
+8101 Nông Trại
+8103 Doanh Trại
+8104 Chuồng Ngựa
+8105 Gỗ Xưởng Gỗ
+8106 Lò Rèn
+8107 Tháp
+8108 Nông Dân
+8109 Nô Lệ
+8110 Bộ Binh
+8111 Grunt
+8112 Cung Thủ
+8113 Lính Giáo
+8114 Hiệp Sĩ
+8115 Kẻ Đột Kích
+8116 Paladin
+8117 Ogrun Pháp Sư
+8118 Thánh Ánh Sáng
+8119 Cầu Lửa
+8120 Nâng cấp vũ khí
+8121 Gỗ cải tiến
+8173 Thành Trì
+8174 Pháo Đài
+
+7201 Giao tranh Đầu tiên
+7202 Thu thập vàng và gỗ, xây Doanh Trại và huấn luyện quân đội.
+7203 Thiết lập thị trấn và tập hợp đội quân.
+7399 Đã đạt giới hạn dân số.
+
+
+; Multiplayer map names
+960001 b1
+960101 b1 (ui-vi)
+960002 b2
+960102 b2 (ui-vi)
+960003 bs1
+960103 bs1 (ui-vi)
+960004 bs2
+960104 bs2 (ui-vi)
+960005 can1
+960105 can1 (ui-vi)
+960006 can2
+960106 can2 (ui-vi)
+960007 can3
+960107 can3 (ui-vi)
+960008 can4
+960108 can4 (ui-vi)
+960009 can5
+960109 can5 (ui-vi)
+960010 ce1
+960110 ce1 (ui-vi)
+960011 ce2
+960111 ce2 (ui-vi)
+960012 ce3
+960112 ce3 (ui-vi)
+960013 ce4
+960113 ce4 (ui-vi)
+960014 ce5
+960114 ce5 (ui-vi)
+960015 cw1-mm
+960115 cw1-mm (ui-vi)
+960016 cw1
+960116 cw1 (ui-vi)
+960017 jl1
+960117 jl1 (ui-vi)
+960018 jl2
+960118 jl2 (ui-vi)
+960019 jl3
+960119 jl3 (ui-vi)
+960020 jl5
+960120 jl5 (ui-vi)
+960021 jl6
+960121 jl6 (ui-vi)
+960022 jl7
+960122 jl7 (ui-vi)
+960023 jl8
+960123 jl8 (ui-vi)
+960024 js1
+960124 js1 (ui-vi)
+960025 js10
+960125 js10 (ui-vi)
+960026 js11
+960126 js11 (ui-vi)
+960027 js12
+960127 js12 (ui-vi)
+960028 js13
+960128 js13 (ui-vi)
+960029 js14
+960129 js14 (ui-vi)
+960030 js15
+960130 js15 (ui-vi)
+960031 js2
+960131 js2 (ui-vi)
+960032 js3
+960132 js3 (ui-vi)
+960033 js4
+960133 js4 (ui-vi)
+960034 js5
+960134 js5 (ui-vi)
+960035 js6
+960135 js6 (ui-vi)
+960036 js7
+960136 js7 (ui-vi)
+960037 js8
+960137 js8 (ui-vi)
+960038 js9
+960138 js9 (ui-vi)
+960039 kel1
+960139 kel1 (ui-vi)
+960040 kel2
+960140 kel2 (ui-vi)
+960041 kel3
+960141 kel3 (ui-vi)
+960042 kel4
+960142 kel4 (ui-vi)
+960043 kel5
+960143 kel5 (ui-vi)
+960044 kel6
+960144 kel6 (ui-vi)
+960045 m1
+960145 m1 (ui-vi)
+960046 m2
+960146 m2 (ui-vi)
+960047 m3
+960147 m3 (ui-vi)
+960048 m4
+960148 m4 (ui-vi)
+960049 m5
+960149 m5 (ui-vi)
+960050 mb1
+960150 mb1 (ui-vi)
+960051 mb2
+960151 mb2 (ui-vi)
+960052 mb3
+960152 mb3 (ui-vi)
+960053 mb4
+960153 mb4 (ui-vi)
+960054 mb5
+960154 mb5 (ui-vi)
+960055 mb6
+960155 mb6 (ui-vi)
+960056 mb7
+960156 mb7 (ui-vi)
+960057 mb8
+960157 mb8 (ui-vi)
+960058 mb9
+960158 mb9 (ui-vi)
+960059 ms1000
+960159 ms1000 (ui-vi)
+960060 ms200
+960160 ms200 (ui-vi)
+960061 ms500
+960161 ms500 (ui-vi)
+960062 onj1
+960162 onj1 (ui-vi)
+960063 pm1
+960163 pm1 (ui-vi)
+960064 pm2
+960164 pm2 (ui-vi)
+960065 pm3
+960165 pm3 (ui-vi)
+960066 pm4
+960166 pm4 (ui-vi)
+960067 pm5
+960167 pm5 (ui-vi)
+960068 pm6
+960168 pm6 (ui-vi)
+960069 pra1
+960169 pra1 (ui-vi)
+960070 pra10
+960170 pra10 (ui-vi)
+960071 pra11
+960171 pra11 (ui-vi)
+960072 pra2
+960172 pra2 (ui-vi)
+960073 pra3
+960173 pra3 (ui-vi)
+960074 pra4
+960174 pra4 (ui-vi)
+960075 pra5
+960175 pra5 (ui-vi)
+960076 pra6
+960176 pra6 (ui-vi)
+960077 pra7
+960177 pra7 (ui-vi)
+960078 pra8
+960178 pra8 (ui-vi)
+960079 pra9
+960179 pra9 (ui-vi)
+960080 qc1
+960180 qc1 (ui-vi)
+960081 qc2
+960181 qc2 (ui-vi)
+960082 qc3
+960182 qc3 (ui-vi)
+960083 sg1
+960183 sg1 (ui-vi)
+960084 sg2
+960184 sg2 (ui-vi)
+960085 sg3
+960185 sg3 (ui-vi)
+960086 sg4
+960186 sg4 (ui-vi)
+960087 swk1
+960187 swk1 (ui-vi)
+960088 swk2a
+960188 swk2a (ui-vi)
+960089 swk2b
+960189 swk2b (ui-vi)
+960090 swk2c
+960190 swk2c (ui-vi)
+960091 z1
+960191 z1 (ui-vi)
+960092 z2
+960192 z2 (ui-vi)
+960093 z3
+960193 z3 (ui-vi)
+960094 z4
+960194 z4 (ui-vi)
+960095 z5-mm
+960195 z5-mm (ui-vi)
+960096 z5
+960196 z5 (ui-vi)
+8300 Máy bắn đá
+8301 Tu sĩ
+8302 Triệu hồi sư
+8303 Phù thủy
+8304 Summon Elemental
+8305 Summon Daemon
+8306 Weapons 2
+8307 Armor 1
+
+; canonical mechanics completion
+8400 Làm tê liệt
+8401 Tàng hình
+8402 Hồi phục
+8403 Hồi sinh người chết
+8404 Phép chết chóc
+8405 Phát hiện tiên tri
+8406 Xác sống

@@ -73,6 +73,9 @@ class BasicAttributes:
             # 魔法值/能量
             if hasattr(u, "mana") and hasattr(u, "mana_max") and u.mana_max > 0:
                 attrs.append(("n", mp.MANA, u.mana_status))
+            mana_start = int(getattr(u.model, "mana_start", 0) or 0)
+            if mana_start > 0:
+                attrs.append(("", mp.MANA_START, nb2msg(mana_start // PRECISION)))
 
             # 护盾层（星际争霸等离子护盾 / SC2 护盾）
             shield_max = int(getattr(u.model, "shield_max", 0) or 0)
@@ -80,6 +83,9 @@ class BasicAttributes:
                 shield_now = int(getattr(u, "shield", 0) or 0)
                 attrs.append(("", mp.SHIELD, nb2msg(shield_now // PRECISION)))
                 attrs.append(("", mp.SHIELD_MAX, nb2msg(shield_max // PRECISION)))
+            shield_start = int(getattr(u.model, "shield_start", 0) or 0)
+            if shield_start > 0:
+                attrs.append(("", mp.SHIELD_START, nb2msg(shield_start // PRECISION)))
         
         # 单位简介（总是检查）
         unit_type_name = getattr(u, 'type_name', None) or getattr(u.model, 'type_name', None)
@@ -150,6 +156,11 @@ class BasicAttributes:
                 heal_cd_text = nb2msg_float(heal_cd / 1000)  # 转换为秒
                 attrs.append(("", mp.HEAL_CD, heal_cd_text))
             
+            # 星际式治疗耗蓝（heal_mana_cost；与 mana_max 同尺度）
+            if getattr(u.model, "heal_mana_cost", 0) and u.model.heal_mana_cost > 0:
+                heal_mana_cost_text = nb2msg_float(u.model.heal_mana_cost / PRECISION)
+                attrs.append(("", mp.HEAL_MANA_COST, heal_mana_cost_text))
+
             # 治疗前摇时间
             if hasattr(u.model, "heal_ready") and u.model.heal_ready > 0:
                 heal_ready_text = nb2msg_float(u.model.heal_ready / 1000)  # 转换为秒
@@ -179,6 +190,11 @@ class BasicAttributes:
             hp_regen_ready_text = nb2msg_float(u.model.hp_regen_ready / 1000)  # 转换为秒
             attrs.append(("", mp.HP_REGEN_READY, hp_regen_ready_text))
         
+        # 脱战生命回复延迟（秒；hp_regen_out_of_combat_delay）
+        if getattr(u.model, "hp_regen_out_of_combat_delay", 0) and u.model.hp_regen_out_of_combat_delay > 0:
+            ooc_text = nb2msg_float(u.model.hp_regen_out_of_combat_delay) + mp.SECONDS
+            attrs.append(("", mp.HP_REGEN_OUT_OF_COMBAT_DELAY, ooc_text))
+
         # 生命回复值
         if hasattr(u.model, "hp_regen") and u.model.hp_regen > 0:
             hp_regen_text = nb2msg_float(u.model.hp_regen / PRECISION)
@@ -194,6 +210,11 @@ class BasicAttributes:
             mana_regen_ready_text = nb2msg_float(u.model.mana_regen_ready / 1000)  # 转换为秒
             attrs.append(("", mp.MANA_REGEN_READY, mana_regen_ready_text))
         
+        # 脱战法力回复延迟（秒；mana_regen_out_of_combat_delay）
+        if getattr(u.model, "mana_regen_out_of_combat_delay", 0) and u.model.mana_regen_out_of_combat_delay > 0:
+            ooc_text = nb2msg_float(u.model.mana_regen_out_of_combat_delay) + mp.SECONDS
+            attrs.append(("", mp.MANA_REGEN_OUT_OF_COMBAT_DELAY, ooc_text))
+
         # 法力回复值
         if hasattr(u.model, "mana_regen") and u.model.mana_regen > 0:
             mana_regen_text = nb2msg_float(u.model.mana_regen / PRECISION)

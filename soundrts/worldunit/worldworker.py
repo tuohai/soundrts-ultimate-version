@@ -30,6 +30,7 @@ class Worker(Unit):
     gather_rate = {}  # continuous：每秒采集量（显示单位）；未设则用 qty/time
     gather_mode = None  # None/trip = 一趟一采；continuous = 灌满运载再送回
     carry_capacity = 0  # continuous 运载上限（0 = 回退为单次 gather_qty）
+    _lure_run_home = False  # AI boar-lure flag, set per-instance by Computer
 
     def __init__(self, player, place, x, y, o=90):
         """初始化工人单位，确保ai_mode为defensive"""
@@ -45,41 +46,40 @@ class Worker(Unit):
             else:
                 setattr(self, attr, list(value))
         
-        # 确保每个工人实例都有独立的gather_time属性
-        if not hasattr(self, 'gather_time'):
+        # 确保每个工人实例都有独立的gather_time属性（直读探针替代 hasattr，
+        # 语义与旧守卫一致：缺失→{}；dict→拷贝；其他→原样不动）
+        try:
+            _gt = self.gather_time
+        except AttributeError:
             self.gather_time = {}
         else:
-            # 创建类级别gather_time的副本，确保实例独立
-            if isinstance(self.gather_time, dict):
-                self.gather_time = dict(self.gather_time)
-            else:
-                self.gather_time = self.gather_time
-        
-        # 确保每个工人实例都有独立的gather_qty属性
-        if not hasattr(self, 'gather_qty'):
+            if isinstance(_gt, dict):
+                self.gather_time = dict(_gt)
+
+        # 确保每个工人实例都有独立的gather_qty属性（同上）
+        try:
+            _gq = self.gather_qty
+        except AttributeError:
             self.gather_qty = {}
         else:
-            # 创建类级别gather_qty的副本，确保实例独立
-            if isinstance(self.gather_qty, dict):
-                self.gather_qty = dict(self.gather_qty)
-            else:
-                self.gather_qty = self.gather_qty
+            if isinstance(_gq, dict):
+                self.gather_qty = dict(_gq)
 
     @property
     def basic_skills(self):
         """动态返回基本技能，根据can_repair参数决定是否包含repair技能"""
         # 首先检查父类的条件（如是否在升级中）
         for o in self.orders:
-            if hasattr(o, '__class__') and o.__class__.__name__ == 'UpgradeToOrder':
+            if o.__class__.__name__ == 'UpgradeToOrder':
                 return set()
-        
+
         # 创建基本技能集合
         skills = set(self._basic_skills)
-        
-        # 如果can_repair为0，则移除repair技能
-        if not getattr(self, 'can_repair', 0):
+
+        # 如果can_repair为0，则移除repair技能（Worker 类属性必存在）
+        if not self.can_repair:
             skills.discard('repair')
-        if not getattr(self, 'can_herd', 0):
+        if not self.can_herd:
             skills.discard('herd')
 
         return skills
@@ -95,7 +95,7 @@ class Worker(Unit):
         player = self.player
         if not player.is_human:
             # Running a boar back to the TC: do not turn around to fight it.
-            if getattr(self, "_lure_run_home", False):
+            if self._lure_run_home:
                 return
             if (
                 self.last_attacker is None
@@ -135,8 +135,10 @@ class Worker(Unit):
             return
         if self.auto_gather:
             # 确保在自动收集前感知系统是最新的（避免游戏开始时的无效命令）
-            if hasattr(player, 'force_perception_update'):
+            try:
                 player.force_perception_update()
+            except AttributeError:
+                pass
             
             local_warehouses_resource_types = set()
             for w in self.place.objects:
@@ -148,9 +150,9 @@ class Worker(Unit):
                 for o in self.place.objects:
                     # 检查是否是可采集的资源点或可采集的建筑物
                     if ((isinstance(o, Deposit) or
-                         (hasattr(o, "is_a_building") and o.is_a_building and 
-                          hasattr(o, "resource_type") and o.resource_type and 
-                          hasattr(o, "resource_qty") and o.resource_qty > 0)) and 
+                         (hasattr(o, "is_a_building") and o.is_a_building and
+                          hasattr(o, "resource_type") and o.resource_type and
+                          hasattr(o, "resource_qty") and o.resource_qty > 0)) and
                         o.resource_type in local_warehouses_resource_types):
                         
                         # 修改：使用新的采集权限检查逻辑
@@ -177,9 +179,7 @@ class Worker(Unit):
         Returns:
             int: 最终的采集时间（以秒为单位）
         """
-        # 确保gather_time是字典
-        if not hasattr(self, 'gather_time'):
-            self.gather_time = {}
+        # gather_time 是 Worker 类属性，实例上必存在（__init__ 已拷贝），无需守卫。
         
         # 计算基础采集时间
         base_time = None
@@ -355,9 +355,7 @@ class Worker(Unit):
         Returns:
             int: 最终的采集数量
         """
-        # 确保gather_qty是字典
-        if not hasattr(self, 'gather_qty'):
-            self.gather_qty = {}
+        # gather_qty 是 Worker 类属性，实例上必存在（__init__ 已拷贝），无需守卫。
         
         # 计算基础采集数量
         base_qty = None

@@ -8,6 +8,8 @@ nb_columns 31
 nb_lines 30
 
 ; co-op: 1-2 human allies (AoE-style cooperative campaign)
+; solo: keep pinned start and both spawn-slot puzzle triggers
+; solo: do not deintensify the 3 demo_marker_footman puzzle targets
 nb_players_min 1
 nb_players_max 2
 random_starts 0
@@ -91,7 +93,7 @@ starting_squares a1 e1
 starting_units raynor7 10 footman 8 archer 6 knight
 starting_resources 100 100
 
-computer_only 0 0 2 ad30 9 demo_marker_footman 6 footman 6 archer
+computer_only 0 0 ad30 9 demo_marker_footman
 computer_only 0 0 non_neutral a4
 computer_only 0 0 non_neutral a2
 computer_only 0 0 non_neutral a3
@@ -125,18 +127,20 @@ trigger computer5 (timer 0) (if (campaign_flag ch27_marco) (do (add_units b30 8 
 trigger player1 (timer 0) (if (campaign_flag ch27_marco) (do (alliance 1) (allied_control computer5)))
 trigger player2 (timer 0) (if (campaign_flag ch27_marco) (do (alliance 1) (allied_control computer5)))
 
-trigger player1 (timer 0) (add_objective 1 7601)
-trigger player2 (timer 0) (add_objective 1 7601)
-trigger player1 (timer 0) (add_objective 2 7602)
-trigger player2 (timer 0) (add_objective 2 7602)
+trigger players (timer 0) (add_objective 1 7601)
+trigger players (timer 0) (add_objective 2 7602)
 
 trigger player1 (killed_target 1 demo_marker_footman enemy) (do (cut_scene 7606) (defeat))
+trigger player2 (killed_target 1 demo_marker_footman enemy) (do (cut_scene 7606) (defeat))
 trigger player1 (killed_target 2 demo_marker_footman enemy) (do (cut_scene 7606) (defeat))
+trigger player2 (killed_target 2 demo_marker_footman enemy) (do (cut_scene 7606) (defeat))
 
 trigger player1 (killed_target 3 demo_marker_footman enemy) (do (cut_scene 7603) (objective_complete 1))
+trigger player2 (killed_target 3 demo_marker_footman enemy) (do (cut_scene 7603) (objective_complete 1))
 trigger player1 (npc_has_item 3 quest_npc short_sword) (do (cut_scene 7604) (objective_complete 2))
+trigger player2 (npc_has_item 3 quest_npc short_sword) (do (cut_scene 7604) (objective_complete 2))
 
 trigger all (no_unit_left) (defeat)
 
-trigger player1 (key_unit_killed raynor) (defeat)
-trigger player2 (key_unit_killed raynor) (defeat)
+trigger player1 (key_unit_killed raynor7) (defeat)
+trigger player2 (key_unit_killed raynor7) (defeat)

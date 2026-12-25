@@ -95,6 +95,12 @@ _EXTRA_EFFECT_STATS = frozenset(
         # AoE2 DE: age-up rewards (Dravidians +200 wood on every advance).
         # Syntax: ``grant_resources resource2 200`` (repeatable pairs).
         "grant_resources",
+        # Generic rules-driven upkeep / out-of-combat regen / hero revival cost.
+        "upkeep_tiers",
+        "upkeep_resources",
+        "hp_regen_out_of_combat_delay",
+        "mana_regen_out_of_combat_delay",
+        "revival_cost",
     }
 )
 

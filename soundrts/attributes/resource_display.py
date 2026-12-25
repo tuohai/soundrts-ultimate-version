@@ -7,6 +7,7 @@ from ..lib.msgs import nb2msg, nb2msg_float
 from ..clientmedia import voice
 from ..definitions import style
 from ..clientgameentity.properties import carcass_short_title
+from .utils import push_saved_attributes_state
 
 
 class ResourceDisplay:
@@ -81,6 +82,36 @@ class ResourceDisplay:
                     regen_text = nb2msg_float(regen_seconds) + mp.SECONDS
                     attrs.append(("", mp.RESOURCE_REGEN, regen_text))
             
+            # 采集并发/出发节奏（WC3 金矿三参数）
+            gather_slots = getattr(resource, 'gather_slots', 0) or 0
+            if isinstance(gather_slots, (list, tuple)):
+                gather_slots = gather_slots[0] if gather_slots else 0
+            if gather_slots and int(gather_slots) > 0:
+                attrs.append(("", mp.GATHER_SLOTS, nb2msg(int(gather_slots))))
+
+            gather_max_workers = getattr(resource, 'gather_max_workers', 0) or 0
+            if isinstance(gather_max_workers, (list, tuple)):
+                gather_max_workers = gather_max_workers[0] if gather_max_workers else 0
+            if gather_max_workers and int(gather_max_workers) > 0:
+                attrs.append(("", mp.GATHER_MAX_WORKERS, nb2msg(int(gather_max_workers))))
+
+            trip_ms = getattr(resource, 'gather_trip_interval_ms', 0) or 0
+            if isinstance(trip_ms, (list, tuple)):
+                trip_ms = trip_ms[0] if trip_ms else 0
+            if trip_ms and int(trip_ms) > 0:
+                trip_text = nb2msg_float(round(int(trip_ms) / 1000.0, 1)) + mp.SECONDS
+                attrs.append(("", mp.GATHER_TRIP_INTERVAL, trip_text))
+
+            # 当前正在此点采集的工人数（实况值）
+            try:
+                from ..world_extractor import count_workers_assigned_to_gather_target
+
+                assigned = count_workers_assigned_to_gather_target(resource)
+            except Exception:
+                assigned = 0
+            if assigned:
+                attrs.append(("", mp.GATHER_WORKERS_NOW, nb2msg(int(assigned))))
+
             # 最大资源容量
             if hasattr(resource, 'resource_volume_max') and resource.resource_volume_max is not None:
                 volume_max_text = nb2msg(resource.resource_volume_max)
@@ -226,6 +257,24 @@ class ResourceDisplay:
                             volume_start_text = nb2msg(resource_class.resource_volume_start)
                             attrs.append(("", mp.RESOURCE_VOLUME_START, volume_start_text))
                     
+                    # 采集并发/出发节奏（WC3 金矿三参数；按类型详情）
+                    _slots = getattr(resource_class, 'gather_slots', 0) or 0
+                    if isinstance(_slots, (list, tuple)):
+                        _slots = _slots[0] if _slots else 0
+                    if _slots and int(_slots) > 0:
+                        attrs.append(("", mp.GATHER_SLOTS, nb2msg(int(_slots))))
+                    _maxw = getattr(resource_class, 'gather_max_workers', 0) or 0
+                    if isinstance(_maxw, (list, tuple)):
+                        _maxw = _maxw[0] if _maxw else 0
+                    if _maxw and int(_maxw) > 0:
+                        attrs.append(("", mp.GATHER_MAX_WORKERS, nb2msg(int(_maxw))))
+                    _trip = getattr(resource_class, 'gather_trip_interval_ms', 0) or 0
+                    if isinstance(_trip, (list, tuple)):
+                        _trip = _trip[0] if _trip else 0
+                    if _trip and int(_trip) > 0:
+                        _trip_text = nb2msg_float(round(int(_trip) / 1000.0, 1)) + mp.SECONDS
+                        attrs.append(("", mp.GATHER_TRIP_INTERVAL, _trip_text))
+
                     # 显示其他属性
                     if hasattr(resource_class, 'hp_max') and resource_class.hp_max > 0:
                         from ..lib.nofloat import PRECISION
@@ -266,14 +315,8 @@ class ResourceDisplay:
             # 3. 显示当前单位对这个资源类型的采集信息
             # 这里需要检查采集时间和数量等信息...
             
-            # 保存当前状态，以便返回
-            self.parent._saved_attributes_state = {
-                'unit': self.parent._attributes_screen_unit,
-                'attrs': self.parent._attributes_screen_attrs,
-                'index': self.parent._current_attribute_index,
-                'sub_index': self.parent._current_sub_item_index,
-                'sub_items': self.parent._current_attribute_sub_items
-            }
+            # 保存当前状态，以便返回（栈式，支持嵌套钻入；含子项身份）
+            push_saved_attributes_state(self.parent)
             
             # 设置详细属性界面标志
             self.parent._in_detail_attributes_screen = True

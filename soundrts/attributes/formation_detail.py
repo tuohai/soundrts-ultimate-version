@@ -5,6 +5,7 @@ from ..clientmedia import voice
 from ..definitions import style
 from ..lib.msgs import format_signed_number, nb2msg, nb2msg_float
 from ..lib.nofloat import PRECISION
+from .utils import push_saved_attributes_state
 from ..world_formation import (
     _bonus_set,
     _layout_kind,
@@ -197,13 +198,7 @@ class FormationDetail:
         if not attrs:
             voice.item(mp.NO_SUCH_ATTRIBUTE)
             return
-        self.parent._saved_attributes_state = {
-            "unit": self.parent._attributes_screen_unit,
-            "attrs": self.parent._attributes_screen_attrs,
-            "index": self.parent._current_attribute_index,
-            "sub_index": self.parent._current_sub_item_index,
-            "sub_items": self.parent._current_attribute_sub_items,
-        }
+        push_saved_attributes_state(self.parent)
         self.parent._in_detail_attributes_screen = True
         self.parent._attributes_screen_attrs = attrs
         self.parent._current_attribute_index = 0

@@ -687,7 +687,11 @@ class Square(_Space):
             per_call_cap = None  # unlimited for small/medium maps
 
         g_score = {}
-        came_from = {}
+        # first_hop[w] = the seed exit at the root of w's best known path,
+        # propagated on every relaxation.  Replaces walking the came_from
+        # chain to the root on arrival / on every best-partial update
+        # (the returned first hop is identical).
+        first_hop = {}
         open_heap = []
         closed = set()
         local_block_cache = {}
@@ -732,7 +736,7 @@ class Square(_Space):
                 continue
             g0 = int_distance(self.x, self.y, e.x, e.y)
             g_score[e] = g0
-            came_from[e] = None
+            first_hop[e] = e
             try:
                 h_e = int_distance(e.x, e.y, end_x, end_y)
             except Exception:
@@ -748,22 +752,17 @@ class Square(_Space):
             _, _, v = heap_pop(open_heap)
             if in_closed(v):
                 continue
-            if _blocked(v) or (avoid_fn is not None and avoid_fn(v)):
-                closed.add(v)
-                continue
+            # Blocked/avoid were already evaluated when v was seeded or
+            # pushed, and nothing mutates during the search, so a popped
+            # node cannot be blocked: no second check needed here.
             closed.add(v)
             expansions += 1
 
             # Arrive: exit standing on the destination square.
             # 优化：v 是 Exit, place 必有属性，省去 getattr 默认参数路径
-            v_place = v.place
-            if v_place is dest:
+            if v.place is dest:
                 total = g_score[v] + int_distance(v.x, v.y, dest.x, dest.y)
-                # First hop = exit whose came_from is None.
-                cur = v
-                while came_from.get(cur) is not None:
-                    cur = came_from[cur]
-                return cur, total
+                return first_hop[v], total
 
             # Track partial progress: every dequeued exit, measure its
             # estimated distance to dest. If we run out of budget, return
@@ -771,11 +770,7 @@ class Square(_Space):
             d_v = int_distance(v.x, v.y, end_x, end_y)
             if d_v < best_dist:
                 best_dist = d_v
-                # Reconstruct first hop (came_from chain root)
-                cur = v
-                while came_from.get(cur) is not None:
-                    cur = came_from[cur]
-                best_first = cur
+                best_first = first_hop[v]
 
             # Per-call expansion cap. The cap is on by default (cap_threshold=0) so
             # even cw1/ms500 sized maps benefit from bounded A* under heavy
@@ -788,12 +783,33 @@ class Square(_Space):
                 break
 
             g_v = g_score[v]
+            fh_v = first_hop[v]
             for w, edge_cost in G.get(v, {}).items():
-                if _blocked(w) or (avoid_fn is not None and avoid_fn(w)):
+                # Inlined blocked check (common case: no blockers on
+                # either side of the exit -> never blocked), same shape
+                # as can_reach's hot loop; falls back to _blocked (which
+                # uses the per-call cache) only for exits with blockers.
+                if player and w.is_an_exit:
+                    if w.is_blocked_by_forests:
+                        continue
+                    if not w._blockers:
+                        other = w._other_side
+                        if other is None:
+                            try:
+                                other = w.other_side
+                            except AttributeError:
+                                other = None
+                        if other is None or not other._blockers:
+                            pass
+                        elif _blocked(w):
+                            continue
+                    elif _blocked(w):
+                        continue
+                if avoid_fn is not None and avoid_fn(w):
                     continue
                 tentative_g = g_v + edge_cost
                 if tentative_g < g_score.get(w, 1 << 60):
-                    came_from[w] = v
+                    first_hop[w] = fh_v
                     g_score[w] = tentative_g
                     try:
                         h_w = int_distance(w.x, w.y, end_x, end_y)
@@ -874,12 +890,22 @@ class Square(_Space):
         if avoid and player is not None:
             avoid_fn = player.is_very_dangerous
 
-        g_score = {}
+        # Greedy best-first search (heuristic only, no path cost): this is
+        # a pure connectivity question, so the A* g-scores / relaxations
+        # the old search maintained bought nothing -- the reachable set
+        # (and therefore the boolean answer) is identical, the search
+        # still exhausts the frontier before answering False, and steering
+        # by distance-to-dest reaches the goal after expanding a fraction
+        # of the graph on ordinary maps.  Each exit enters ``visited`` at
+        # most once, so every edge is examined once instead of being
+        # re-pushed on every relaxation.
+        visited = set()
         open_heap = []
         closed = set()
         local_block_cache = {}
         lb_get = local_block_cache.get
         in_closed = closed.__contains__
+        visited_add = visited.add
         heap_push = heappush
         heap_pop = heappop
 
@@ -925,45 +951,20 @@ class Square(_Space):
         for e in self.exits:
             if _blocked(e) or (avoid_fn is not None and avoid_fn(e)):
                 continue
-            g0 = int_distance(self.x, self.y, e.x, e.y)
-            g_score[e] = g0
             try:
                 h_e = int_distance(e.x, e.y, end_x, end_y)
             except Exception:
                 h_e = 0
-            heap_push(open_heap, (g0 + h_e, int(e.id), e))
+            visited_add(e)
+            heap_push(open_heap, (h_e, int(e.id), e))
 
         while open_heap:
             _, _, v = heap_pop(open_heap)
             if in_closed(v):
                 continue
-            # Round 8: inline the blocked check (same shape as
-            # ``_shortest_path_to`` / ``_ground_astar_exits_only``). The
-            # closure call was 219M times / 40min cw1 profile -- 39.9s of
-            # pure call overhead for a check that is a couple of
-            # attribute loads in the common case (no blockers on either
-            # side of the exit).
-            if player and v.is_an_exit:
-                if v.is_blocked_by_forests:
-                    v_blocked = True
-                elif v._blockers:
-                    v_blocked = _slow_blocked(v)
-                else:
-                    other = v._other_side
-                    if other is None:
-                        try:
-                            other = v.other_side
-                        except AttributeError:
-                            other = None
-                    if other is None or not other._blockers:
-                        v_blocked = False
-                    else:
-                        v_blocked = _slow_blocked(v)
-            else:
-                v_blocked = False
-            if v_blocked or (avoid_fn is not None and avoid_fn(v)):
-                closed.add(v)
-                continue
+            # Blocked/avoid were already evaluated when v was seeded or
+            # pushed, and nothing mutates during the search, so a popped
+            # node cannot be blocked: no second check needed here.
             closed.add(v)
 
             # Arrive: an exit standing on the destination square.
@@ -971,8 +972,9 @@ class Square(_Space):
                 _reach_cache[ck] = True
                 return True
 
-            g_v = g_score.get(v, 0)
-            for w, edge_cost in G.get(v, {}).items():
+            for w in G.get(v, ()):
+                if w in visited:
+                    continue
                 # Inlined blocked check for the neighbour (see above).
                 if player and w.is_an_exit:
                     if w.is_blocked_by_forests:
@@ -994,14 +996,15 @@ class Square(_Space):
                     blocked = False
                 if blocked or (avoid_fn is not None and avoid_fn(w)):
                     continue
-                tentative_g = g_v + edge_cost
-                if tentative_g < g_score.get(w, 1 << 60):
-                    g_score[w] = tentative_g
-                    try:
-                        h_w = int_distance(w.x, w.y, end_x, end_y)
-                    except Exception:
-                        h_w = 0
-                    heap_push(open_heap, (tentative_g + h_w, int(w.id), w))
+                visited_add(w)
+                if w.place is dest:
+                    _reach_cache[ck] = True
+                    return True
+                try:
+                    h_w = int_distance(w.x, w.y, end_x, end_y)
+                except Exception:
+                    h_w = 0
+                heap_push(open_heap, (h_w, int(w.id), w))
 
         _reach_cache[ck] = False
         return False

@@ -1,0 +1,46 @@
+
+
+
+
+
+
+
+
+
+
+
+
+; swk2c — starcraft1 multiplayer skirmish map
+; Ported from res/multi/swk2c.txt topology with starcraft1 economy.
+title 960090
+
+building_land build_site
+starting_units townhall 1 peasant 6
+starting_resources 200 100
+global_population_limit 200
+
+square_width 12
+nb_columns 3
+nb_lines 3
+
+west_east_paths a1 b1 a3 b3
+
+west_east_bridges a2 b2
+
+south_north_paths a1 a2 c1 c2
+
+south_north_bridges b1 b2
+
+
+mineral_field 50 a1 c1 b2 a3 c3
+
+mineral_field 50 a1 c1 b2 a3 c3
+
+nb_meadows_by_square 10
+
+
+
+nb_players_min 2
+nb_players_max 5
+
+starting_squares a1 c1 b2 a3 c3

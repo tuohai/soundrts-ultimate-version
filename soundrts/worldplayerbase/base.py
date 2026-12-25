@@ -243,6 +243,7 @@ class Player(PerceptionCachesMixin):
     # ``player.neutral`` with a plain attribute load instead of
     # ``getattr(player, "neutral", False)``.
     neutral = False
+    alliance_vision_manager = None
 
     AI_type = ""
     is_cpu_intensive = False
@@ -1645,7 +1646,9 @@ class Player(PerceptionCachesMixin):
             for p in self.allied:
                 for u in p.units:
                     # 缓存 BuildingSite 类型检查
-                    if not hasattr(u, '_cached_is_building_site'):
+                    try:
+                        u._cached_is_building_site
+                    except AttributeError:
                         u._cached_is_building_site = isinstance(u, BuildingSite)
                     try:
                         if (
@@ -1682,7 +1685,11 @@ class Player(PerceptionCachesMixin):
 
         # Home gold/wood drop-off: warehouse is on this square. Skip A*.
         for lin_d2, u in tmp:
-            if lin_d2 == 0 or getattr(u, "place", None) is place:
+            try:
+                _uplace = u.place
+            except AttributeError:
+                _uplace = None
+            if lin_d2 == 0 or _uplace is place:
                 self._warehouse_cache[cache_key] = u
                 return u
 

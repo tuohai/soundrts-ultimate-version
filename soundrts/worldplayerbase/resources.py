@@ -10,6 +10,7 @@ class ResourcesManager:
     
     def __init__(self, player):
         self.player = player
+        player.upkeep_percent = 0
 
     def free_project_resources_if_no_worker_on_project(self):
         for project in self.player.budget:
@@ -73,6 +74,27 @@ class ResourcesMixin:
         # tick (119k ticks x units). Hoist it out of the loop.
         from ..world_aura import apply_speed_aura
 
+        # terrain_list_value re-walks the unit's speed_on_terrain tokens and
+        # re-resolves terrain inheritance for every lookup. Units standing
+        # on the same terrain share the result, so cache per
+        # (terrain, id(token-list)) for the duration of this call; token
+        # lists are rules-owned and stable for the match. The cache stores
+        # the already-converted int (to_int asserts str + float-parses on
+        # every call), so the per-unit path is a dict hit + assignment.
+        _terrain_speed_cache = {}
+        _ts_get = _terrain_speed_cache.get
+        _MISS = object()
+
+        # Fast path: when the world has no aura building at all (the common
+        # case — cw1 has none), apply_speed_aura can only return 0 after a
+        # per-unit cache probe + aura_buildings() walk. The registry is
+        # re-synced per tick, so re-checking it once per player per call is
+        # equivalent to checking it per unit.
+        try:
+            _has_aura = bool(self.world._aura_buildings)
+        except AttributeError:
+            _has_aura = False
+
         for u in self.units:
             try:
                 base_speed = u.speed
@@ -81,28 +103,44 @@ class ResourcesMixin:
                     base_speed = u._get_speed_vs(action.target)
 
                 place = u.place
-                terrain_speed = (
-                    terrain_list_value(place.type_name, u.speed_on_terrain)
-                    if place is not None
-                    else None
-                )
-                if terrain_speed is not None:
-                    u.actual_speed = to_int(terrain_speed)
-                elif u.airground_type == "water":
-                    u.actual_speed = base_speed
+                if place is None:
+                    # 原语义: 非水面单位在此走 place.terrain_speed 抛错 →
+                    # except 分支回退 u.speed（非 _get_speed_vs 结果）。
+                    if u.airground_type == "water":
+                        u.actual_speed = base_speed
+                    else:
+                        raise AttributeError("place is None")
                 else:
-                    u.actual_speed = (
-                        base_speed
-                        * place.terrain_speed[
-                            0 if u.airground_type == "ground" else 1
-                        ]
-                        // 100
-                    )
+                    sot = u.speed_on_terrain
+                    if not sot:
+                        terrain_speed_int = None
+                    else:
+                        _ck = (place.type_name, id(sot))
+                        terrain_speed_int = _ts_get(_ck, _MISS)
+                        if terrain_speed_int is _MISS:
+                            raw = terrain_list_value(place.type_name, sot)
+                            terrain_speed_int = (
+                                to_int(raw) if raw is not None else None
+                            )
+                            _terrain_speed_cache[_ck] = terrain_speed_int
+                    if terrain_speed_int is not None:
+                        u.actual_speed = terrain_speed_int
+                    elif u.airground_type == "water":
+                        u.actual_speed = base_speed
+                    else:
+                        u.actual_speed = (
+                            base_speed
+                            * place.terrain_speed[
+                                0 if u.airground_type == "ground" else 1
+                            ]
+                            // 100
+                        )
                 if base_speed:
                     u.actual_speed = max(u.actual_speed, VERY_SLOW)  # never stuck
                 # AoE2 DE 建筑光环（商队驿站 Caravanserai）：光环范围内的贸易车
                 # 移动速度 +N%（数据来自 rules.txt 的 aura_* 行）。
-                apply_speed_aura(u)
+                if _has_aura:
+                    apply_speed_aura(u)
             except Exception:
                 u.actual_speed = getattr(u, "speed", 0)
 
@@ -178,7 +216,12 @@ class ResourcesMixin:
             
         # 应用存储加成并更新资源
         storage_bonus = self.storage_bonus[resource_index]
-        
+        try:
+            from ..world_upkeep import tax_gathered_income
+
+            qty = tax_gathered_income(self, resource_index, qty)
+        except Exception:
+            pass
         # 添加到玩家资源
         self.resources[resource_index] += qty + storage_bonus
         # 更新统计信息 - 保持内部单位一致性

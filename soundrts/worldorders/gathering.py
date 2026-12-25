@@ -616,10 +616,13 @@ class GatherOrder(BasicOrder):
                 self.mark_as_complete()
                 self.unit.deploy()
             elif self._gather_near_enough():
-                from ..world_extractor import gather_slot_available
+                from ..world_extractor import gather_entry_allowed
 
                 # StarCraft gas: only gather_slots workers extract at once; extras wait.
-                if not gather_slot_available(self.target, self.unit):
+                # WC3 gold mine: entry capacity 1 entry at a time, paced entries.
+                if not gather_entry_allowed(
+                    self.target, self.unit, self.unit.place.world.time
+                ):
                     self.unit.stop()
                     return
                 continuous = False
@@ -628,6 +631,9 @@ class GatherOrder(BasicOrder):
                 except Exception:
                     continuous = False
                 self.mode = "gather"
+                from ..world_extractor import stamp_gather_entry
+
+                stamp_gather_entry(self.target, self.unit.place.world.time)
                 self.unit.stop()
                 if continuous:
                     self._cont_last_t = self.unit.place.world.time

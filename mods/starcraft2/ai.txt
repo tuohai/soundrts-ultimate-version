@@ -1,0 +1,375 @@
+; starcraft2 — five standard AI difficulties per faction rule-driven.
+; Tiers: beginner, intermediate, advanced, expert, nightmare
+; easy -> beginner, aggressive -> intermediate (legacy aliases).
+; ``clear`` drops res/ai.txt so no tier falls back to another mod.
+
+clear
+
+; ===========================================================================
+; BEGINNER
+; ===========================================================================
+
+def sc2_terran_beginner
+defeat_score 10
+counter_skill 25
+watchdog 900
+workers 8
+attack_ratio 200
+label sc2_terran_beginner_loop
+get 5 scv 1 supply_depot 1 barracks
+get 7 scv 2 marine
+get 3 scv 1 supply_depot 3 marine
+goto sc2_terran_beginner_loop
+
+def sc2_protoss_beginner
+defeat_score 10
+counter_skill 25
+watchdog 900
+workers 8
+attack_ratio 200
+label sc2_protoss_beginner_loop
+get 5 probe 1 pylon 1 gateway
+get 7 probe 2 zealot
+get 3 probe 1 pylon 3 zealot
+goto sc2_protoss_beginner_loop
+
+def sc2_zerg_beginner
+defeat_score 10
+counter_skill 25
+watchdog 900
+workers 8
+attack_ratio 200
+label sc2_zerg_beginner_loop
+get 5 drone 1 overlord 1 spawning_pool
+get 7 drone 2 zergling
+get 3 drone 1 overlord 3 zergling
+goto sc2_zerg_beginner_loop
+
+; ===========================================================================
+; INTERMEDIATE
+; ===========================================================================
+
+def sc2_terran_intermediate
+defeat_score 20
+counter_skill 50
+train_time 90
+research_time 90
+build_time 90
+gather_time 90
+watchdog 660
+constant_attacks 1
+research 1
+workers 12
+expand 1
+attack_ratio 150
+label sc2_terran_intermediate_loop
+get 6 scv 1 supply_depot 1 barracks
+get 9 scv 3 marine
+get 1 refinery 1 supply_depot
+get 1 factory 1 hellion
+get 6 scv 1 supply_depot 4 marine 5 marauder
+goto sc2_terran_intermediate_loop
+
+def sc2_protoss_intermediate
+defeat_score 20
+counter_skill 50
+train_time 90
+research_time 90
+build_time 90
+gather_time 90
+watchdog 660
+constant_attacks 1
+research 1
+workers 12
+expand 1
+attack_ratio 150
+label sc2_protoss_intermediate_loop
+get 6 probe 1 pylon 1 gateway
+get 9 probe 3 zealot
+get 1 assimilator 1 pylon
+get 1 cybernetics_core 1 stalker
+get 6 probe 1 pylon 4 zealot 5 stalker
+goto sc2_protoss_intermediate_loop
+
+def sc2_zerg_intermediate
+defeat_score 20
+counter_skill 50
+train_time 90
+research_time 90
+build_time 90
+gather_time 90
+watchdog 660
+constant_attacks 1
+research 1
+workers 12
+expand 1
+attack_ratio 150
+label sc2_zerg_intermediate_loop
+get 6 drone 1 overlord 1 spawning_pool
+get 9 drone 3 zergling
+get 1 extractor 1 overlord
+get 1 roach_warren 1 roach
+get 6 drone 1 overlord 4 zergling 5 roach
+goto sc2_zerg_intermediate_loop
+
+; ===========================================================================
+; ADVANCED
+; ===========================================================================
+
+def sc2_terran_advanced
+defeat_score 40
+counter_skill 75
+train_time 75
+research_time 75
+build_time 75
+gather_time 75
+unit_hp 105
+watchdog 540
+constant_attacks 1
+research 1
+workers 16
+expand 2
+attack_ratio 120
+label sc2_terran_advanced_loop
+get 7 scv 1 supply_depot 1 barracks
+get 11 scv 4 marine
+get 1 refinery 1 supply_depot
+get 1 supply_depot 1 factory 2 hellion 2 siege_tank
+attack
+get 1 supply_depot 1 starport 2 medivac 2 viking
+attack
+get 1 sc2_infantry_weapons_1
+get 9 scv 2 supply_depot 5 hellion 6 siege_tank
+goto sc2_terran_advanced_loop
+
+def sc2_protoss_advanced
+defeat_score 40
+counter_skill 75
+train_time 75
+research_time 75
+build_time 75
+gather_time 75
+unit_hp 105
+watchdog 540
+constant_attacks 1
+research 1
+workers 16
+expand 2
+attack_ratio 120
+label sc2_protoss_advanced_loop
+get 7 probe 1 pylon 1 gateway
+get 11 probe 4 zealot
+get 1 assimilator 1 pylon
+get 1 pylon 1 cybernetics_core 2 stalker 2 sentry
+attack
+get 1 pylon 1 robotics_facility 2 immortal 2 colossus
+attack
+get 1 sc2_ground_weapons_1
+get 9 probe 2 pylon 5 sentry 6 immortal
+goto sc2_protoss_advanced_loop
+
+def sc2_zerg_advanced
+defeat_score 40
+counter_skill 75
+train_time 75
+research_time 75
+build_time 75
+gather_time 75
+unit_hp 105
+watchdog 540
+constant_attacks 1
+research 1
+workers 16
+expand 2
+attack_ratio 120
+label sc2_zerg_advanced_loop
+get 7 drone 1 overlord 1 spawning_pool
+get 11 drone 4 zergling
+get 1 extractor 1 overlord
+get 1 overlord 1 roach_warren 2 roach
+attack
+get 1 overlord 1 baneling_nest
+attack
+get 1 sc2_baneling_speed
+get 9 drone 2 overlord 5 hydralisk 6 roach
+goto sc2_zerg_advanced_loop
+
+; ===========================================================================
+; EXPERT
+; ===========================================================================
+
+def sc2_terran_expert
+defeat_score 80
+counter_skill 90
+train_time 60
+research_time 60
+build_time 60
+gather_time 60
+unit_hp 110
+watchdog 420
+constant_attacks 1
+research 1
+workers 20
+expand 3
+attack_ratio 100
+label sc2_terran_expert_loop
+get 8 scv 1 supply_depot 1 barracks
+get 13 scv 5 marine
+get 1 refinery 1 supply_depot
+get 1 supply_depot 1 factory 2 hellion 2 siege_tank
+attack
+get 1 supply_depot 1 starport 2 medivac 2 viking
+attack
+get 1 sc2_infantry_armor_1
+get 12 scv 2 supply_depot 6 medivac 7 viking 1 bunker
+attack
+goto sc2_terran_expert_loop
+
+def sc2_protoss_expert
+defeat_score 80
+counter_skill 90
+train_time 60
+research_time 60
+build_time 60
+gather_time 60
+unit_hp 110
+watchdog 420
+constant_attacks 1
+research 1
+workers 20
+expand 3
+attack_ratio 100
+label sc2_protoss_expert_loop
+get 8 probe 1 pylon 1 gateway
+get 13 probe 5 zealot
+get 1 assimilator 1 pylon
+get 1 pylon 1 cybernetics_core 2 stalker 2 sentry
+attack
+get 1 pylon 1 robotics_facility 2 immortal 2 colossus
+attack
+get 1 pylon 1 stargate 2 phoenix 2 void_ray
+attack
+get 1 sc2_warp_research
+get 12 probe 2 pylon 6 colossus 7 phoenix 1 photon_cannon
+attack
+goto sc2_protoss_expert_loop
+
+def sc2_zerg_expert
+defeat_score 80
+counter_skill 90
+train_time 60
+research_time 60
+build_time 60
+gather_time 60
+unit_hp 110
+watchdog 420
+constant_attacks 1
+research 1
+workers 20
+expand 3
+attack_ratio 100
+label sc2_zerg_expert_loop
+get 8 drone 1 overlord 1 spawning_pool
+get 13 drone 5 zergling
+get 1 extractor 1 overlord
+get 1 overlord 1 roach_warren 2 roach
+attack
+get 1 overlord 1 baneling_nest
+attack
+get 1 overlord 1 hydralisk_den 2 hydralisk
+attack
+get 1 sc2_muscular_augments
+get 12 drone 2 overlord 6 mutalisk 7 corrupter 1 spine_crawler
+attack
+goto sc2_zerg_expert_loop
+
+; ===========================================================================
+; NIGHTMARE
+; ===========================================================================
+
+def sc2_terran_nightmare
+defeat_score 200
+counter_skill 100
+train_time 50
+research_time 50
+build_time 50
+gather_time 50
+unit_hp 120
+watchdog 300
+constant_attacks 1
+research 1
+workers 24
+expand 4
+attack_ratio 80
+label sc2_terran_nightmare_loop
+get 9 scv 1 supply_depot 1 barracks
+get 15 scv 6 marine
+get 1 refinery 1 supply_depot
+get 1 supply_depot 1 factory 3 hellion 3 siege_tank
+attack
+get 1 supply_depot 1 starport 3 medivac 3 viking 3 battlecruiser
+attack
+get 1 sc2_infantry_armor_1
+get 15 scv 3 supply_depot 7 battlecruiser 8 siege_tank 1 bunker
+attack
+goto sc2_terran_nightmare_loop
+
+def sc2_protoss_nightmare
+defeat_score 200
+counter_skill 100
+train_time 50
+research_time 50
+build_time 50
+gather_time 50
+unit_hp 120
+watchdog 300
+constant_attacks 1
+research 1
+workers 24
+expand 4
+attack_ratio 80
+label sc2_protoss_nightmare_loop
+get 9 probe 1 pylon 1 gateway
+get 15 probe 6 zealot
+get 1 assimilator 1 pylon
+get 1 pylon 1 cybernetics_core 3 stalker 3 sentry
+attack
+get 1 pylon 1 robotics_facility 3 immortal 3 colossus
+attack
+get 1 pylon 1 stargate 3 phoenix 3 void_ray 3 carrier
+attack
+get 1 sc2_warp_research
+get 15 probe 3 pylon 7 void_ray 8 carrier 9 immortal 1 photon_cannon
+attack
+goto sc2_protoss_nightmare_loop
+
+def sc2_zerg_nightmare
+defeat_score 200
+counter_skill 100
+train_time 50
+research_time 50
+build_time 50
+gather_time 50
+unit_hp 120
+watchdog 300
+constant_attacks 1
+research 1
+workers 24
+expand 4
+attack_ratio 80
+label sc2_zerg_nightmare_loop
+get 9 drone 1 overlord 1 spawning_pool
+get 15 drone 6 zergling
+get 1 extractor 1 overlord
+get 1 overlord 1 roach_warren 3 roach
+attack
+get 1 overlord 1 baneling_nest
+attack
+get 1 overlord 1 hydralisk_den 3 hydralisk
+attack
+get 1 overlord 1 lair 3 overlord
+attack
+get 1 sc2_muscular_augments
+get 15 drone 3 overlord 7 infestor 8 hydralisk 9 ultralisk 1 spine_crawler
+attack
+goto sc2_zerg_nightmare_loop

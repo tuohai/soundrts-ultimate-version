@@ -1,0 +1,50 @@
+
+
+
+
+
+
+
+; sg2 — starcraft2 multiplayer skirmish map
+; Ported from res/multi/sg2.txt topology with starcraft2 economy.
+title 960084
+
+building_land build_site
+starting_units townhall 1 peasant 7
+starting_resources 250 100
+global_population_limit 200
+
+square_width 15
+nb_columns 7
+nb_lines 2
+west_east_paths a1 b1 c1 d1 e1 f1 a2 b2 c2 d2 e2 f2
+
+south_north_paths a1 g1
+
+mineral_field 12000 a1 a2
+mineral_field 2500 c1 c2
+mineral_field 3500 d1 d2
+mineral_field 4750 e1 e2
+mineral_field 6000 f1 f2
+
+mineral_field 4250 a1 a2
+mineral_field 750 c1 c2 d1 d2
+mineral_field 1750 e1 e2 f1 f2
+
+nb_meadows_by_square 3
+
+
+nb_players_min 2
+nb_players_max 2
+starting_squares b1 b2
+
+
+
+
+
+
+
+
+trigger players (no_enemy_left) (victory)
+trigger players (no_building_left) (defeat)
+trigger computers (no_unit_left) (defeat)

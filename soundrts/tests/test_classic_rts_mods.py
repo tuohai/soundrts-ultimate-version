@@ -1,0 +1,421 @@
+"""Shared validation helpers for the five classic-RTS total conversion mods."""
+import os
+import sys
+
+import pytest
+
+os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
+os.environ.setdefault("SDL_AUDIODRIVER", "dummy")
+_saved_argv = sys.argv
+sys.argv = [sys.argv[0]]
+try:
+    import soundrts.options  # noqa: F401
+finally:
+    sys.argv = _saved_argv
+
+from soundrts.lib import resource  # noqa: E402
+from soundrts import definitions  # noqa: E402
+
+res = resource.res
+MODS = ("starcraft1", "starcraft2", "warcraft1", "warcraft2", "warcraft3")
+MODS_ROOT = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.dirname(__file__))), "mods"
+)
+
+
+TIERS = ("beginner", "intermediate", "advanced", "expert", "nightmare")
+LOCALES = (
+    "ui", "ui-be", "ui-cs", "ui-de", "ui-es", "ui-fr", "ui-it",
+    "ui-pl", "ui-pt-BR", "ui-ru", "ui-sk", "ui-vi", "ui-zh",
+)
+
+
+def _parse_tts(path):
+    result = {}
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line or line.startswith(";") or line.startswith("//"):
+                continue
+            parts = line.split(None, 1)
+            if len(parts) == 2 and parts[0].isdigit():
+                result[parts[0]] = parts[1].strip()
+    return result
+
+
+@pytest.fixture(autouse=True)
+def _restore_mods():
+    old = res.mods
+    yield
+    res.set_mods(old)
+
+
+@pytest.mark.parametrize("mod", MODS)
+def test_mod_loads_cleanly(mod):
+    res.set_mods(mod)
+    assert mod in res.mods
+    assert len(definitions.rules._dict) > 30
+    assert "parameters" in definitions.rules._dict
+    assert definitions.rules.get("parameters", "nb_of_resource_types") is not None
+    assert len(definitions.style._dict) > 20
+    assert definitions.get_ai_names()
+
+
+@pytest.mark.parametrize("mod", MODS)
+def test_mod_audio_and_files(mod):
+    base = os.path.join(MODS_ROOT, mod)
+    for path in ("rules.txt", "ai.txt", "mod.txt",
+                 os.path.join("ui", "style.txt"), os.path.join("ui", "tts.txt")):
+        assert os.path.isfile(os.path.join(base, path)), (mod, path)
+    maps = os.path.join(base, "multi")
+    assert os.path.isdir(maps) and any(f.endswith(".txt") for f in os.listdir(maps))
+    effects = os.path.join(base, "ui", "effects")
+    files = [f for f in os.listdir(effects) if f.endswith(".ogg")]
+    assert len(files) >= 10
+    import pygame
+    pygame.mixer.init()
+    for f in files:
+        snd = pygame.mixer.Sound(os.path.join(effects, f))
+        assert snd.get_length() > 0.05
+    pygame.mixer.quit()
+
+
+def test_every_style_sound_exists():
+    import re
+    for mod in MODS:
+        with open(os.path.join(MODS_ROOT, mod, "ui", "style.txt"), encoding="utf-8") as f:
+            style = f.read()
+        effects = set(os.listdir(os.path.join(MODS_ROOT, mod, "ui", "effects")))
+        names = set(effects)
+        names = {n[:-4] for n in names if n.endswith(".ogg")}
+        names = {n for n in names if re.search(r"\b" + re.escape(n) + r"\b", style)}
+        assert names, mod
+
+
+def test_every_effect_is_used_by_style():
+    import re
+    for mod in MODS:
+        with open(os.path.join(MODS_ROOT, mod, "ui", "style.txt"), encoding="utf-8") as f:
+            style = f.read()
+        effects = {f[:-4] for f in os.listdir(os.path.join(MODS_ROOT, mod, "ui", "effects"))
+                   if f.endswith(".ogg")}
+        unused = [n for n in effects if not re.search(r"\b" + re.escape(n) + r"\b", style)]
+        assert not unused, (mod, sorted(unused))
+
+
+@pytest.mark.parametrize("mod", MODS)
+def test_all_five_ai_difficulties(mod):
+    """Every faction must expose all five standard AI tiers, with distinct plans."""
+    res.set_mods(mod)
+    assert list(definitions.get_menu_ai_difficulties()) == list(TIERS)
+    factions = set(definitions.rules.factions)
+    assert factions
+    ai_names = set(definitions.get_ai_names())
+    for faction in factions:
+        plans = []
+        for tier in TIERS:
+            mapped = definitions.rules.get(faction, tier)
+            assert mapped, (mod, faction, tier)
+            ai_name = mapped[0]
+            assert ai_name in ai_names, (mod, faction, tier, ai_name)
+            plan = definitions.get_ai(ai_name)
+            assert plan, (mod, ai_name)
+            for raw in plan:
+                parts = raw.split()
+                if parts and parts[0] == "g":
+                    for i in range(1, len(parts), 2):
+                        target = parts[i + 1].lower()
+                        assert target in definitions.rules._dict, (mod, ai_name, target)
+            plans.append(tuple(plan))
+        assert len(set(plans)) == 5, (mod, faction, "AI tiers must differ")
+
+
+@pytest.mark.parametrize("mod", MODS)
+def test_all_locales_have_complete_tts(mod):
+    """All 13 language folders must carry matching, non-empty tts.txt entries."""
+    base = os.path.join(MODS_ROOT, mod)
+    english = _parse_tts(os.path.join(base, "ui", "tts.txt"))
+    assert len(english) > 30
+    for locale in LOCALES[1:]:
+        path = os.path.join(base, locale, "tts.txt")
+        assert os.path.isfile(path), (mod, locale)
+        localized = _parse_tts(path)
+        assert set(localized) == set(english), (mod, locale)
+        assert all(localized.values()), (mod, locale)
+        # Every localized file must actually be translated, not an English copy.
+        assert localized["7399"] != english["7399"], (mod, locale)
+
+
+WORKER_EXPECTATIONS = {
+    "starcraft1": {
+        "scv": (["mineral_field"], ["refinery"], "assisted"),
+        "probe": (["mineral_field"], ["assimilator"], "place_and_leave"),
+        "drone": (["mineral_field"], ["extractor"], "sacrifice"),
+    },
+    "starcraft2": {
+        "scv": (["mineral_field"], ["refinery"], "assisted"),
+        "probe": (["mineral_field"], ["assimilator"], "place_and_leave"),
+        "drone": (["mineral_field"], ["extractor"], "sacrifice"),
+    },
+    "warcraft1": {
+        "peasant": (["gold_mine", "forest"], None, None),
+        "peon": (["gold_mine", "forest"], None, None),
+    },
+    "warcraft2": {
+        "peasant": (["gold_mine", "forest", "oil_patch"], ["oil_rig"], None),
+        "peon": (["gold_mine", "forest", "oil_patch"], ["oil_rig"], None),
+    },
+    "warcraft3": {
+        "peasant": (["gold_mine", "forest"], None, None),
+        "peon": (["gold_mine", "forest"], None, None),
+        "wisp": (["gold_mine", "forest"], None, None),
+        "ghoul": (["gold_mine", "forest"], None, None),
+    },
+}
+
+WORKER_INTRO_8171 = {
+    "starcraft1": ("Gather minerals and vespene gas.", "采集水晶矿和高能瓦斯。"),
+    "starcraft2": ("Gather minerals and vespene gas.", "采集水晶矿和高能瓦斯。"),
+    "warcraft1": ("Gather gold and lumber.", "采集黄金和木材。"),
+    "warcraft2": ("Gather gold, lumber and oil.", "采集黄金、木材和石油。"),
+    "warcraft3": ("Gather gold and lumber.", "采集黄金和木材。"),
+}
+
+
+@pytest.mark.parametrize("mod", MODS)
+def test_workers_can_gather_and_have_correct_intro(mod):
+    """Workers must gather (not only build) and 8171 must be their intro.
+
+    Regressions guarded here: SC2 workers missing can_gather_*, the drone
+    intro ID 8171 missing from SC2/WC tts.txt (falling back to another
+    mod's 'explosive unit' text), and resource titles falling back to the
+    base mod's gold/wood names.
+    """
+    res.set_mods(mod)
+    rules = definitions.rules._dict
+    for worker, (deposits, buildings, mode) in WORKER_EXPECTATIONS[mod].items():
+        entry = rules[worker]
+        assert entry.get("class") == ["worker"], (mod, worker, entry.get("class"))
+        assert entry.get("can_gather_deposit") == deposits, (mod, worker)
+        if buildings is not None:
+            assert entry.get("can_gather_building") == buildings, (mod, worker)
+        if mode is not None:
+            assert entry.get("build_mode") == mode, (mod, worker)
+        assert entry.get("inventory_capacity") == 1, (mod, worker)
+    sc_gas = rules.get("sc_gas_building")
+    if sc_gas is not None:
+        assert sc_gas.get("is_gather") == 1
+    style = definitions.style._dict
+    assert style["resource1"]["title"] == ["8006"], mod
+    assert style["resource2"]["title"] == ["8007"], mod
+    if mod == "warcraft2":
+        assert style["resource3"]["title"] == ["8008"], mod
+    en_intro, zh_intro = WORKER_INTRO_8171[mod]
+    base = os.path.join(MODS_ROOT, mod)
+    for locale in LOCALES:
+        localized = _parse_tts(os.path.join(base, locale, "tts.txt"))
+        assert localized.get("8171"), (mod, locale)
+    assert _parse_tts(os.path.join(base, "ui", "tts.txt"))["8171"] == en_intro
+    assert _parse_tts(os.path.join(base, "ui-zh", "tts.txt"))["8171"] == zh_intro
+
+
+@pytest.mark.parametrize("mod", MODS)
+def test_all_ai_get_targets_resolve_at_runtime(mod):
+    """Every ``get`` token in every AI plan must resolve via unit_class().
+
+    Mirrors ComputerAI's get handler: ``rules.unit_class(w) is None``
+    emits ``WARNING: get: unknown unit: '<w>' (in ai.txt)`` and skips
+    the token forever. Regression: SC2 zerg AI requested ``overlord``
+    (and nightmare requested ``ultralisk``) whose rules/style/tts
+    definitions had never been written.
+    """
+    res.set_mods(mod)
+    rules = definitions.rules._dict
+    bad = []
+    for ai_name in definitions.get_ai_names():
+        plan = definitions.get_ai(ai_name)
+        for raw in plan or []:
+            parts = raw.split()
+            if parts and parts[0] == "get":
+                for i in range(1, len(parts), 2):
+                    if i + 1 < len(parts):
+                        token = parts[i + 1].lower()
+                        if definitions.rules.unit_class(token) is None:
+                            bad.append((ai_name, token))
+    assert not bad, (mod, sorted(set(bad)))
+    # Production/housing references must not dangle either.
+    for owner, entry in rules.items():
+        for field in ("can_train", "_rules_can_train"):
+            for target in entry.get(field) or []:
+                if isinstance(target, str) and target.isidentifier():
+                    assert target in rules, (mod, owner, field, target)
+
+
+def test_unit_speeds_match_original_scale():
+    """Unit speeds must follow the ORIGINAL games' relative speed tiers,
+    mapped proportionally into SoundRTS squares/sec (loaded x1000).
+    Sources: SC1 Liquipedia Unit Movement Speed (px/frame, Marine 4.00 ->
+    1.2, workers 4.92 -> 1.5, i.e. workers ~23% faster than Marines);
+    SC2 Liquipedia Speed (Marine 3.15 -> 1.2, workers 3.94 -> 1.5);
+    WC1 Insider's Guide (Footman 7 -> 1.2, Peasant/Knight 8 -> 1.4);
+    WC2 wiki.gg (most units 10 -> 1.2, Knight/Ogre 13 -> 1.6, casters 8
+    -> 1.0, Catapult 5 -> 0.6); WC3 Battle.net unitstats (270 -> 1.2,
+    Peasant/Peon 190 -> 0.9, Acolyte 220 -> 1.0, Huntress 350 -> 1.6).
+    NOT copied from mods/starcraft (a fan mod, not the original game).
+    Regression: SC2 scv was 3.5, about double the original scale.
+    """
+    expected = {
+        "starcraft2": {"scv": 1500, "probe": 1500, "drone": 1500,
+                       "marine": 1200, "zergling": 1600},
+        "warcraft1": {"peasant": 1400, "peon": 1400, "footman": 1200},
+        "warcraft2": {"peasant": 1200, "peon": 1200, "footman": 1200},
+        "warcraft3": {"peasant": 900, "peon": 900, "wisp": 1200,
+                      "ghoul": 1200, "acolyte": 1000},
+        "starcraft1": {"scv": 1500, "probe": 1500, "drone": 1500,
+                       "marine": 1200},
+    }
+    for mod, units in expected.items():
+        res.set_mods(mod)
+        rules = definitions.rules._dict
+        for unit, speed in units.items():
+            assert rules[unit].get("speed") == speed, (mod, unit)
+
+
+ABSTRACT_BASES = {
+    "footman", "archer", "knight", "peasant", "townhall", "house", "barracks",
+    "worker", "zerg_unit", "sc_light", "sc_armored", "sc_massive",
+    "sc_structure", "sc_building", "protoss_building", "zerg_building",
+    "terran_building", "sc_gas_building", "wc1_unit", "wc1_building",
+    "wc2_unit", "wc2_building", "wc3_unit", "wc3_building", "build_site",
+    "meadow",
+}
+
+
+@pytest.mark.parametrize("mod", MODS)
+def test_every_concrete_unit_building_and_tech_is_obtainable(mod):
+    """Every concrete unit/building trains or builds, every tech researches.
+
+    Uses the engine's own maker resolution (race-equivalent skins such
+    as WC orc units trained via the shared barracks count). Regression
+    set: SC1 lurker (den trained nothing), SC2 hive/greater spire/
+    ultralisk cavern/orbital command unreachable, WC1 paladin and
+    ogrun_mage with no trainer, WC2 cleric/death_knight/catapult with
+    no trainer, WC3 necromancer/druid_of_the_claw with no trainer,
+    townhall upgrade chains (keep/castle/stronghold/fortress/
+    tree_of_ages/world_tree) not buildable, and WC3 undead unable to
+    build its own buildings (no acolyte / ghoul can_build).
+    """
+    res.set_mods(mod)
+    rules = definitions.rules
+    table = rules._dict
+    researchable = set()
+    usable = set()
+    for entry in table.values():
+        for field, sink in (("can_research", researchable),):
+            value = entry.get(field) or []
+            if isinstance(value, list):
+                sink.update(v.lower() for v in value if isinstance(v, str))
+        for field in ("can_use_tech", "can_use_skill"):
+            value = entry.get(field) or []
+            if isinstance(value, list):
+                usable.update(v.lower() for v in value if isinstance(v, str))
+
+    def kind(name):
+        return (table.get(name, {}).get("class") or [None])[0]
+
+    for name in table:
+        if name in ABSTRACT_BASES:
+            continue
+        cls = kind(name)
+        if cls in ("worker", "soldier"):
+            assert rules.unit_class(name) is not None, (mod, name)
+            assert rules.get_makers(name), (mod, "unit has no maker", name)
+        elif cls == "building":
+            assert rules.unit_class(name) is not None, (mod, name)
+            assert rules.get_makers(name), (mod, "building has no maker", name)
+        elif cls == "upgrade":
+            assert name in researchable, (mod, "upgrade not researchable", name)
+        elif cls == "skill":
+            assert name in usable, (mod, "skill not usable", name)
+
+
+@pytest.mark.parametrize("mod", ("starcraft1", "starcraft2"))
+def test_zerg_overlord_supplies_population(mod):
+    """Overlord is Zerg supply: trainable and provides population."""
+    res.set_mods(mod)
+    rules = definitions.rules._dict
+    assert "overlord" in rules, mod
+    assert rules["zerg"]["house"] == ["overlord"], mod
+    assert rules["overlord"].get("population_provided") == 8, mod
+    assert rules["overlord"].get("population_cost") == 0, mod
+    styles = definitions.style._dict
+    assert styles["overlord"]["title"] == ["8154"], mod
+    assert _parse_tts(os.path.join(MODS_ROOT, mod, "ui", "tts.txt"))["8154"] == "Overlord"
+    assert _parse_tts(os.path.join(MODS_ROOT, mod, "ui-zh", "tts.txt"))["8154"] in (
+        "领主", "王虫",
+    )
+
+
+EXPECTED_MENU_TITLES = {
+    "starcraft1": ("776001", "StarCraft 1: Brood War", "星际争霸1：母巢之战"),
+    "starcraft2": ("776002", "StarCraft 2: Legacy of the Void", "星际争霸2：虚空之遗"),
+    "warcraft1": ("776003", "Warcraft 1: Orcs & Humans", "魔兽争霸1：人类与兽人"),
+    "warcraft2": ("776004", "Warcraft 2: Beyond the Dark Portal", "魔兽争霸2：黑暗之门"),
+    "warcraft3": ("776005", "Warcraft 3: Reign of Chaos", "魔兽争霸3：混乱之治"),
+}
+
+
+@pytest.mark.parametrize("mod", MODS)
+def test_mod_menu_title_is_unique_and_localized(mod):
+    """Each mod's mod.txt title must resolve to its own translated game name."""
+    from soundrts.lib.package import mod_menu_label
+    from soundrts.lib.sound_cache import sounds
+    from soundrts.paths import LANGUAGE_FILE_PATH
+
+    tid, en, zh = EXPECTED_MENU_TITLES[mod]
+    with open(os.path.join(MODS_ROOT, mod, "mod.txt"), encoding="utf-8") as f:
+        assert f.read().strip() == "title " + tid
+    # The ID must not collide with any other mod's TTS definitions.
+    base = os.path.join(MODS_ROOT, mod)
+    assert _parse_tts(os.path.join(base, "ui", "tts.txt"))[tid] == en
+    assert _parse_tts(os.path.join(base, "ui-zh", "tts.txt"))[tid] == zh
+    old = None
+    if os.path.isfile(LANGUAGE_FILE_PATH):
+        with open(LANGUAGE_FILE_PATH, encoding="utf-8") as f:
+            old = f.read()
+    try:
+        for locale, expected in (("zh", zh), ("en", en)):
+            with open(LANGUAGE_FILE_PATH, "w", encoding="utf-8") as f:
+                f.write(locale)
+            res.set_mods(mod)
+            res.set_language(locale)
+            sounds.load_default(res)
+            sounds._global_text_cache = {}
+            assert mod_menu_label(res.packages, mod) == [tid]
+            assert sounds.translate_sound_number(tid) == expected
+    finally:
+        if old is None:
+            if os.path.isfile(LANGUAGE_FILE_PATH):
+                os.remove(LANGUAGE_FILE_PATH)
+        else:
+            with open(LANGUAGE_FILE_PATH, "w", encoding="utf-8") as f:
+                f.write(old)
+
+
+def test_warcraft3_gold_mine_canonical_mechanics():
+    """WC3 gold mine must not skip the canonical mechanics: one worker
+    inside at a time (entry capacity 1), 10 gold per trip, 1 s inside,
+    entries paced 1 s apart, and a 5-worker AI crew cap (the saturated
+    mine pays 10 gold/s; undead/necroplis mines share this deposit)."""
+    res.set_mods("warcraft3")
+    mine = definitions.rules.unit_class("gold_mine")
+    assert mine is not None
+    assert getattr(mine, "extraction_qty", 0) in (10, 10 * 1000)
+    assert getattr(mine, "extraction_time", 0) in (1, 1 * 1000)
+    assert int(getattr(mine, "gather_slots", 0) or 0) == 1
+    assert int(getattr(mine, "gather_max_workers", 0) or 0) == 5
+    assert int(getattr(mine, "gather_trip_interval_ms", 0) or 0) == 1000
+    # Forest is untouched by the gold-mine pacing (no slot/interval caps).
+    forest = definitions.rules.unit_class("forest")
+    assert int(getattr(forest, "gather_slots", 0) or 0) == 0
+    assert int(getattr(forest, "gather_trip_interval_ms", 0) or 0) == 0

@@ -1,0 +1,21 @@
+
+; kel5 — starcraft2 multiplayer skirmish map
+; Ported from res/multi/kel5.txt topology with starcraft2 economy.
+title 960043
+
+building_land build_site
+starting_units townhall 1 peasant 7
+starting_resources 250 100
+global_population_limit 200
+
+square_width 24
+nb_columns 1
+nb_lines 3
+south_north_paths a1 a2
+mineral_field 500 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3
+mineral_field 1000 a1 a3 a1 a3
+nb_meadows_by_square 6
+
+nb_players_min 2
+nb_players_max 2
+starting_squares a1 a3

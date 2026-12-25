@@ -1731,3 +1731,66 @@
 6023	Ctrl+Tab переключает общий чат и канал союза
 6024	(союз)
 5706	открыть чат союза
+
+5874	max workers mining at once
+5875	max workers assigned here
+5876	worker entry interval
+5877	extractor building
+5878	yield after depletion
+5879	deposit reserve
+5880	upkeep tax tiers
+5881	upkeep tax resources
+5882	can be revived
+5883	revival cost
+5884	experience thresholds
+5885	hero attribute
+5886	per-point attribute bonus
+5887	mana cost per heal tick
+5888	starting mana
+5889	starting shield
+5890	burning damage per tick
+5891	burning tick interval
+5892	burning starts below HP percent
+5893	bash chance percent
+5894	bash bonus damage
+5895	bash stun duration
+5896	bash stun effect
+5897	cleave damage percent
+5898	cleave radius
+5899	lifesteal percent
+5973	reflected damage percent
+5974	miss chance percent
+5975	spell vulnerability percent
+5976	damage taken change percent
+5977	attack speed change percent
+5978	move speed change percent
+5979	immune to ranged damage
+5980	blocks regeneration
+5981	stops actions
+5982	invulnerable
+5983	rooted
+5984	true sight
+5985	explosion damage
+5986	explosion radius
+5987	aura radius
+5988	aura effect
+5989	aura affects enemies
+5990	aura includes self
+5992	debuffs
+5993	debuff radius
+5994	can transform into
+6028	can merge into
+6029	merge time
+6030	morph charged as training
+6031	packable
+6032	spawns packed
+6033	unpack time
+6034	pack time
+6035	packed melee defense
+6036	packed ranged defense
+6037	loadable unit types
+6038	building land type
+6039	out-of-combat HP regen delay
+6040	out-of-combat mana regen delay
+6041	invisible effect
+6042	workers assigned here now

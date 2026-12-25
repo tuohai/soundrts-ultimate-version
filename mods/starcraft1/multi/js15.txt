@@ -1,0 +1,81 @@
+
+
+
+
+
+
+; js15 — starcraft1 multiplayer skirmish map
+; Ported from res/multi/js15.txt topology with starcraft1 economy.
+title 960030
+
+building_land build_site
+starting_units townhall 1 peasant 6
+starting_resources 200 100
+global_population_limit 200
+
+square_width 10
+nb_columns 7
+nb_lines 7
+
+
+
+
+west_east_paths a1 a2 b1 a6 a7 b7 e7 f6 f7 e1 f1 f2
+west_east_bridges c1  c7 d7 d1
+south_north_paths a1 a2 b1 a5 a6 b6 f6 g5 g6 f1 g1 g2
+south_north_bridges a3 a4 g4 g3
+
+
+west_east_paths a4 c6 d6 f4 c2 d2
+south_north_paths b3 b4 d6 f3 f4 d1
+#random_choice
+west_east_bridges b3
+#end_choice
+west_east_bridges b4
+#end_choice
+west_east_bridges b5
+#end_random_choice
+#random_choice
+west_east_bridges e3
+#end_choice
+west_east_bridges e4
+#end_choice
+west_east_bridges e5
+#end_random_choice
+#random_choice
+south_north_bridges c5
+#end_choice
+south_north_bridges d5
+#end_choice
+south_north_bridges e5
+#end_random_choice
+#random_choice
+south_north_bridges c2
+#end_choice
+south_north_bridges d2
+#end_choice
+south_north_bridges e2
+#end_random_choice
+
+
+west_east_paths c3 d3 c4 d4 c5 d5
+south_north_paths c3 d3 e3 c4 d4 e4
+
+
+mineral_field 75 a1 a7 g7 g1
+mineral_field 125 a4 d7 g4 d1
+mineral_field 250 c3 c5 e3 e5
+mineral_field 750 d4 d4
+mineral_field 50 a1 a7 g7 g1
+mineral_field 75 a4 d7 g4 d1
+mineral_field 125 c3 c5 e3 e5
+mineral_field 250 d4 d4
+
+nb_meadows_by_square 3
+additional_meadows d4
+
+
+nb_players_min 2
+nb_players_max 4
+
+starting_squares a1 a7 g7 g1

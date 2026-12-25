@@ -4,6 +4,59 @@ Notas de la versión
 
 .. contents::
 
+1.5.3.2
+-------
+
+**Añadido: cinco mods clásicos de RTS — StarCraft 1, StarCraft 2, Warcraft 1, Warcraft 2 y Warcraft 3**
+
+- **Añadido**: cinco conversiones totales independientes y basadas en reglas. Define ``mods = starcraft1``, ``mods = starcraft2``, ``mods = warcraft1``, ``mods = warcraft2`` o ``mods = warcraft3`` en ``SoundRTS.ini`` para jugarlas. Cada mod incluye 96 mapas multijugador y conjuntos completos de interfaz/TTS en 13 idiomas.
+- **Añadido**: ``starcraft1`` (Brood War, título 776001) y ``starcraft2`` (Legacy of the Void, 776002) usan una economía de minerales y gas vespeno con las mecánicas compartidas de StarCraft — escudos, campos de creep y psiónicos, anexos, despegue de edificios, edificios en llamas y extracción de gas — además de sus propias unidades, habilidades y scripts de IA.
+- **Añadido**: ``warcraft1`` (Orcs & Humans, 776003) tiene las facciones Humano y Orco con una economía de oro y madera y lanzadores de hechizos sencillos. ``warcraft2`` (Beyond the Dark Portal, 776004) añade petróleo, unidades navales y lanzadores de hechizos mago/clérigo. ``warcraft3`` (Reign of Chaos, 776005) tiene cuatro facciones (Humano, Orco, No Muerto, Elfo de la Noche) con oro y madera, impuesto de mantenimiento, héroes y lanzadores de hechizos.
+- **Añadido**: los sonidos genéricos de combate y economía se reutilizan del juego base cuando conviene; cada sonido específico de hechizo en los mods nuevos es una síntesis original guardada en la carpeta ``ui/effects/`` de cada mod.
+- **Ámbito**: ``mods/starcraft1/``, ``mods/starcraft2/``, ``mods/warcraft1/``, ``mods/warcraft2/``, ``mods/warcraft3/``, ``soundrts/tests/test_classic_rts_mods.py``.
+
+**Añadido: mecánicas genéricas del motor — atributos de héroe, mantenimiento, extractores, efectos de habilidad y estados de combate**
+
+- **Añadido**: atributos principales de héroe definidos por reglas: filas ``attribute`` (valor base y ganancia por nivel), filas ``attr_bonus`` que convierten cada punto de atributo en estadísticas derivadas, puertas de nivel ``xp_thresholds`` y héroes ``is_revivable`` cuyo cadáver solo resucita tras pagar ``revival_cost``. Ningún nombre de atributo está hardcodeado.
+- **Añadido**: impuesto de mantenimiento con ``upkeep_tiers`` / ``upkeep_resources``: cuando la población usada de un jugador supera un umbral porcentual, ese mismo porcentaje se descuenta solo de los ingresos recolectados en los huecos de recurso indicados.
+- **Añadido**: edificios extractores con ``is_an_extractor``, ``deposit_volume`` y ``depleted_production_qty`` (un extractor absorbe las reservas de su depósito, se agota con la producción y continúa al ritmo agotado), más control del ritmo de recolección: ``gather_slots`` (trabajadores extrayendo a la vez), ``gather_max_workers`` (trabajadores que la IA asigna en total) y ``gather_trip_interval_ms`` — las minas de oro de Warcraft 3 usan 1 / 5 / 1000 para que una mina nunca supere un viaje por segundo.
+- **Añadido**: ``hp_regen_out_of_combat_delay`` / ``mana_regen_out_of_combat_delay`` para que la regeneración espere a que la unidad esté fuera de combate un tiempo.
+- **Añadido**: estados de buff definidos por reglas — ``stop_actions``, ``invulnerable``, ``rooted``, ``block_ranged``, ``block_regen``, ``invisible``, ``attack_slow_percent``, ``speed_slow_percent``, ``spell_vuln_percent``, ``damage_taken_percent``, ``miss_chance_percent`` y ``explode_harm`` / ``explode_radius`` al expirar — y nuevos efectos de habilidad liquidados por las rutas heal / emp / purge / cleanse / blink / pull / chain / burn_mana / consume / steal / dark_ritual / debuffs_area.
+- **Añadido**: nuevas mecánicas de combate — ``lifesteal_percent`` / ``lifesteal_flat``, aturdimiento cuerpo a cuerpo ``bash_chance_percent`` (con ``bash_damage_bonus``, ``bash_stun_ms`` y ``bash_stun_buff``), ``cleave_percent`` / ``cleave_radius``, detección ``true_sight``, auras mediante ``aura_buff`` / ``aura_buffs`` / ``aura_enemy`` / ``aura_include_self``, edificios en llamas, metamorfosis, fusión de unidades mediante ``can_merge_into`` / ``MergeIntoOrder`` (por ejemplo, dos Altos Templarios en un Archon) y unidades empaquetables que se despliegan/recogen con ``unpack_time`` / ``pack_time``.
+- **Añadido**: cada parámetro nuevo aparece ahora en la interfaz de atributos, con etiquetas habladas en los 13 idiomas de interfaz.
+- **Ámbito**: ``soundrts/world_hero_attributes.py``, ``soundrts/world_upkeep.py``, ``soundrts/definitions.py``, ``soundrts/worldbuff.py``, ``soundrts/worldskill.py``, ``soundrts/world_extractor.py``, ``soundrts/worldresource.py``, ``soundrts/msgparts.py``, ``soundrts/tests/test_classic_rts_engine.py``, ``soundrts/tests/test_classic_skill_settlement.py``, ``soundrts/tests/test_new_mechanic_attributes_ui.py``.
+
+**Cambio: trabajo de rendimiento en percepción, decisiones de IA y actualización por tick de las unidades**
+
+- **Cambio**: se eliminaron las búsquedas por reflexión más calientes (``getattr`` / ``hasattr``) de la selección de objetivos, de ``decide`` / ``can_attack``, del sistema de percepción (``known_enemies``, ``_update_perception``, ``_update_memory``), del cálculo de velocidad real y de las consultas de reglas, sustituyéndolas por lecturas directas de atributos con respaldo ``try`` / ``except AttributeError`` para objetos duck-typed. En el banco interno ``cw1`` (15 IA beginner, 5 minutos de juego) el tick medio bajó de unos 235 ms a unos 92 ms, y las llamadas a ``getattr`` en la misma ventana cayeron de unos 61 millones a unos 40 millones.
+- **Ámbito**: ``soundrts/combat/targeting.py``, ``soundrts/combat/damage_calculation.py``, ``soundrts/definitions.py``, ``soundrts/worldplayerbase/perception.py``, ``soundrts/worldplayerbase/resources.py``, ``soundrts/worldunit/world_ai_decision.py``, ``soundrts/worldunit/worldcreature.py``, ``soundrts/worldunit/worldworker.py``, ``soundrts/world/world_game.py``.
+
+**Corregido: la pantalla de atributos recuerda el foco izquierda/derecha al volver de un detalle**
+
+- **Problema**: en la pantalla de atributos, al entrar en un subelemento (entrenar / investigar / usar / mejorar) con Enter y pulsar Esc, el foco volvía al primer subelemento en lugar de quedarse en el que habías abierto, porque la actualización por terreno reconstruía la lista y restablecía el índice de foco horizontal (izquierda/derecha) a 0. El detalle anidado también perdía el nivel exterior.
+- **Solución**: al entrar en un detalle se guarda ahora el foco actual (``push_saved_attributes_state``) en una pila identificada por el propio subelemento, y Esc lo restaura por identidad, así el foco sigue en el mismo elemento aunque la lista reconstruida lo reordene. Los detalles anidados se desenrollan un nivel cada vez.
+- **Ámbito**: ``soundrts/attributes/utils.py``, ``soundrts/attributes/key_bindings.py``, ``soundrts/attributes/display_interface.py``, ``soundrts/tests/test_attributes_focus_restore.py``.
+
+**Corregido: los sonidos de recolección y ambiente en bucle ya no quedan mudos durante todo un viaje**
+
+- **Problema**: los ruidos repetidos de recolección (``RepeatNoise``) esperaban un retraso aleatorio de hasta un intervalo (~1,5 s) antes del primer golpe, mientras que las fases de recolección en los mods WC/SC pueden durar solo 2 s: un viaje entero de minería/tala solía no sonar nada. Los sonidos aún decodificándose (o sin canal libre) también quemaban un intervalo completo en silencio, y los bucles de recoger/construir/reparar ni siquiera se precargaban.
+- **Solución**: el primer golpe de un ruido repetido suena ahora al instante; si el sonido aún no está decodificado o no hay canal libre, reintenta a los 0,15 s en lugar de esperar un intervalo completo. El precargador de efectos diferidos carga también ``noise``, ``noise_when_building``, ``noise_when_repairing`` y cada bucle de recolección ``noise_when_exploiting_<type>`` del tipo de unidad.
+- **Ámbito**: ``soundrts/animation.py``, ``soundrts/clientgameentity/sfx_deferred.py``.
+
+**Corregido: The Legend of Raynor capítulo 28 — el Callejón del Asesino es transitable y el Cruce del Enviado es amistoso**
+
+- **Problema**: los nueve objetivos ``demo_marker_footman`` del Callejón del Asesino aparecían en casillas de montaña/alturas (``ad30``) y se ahogaban en el primer tick, y entregar la espada corta al tercer mensajero en el Cruce del Enviado provocaba la represalia del campamento neutral de allí.
+- **Problema**: en solitario, el paso de desintensificación cooperativo también reducía los objetivos puzle ``ad30 3 demo_marker_footman`` de 3 a 2 infantes, así que el objetivo ``killed_target 3`` nunca podía cumplirse como se diseñó.
+- **Solución**: las casillas de montaña y alturas se movieron de ``ad30`` a ``31,30`` para que el Callejón del Asesino sea transitable, y el campamento neutral de ``o15`` se llama ahora ``envoy_camp`` con alianza 1, así el Cruce del Enviado ya no te ataca. Los textos de objetivo en chino e inglés se aclararon para coincidir.
+- **Solución**: el capítulo 28 lleva ahora el marcador ``; solo: do not deintensify``, así el adaptador en solitario ya no divide por 1,5 sus cuentas ``computer_only``: ``ad30 3 demo_marker_footman`` permanece en 3 infantes en solitario en lugar de convertirse en silencio en 2. El marcador ``; solo: keep pinned start`` conserva igualmente ``random_starts 0`` para que el inicio fijado y sus disparadores propios sigan siendo alcanzables en solitario.
+- **Solución**: pulsar Tab para inspeccionar estos PNJ anuncia ahora también su número: cuando existen varias unidades del mismo tipo, el título hablado informa del número que coincide con el ``map_select_index`` (dentro de la misma casilla) o ``map_select_global_index`` (en caso contrario) del disparador, contando desde 1, la misma numeración que usan los selectores ``killed_target`` / ``npc_has_item``. Un tipo que solo apareció una vez no lleva número.
+- **Ámbito**: ``res/single/The Legend of Raynor/28.txt``, ``res/single/The Legend of Raynor/ui/tts.txt``, ``res/single/The Legend of Raynor/ui-zh/tts.txt``, ``soundrts/campaign_map_mode.py``, ``soundrts/clientgameentity/properties.py``, ``soundrts/tests/test_give_item_to_npc.py``.
+
+**Corregido: las definiciones ``is_a`` cíclicas o autorreferentes ya no rompen el cargador**
+
+- **Solución**: la búsqueda de herencia de reglas (``_val`` en ``soundrts/definitions.py``) registra ahora las definiciones visitadas, así una cadena ``is_a`` autorreferente (por ejemplo ``def footman`` / ``is_a footman`` en un archivo de estilo de mod) termina en lugar de recursar hasta ``RecursionError``.
+- **Ámbito**: ``soundrts/definitions.py``.
+
 1.5.3.1
 -------
 

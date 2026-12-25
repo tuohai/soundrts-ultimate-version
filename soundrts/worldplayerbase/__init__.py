@@ -30,6 +30,13 @@ class Player(BasePlayer, PerceptionMixin, ResourcesMixin, TriggersMixin, CombatM
         # 否则会让世界相对真实对局错位、全程不同步。直接跳过。
         if getattr(self, '_is_pure_spectator', False):
             return
+        # Rules-driven upkeep tax (Warcraft III-style), recomputed once per second
+        try:
+            from ..world_upkeep import apply_upkeep_tick
+
+            apply_upkeep_tick(self)
+        except Exception:
+            pass
         # 资源相关
         if not hasattr(self, '_resources_manager'):
             from .resources import ResourcesManager

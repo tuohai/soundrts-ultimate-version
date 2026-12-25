@@ -1,0 +1,250 @@
+
+
+
+
+
+
+
+
+
+
+
+
+; js5 — starcraft2 multiplayer skirmish map
+; Ported from res/multi/js5.txt topology with starcraft2 economy.
+title 960034
+
+building_land build_site
+starting_units townhall 1 peasant 7
+starting_resources 250 100
+global_population_limit 200
+
+square_width 15
+nb_columns 8
+nb_lines 8
+
+
+
+
+west_east_paths a2 a4 a5 a7 d7 d2 g1 g7 g4 g5
+#random_choice
+west_east_bridges b1
+#end_choice
+west_east_bridges b2
+#end_random_choice
+#random_choice
+west_east_bridges e1
+#end_choice
+west_east_bridges e2
+#end_random_choice
+#random_choice
+west_east_bridges c7
+#end_choice
+west_east_bridges c8
+#end_random_choice
+#random_choice
+west_east_bridges f7
+#end_choice
+west_east_bridges f8
+#end_random_choice
+south_north_paths a1 b1 a7 b7 g7 h7 g1 h1
+south_north_paths d1 e1 b4 d7 e7 g4
+#random_choice
+south_north_bridges g2
+#end_choice
+south_north_bridges h2
+#end_random_choice
+#random_choice
+south_north_bridges g5
+#end_choice
+south_north_bridges h5
+#end_random_choice
+#random_choice
+south_north_bridges a6
+#end_choice
+south_north_bridges b6
+#end_random_choice
+#random_choice
+south_north_bridges a3
+#end_choice
+south_north_bridges b3
+#end_random_choice
+
+
+west_east_paths a3 c3 e3 g3
+west_east_paths b6 d6 f6 d4 c5 e5
+west_east_bridges b3 d3 f3 c4 e4 d5
+west_east_bridges a6 c6 e6 g6
+south_north_paths c2 c4 c6 d3 d5 e4
+south_north_paths f1 f3 f5 f7
+south_north_bridges c1 c3 c5 c7
+south_north_bridges d4 e3 e5 f2 f4 f6
+
+
+
+
+#random_choice
+mineral_field 3000 a1
+mineral_field 1750 b1
+mineral_field 750 b1
+additional_meadows b1
+starting_squares b1
+#end_choice
+mineral_field 3000 b1
+mineral_field 1750 a1
+mineral_field 750 a1
+additional_meadows a1
+starting_squares a1
+#end_random_choice
+#random_choice
+mineral_field 3000 b7
+mineral_field 1750 a8
+mineral_field 750 a8
+additional_meadows a8
+starting_squares a8
+#end_choice
+mineral_field 3000 a8
+mineral_field 1750 b7
+mineral_field 750 b7
+additional_meadows b7
+starting_squares b7
+#end_random_choice
+#random_choice
+mineral_field 3000 h2
+mineral_field 1750 g1
+mineral_field 750 g1
+additional_meadows g1
+starting_squares g1
+#end_choice
+mineral_field 3000 g1
+mineral_field 1750 h2
+mineral_field 750 h2
+additional_meadows h2
+starting_squares h2
+#end_random_choice
+#random_choice
+mineral_field 3000 g8
+mineral_field 1750 h8
+mineral_field 750 h8
+additional_meadows h8
+starting_squares h8
+#end_choice
+mineral_field 3000 h8
+mineral_field 1750 g8
+mineral_field 750 g8
+additional_meadows g8
+starting_squares g8
+#end_random_choice
+#random_choice
+mineral_field 3000 a4
+mineral_field 1750 a5
+mineral_field 750 a5
+additional_meadows a5
+starting_squares a5
+#end_choice
+mineral_field 3000 a5
+mineral_field 1750 a4
+mineral_field 750 a4
+additional_meadows a4
+starting_squares a4
+#end_random_choice
+#random_choice
+mineral_field 3000 h4
+mineral_field 1750 h5
+mineral_field 750 h5
+additional_meadows h5
+starting_squares h5
+#end_choice
+mineral_field 3000 h5
+mineral_field 1750 h4
+mineral_field 750 h4
+additional_meadows h4
+starting_squares h4
+#end_random_choice
+#random_choice
+mineral_field 3000 e1
+mineral_field 1750 d1
+mineral_field 750 d1
+additional_meadows d1
+starting_squares d1
+#end_choice
+mineral_field 3000 d1
+mineral_field 1750 e1
+mineral_field 750 e1
+additional_meadows e1
+starting_squares e1
+#end_random_choice
+#random_choice
+mineral_field 3000 e8
+mineral_field 1750 d8
+mineral_field 750 d8
+additional_meadows d8
+starting_squares d8
+#end_choice
+mineral_field 3000 d8
+mineral_field 1750 e8
+mineral_field 750 e8
+additional_meadows e8
+starting_squares e8
+#end_random_choice
+
+
+#random_choice
+mineral_field 750 a2
+#end_choice
+mineral_field 750 b2
+#end_random_choice
+#random_choice
+mineral_field 750 b4
+#end_choice
+mineral_field 750 b5
+#end_random_choice
+#random_choice
+mineral_field 750 a7
+#end_choice
+mineral_field 750 b8
+#end_random_choice
+#random_choice
+mineral_field 750 d7
+#end_choice
+mineral_field 750 e7
+#end_random_choice
+#random_choice
+mineral_field 750 g7
+#end_choice
+mineral_field 750 h7
+#end_random_choice
+#random_choice
+mineral_field 750 g4
+#end_choice
+mineral_field 750 g5
+#end_random_choice
+#random_choice
+mineral_field 750 g2
+#end_choice
+mineral_field 750 h1
+#end_random_choice
+#random_choice
+mineral_field 750 e2
+#end_choice
+mineral_field 750 d2
+#end_random_choice
+
+
+#random_choice
+mineral_field 6000 d4 e5
+mineral_field 1250 d5 e4
+#end_choice
+mineral_field 6000 d5 e4
+mineral_field 1250 d4 e5
+#end_random_choice
+
+nb_meadows_by_square 2
+remove_meadows c3 c3 d3 d3 e3 e3 f3 f3
+remove_meadows c6 c6 d6 d6 e6 e6 f6 f6
+remove_meadows c4 c4 c5 c5 f4 f4 f5 f5
+
+
+
+nb_players_min 2
+nb_players_max 8

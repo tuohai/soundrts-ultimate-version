@@ -13,6 +13,7 @@ from ..lib.log import warning, debug
 import re
 from ..definitions import MAX_NB_OF_RESOURCE_TYPES, VIRTUAL_TIME_INTERVAL, rules
 from ..worldentity import Entity
+from ..worldbuff import unit_buff_list
 class CreatureAttributes(Entity):
 
     def _speed_with_formation_cap(self, speed):
@@ -49,18 +50,43 @@ class CreatureAttributes(Entity):
 
     @property
     def actual_speed(self):
-        return self._speed_with_formation_cap(self._actual_speed)
+        # Rule-driven speed debuffs (Slow / Time Warp / Fungal / Temporal):
+        # multiplicative, recomputed from the live base speed so a slow
+        # applied before/after a speed upgrade stays correct.
+        return self._speed_with_formation_cap(
+            self._apply_speed_debuffs(self._actual_speed)
+        )
 
     @actual_speed.setter
     def actual_speed(self, val):
         self._actual_speed = val
 
+    def _apply_speed_debuffs(self, speed):
+        try:
+            # Single pass over the buff list: the old code walked it three
+            # times (rooted / stop_actions / slow-percent) on every call,
+            # and this runs per unit per tick via ``actual_speed``.
+            pct = 0
+            for b in unit_buff_list(self):
+                if getattr(b, "rooted", 0) or getattr(b, "stop_actions", 0):
+                    return 0
+                pct += int(getattr(b, "speed_slow_percent", 0) or 0)
+            if pct and int(speed) > 0:
+                return max(0, int(speed) * max(0, 100 + pct) // 100)
+        except Exception:
+            pass
+        return int(speed)
+
     @property
     def current_speed(self) -> int:
         """只读，始终根据状态动态返回"当前真实移动速度"""
         if isinstance(self.action, AttackAction) and self.action.target:
-            return self._speed_with_formation_cap(self._get_speed_vs(self.action.target))
-        return self._speed_with_formation_cap(self._actual_speed)
+            return self._speed_with_formation_cap(
+                self._apply_speed_debuffs(self._get_speed_vs(self.action.target))
+            )
+        return self._speed_with_formation_cap(
+            self._apply_speed_debuffs(self._actual_speed)
+        )
 
     @property
     def is_melee(self) -> bool:

@@ -1,0 +1,50 @@
+
+
+
+
+
+
+
+
+
+
+; pm4 — starcraft1 multiplayer skirmish map
+; Ported from res/multi/pm4.txt topology with starcraft1 economy.
+title 960066
+
+building_land build_site
+starting_units townhall 1 peasant 6
+starting_resources 200 100
+global_population_limit 200
+
+square_width 12
+nb_lines 3
+nb_columns 3
+west_east_paths a1 b1 a2 b2
+west_east_bridges a3 b3
+south_north_paths a1 a2 b1 b2
+south_north_bridges c1 c2
+mineral_field 100 a2 b2 c2
+mineral_field 500 a2 b2 c2
+mineral_field 750 a2 b2 c2
+mineral_field 1000 a2 b2 c2
+mineral_field 1500 a2 b2 c2
+mineral_field 2000 a2 b2 c2
+mineral_field 5000 a2 b2 c2
+mineral_field 10000 c2
+
+mineral_field 75 a2 b2 c2
+
+mineral_field 350 a2 b2 c2
+mineral_field 525 a2 b2 c2
+mineral_field 700 a2 b2 c2
+mineral_field 1050 a2 b2 c2
+mineral_field 1400 a2 b2 c2
+mineral_field 3500 a2 b2 c2
+mineral_field 7000 c2
+nb_meadows_by_square 9
+additional_meadows c2
+remove_meadows a2 b2
+nb_players_min 2
+nb_players_max 2
+starting_squares a1 c1

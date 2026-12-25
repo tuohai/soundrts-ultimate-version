@@ -751,6 +751,17 @@ class AttackActionMixin:
     def _apply_ranged_cd_on_terrain(self, cd: int) -> int:
         return max(0, cd + self._get_ranged_cd_on_terrain())
     
+    def _with_attack_slow(self, cd):
+        try:
+            from ..worldbuff import attack_slow_percent_total
+
+            pct = attack_slow_percent_total(self)
+            if pct:
+                return max(0, int(cd) * max(0, 100 + pct) // 100)
+        except Exception:
+            pass
+        return int(cd)
+
     def _get_volley_attack_cooldown(self, is_melee, target=None) -> int:
         """攻击冷却（含 damage_seq 连发：整轮结束后才允许下一轮）。
 
@@ -770,8 +781,8 @@ class AttackActionMixin:
                 times, interval = garrison
                 cd = self._get_ranged_cd_vs(target) if target else self._get_ranged_cd_base()
                 if times > 1:
-                    return cd + int((times - 1) * interval * 1000)
-                return cd
+                    return self._with_attack_slow(cd + int((times - 1) * interval * 1000))
+                return self._with_attack_slow(cd)
             cd = self._get_ranged_cd_vs(target) if target else self._get_ranged_cd_base()
             times = min(int(getattr(self, "rdg_seq_times", 1) or 1), 6)
             interval = float(getattr(self, "rdg_seq_interval", 0) or 0)
@@ -780,8 +791,8 @@ class AttackActionMixin:
         if times > 1 and (damages or secondary):
             if interval <= 0:
                 interval = 0.25
-            return cd + int((times - 1) * interval * 1000)
-        return cd
+            return self._with_attack_slow(cd + int((times - 1) * interval * 1000))
+        return self._with_attack_slow(cd)
 
     def _set_attack_cooldown(self, is_melee, target=None):
         """设置攻击冷却时间

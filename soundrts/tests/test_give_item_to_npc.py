@@ -23,6 +23,7 @@ import pytest
 
 # 解开 worldunit 包的循环导入（与现有 neutral 系列测试一致）
 import soundrts.worldunit  # noqa: F401
+from soundrts.campaign_map_mode import adapt_definition_for_solo
 
 from soundrts.worldorders import ORDERS_DICT
 from soundrts.worldorders.skills import GiveOrder
@@ -1031,13 +1032,18 @@ def test_chapter_28_map_select_index_triggers():
     """第28章：演示 killed_target / npc_has_item 的序号选择符。"""
     text = (_CAMPAIGN_DIR / "28.txt").read_text(encoding="utf-8")
     assert "title 4271 3028" in text
-    # 关卡中 9 个 demo_marker_footman 由 player 2 控制，落在 ad30；
-    # 关卡 1/2/3 号敌人的选择符用于判定 "第几个被杀"
+    # 9 个 demo_marker_footman 落在 ad30，1/2/3 号选择符用于判定
+    # “第几个被杀”
     assert "demo_marker_footman" in text
-    assert "ad30" in text
+    assert "computer_only 0 0 ad30 9 demo_marker_footman" in text
+    assert "terrain mountain 31,30" in text
     assert "quest_npc" in text
     assert "computer_only 0 0 neutral name envoy_camp o15" in text
     assert "trigger envoy_camp (timer 0) (alliance 1)" in text
+    assert "trigger players (timer 0) (add_objective 1 7601)" in text
+    assert "trigger players (timer 0) (add_objective 2 7602)" in text
+    assert "trigger player2 (killed_target 3 demo_marker_footman enemy)" in text
+    assert "trigger player2 (npc_has_item 3 quest_npc short_sword)" in text
     assert "(killed_target 1 demo_marker_footman enemy)" in text
     assert "(killed_target 2 demo_marker_footman enemy)" in text
     assert "(killed_target 3 demo_marker_footman enemy)" in text
@@ -1045,6 +1051,17 @@ def test_chapter_28_map_select_index_triggers():
     assert "(npc_has_item 3 quest_npc short_sword)" in text
     assert "(objective_complete 1)" in text
     assert "(objective_complete 2)" in text
+
+
+def test_chapter_28_solo_keeps_pinned_start_objectives_and_three_targets():
+    """第28章单人适配须保留固定出生点、两个出生槽的通关触发器和 3 个目标。"""
+    text = (_CAMPAIGN_DIR / "28.txt").read_text(encoding="utf-8")
+    solo = adapt_definition_for_solo(text)
+    assert "random_starts 0" in solo
+    assert "trigger players (timer 0) (add_objective 1 7601)" in solo
+    assert "trigger players (timer 0) (add_objective 2 7602)" in solo
+    assert "trigger player1 (killed_target 3 demo_marker_footman enemy)" in solo
+    assert "computer_only 0 0 ad30 9 demo_marker_footman" in solo
 
 
 def test_chapter_23_drop_delivery_triggers():

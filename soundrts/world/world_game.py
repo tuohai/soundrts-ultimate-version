@@ -161,11 +161,15 @@ class WorldGameMixin:
         now = self.time
         for p in self.players:
             for u in p.units:
-                until = getattr(u, "_stealth_revealed_until", 0)
+                try:
+                    until = u._stealth_revealed_until
+                except AttributeError:
+                    continue
                 if until and now >= until:
-                    end = getattr(u, "_end_stealth_reveal", None)
-                    if end is not None:
-                        end()
+                    try:
+                        u._end_stealth_reveal()
+                    except AttributeError:
+                        pass
         for p in self.players:
             for u in p.units:
                 if u.is_cloakable:
@@ -188,6 +192,10 @@ class WorldGameMixin:
                                     continue
 
     def _update_detection(self):
+        try:
+            from ..worldbuff import has_buff_flag as _hbf_det
+        except Exception:
+            _hbf_det = None
         for p in self.players:
             # 星际争霸等价机制：一旦被侦测到的隐形单位，其"已侦测"状态要
             # **持久化**，直到它死亡/被删除（暴雪 ``Player::units_in_memory``
@@ -200,26 +208,31 @@ class WorldGameMixin:
             #
             # 所以：把上一 tick 侦测到的隐形单位并入 ``revealed_units``，
             # 再重置 ``detected_units``。
-            revealed = getattr(p, "revealed_units", None)
-            if revealed is None:
+            try:
+                revealed = p.revealed_units
+            except AttributeError:
                 revealed = set()
                 p.revealed_units = revealed
             if p.detected_units:
                 revealed.update(p.detected_units)
             # 清理已死的 / 已被移除的（离线的）对象。
             if revealed:
-                dead = [
-                    o
-                    for o in revealed
-                    if getattr(o, "hp", 0) <= 0 or getattr(o, "place", None) is None
-                ]
+                try:
+                    dead = [o for o in revealed if o.hp <= 0 or o.place is None]
+                except AttributeError:
+                    dead = [
+                        o
+                        for o in revealed
+                        if getattr(o, "hp", 0) <= 0 or getattr(o, "place", None) is None
+                    ]
                 for o in dead:
                     revealed.discard(o)
             p.detected_units = set()
         for p in self.players:
             for u in p.units:
-                if u.is_a_detector:
-                    radius2 = u.detection_range * u.detection_range
+                if u.is_a_detector or u.true_sight:
+                    _det_range = int(u.detection_range or 0) or int(u.sight_range or 0)
+                    radius2 = _det_range * _det_range
                     for e in self.players:
                         if e in p.allied:
                             continue
@@ -229,9 +242,26 @@ class WorldGameMixin:
                             detected = _wbf.collect_invisibles_in_range(
                                 candidates, u.x, u.y, radius2, p.detected_units
                             )
+                            # Cython collector only sees is_invisible/is_cloaked;
+                            # supplement with buff-driven invisibility (Wind Walk etc.).
+                            try:
+                                for iu in candidates:
+                                    if iu in p.detected_units:
+                                        continue
+                                    if iu.is_invisible or iu.is_cloaked:
+                                        continue
+                                    if not _hbf_det(iu, "invisible"):
+                                        continue
+                                    if square_of_distance(iu.x, iu.y, u.x, u.y) < radius2:
+                                        detected = list(detected) + [iu]
+                            except Exception:
+                                pass
                             for iu in detected:
                                 # 优先通过联盟管理器共享探测，保持现有感知机制不变
-                                mgr = getattr(p, 'alliance_vision_manager', None)
+                                try:
+                                    mgr = p.alliance_vision_manager
+                                except AttributeError:
+                                    mgr = None
                                 if mgr is not None:
                                     try:
                                         mgr.share_detection(iu)
@@ -242,12 +272,21 @@ class WorldGameMixin:
                                         a.detected_units.add(iu)
                         else:
                             for iu in candidates:
-                                if not (iu.is_invisible or iu.is_cloaked):
+                                _buff_inv = False
+                                if _hbf_det is not None:
+                                    try:
+                                        _buff_inv = _hbf_det(iu, "invisible")
+                                    except Exception:
+                                        pass
+                                if not (iu.is_invisible or iu.is_cloaked or _buff_inv):
                                     continue
                                 if iu in p.detected_units:
                                     continue
                                 if square_of_distance(iu.x, iu.y, u.x, u.y) < radius2:
-                                    mgr = getattr(p, 'alliance_vision_manager', None)
+                                    try:
+                                        mgr = p.alliance_vision_manager
+                                    except AttributeError:
+                                        mgr = None
                                     if mgr is not None:
                                         try:
                                             mgr.share_detection(iu)

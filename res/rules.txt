@@ -1,6 +1,5 @@
 ; can_build: buildings that the unit can build
 ; can_research: abilities (techs) that the unit can research
-; can_advance: phases (ages) that the unit can advance to
 ; can_train: units that the building can train
 ; can_use_tech : abilities that the unit can use and upgrades by which the unit is affected
 ; can_capture: 1 = default order on capture_hp_threshold 100 targets is occupy (capture), 0 = attack/move instead
@@ -15,7 +14,7 @@
 ;   Plain names are AND: requirements stables workshop
 ;   any_buildings <n> <group>_buildings: need any <n> buildings whose simple
 ;   requirements list <key> (group key = name without _buildings suffix)
-;   e.g. any_buildings 2 castle_age_buildings
+;   e.g. any_buildings 2 keep_buildings
 
 
 ; factions (this part is not ready yet)
@@ -487,7 +486,7 @@ effect bonus food_deposit_qty 10
 
 ; upgrades (research)
 ; Example mutual-exclusion branch (pick one path at blacksmith):
-; researching iron_working blocks bronze_working until feudal_age reset in a mod scenario.
+; researching iron_working blocks bronze_working until a mod scenario resets it.
 def iron_working
 class upgrade
 cost 80 0
@@ -499,7 +498,7 @@ def bronzeworking
 class upgrade
 cost 80 0
 time_cost 90
-requirements blacksmith imperial_age
+requirements blacksmith castle
 effect apply_bonus mdf 1 footman archer
 
 def superhealer
@@ -507,7 +506,7 @@ class upgrade
 cost 80 0
 time_cost 120
 effect bonus heal_level 9
-requirements imperial_age
+requirements castle
 
 def u_teleportation
 class upgrade
@@ -537,7 +536,7 @@ def u_conversion
 class upgrade
 cost 50 0
 time_cost 120
-requirements castle_age
+requirements castle
 can_use_tech dsc
 
 def u_summon_dragon
@@ -556,7 +555,7 @@ def u_resurrection
 class upgrade
 cost 50 0
 time_cost 120
-requirements imperial_age
+requirements castle
 can_use_tech dsc
 
 def melee_weapon
@@ -771,14 +770,14 @@ is_undead 1
 ; 亡灵骑士 Undead Knight —— 「攻击即破隐」的示例单位。
 ; 平时隐形（is_invisible 1），一旦发动攻击（近战 / 远程 / 冲锋）就会被
 ; 暴露 stealth_reveal_time 秒，之后可以重新隐匿。
-; 由 necropolis 训练，需要 imperial_age。
+; 由 necropolis 训练，需要 castle。
 def undead_knight
 class soldier
 is_a knight
 cost 20 0 20
 population_cost 2
 time_cost 30
-requirements imperial_age
+requirements castle
 hp_max 55
 mdf 1
 rdf 0
@@ -812,7 +811,7 @@ rdg_range 4
 rdg_projectile_speed 7
 rdg_projectile 1
 rdg_targets ground air
-requirements feudal_age
+requirements lumbermill
 can_use_tech archer_weapon archer_armor archer_range dsc
 rdf 0
 can_upgrade_to darkarcher
@@ -832,7 +831,7 @@ rdg_cd 2.5
 rdg_range 4
 rdg_projectile 1
 damage_seq rdg 3 (interval 0.25)
-requirements feudal_age
+requirements townhall
 can_use_tech archer_weapon archer_armor archer_range dsc
 rdf 0
 ;space 0.75
@@ -880,7 +879,7 @@ is_undead 1
 
 def catapult
 class soldier
-requirements castle_age
+requirements keep
 cost 15 10
 population_cost 2
 time_cost 30
@@ -902,7 +901,7 @@ corpse 0
 
 def dragon
 class soldier
-requirements imperial_age
+requirements castle
 cost 15 10
 population_cost 3
 time_cost 15
@@ -925,7 +924,7 @@ corpse 0
 def mage
 class soldier
 cost 20 10
-requirements imperial_age
+requirements castle
 population_cost 3
 time_cost 30
 hp_max 30
@@ -944,7 +943,7 @@ transport_volume 2
 
 def necromancer
 class soldier
-requirements imperial_age
+requirements castle
 cost 20 10
 population_cost 3
 time_cost 30
@@ -966,7 +965,7 @@ transport_volume 2
 
 def priest
 class soldier
-requirements castle_age
+requirements keep
 cost 15 7
 population_cost 2
 time_cost 20
@@ -991,7 +990,7 @@ transport_volume 2
 
 def new_flyingmachine
 class soldier
-requirements castle_age
+requirements keep
 cost 5 5
 population_cost 1
 time_cost 10
@@ -1010,7 +1009,7 @@ passenger_attack_types archer
 
 def flyingmachine
 class soldier
-requirements imperial_age
+requirements castle
 cost 20 10
 population_cost 3
 time_cost 30
@@ -1051,7 +1050,6 @@ corpse 0
 
 def destroyer
 class soldier
-requirements feudal_age
 cost 11 4
 population_cost 2
 time_cost 14
@@ -1076,7 +1074,6 @@ corpse 0
 
 def battleship
 class soldier
-requirements castle_age
 cost 15 10
 population_cost 3
 time_cost 30
@@ -1101,7 +1098,6 @@ corpse 0
 
 def submarine
 class soldier
-requirements imperial_age
 cost 11 4
 population_cost 1
 time_cost 14
@@ -1130,7 +1126,7 @@ is_a_detector 1
 
 def farm
 class building
-requirements feudal_age
+requirements townhall
 cost 5 5
 hp_max 133.3;  400/3
 time_cost 45
@@ -1160,7 +1156,7 @@ cost 6 9
 population_provided 0
 hp_max 200;  600/3
 time_cost 68
-requirements feudal_age
+requirements townhall
 storable_resource_types resource2
 can_research archer_weapon archer_armor archer_range
 storage_bonus 0 1 ; gold bonus is +0, wood bonus is +1
@@ -1171,7 +1167,7 @@ cost 7 9
 population_provided 0
 hp_max 266.7;  800/3
 time_cost 90
-requirements feudal_age
+requirements townhall
 can_train footman archer knight
 can_research dsb dsc
 can_use_tech dsb
@@ -1187,8 +1183,7 @@ storable_resource_types resource1 resource2 resource3
 can_train peasant
 can_research hunting_techniques
 square_terrain town 60
-;can_upgrade_to keep
-can_advance feudal_age castle_age imperial_age
+can_upgrade_to keep
 
 def keep
 class building
@@ -1197,7 +1192,7 @@ time_cost 315 ; this is the total cost
 hp_max 800
 heal_level 2
 requirements barracks
-;can_upgrade_to castle
+can_upgrade_to castle
 is_a townhall
 
 def castle
@@ -1206,8 +1201,8 @@ cost 42 61 ; this is the total cost
 time_cost 675 ; this is the total cost
 hp_max 1600
 heal_level 4
-requirements any_buildings 2 castle_age_buildings
-;can_upgrade_to
+requirements barracks lumbermill blacksmith stables
+can_upgrade_to
 is_a keep
 
 def blacksmith
@@ -1216,7 +1211,7 @@ cost 8 10
 population_provided 0
 hp_max 266.7;  800/3
 time_cost 90
-requirements feudal_age
+requirements townhall
 can_research melee_weapon melee_armor
 
 def stables
@@ -1225,7 +1220,7 @@ cost 10 15
 population_provided 0
 hp_max 266.7;  800/3
 time_cost 90
-requirements castle_age
+requirements keep
 can_research horse_speed
 
 
@@ -1235,7 +1230,7 @@ cost 10 15
 population_provided 0
 hp_max 266.7;  800/3
 time_cost 90
-requirements castle_age
+requirements keep
 can_train catapult new_flyingmachine flyingmachine
 
 
@@ -1245,7 +1240,7 @@ cost 15 20
 population_provided 0
 hp_max 266.7;  800/3
 time_cost 90
-requirements imperial_age
+requirements castle
 can_train dragon
 
 
@@ -1255,7 +1250,7 @@ cost 15 20
 population_provided 0
 hp_max 266.7;  800/3
 time_cost 90
-requirements imperial_age
+requirements castle
 can_train mage
 can_research u_recall u_summon_dragon u_meteors
 
@@ -1266,7 +1261,7 @@ cost 10 30
 population_provided 0
 hp_max 300
 time_cost 90
-requirements castle_age
+requirements keep
 can_train priest
 can_research superhealer u_exorcism u_conversion u_resurrection
 
@@ -1277,7 +1272,7 @@ cost 10 30
 population_provided 0
 hp_max 300
 time_cost 90
-requirements imperial_age
+requirements castle
 can_train necromancer undead_knight
 can_research u_deadly_fog
 
@@ -1289,7 +1284,7 @@ population_provided 0
 hp_max 2500
 time_cost 900
 heal_level 4
-requirements imperial_age
+requirements castle
 count_limit 1
 victory_time 300
 provides_survival 1
@@ -1419,7 +1414,7 @@ requirements lumbermill
 
 def gold_house
 class building
-requirements castle_age
+requirements keep
 cost 10 9
 time_cost 70
 hp_max 330
@@ -1433,7 +1428,7 @@ production_qty 200
 ; 铸币厂：生产金币落在地上，工人拾取后金子直接入库
 def gold_mint
 class building
-requirements castle_age
+requirements keep
 cost 10 9
 time_cost 70
 hp_max 330
@@ -1496,7 +1491,7 @@ effect bonus population_cost -1
 
 def dsb
 class upgrade
-requirements castle_age
+requirements keep
 cost 10 5
 time_cost 20
 effect bonus can_train 1
@@ -1563,76 +1558,9 @@ mdg_trigger_rate 50  ; 近战攻击有50%几率触发
 rdg_trigger_rate 10  ; 远程攻击只有10%几率触发
 ; 这是一个演示不同攻击类型触发率的buff
 
-
-; ===== 时代（phase）系统示例 =====
-; phase 是一种特殊的 upgrade。
-; 默认情况下研究后会对玩家所有现有及未来的单位生效；
-; 若设置了 phase_bonus_targets，则仅作用于匹配的单位。
-;
-; 关键字段：
-;   phase bonus stat1 val1 stat2 val2 ...
-;       两个词的关键字（与 effect bonus 对齐）；cost 等列表型属性可写多个值，
-;       例如  phase bonus cost -5 -3 -2 mdg 1
-;       裸写 ``phase bonus`` 或 ``phase bonus clear`` 可清空（模组覆盖本示例时用）
-;   phase_bonus_targets <type1> <type2> ...
-;       可选；当设置时，phase bonus 中的非成本项仅作用于匹配的单位。
-;       匹配规则：精确 type_name / is_a 继承链 / 类别（worker/soldier/building 等）
-;       任一命中。前缀 ``-`` 表示排除（如 ``phase_bonus_targets -building`` 表示除建筑外
-;       的所有单位）；可与正向项混用（如 ``phase_bonus_targets soldier -footman``）。
-;       注意：cost/time_cost/population_cost 等成本类加成始终走玩家
-;       全局，不受 phase_bonus_targets 限制。仅当 phase_bonus_targets 含正向匹配项
-;       （非 ``-`` 排除）且同时写了成本类 bonus 时，引擎会发出一次性警告。
-;   units_auto_upgrade 0/1
-;       1 时研究完成后，仅"与本时代绑定"的形态升级会被瞬时执行：
-;         单位的 can_upgrade_to 中，若存在某个目标的 *简单* requirements
-;         显式包含本时代名（例如 castle_age），那个目标会被免费瞬时升级。
-;         any_buildings 子句里的分组名（如 castle_age_buildings）不会触发自动升级。
-;       未把本时代写入简单 requirements 的常规手动升级链（如
-;       townhall→keep→castle、scouttower→guardtower 等）不会被影响。
-;       想让某形态随某时代自动取代旧形态，把该时代名加到目标形态的
-;       requirements 里即可（示例：让 swordsman 在城堡时代取代 footman，
-;       在 swordsman 的 requirements 里追加 castle_age）。
-;       若同时设置了 phase_bonus_targets，仍先按 phase_bonus_targets 过滤源单位。
-;   can_upgrade_to <next_phase>
-;       仅作 UI 展示用途；链式升级请通过 requirements 实现。
-;   requirements 还可写 any_buildings <n> <group>_buildings：
-;       自动收集简单 requirements 含该键的建筑（如 castle_age_buildings）。
-;       例：imperial_age / castle 均可写 any_buildings 2 castle_age_buildings。
-;
-; 在哪个建筑/单位里推进时代：把时代名加到该建筑/单位的 can_advance 列表即可。
-; 默认示例把它放在 townhall（及其派生的 keep/castle）上，符合 AoE 玩家直觉，
-; 但引擎不强制——任何 can_advance 列表里包含该时代名的单位都能推进时代。
-; 注意：时代升级走 can_advance / advance 命令，与 can_research / research
-; 命令（科技研究）相互独立；把 phase 放到 can_research 里不会再生效。
-
-def dark_age
-class phase
-cost 0 0
-time_cost 0
-
-def feudal_age
-class phase
-cost 10 15
-time_cost 130
-phase_bonus_targets -building -new_flyingmachine -boat
-phase bonus mdg 1 hp_max 5 cost -2 0 time_cost -5
-units_auto_upgrade 0
-can_upgrade_to castle_age
-
-def castle_age
-class phase
-cost 20 30
-time_cost 160
-requirements feudal_age any_buildings 2 feudal_age_buildings
-phase_bonus_targets -building -new_flyingmachine -boat
-phase bonus mdg 2 rdg 2 sight_range 1
-units_auto_upgrade 1
-can_upgrade_to imperial_age
-
-def imperial_age
-class phase
-cost 35 45
-time_cost 260
-requirements castle_age any_buildings 2 castle_age_buildings
-phase bonus mdg 2 rdg 2 sight_range 1
-units_auto_upgrade 1
+; ===== 1.3.8.1 progression (base res) =====
+; No phase ages in base res: the townhall chain drives progression, exactly
+; as in SoundRTS 1.3.8.1 -- townhall -> keep -> castle via can_upgrade_to,
+; and buildings/units are gated by `requirements` on buildings (e.g.
+; stables/workshop/temple need keep; dragonslair/magestower/necropolis
+; need castle). Mods such as aoe2 may still define their own phases.

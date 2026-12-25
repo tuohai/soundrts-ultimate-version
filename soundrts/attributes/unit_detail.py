@@ -17,6 +17,7 @@ from .utils import (
     RULES_DETAIL_ATTRS,
     apply_player_phase_bonuses_for_detail,
     class_attr_for_detail,
+    push_saved_attributes_state,
 )
 
 class UnitDetail:
@@ -150,14 +151,8 @@ class UnitDetail:
                     temp_unit, unit_class, player
                 )
 
-            # 保存当前状态，以便返回
-            self.parent._saved_attributes_state = {
-                'unit': self.parent._attributes_screen_unit,
-                'attrs': self.parent._attributes_screen_attrs,
-                'index': self.parent._current_attribute_index,
-                'sub_index': self.parent._current_sub_item_index,
-                'sub_items': self.parent._current_attribute_sub_items
-            }
+            # 保存当前状态，以便返回（栈式，支持嵌套钻入；含子项身份）
+            push_saved_attributes_state(self.parent)
             
             # 设置详细属性界面标志
             self.parent._in_detail_attributes_screen = True

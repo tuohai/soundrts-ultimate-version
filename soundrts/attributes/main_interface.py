@@ -56,6 +56,7 @@ class AttributesInterface:
         # 用于支持详细属性界面的返回功能
         self._in_detail_attributes_screen = False
         self._saved_attributes_state = None
+        self._saved_attributes_stack = []
 
         # 初始化各个功能模块
         self.bonus_handler = BonusHandler(self)

@@ -283,6 +283,66 @@ STAT_TTS_NAMES = {
     "claimable": mp.CLAIMABLE,
     "can_herd": mp.CAN_HERD,
     "storable_resource_types": mp.STORABLE_RESOURCE_TYPES,
+    "gather_slots": mp.GATHER_SLOTS,
+    "gather_max_workers": mp.GATHER_MAX_WORKERS,
+    "gather_trip_interval_ms": mp.GATHER_TRIP_INTERVAL,
+    "is_an_extractor": mp.IS_AN_EXTRACTOR,
+    "depleted_production_qty": mp.DEPLETED_PRODUCTION_QTY,
+    "deposit_volume": mp.DEPOSIT_VOLUME,
+    "upkeep_tiers": mp.UPKEEP_TIERS,
+    "upkeep_resources": mp.UPKEEP_RESOURCES,
+    "is_revivable": mp.IS_REVIVABLE,
+    "revival_cost": mp.REVIVAL_COST,
+    "xp_thresholds": mp.XP_THRESHOLDS,
+    "heal_mana_cost": mp.HEAL_MANA_COST,
+    "mana_start": mp.MANA_START,
+    "shield_start": mp.SHIELD_START,
+    "burn_damage": mp.BURN_DAMAGE,
+    "burn_interval": mp.BURN_INTERVAL,
+    "burn_hp_threshold_pct": mp.BURN_HP_THRESHOLD_PCT,
+    "bash_chance_percent": mp.BASH_CHANCE_PERCENT,
+    "bash_damage_bonus": mp.BASH_DAMAGE_BONUS,
+    "bash_stun_ms": mp.BASH_STUN_DURATION,
+    "bash_stun_buff": mp.BASH_STUN_BUFF,
+    "cleave_percent": mp.CLEAVE_PERCENT,
+    "cleave_radius": mp.CLEAVE_RADIUS,
+    "lifesteal_percent": mp.LIFESTEAL_PERCENT,
+    "reflect_percent": mp.REFLECT_PERCENT,
+    "miss_chance_percent": mp.MISS_CHANCE_PERCENT,
+    "spell_vuln_percent": mp.SPELL_VULN_PERCENT,
+    "damage_taken_percent": mp.DAMAGE_TAKEN_PERCENT,
+    "attack_slow_percent": mp.ATTACK_SLOW_PERCENT,
+    "speed_slow_percent": mp.SPEED_SLOW_PERCENT,
+    "block_ranged": mp.BLOCK_RANGED,
+    "block_regen": mp.BLOCK_REGEN,
+    "stop_actions": mp.STOP_ACTIONS,
+    "invulnerable": mp.INVULNERABLE,
+    "rooted": mp.ROOTED,
+    "true_sight": mp.TRUE_SIGHT,
+    "explode_harm": mp.EXPLODE_HARM,
+    "explode_radius": mp.EXPLODE_RADIUS,
+    "aura_radius": mp.AURA_RADIUS,
+    "aura_buffs": mp.AURA_BUFFS,
+    "aura_buff": mp.AURA_BUFFS,
+    "aura_enemy": mp.AURA_ENEMY,
+    "aura_include_self": mp.AURA_INCLUDE_SELF,
+    "debuffs": mp.DEBUFFS,
+    "debuff_radius": mp.DEBUFF_RADIUS,
+    "can_change_to": mp.CAN_CHANGE_TO,
+    "can_merge_into": mp.CAN_MERGE_INTO,
+    "merge_time": mp.MERGE_TIME,
+    "morph_as_train": mp.MORPH_AS_TRAIN,
+    "packable": mp.PACKABLE,
+    "spawn_packed": mp.SPAWN_PACKED,
+    "unpack_time": mp.UNPACK_TIME,
+    "pack_time": mp.PACK_TIME,
+    "packed_mdf": mp.PACKED_MDF,
+    "packed_rdf": mp.PACKED_RDF,
+    "transport_passenger_types": mp.TRANSPORT_PASSENGER_TYPES,
+    "building_land": mp.BUILDING_LAND_TYPE,
+    "hp_regen_out_of_combat_delay": mp.HP_REGEN_OUT_OF_COMBAT_DELAY,
+    "mana_regen_out_of_combat_delay": mp.MANA_REGEN_OUT_OF_COMBAT_DELAY,
+    "invisible": mp.INVISIBLE_EFFECT,
 }
 
 
@@ -738,3 +798,101 @@ def normalize_nav_item(item):
     while result and result[-1] == " ":
         result.pop()
     return result
+
+
+def restore_sub_item_index(items, saved_index, saved_item):
+    """Restore horizontal focus by item identity, falling back to index."""
+    if saved_item is not None:
+        for i, item in enumerate(items or ()):
+            try:
+                if normalize_nav_item(item) == saved_item:
+                    return i
+            except Exception:
+                continue
+    try:
+        idx = int(saved_index)
+    except (TypeError, ValueError):
+        return 0
+    if items and 0 <= idx < len(items):
+        return idx
+    return 0
+
+
+def _attributes_stack(parent):
+    stack = getattr(parent, "_saved_attributes_stack", None)
+    if not isinstance(stack, list):
+        stack = []
+        try:
+            parent._saved_attributes_stack = stack
+        except Exception:
+            pass
+    return stack
+
+
+def push_saved_attributes_state(parent):
+    """Save current attribute-screen state onto the detail-navigation stack.
+
+    The legacy single-slot ``_saved_attributes_state`` is kept pointing at
+    the top of the stack for compatibility. ``sub_item`` records the
+    normalized identity of the focused horizontal sub-item so Esc can
+    restore focus to that item even if the list was rebuilt meanwhile.
+    """
+    sub_items = getattr(parent, "_current_attribute_sub_items", None) or []
+    sub_index = getattr(parent, "_current_sub_item_index", 0)
+    sub_item = None
+    try:
+        if 0 <= int(sub_index) < len(sub_items):
+            sub_item = normalize_nav_item(sub_items[int(sub_index)])
+    except Exception:
+        sub_item = None
+    state = {
+        'unit': getattr(parent, "_attributes_screen_unit", None),
+        'attrs': getattr(parent, "_attributes_screen_attrs", None),
+        'index': getattr(parent, "_current_attribute_index", 0),
+        'sub_index': sub_index,
+        'sub_items': sub_items,
+        'sub_item': sub_item,
+        'terrain_type': getattr(parent, "_attrs_terrain_type", None),
+    }
+    stack = _attributes_stack(parent)
+    if not stack:
+        legacy = getattr(parent, "_saved_attributes_state", None)
+        if isinstance(legacy, dict) and legacy:
+            stack.append(legacy)
+    stack.append(state)
+    try:
+        parent._saved_attributes_state = state
+    except Exception:
+        pass
+    return state
+
+
+def peek_saved_attributes_state(parent):
+    stack = getattr(parent, "_saved_attributes_stack", None)
+    if isinstance(stack, list) and stack:
+        return stack[-1]
+    state = getattr(parent, "_saved_attributes_state", None)
+    return state if isinstance(state, dict) and state else None
+
+
+def pop_saved_attributes_state(parent):
+    stack = getattr(parent, "_saved_attributes_stack", None)
+    if isinstance(stack, list) and stack:
+        state = stack.pop()
+    elif isinstance(stack, list):
+        legacy = getattr(parent, "_saved_attributes_state", None)
+        state = legacy if isinstance(legacy, dict) and legacy else None
+    else:
+        stack = []
+        try:
+            parent._saved_attributes_stack = stack
+        except Exception:
+            pass
+        legacy = getattr(parent, "_saved_attributes_state", None)
+        state = legacy if isinstance(legacy, dict) and legacy else None
+    try:
+        parent._saved_attributes_state = stack[-1] if stack else None
+        parent._saved_attributes_stack = stack
+    except Exception:
+        pass
+    return state

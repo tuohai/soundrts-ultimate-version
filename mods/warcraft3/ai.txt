@@ -1,0 +1,476 @@
+; warcraft3 — five standard AI difficulties per faction rule-driven.
+; Tiers: beginner, intermediate, advanced, expert, nightmare
+; easy -> beginner, aggressive -> intermediate (legacy aliases).
+; ``clear`` drops res/ai.txt so no tier falls back to another mod.
+
+clear
+
+; ===========================================================================
+; BEGINNER
+; ===========================================================================
+
+def wc3_human_beginner
+defeat_score 10
+counter_skill 25
+watchdog 900
+workers 8
+attack_ratio 200
+label wc3_human_beginner_loop
+get 5 peasant 1 farm 1 barracks
+get 7 peasant 2 footman
+get 3 peasant 1 farm 3 footman
+goto wc3_human_beginner_loop
+
+def wc3_orc_beginner
+defeat_score 10
+counter_skill 25
+watchdog 900
+workers 8
+attack_ratio 200
+label wc3_orc_beginner_loop
+get 5 peon 1 farm 1 orc_barracks
+get 7 peon 2 grunt
+get 3 peon 1 farm 3 grunt
+goto wc3_orc_beginner_loop
+
+def wc3_undead_beginner
+defeat_score 10
+counter_skill 25
+watchdog 900
+workers 8
+attack_ratio 200
+label wc3_undead_beginner_loop
+get 5 ghoul 1 ziggurat 1 crypt
+get 7 ghoul 2 ghoul
+get 3 ghoul 1 ziggurat 3 ghoul
+goto wc3_undead_beginner_loop
+
+def wc3_night_elf_beginner
+defeat_score 10
+counter_skill 25
+watchdog 900
+workers 8
+attack_ratio 200
+label wc3_night_elf_beginner_loop
+get 5 wisp 1 moon_well 1 hunters_hall
+get 7 wisp 2 archer
+get 3 wisp 1 moon_well 3 archer
+goto wc3_night_elf_beginner_loop
+
+; ===========================================================================
+; INTERMEDIATE
+; ===========================================================================
+
+def wc3_human_intermediate
+defeat_score 20
+counter_skill 50
+train_time 90
+research_time 90
+build_time 90
+gather_time 90
+watchdog 660
+constant_attacks 1
+research 1
+workers 12
+expand 1
+attack_ratio 150
+label wc3_human_intermediate_loop
+get 6 peasant 1 farm 1 barracks
+get 9 peasant 3 footman
+get 1 farm
+get 1 altar_of_kings 1 paladin
+get 6 peasant 1 farm 4 footman 5 priest
+goto wc3_human_intermediate_loop
+
+def wc3_orc_intermediate
+defeat_score 20
+counter_skill 50
+train_time 90
+research_time 90
+build_time 90
+gather_time 90
+watchdog 660
+constant_attacks 1
+research 1
+workers 12
+expand 1
+attack_ratio 150
+label wc3_orc_intermediate_loop
+get 6 peon 1 farm 1 orc_barracks
+get 9 peon 3 grunt
+get 1 farm
+get 1 altar_of_storms 1 blade_master
+get 6 peon 1 farm 4 grunt 5 raider
+goto wc3_orc_intermediate_loop
+
+def wc3_undead_intermediate
+defeat_score 20
+counter_skill 50
+train_time 90
+research_time 90
+build_time 90
+gather_time 90
+watchdog 660
+constant_attacks 1
+research 1
+workers 12
+expand 1
+attack_ratio 150
+label wc3_undead_intermediate_loop
+get 6 ghoul 1 ziggurat 1 crypt
+get 9 ghoul 3 ghoul
+get 1 ziggurat
+get 1 altar_of_darkness 1 death_knight
+get 6 ghoul 1 ziggurat 4 ghoul 5 necromancer
+goto wc3_undead_intermediate_loop
+
+def wc3_night_elf_intermediate
+defeat_score 20
+counter_skill 50
+train_time 90
+research_time 90
+build_time 90
+gather_time 90
+watchdog 660
+constant_attacks 1
+research 1
+workers 12
+expand 1
+attack_ratio 150
+label wc3_night_elf_intermediate_loop
+get 6 wisp 1 moon_well 1 hunters_hall
+get 9 wisp 3 archer
+get 1 moon_well
+get 1 altar_of_elders 1 demon_hunter
+get 6 wisp 1 moon_well 4 archer 5 huntress
+goto wc3_night_elf_intermediate_loop
+
+; ===========================================================================
+; ADVANCED
+; ===========================================================================
+
+def wc3_human_advanced
+defeat_score 40
+counter_skill 75
+train_time 75
+research_time 75
+build_time 75
+gather_time 75
+unit_hp 105
+watchdog 540
+constant_attacks 1
+research 1
+workers 16
+expand 2
+attack_ratio 120
+label wc3_human_advanced_loop
+get 7 peasant 1 farm 1 barracks
+get 11 peasant 4 footman
+get 1 farm
+get 1 farm 1 altar_of_kings 2 paladin
+attack
+get 1 farm 1 arcane_vault
+attack
+get 1 wc3_weapons_1
+get 9 peasant 2 farm 5 knight 6 priest
+goto wc3_human_advanced_loop
+
+def wc3_orc_advanced
+defeat_score 40
+counter_skill 75
+train_time 75
+research_time 75
+build_time 75
+gather_time 75
+unit_hp 105
+watchdog 540
+constant_attacks 1
+research 1
+workers 16
+expand 2
+attack_ratio 120
+label wc3_orc_advanced_loop
+get 7 peon 1 farm 1 orc_barracks
+get 11 peon 4 grunt
+get 1 farm
+get 1 farm 1 altar_of_storms 2 blade_master
+attack
+get 1 farm 1 garrison 2 shaman 2 raider
+attack
+get 1 wc3_weapons_1
+get 9 peon 2 farm 5 shaman 6 raider
+goto wc3_orc_advanced_loop
+
+def wc3_undead_advanced
+defeat_score 40
+counter_skill 75
+train_time 75
+research_time 75
+build_time 75
+gather_time 75
+unit_hp 105
+watchdog 540
+constant_attacks 1
+research 1
+workers 16
+expand 2
+attack_ratio 120
+label wc3_undead_advanced_loop
+get 7 ghoul 1 ziggurat 1 crypt
+get 11 ghoul 4 ghoul
+get 1 ziggurat
+get 1 ziggurat 1 altar_of_darkness 2 death_knight
+attack
+get 1 wc3_weapons_1
+get 9 ghoul 2 ziggurat 5 abomination 6 necromancer
+goto wc3_undead_advanced_loop
+
+def wc3_night_elf_advanced
+defeat_score 40
+counter_skill 75
+train_time 75
+research_time 75
+build_time 75
+gather_time 75
+unit_hp 105
+watchdog 540
+constant_attacks 1
+research 1
+workers 16
+expand 2
+attack_ratio 120
+label wc3_night_elf_advanced_loop
+get 7 wisp 1 moon_well 1 hunters_hall
+get 11 wisp 4 archer
+get 1 moon_well
+get 1 moon_well 1 altar_of_elders 2 demon_hunter
+attack
+get 1 moon_well 1 ancient_protector
+attack
+get 1 wc3_weapons_1
+get 9 wisp 2 moon_well 5 huntress 6 druid_of_the_claw
+goto wc3_night_elf_advanced_loop
+
+; ===========================================================================
+; EXPERT
+; ===========================================================================
+
+def wc3_human_expert
+defeat_score 80
+counter_skill 90
+train_time 60
+research_time 60
+build_time 60
+gather_time 60
+unit_hp 110
+watchdog 420
+constant_attacks 1
+research 1
+workers 20
+expand 3
+attack_ratio 100
+label wc3_human_expert_loop
+get 8 peasant 1 farm 1 barracks
+get 13 peasant 5 footman
+get 1 farm
+get 1 farm 1 altar_of_kings 2 paladin
+attack
+get 1 farm 1 arcane_vault
+attack
+get 1 wc3_weapons_1
+get 12 peasant 2 farm 6 paladin 7 knight 1 scout_tower
+attack
+goto wc3_human_expert_loop
+
+def wc3_orc_expert
+defeat_score 80
+counter_skill 90
+train_time 60
+research_time 60
+build_time 60
+gather_time 60
+unit_hp 110
+watchdog 420
+constant_attacks 1
+research 1
+workers 20
+expand 3
+attack_ratio 100
+label wc3_orc_expert_loop
+get 8 peon 1 farm 1 orc_barracks
+get 13 peon 5 grunt
+get 1 farm
+get 1 farm 1 altar_of_storms 2 blade_master
+attack
+get 1 farm 1 garrison 2 shaman 2 raider
+attack
+get 1 farm 1 lumber_mill
+attack
+get 1 wc3_weapons_1
+get 12 peon 2 farm 6 blade_master 7 raider 1 watch_tower
+attack
+goto wc3_orc_expert_loop
+
+def wc3_undead_expert
+defeat_score 80
+counter_skill 90
+train_time 60
+research_time 60
+build_time 60
+gather_time 60
+unit_hp 110
+watchdog 420
+constant_attacks 1
+research 1
+workers 20
+expand 3
+attack_ratio 100
+label wc3_undead_expert_loop
+get 8 ghoul 1 ziggurat 1 crypt
+get 13 ghoul 5 ghoul
+get 1 ziggurat
+get 1 ziggurat 1 altar_of_darkness 2 death_knight
+attack
+get 1 wc3_weapons_1
+get 12 ghoul 2 ziggurat 6 death_knight 7 abomination 1 undead_plague_tower
+attack
+goto wc3_undead_expert_loop
+
+def wc3_night_elf_expert
+defeat_score 80
+counter_skill 90
+train_time 60
+research_time 60
+build_time 60
+gather_time 60
+unit_hp 110
+watchdog 420
+constant_attacks 1
+research 1
+workers 20
+expand 3
+attack_ratio 100
+label wc3_night_elf_expert_loop
+get 8 wisp 1 moon_well 1 hunters_hall
+get 13 wisp 5 archer
+get 1 moon_well
+get 1 moon_well 1 altar_of_elders 2 demon_hunter
+attack
+get 1 moon_well 1 ancient_protector
+attack
+get 1 wc3_weapons_1
+get 12 wisp 2 moon_well 6 demon_hunter 7 huntress
+attack
+goto wc3_night_elf_expert_loop
+
+; ===========================================================================
+; NIGHTMARE
+; ===========================================================================
+
+def wc3_human_nightmare
+defeat_score 200
+counter_skill 100
+train_time 50
+research_time 50
+build_time 50
+gather_time 50
+unit_hp 120
+watchdog 300
+constant_attacks 1
+research 1
+workers 24
+expand 4
+attack_ratio 80
+label wc3_human_nightmare_loop
+get 9 peasant 1 farm 1 barracks
+get 15 peasant 6 footman
+get 1 farm
+get 1 farm 1 altar_of_kings 3 paladin
+attack
+get 1 farm 1 arcane_vault
+attack
+get 1 wc3_weapons_1
+get 15 peasant 3 farm 7 paladin 8 knight 9 priest 1 scout_tower
+attack
+goto wc3_human_nightmare_loop
+
+def wc3_orc_nightmare
+defeat_score 200
+counter_skill 100
+train_time 50
+research_time 50
+build_time 50
+gather_time 50
+unit_hp 120
+watchdog 300
+constant_attacks 1
+research 1
+workers 24
+expand 4
+attack_ratio 80
+label wc3_orc_nightmare_loop
+get 9 peon 1 farm 1 orc_barracks
+get 15 peon 6 grunt
+get 1 farm
+get 1 farm 1 altar_of_storms 3 blade_master
+attack
+get 1 farm 1 garrison 3 shaman 3 raider
+attack
+get 1 farm 1 lumber_mill
+attack
+get 1 wc3_weapons_1
+get 15 peon 3 farm 7 blade_master 8 shaman 9 raider 1 watch_tower
+attack
+goto wc3_orc_nightmare_loop
+
+def wc3_undead_nightmare
+defeat_score 200
+counter_skill 100
+train_time 50
+research_time 50
+build_time 50
+gather_time 50
+unit_hp 120
+watchdog 300
+constant_attacks 1
+research 1
+workers 24
+expand 4
+attack_ratio 80
+label wc3_undead_nightmare_loop
+get 9 ghoul 1 ziggurat 1 crypt
+get 15 ghoul 6 ghoul
+get 1 ziggurat
+get 1 ziggurat 1 altar_of_darkness 3 death_knight
+attack
+get 1 wc3_weapons_1
+get 15 ghoul 3 ziggurat 7 death_knight 8 abomination 9 necromancer 1 undead_plague_tower
+attack
+goto wc3_undead_nightmare_loop
+
+def wc3_night_elf_nightmare
+defeat_score 200
+counter_skill 100
+train_time 50
+research_time 50
+build_time 50
+gather_time 50
+unit_hp 120
+watchdog 300
+constant_attacks 1
+research 1
+workers 24
+expand 4
+attack_ratio 80
+label wc3_night_elf_nightmare_loop
+get 9 wisp 1 moon_well 1 hunters_hall
+get 15 wisp 6 archer
+get 1 moon_well
+get 1 moon_well 1 altar_of_elders 3 demon_hunter
+attack
+get 1 moon_well 1 ancient_protector
+attack
+get 1 wc3_weapons_1
+get 15 wisp 3 moon_well 7 demon_hunter 8 druid_of_the_claw 9 huntress
+attack
+goto wc3_night_elf_nightmare_loop

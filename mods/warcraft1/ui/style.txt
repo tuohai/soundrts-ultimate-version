@@ -1,0 +1,358 @@
+; coding: utf-8
+; WC1 style — names, shortcuts, and original synthesized SFX.
+; Generic combat/economy SFX (footman/knight/archer/peasant) are reused
+; from res/ui/effects numeric ids; spell-specific SFX remain the
+; synthesized wc*_*.ogg in this folder.
+
+def parameters
+resource1_title 8006
+resource2_title 8007
+main_menu_select_sound wc1_select
+main_menu_confirm_sound wc1_complete
+victory_sound wc1_complete
+defeat_sound wc1_die
+
+def messages
+not_enough_resource1 135 8006
+not_enough_resource2 135 8007
+population_limit_reached 7399
+
+def resource1
+title 8006
+
+def resource2
+title 8007
+
+def gold_mine
+title 8010
+intro 8171
+store_resource1 1099
+
+def forest
+title 8011
+intro 8171
+store_resource2 1098
+
+def town_hall
+is_a townhall
+title 8100
+intro 8170
+keyboard building1
+shortcut h
+noise repeat 6 1064
+complete wc1_complete
+
+def keep
+is_a townhall
+title 8173
+shortcut k
+complete wc1_complete
+
+def stronghold
+is_a townhall
+title 8174
+shortcut s
+complete wc1_complete
+
+def great_hall
+is_a townhall
+title 8100
+intro 8170
+keyboard building1
+shortcut h
+noise repeat 6 1064
+complete wc1_complete
+
+def farm
+is_a building
+title 8101
+keyboard building2
+shortcut f
+noise_when_building repeat 4 1046 1048 1049
+
+def barracks
+is_a building
+title 8103
+keyboard building3
+shortcut b
+noise_when_building repeat 4 1046 1048 1049
+
+def stable
+is_a building
+title 8104
+shortcut s
+
+def church
+is_a building
+title 8140
+shortcut c
+
+def temple
+is_a building
+title 8141
+shortcut t
+
+def lumber_mill
+is_a building
+title 8105
+shortcut l
+
+def blacksmith
+is_a building
+title 8106
+shortcut k
+
+def tower
+is_a scouttower
+title 8107
+shortcut t
+rdg_hit 1043
+
+def peasant
+noise_when_exploiting_gold_mine repeat 1.6 1038
+noise_when_exploiting_forest repeat 1.5 1034 1035 1036 1037
+is_a walking_unit
+title 8108
+intro 8171
+keyboard worker
+shortcut p
+store_resource1 1099
+store_resource2 1098
+noise_when_building repeat 4 1046 1048 1049
+move 1053 1054
+death if_me 1310 else 1309 1051
+
+def peon
+is_a walking_unit
+noise_when_exploiting_gold_mine repeat 1.6 1038
+noise_when_exploiting_forest repeat 1.5 1034 1035 1036 1037
+store_resource1 1099
+store_resource2 1098
+title 8109
+intro 8171
+keyboard worker
+shortcut p
+noise_when_building repeat 4 1046 1048 1049
+move 1053 1054
+death if_me 1310 else 1309 1051
+
+def footman
+is_a walking_unit
+title 8110
+keyboard soldier1
+shortcut f
+mdg_hit 1039 1040 1041
+mdg_hit_lv_1 1302
+move 1053 1054
+shouts 1854
+death if_me 1310 else 1309 1051
+
+def grunt
+is_a walking_unit
+mdg_hit_lv_1 1302
+move 1053 1054
+shouts 1854
+title 8111
+keyboard soldier1
+shortcut g
+mdg_hit 1039 1040 1041
+death if_me 1310 else 1309 1051
+
+def archer
+is_a walking_unit
+title 8112
+keyboard soldier2
+shortcut a
+launch_rdg 1042
+rdg_hit 1043
+rdg_hit_lv_1 1301
+death if_me 1310 else 1309 1051
+
+def spearman
+is_a walking_unit
+rdg_hit 1043
+rdg_hit_lv_1 1301
+title 8113
+keyboard soldier2
+shortcut s
+launch_rdg 1042
+death if_me 1310 else 1309 1051
+
+def knight
+is_a unit
+title 8114
+keyboard soldier3
+shortcut k
+mdg_hit 1039 1040 1041
+mdg_hit_lv_1 1302
+rdg_dodge 1040
+noise repeat 30 1305 1306
+move 1303 1304
+shouts 1854
+death if_me 1310 else 1309 1051
+
+def raider
+is_a unit
+mdg_hit_lv_1 1302
+rdg_dodge 1040
+noise repeat 30 1305 1306
+move 1303 1304
+shouts 1854
+title 8115
+keyboard soldier3
+shortcut r
+mdg_hit 1039 1040 1041
+death if_me 1310 else 1309 1051
+
+def paladin
+is_a knight
+keyboard soldier3
+title 8116
+shortcut p
+mdg_hit 1039 1040 1041
+alert wc1_spell
+death if_me 1310 else 1309 1051
+
+def ogrun_mage
+is_a walking_unit
+mdg_hit 1039 1040 1041
+mdg_hit_lv_1 1302
+move 1053 1054
+shouts 1854
+keyboard soldier6
+title 8117
+shortcut o
+launch_rdg wc1_spell
+alert wc1_spell
+death if_me 1310 else 1309 1051
+
+def wc1_holy_light
+title 8118
+alert wc1_spell
+use_complete wc1_spell
+
+def wc1_fireball
+title 8119
+alert wc1_alert
+use_complete wc1_spell
+
+def wc1_weapons_1
+title 8120
+complete wc1_complete
+
+def wc1_improved_lumber
+title 8121
+complete wc1_complete
+
+
+def catapult
+is_a footman
+keyboard soldier4
+title 8300
+shortcut c
+launch_rdg 1042
+death if_me 1310 else 1309 1051
+
+def cleric
+is_a footman
+keyboard soldier6
+title 8301
+shortcut c
+launch_rdg wc1_spell
+death if_me 1310 else 1309 1051
+
+def conjurer
+is_a footman
+keyboard soldier6
+title 8302
+shortcut c
+launch_rdg wc1_spell
+death if_me 1310 else 1309 1051
+
+def warlock
+is_a footman
+keyboard soldier6
+title 8303
+shortcut w
+launch_rdg wc1_spell
+death if_me 1310 else 1309 1051
+
+def wc1_summon_elemental
+title 8304
+alert wc1_alert
+use_complete wc1_spell
+
+def wc1_summon_daemon
+title 8305
+alert wc1_alert
+use_complete wc1_spell
+
+def wc1_weapons_2
+title 8306
+complete wc1_complete
+
+def wc1_armor_1
+title 8307
+complete wc1_complete
+
+def human
+title 8003
+
+def orc
+title 8004
+
+def elemental
+is_a footman
+title 8304
+keyboard soldier6
+shortcut x
+def daemon
+is_a knight
+title 8305
+keyboard soldier3
+shortcut x
+
+; ---------- canonical mechanics completion ----------
+
+def wc1_paralyze
+title 8400
+alert wc1_alert
+use_complete wc1_spell
+
+
+def wc1_invisibility
+title 8401
+alert wc1_alert
+use_complete wc1_spell
+
+
+def wc1_heal
+title 8402
+alert wc1_alert
+use_complete wc1_spell
+
+
+def wc1_raise_dead
+title 8403
+alert wc1_alert
+use_complete wc1_spell
+
+
+def wc1_death_spell
+title 8404
+alert wc1_alert
+use_complete wc1_spell
+
+
+def wc1_scry_detect
+title 8405
+alert wc1_alert
+use_complete wc1_spell
+
+
+def zombie
+is_a footman
+title 8406
+shortcut z
+mdg_hit 1039 1040 1041
+death if_me 1310 else 1309 1051

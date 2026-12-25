@@ -665,6 +665,19 @@ class _Definitions:
                         ).append(list(words[1:]))
                     elif words[0] == "can_train":
                         d[name][words[0]] = parse_can_train_words(words)
+                    elif words[0] == "attribute" and len(words) >= 4:
+                        # Generic rules-driven primary attributes (hero stats):
+                        #   attribute strength 22 2
+                        # Stored as rows; interpreted by world_hero_attributes.
+                        d[name].setdefault("attribute", []).append(list(words[1:4]))
+                    elif words[0] == "upkeep_resources" and len(words) >= 2:
+                        # Generic rules-driven income tax resource whitelist:
+                        #   upkeep_resources resource1 resource3
+                        d[name][words[0]] = list(words[1:])
+                    elif words[0] == "attr_bonus" and len(words) >= 4:
+                        # Derived stat scaling per attribute point:
+                        #   attr_bonus strength hp_max 25 mdg 1
+                        d[name].setdefault("attr_bonus", []).append(list(words[1:]))
                     elif words[0] == "kill_resource_bonus_pct" and len(words) >= 2:
                         # D-Phase 2: race-level "kill resource bonus %" stored
                         # as a structured dict: ``kill_resource_bonus_pct N
@@ -812,6 +825,8 @@ class _Definitions:
                         exclude_attrs = parent_info.get("exclude", set())
                         is_exclude_mode = parent_info.get("is_exclude_mode", False)
 
+                        if p == ko:
+                            continue
                         if p in d:
                             # 首先确保继承class属性，无论是否使用选择性继承
                             if "class" in d[p] and "class" not in o:
@@ -909,7 +924,15 @@ class _Definitions:
         
         return result
 
-    def _val(self, obj, attr):
+    def _val(self, obj, attr, visited=None):
+        # Cycle-safe lookup: a self-referencing or cyclic is_a chain
+        # (e.g. `def footman` / `is_a footman` in a mod style file)
+        # must terminate instead of recursing until RecursionError.
+        if visited is None:
+            visited = set()
+        if obj in visited:
+            return
+        visited.add(obj)
         d = self._dict
         if obj not in d:
             return
@@ -917,16 +940,22 @@ class _Definitions:
         if attr not in o:
             if "is_a" in o:
                 for p in o["is_a"]:
-                    if p in d and self._val(p, attr) is not None:
-                        return self._val(p, attr)
+                    if p in d and p not in visited:
+                        v = self._val(p, attr, visited)
+                        if v is not None:
+                            return v
             return
         return o[attr]
 
     def get(self, obj, attr, default=None):
-        # 先查缓存
+        # 先查缓存 (direct read replaces hasattr; 900k hasattr calls / 2min cw1)
         cache_key = (obj, attr)
-        if hasattr(self, "_get_cache") and cache_key in self._get_cache:
-            v_cached = self._get_cache[cache_key]
+        try:
+            _cache = self._get_cache
+        except AttributeError:
+            _cache = None
+        if _cache is not None and cache_key in _cache:
+            v_cached = _cache[cache_key]
             if isinstance(v_cached, list):
                 return v_cached[:]
             if v_cached is None and default is not None:
@@ -937,8 +966,8 @@ class _Definitions:
         if v is None and attr[-8:-1] == "_level_":
             v = self._val(obj, attr[:-8])
         # 写入缓存（注意list需要复制返回以免外部修改影响缓存）
-        if hasattr(self, "_get_cache"):
-            self._get_cache[cache_key] = v
+        if _cache is not None:
+            _cache[cache_key] = v
         if isinstance(v, list):
             return v[:]
         if v is None and default is not None:
@@ -1070,6 +1099,8 @@ _precision_properties = {
     "conversion_channel_bonus_time",  # upgrade: flat seconds added to conversion channel
     "conversion_interval",  # skill: seconds per conversion interval (0 = off)
     "change_time",     # 单位变形所需时间
+    "merge_time",      # 两单位合并（如星际 Archon）所需时间（秒）
+    "heal_mana_cost",  # 每次治疗脉冲消耗的法力（与 mana_max 同尺度）
     "larva_spawn_time",  # 单位生成点：生成间隔（秒；配合 spawns_unit）
     "unpack_time",  # 架设时长（秒；PRECISION ms；packable 单位）
     "pack_time",  # 打包时长（秒；未写则用 unpack_time）
@@ -1201,6 +1232,9 @@ class Rules(_Definitions):
         "default_formation",  # parameters: class formation type name
         "formation_front_rank",  # parameters: combat standoff rank if formation ranks omitted
         "formation_default_rank",  # parameters: rank when no is_a / range match
+        "aura_buff",  # aura: buff class refreshed on units inside aura_radius
+        "aura_buffs",  # aura: multiple buff classes refreshed inside aura_radius
+        "bash_stun_buff",  # melee bash: debuff class applied on proc
         "formation_range_rank",  # parameters: rank when rdg_range > mdg_range
         "formation",  # runtime current formation type (also a rules default)
     }
@@ -1574,6 +1608,9 @@ class Rules(_Definitions):
         "reflect_percent",  # 25 = reflect 25% of melee damage to attacker
         "friendly_fire_damage_taken_pct",  # 50 = take half damage from allies
         "hp_regen_in_combat_only",  # 1 = hp_regen only while in combat
+        # Out-of-combat regen delay in seconds (0 = unlimited / immediate).
+        "hp_regen_out_of_combat_delay",
+        "mana_regen_out_of_combat_delay",
         "melee_upgrade_multiplier",  # 2 = blacksmith melee attack upgrades x2
         "repair_cost_free",  # 1 = repairs cost no resources
         "team_repair_speed_pct",  # 25 = repair work 25% faster (Saxons team bonus)
@@ -1659,6 +1696,15 @@ class Rules(_Definitions):
         "aura_heal_level",  # aura: HP healed per pulse (integer HP)
         "aura_heal_cd",  # aura: SECONDS between heal pulses
         "aura_speed_bonus_pct",  # aura: % speed bonus applied to the targets
+        "damage_taken_percent",  # buff: % damage taken change (corruption/lock-on markers)
+        "miss_chance_percent",  # buff: attacker miss chance % (Faerie Fire)
+        "lifesteal_percent",  # unit/buff: % of melee damage dealt returned as HP
+        "lifesteal_flat",  # unit: flat HP restored per successful melee hit
+        "bash_chance_percent",  # unit: melee bash proc chance %
+        "bash_damage_bonus",  # unit: bonus HP damage on bash proc (display units)
+        "bash_stun_ms",  # unit: bash stun duration ms (informational; buff duration governs)
+        "cleave_percent",  # unit: % melee damage dealt to nearby enemies
+        "cleave_radius",  # unit: cleave radius in tiles
         "is_invisible",
         "is_cloakable",
         # Stealth: 1 = attacking while invisible/cloaked exposes the unit for
@@ -1789,7 +1835,9 @@ class Rules(_Definitions):
         "depleted_production_qty",  # 萃取建筑：矿脉耗尽后的每周期产量（0=停止）
         "deposit_volume",  # 矿床默认储量（地图写 qty 1 时用作萃取源储量）
         "is_an_extractor",  # 1=建成时吞并矿床储量，生产时扣减，耗尽后用 depleted_production_qty
-        "gather_slots",  # >0：同时开采该点的工人上限（星际气矿=3）；0=不限制
+        "gather_slots",  # >0：同时开采该点的工人上限（星际气矿=3，WC金矿入口=1）；0=不限制
+        "gather_max_workers",  # >0：AI 最多派往该点的工人数（WC3 金矿=5，轮换工作）；0=不限（手动派工仍可超员排队）
+        "gather_trip_interval_ms",  # 相邻两名工人进入同一采集点出发的最小间隔（毫秒；WC3 金矿=1000，与矿内开采时间一致，保证单矿出矿节奏上限）
         "level",
         "max_level",  # 英雄等级上限；与 xp_threshold_growth 配合，加载时展开为 xp_thresholds
         "level_up_heal_full",  # 1 = 升级后生命/法力回满（默认 0：仅加上限增量）
@@ -1799,6 +1847,22 @@ class Rules(_Definitions):
         "capture_hp_threshold",  # 可被夺取的血量阈值(百分比,0表示不可夺取)
         "yield_on_defeat",       # 战败投降(不死亡)，用于比武收服剧情
         "reflect_percent",  # buff：反弹所受伤害比例（0-100）
+        # --- Rule-driven status effects on buffs (SC/WC skills) ---
+        "stop_actions",  # buff: 1=定身/静滞/变羊：冻结行动与指令（仍会到期）
+        "invulnerable",  # buff: 1=无敌（神圣护盾/静滞中不受伤害）
+        "rooted",  # buff: 1=缠绕：仅不能移动，仍可攻击
+        "block_ranged",  # buff: 1=黑暗蜂群：免疫远程伤害
+        "attack_slow_percent",  # buff: 攻击冷却变化百分比（100=攻击间隔×2）
+        "speed_slow_percent",  # buff: 移速变化百分比（-50=减速一半），动态结算
+        "explode_harm",  # buff: 到期爆炸的显示伤害量（×PRECISION 结算）
+        "explode_radius",  # buff: 到期爆炸半径（格，原值）
+        "block_regen",  # buff: 1=压制护盾/法力回复（EMP 压制）
+        "spell_vuln_percent",  # buff: 法术伤害承受变化百分比（扩增魔法 +35）
+        "invisible",  # buff: 1=隐形（风行/隐身术），感知层隐藏
+        "lifesteal_percent",  # buff/unit: 吸血百分比（吸血光环）
+        "aura_enemy",  # aura: 1=光环作用于敌人（腐蚀光环）而非友军
+        "aura_include_self",  # aura: 1=光环同时作用于提供者自身（母舰隐形场）
+        "true_sight",  # unit: 1=真视（探测全部隐形/隐身，Faerie Dragon）
         "mdg_projectile",  # 近战攻击是否为投射物
         "rdg_projectile",  # 远程攻击是否为投射物
         "projectile_lead",  # 远程投射物预判移动目标（0/1；科技 effect bonus）
@@ -1905,6 +1969,7 @@ class Rules(_Definitions):
     int_list_properties = {
         "resource_rewards",  # 物品/单位击杀奖励，[资源1数量, 资源2数量]
         "xp_thresholds",
+        "upkeep_tiers",  # pairs: <population_percent> <tax_percent> …
     }
     precision_list_properties = {
         "cost",
@@ -1912,6 +1977,7 @@ class Rules(_Definitions):
         "storage_bonus",
         "production_cost",
         "production_rates",
+        "revival_cost",
         # item: per-second income while held by apply_inventory_production host
         "inventory_production_rates",
     }
@@ -1952,6 +2018,7 @@ class Rules(_Definitions):
         "can_gather_deposit",  # 可开采的矿床（deposit）类型列表
         "can_gather_building", # 可开采的建筑类型列表（如 farm）
         "can_change_to",       # 单位可以变形为的单位类型列表
+        "can_merge_into",      # 两单位合并为目标单位（如星际 Archon：两名高阶圣堂合成一名）
         "line_upgrade_also",   # 研究 line_upgrade 时一并解锁/变形的其它形态（如垛墙+垛门）
         "addon_host_types",    # 附属建筑可依附的主建筑类型
         "can_have_addon",      # 主建筑可挂载的附属建筑类型
@@ -2104,7 +2171,12 @@ class Rules(_Definitions):
             targets = list(groups[-1][1] or [])
         entry["phase_bonus_targets"] = targets
         entry["phase_targets"] = targets
-    _RULES_ONLY_PROPERTIES = frozenset({"square_terrain", "rmg_deposit", "rmg_water"})
+    _RULES_ONLY_PROPERTIES = frozenset({
+        "square_terrain", "rmg_deposit", "rmg_water",
+        # Generic hero primary attributes / derived stat rows, consumed by
+        # soundrts.world_hero_attributes (not class attributes on Creature).
+        "attribute", "attr_bonus",
+    })
 
     def _migrate_legacy_projectile_delay(self):
         """将 mdg_delay/rdg_delay/projectile_speed 迁到分路 mdg_/rdg_projectile_speed。
@@ -2423,17 +2495,19 @@ class Rules(_Definitions):
         rules_build = _raw_class_attr(uc, "_rules_can_build", None)
         if rules_build and target in rules_build:
             return True
-        for a in ("can_build", "can_train", "can_upgrade_to", "can_research", "can_advance"):
+        for a in ("can_build", "can_train", "can_upgrade_to", "can_merge_into", "can_research", "can_advance"):
             if target in _raw_class_attr(uc, a, ()):
                 return True
         for attr in ("can_use", "can_use_skill", "can_use_tech"):
             for skill in _raw_class_attr(uc, attr, ()):
                 effect = self.get(skill, "effect")
-                if effect and "summon" in effect[:1] and target in effect:
+                if effect and effect[:1] in (["summon"], ["raise_dead"]) and target in effect:
                     return True
-        if getattr(uc, "morph_as_train", 0):
-            if target in _raw_class_attr(uc, "can_change_to", ()):
-                return True
+        # Free battlefield morphs (can_change_to without morph_as_train)
+        # also obtain the target form -- e.g. Hellion <-> Hellbat,
+        # Overlord -> Overseer, Corruptor -> Brood Lord.
+        if target in _raw_class_attr(uc, "can_change_to", ()):
+            return True
         # StarCraft tech-lab: factory does not list tank in can_train; the
         # addon grants it. Count the host as a maker so AI ``get 2 tank``
         # builds the factory (train still attaches the addon).

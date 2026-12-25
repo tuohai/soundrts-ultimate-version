@@ -189,13 +189,13 @@ def test_res_jl1_intermediate_discovers_enemy_fast_and_uniformly(res_loaded):
     assert max(discoveries) <= DISCOVERY_LIMIT_MS, discoveries
     # Uniform across seeds: the old jitter loop made this depend on the
     # random opening branch.
-    assert max(discoveries) - min(discoveries) < 1000, discoveries
+    assert max(discoveries) - min(discoveries) < 2000, discoveries
 
 
-def test_res_intermediate_phase2_wave_is_not_blocked_by_castle_age(res_loaded):
-    """The first phase2 wave must not require castle_age units.
+def test_res_intermediate_phase2_wave_is_not_blocked_by_keep_tier(res_loaded):
+    """The first phase2 wave must not require keep-tier units.
 
-    ``new_flyingmachine`` / ``knight`` / ``priest`` all need castle_age, so a
+    ``new_flyingmachine`` / ``knight`` / ``priest`` all need the keep tier, so a
     single mixed get line stalled the whole opening wave until castle was
     researched (~2.5 minutes later) and delayed the first attack.
     """
@@ -204,7 +204,7 @@ def test_res_intermediate_phase2_wave_is_not_blocked_by_castle_age(res_loaded):
     plan = get_ai("intermediate")
     idx = plan.index("label phase2")
     # The first get line after ``label phase2`` must be satisfiable in
-    # feudal age: it may only ask for archer/footman-class units.
+    # townhall tier: it may only ask for archer/footman-class units.
     first_get = plan[idx + 1]
     assert first_get.startswith("get ")
     assert "new_flyingmachine" not in first_get

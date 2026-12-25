@@ -1,0 +1,39 @@
+
+
+
+
+
+
+
+; sg4 — warcraft2 multiplayer skirmish map
+; Ported from res/multi/sg4.txt topology with warcraft2 economy.
+title 960086
+
+building_land meadow
+starting_units townhall 1 peasant 6
+starting_resources 300 150 0
+global_population_limit 100
+
+square_width 15
+nb_columns 13
+nb_lines 3
+west_east_paths a1 b1 c1 d1 e1 f1 g1 h1 i1 j1 k1 l1 a2 b2 c2 d2 e2 f2 g2 h2 i2 j2 k2 l2 a3 b3 c3 d3 e3 f3 g3 h3 i3 j3 k3 l3
+
+south_north_paths a1 a2 g1 g2 m1 m2
+
+gold_mine 10000 a1 a2 a3 m1 m2 m3
+gold_mine 2000 c1 c2 c3 k1 k2 k3
+gold_mine 3000 d1 d2 d3 j1 j2 j3
+gold_mine 4000 e1 e2 e3 i1 i2 i3
+gold_mine 5000 f1 f2 f3 h1 h2 h3
+
+forest 5000 a1 a2 a3 m1 m2 m3
+forest 1000 c1 c2 c3 d1 d2 d3 k1 k2 k3 j1 j2 j3
+forest 2000 e1 e2 e3 f1 f2 f3 i1 i2 i3 h1 h2 h3
+
+nb_meadows_by_square 3
+
+
+nb_players_min 2
+nb_players_max 6
+starting_squares b1 b2 b3 l1 l2 l3

@@ -1,0 +1,21 @@
+
+; kel5 — warcraft2 multiplayer skirmish map
+; Ported from res/multi/kel5.txt topology with warcraft2 economy.
+title 960043
+
+building_land meadow
+starting_units townhall 1 peasant 6
+starting_resources 300 150 0
+global_population_limit 100
+
+square_width 24
+nb_columns 1
+nb_lines 3
+south_north_paths a1 a2
+gold_mine 500 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3
+gold_mine 750 a1 a3 a1 a3
+nb_meadows_by_square 6
+
+nb_players_min 2
+nb_players_max 2
+starting_squares a1 a3

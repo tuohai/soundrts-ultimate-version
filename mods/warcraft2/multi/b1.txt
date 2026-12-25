@@ -1,0 +1,57 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+; b1 — warcraft2 multiplayer skirmish map
+; Ported from res/multi/b1.txt topology with warcraft2 economy.
+title 960001
+
+building_land meadow
+starting_units townhall 1 peasant 6
+starting_resources 300 150 0
+global_population_limit 100
+
+square_width 12
+nb_columns 9
+nb_lines 9
+
+
+west_east_paths d1 e1 d3 e3 a4 b4 d4 e4 g4 a5 h4 h5 a6 b6 d6 e6 g6 h6 d7 e7 d9 e9
+west_east_bridges c5 f5
+south_north_paths d1 e1 f1 d2 f2 a4 c4 d4 f4 g4 i4 a5 c5 d5 f5 g5 i5 d7 f7 d8 e8 f8
+south_north_bridges e3 e6
+
+
+gold_mine 750 e2 b5 e8 h5
+gold_mine 1000 d1 a6 f9 i3
+gold_mine 1500 f3 c4 d7 g6
+forest 750 e1 a5 e9 i5
+forest 1000 f2 c4 d8 h6
+forest 1250 e2 b5 e8 h5
+nb_meadows_by_square 2
+additional_meadows
+
+
+nb_players_min 2
+nb_players_max 4
+starting_squares e2 b5 e8 h5

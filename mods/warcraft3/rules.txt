@@ -1,0 +1,1903 @@
+; coding: utf-8
+; Warcraft 3: Reign of Chaos — standalone rule-driven total conversion.
+; Activate: SoundRTS.ini -> mods = warcraft3
+; Four factions (Human, Orc, Undead, Night Elf), gold + lumber economy,
+; upkeep taxation, hero attributes + XP + revival, and spellcasters.
+; Generic combat/economy SFX in ui/effects/ are reused from res;
+; spell-specific SFX are procedurally synthesized originals.
+
+clear
+
+def parameters
+nb_of_resource_types 2
+resource_names resource1 gold resource2 lumber
+upkeep_tiers 50 30 80 60
+upkeep_resources resource1
+achievements_enabled 0
+menace_armor_weight 1
+menace_dodge_weight 1
+menace_range_weight 0.15
+menace_speed_weight 0.2
+menace_hp_ref 50
+
+def gold_mine
+class deposit
+resource_type resource1
+; WC3 canonical gold mine (Agld): 10 gold per trip, 1.0 s inside the mine.
+; Entry capacity is 1 worker at a time (DataC mining capacity); other
+; workers queue/cycle outside. AI assigns at most 5 workers per mine
+; (saturation point: 5 workers bring in 10 gold/s = 1 trip/s at optimal
+; distance; Undead/Night Elf haunted/entangled mines pay the same capped
+; 10 gold/s with 5 slots). gather_trip_interval_ms paces entries to the
+; 1 s extraction cadence so a single mine can never exceed 1 trip/s
+; however short the walk is.
+extraction_time 1
+extraction_qty 10
+gather_slots 1
+gather_max_workers 5
+gather_trip_interval_ms 1000
+
+def forest
+class deposit
+resource_type resource2
+; WC3 original: peasant chops every ~1.1 s, 10 chops per trip -> ~11 s standing.
+extraction_time 11
+extraction_qty 20
+
+def meadow
+class building_land
+square_terrain meadows 50
+
+def wc3_building
+class building
+
+def wc3_unit
+class soldier
+is_healable 1
+
+; ---------- shared buildings ----------
+
+def town_hall
+is_a wc3_building
+cost 400 205
+hp_max 1500
+time_cost 60
+storable_resource_types resource1 resource2
+population_provided 10
+can_train peasant
+can_upgrade_to keep
+
+def keep
+is_a town_hall
+cost 300 150
+hp_max 1800
+time_cost 50
+can_upgrade_to castle
+
+def castle
+is_a keep
+can_upgrade_to
+cost 350 200
+hp_max 2200
+time_cost 55
+rdg 12
+rdg_cd 1.2
+rdg_range 7
+rdg_projectile 1
+rdg_projectile_speed 16
+
+def farm
+is_a wc3_building
+cost 80 20
+hp_max 450
+time_cost 15
+population_provided 6
+
+def barracks
+is_a wc3_building
+cost 160 50
+hp_max 700
+time_cost 25
+can_train footman knight priest
+
+def orc_barracks
+is_a wc3_building
+cost 160 50
+hp_max 700
+time_cost 25
+can_train grunt raider shaman troll_headhunter demolisher
+
+def altar_of_kings
+is_a wc3_building
+cost 180 50
+hp_max 700
+time_cost 30
+can_train paladin archmage
+can_train paladin archmage mountain_king
+def arcane_vault
+can_train rifleman
+is_a wc3_building
+cost 140 80
+hp_max 600
+time_cost 25
+can_research wc3_weapons_1 wc3_weapons_2 wc3_armor_1
+
+def scout_tower
+is_a wc3_building
+cost 125 25
+hp_max 500
+time_cost 20
+rdg 10
+rdg_cd 1.1
+rdg_range 7
+rdg_projectile 1
+rdg_projectile_speed 16
+
+; ---------- shared units ----------
+
+def peasant
+class worker
+cost 75 0
+hp_max 220
+speed 0.9
+time_cost 12
+mdg 6
+mdg_cd 1.2
+mdg_range 0.5
+can_gather_deposit gold_mine forest
+inventory_capacity 1
+can_build town_hall farm barracks altar_of_kings arcane_vault scout_tower arcane_sanctum gryphon_aviary workshop
+
+def footman
+is_a wc3_unit
+cost 135 0
+hp_max 420
+speed 1.2
+time_cost 15
+population_cost 2
+mdg 14
+mdg_cd 1.1
+mdg_range 0.5
+
+def knight
+is_a wc3_unit
+cost 245 60
+hp_max 835
+speed 1.6
+time_cost 45
+population_cost 4
+mdg 34
+mdg_cd 1.05
+mdg_range 0.5
+
+def priest
+heal_mana_cost 2
+is_a wc3_unit
+rdg 17
+rdg_cd 1.15
+rdg_range 7
+rdg_projectile 1
+rdg_projectile_speed 18
+cost 135 10
+hp_max 290
+speed 1.2
+time_cost 20
+population_cost 2
+mana_max 200
+mana_start 100
+mana_regen 2
+heal_level 8
+heal_cd 1
+heal_range 5
+can_use_tech wc3_dispel
+def paladin
+is_a wc3_unit
+is_a knight
+; Generic rules-driven hero attributes (name base per_level) and stat bonuses.
+attribute strength 22 2.5
+attribute agility 13 1.5
+attribute intelligence 17 3
+attr_bonus strength hp_max 25 mdg 1
+attr_bonus agility mdf 1
+attr_bonus intelligence mana_max 15
+xp_thresholds 200 500 900 1400 2000 2700
+is_revivable 1
+revival_time 40
+revival_cost 100000 0
+cost 425 100
+hp_max 650
+speed 1.2
+time_cost 35
+population_cost 5
+mdg 28
+mdg_cd 1.0
+mdg_range 0.5
+mana_max 225
+mana_start 150
+mana_regen 2
+can_use_tech wc3_holy_light wc3_divine_shield
+aura_radius 6
+aura_buffs wc3_devotion_buff
+aura_include_self 1
+def wc3_holy_light
+class skill
+mana_cost 65
+cooldown 8
+effect heal 250 undead_harm 250
+effect_target ask
+effect_range 7
+
+def wc3_divine_shield
+class skill
+mana_cost 75
+cooldown 35
+effect buffs wc3_divine_buff
+
+def wc3_weapons_1
+class upgrade
+cost 100 50
+time_cost 30
+effect bonus mdg 2
+effect_bonus_targets footman knight paladin grunt raider ghoul abomination
+
+; ---------- Orc ----------
+
+def great_hall
+is_a wc3_building
+storable_resource_types resource1 resource2
+population_provided 10
+cost 400 205
+hp_max 1500
+time_cost 60
+can_train peon
+can_upgrade_to stronghold
+
+def stronghold
+is_a great_hall
+cost 315 190
+hp_max 2000
+time_cost 55
+can_train peon
+can_upgrade_to fortress
+
+def fortress
+is_a stronghold
+can_upgrade_to
+cost 435 320
+hp_max 2400
+time_cost 60
+can_train peon
+
+def peon
+class worker
+can_gather_deposit gold_mine forest
+inventory_capacity 1
+cost 75 0
+hp_max 250
+speed 0.9
+time_cost 12
+mdg 7
+mdg_cd 1.1
+mdg_range 0.5
+can_build great_hall farm orc_barracks altar_of_storms garrison lumber_mill watch_tower beastiary spirit_lodge tauren_totem
+
+def garrison
+is_a wc3_building
+cost 120 40
+hp_max 550
+time_cost 20
+
+def altar_of_storms
+is_a wc3_building
+cost 180 50
+hp_max 700
+time_cost 30
+can_train blade_master far_seer
+
+def lumber_mill
+is_a wc3_building
+cost 120 40
+hp_max 550
+time_cost 20
+
+def watch_tower
+is_a wc3_building
+cost 125 25
+hp_max 500
+time_cost 20
+rdg 10
+rdg_cd 1.1
+rdg_range 7
+rdg_projectile 1
+rdg_projectile_speed 16
+
+def grunt
+is_a wc3_unit
+cost 200 0
+hp_max 700
+speed 1.2
+time_cost 18
+population_cost 3
+mdg 20
+mdg_cd 1.15
+mdg_range 0.5
+
+def raider
+is_a wc3_unit
+cost 180 40
+hp_max 610
+speed 1.6
+time_cost 25
+population_cost 3
+mdg 20
+mdg_cd 1.1
+mdg_range 0.5
+
+def shaman
+is_a wc3_unit
+cost 130 20
+hp_max 335
+speed 1.2
+time_cost 20
+population_cost 2
+rdg 12
+rdg_cd 1.5
+rdg_range 6
+rdg_projectile 1
+rdg_projectile_speed 16
+mana_max 200
+mana_start 100
+mana_regen 2
+can_use_tech wc3_lightning_bolt wc3_lightning_shield
+
+def blade_master
+is_a wc3_unit
+attribute strength 24 3
+attribute agility 18 1.7
+attribute intelligence 14 1.3
+attr_bonus strength hp_max 25 mdg 1
+attr_bonus agility mdf 1
+attr_bonus intelligence mana_max 15
+xp_thresholds 200 500 900 1400 2000 2700
+is_revivable 1
+revival_time 40
+revival_cost 100000 0
+cost 425 100
+hp_max 675
+speed 1.4
+time_cost 35
+population_cost 5
+mdg 32
+mdg_cd 0.9
+mdg_range 0.5
+mana_max 180
+mana_start 120
+mana_regen 2
+can_use_tech wc3_wind_walk
+bash_chance_percent 20
+bash_damage_bonus 80
+def wc3_lightning_bolt
+class skill
+mana_cost 80
+cooldown 9
+effect harm_target 50
+effect_target ask
+effect_range 7
+harm_level 50
+
+def wc3_wind_walk
+class skill
+mana_cost 75
+cooldown 25
+effect buffs wc3_windwalk_buff
+
+; ---------- Undead ----------
+
+def necropolis
+is_a wc3_building
+storable_resource_types resource1 resource2
+population_provided 10
+cost 400 205
+hp_max 1500
+time_cost 60
+can_train acolyte ghoul
+can_upgrade_to halls_of_the_dead
+
+def halls_of_the_dead
+is_a necropolis
+cost 300 150
+hp_max 1800
+time_cost 50
+can_train acolyte ghoul
+can_upgrade_to black_citadel
+
+def black_citadel
+is_a halls_of_the_dead
+can_upgrade_to
+cost 350 200
+hp_max 2200
+time_cost 55
+can_train acolyte ghoul
+
+def crypt
+is_a wc3_building
+cost 200 70
+hp_max 650
+time_cost 25
+can_train ghoul abomination necromancer banshee gargoyle frost_wyrm
+
+def altar_of_darkness
+is_a wc3_building
+cost 180 50
+hp_max 700
+time_cost 30
+can_train death_knight lich
+
+def ziggurat
+is_a wc3_building
+cost 60 20
+hp_max 400
+time_cost 15
+population_provided 6
+
+def undead_plague_tower
+is_a wc3_building
+cost 125 25
+hp_max 500
+time_cost 20
+rdg 10
+rdg_cd 1.1
+rdg_range 7
+rdg_projectile 1
+rdg_projectile_speed 15
+
+def ghoul
+is_undead 1
+class worker
+can_gather_deposit gold_mine forest
+; WC3 original ghoul: 1.35 s/chop x 10 chops (20 wood/trip) ~ 14 s standing.
+gather_time_forest 3
+inventory_capacity 1
+cost 120 0
+hp_max 340
+speed 1.2
+time_cost 14
+population_cost 2
+mdg 13
+mdg_cd 0.9
+mdg_range 0.5
+can_build necropolis crypt altar_of_darkness ziggurat undead_plague_tower slaughterhouse
+
+def acolyte
+is_undead 1
+class worker
+cost 75 0
+hp_max 220
+speed 1
+time_cost 12
+mdg 6
+mdg_cd 1.2
+mdg_range 0.5
+can_gather_deposit gold_mine forest
+inventory_capacity 1
+can_build necropolis crypt altar_of_darkness ziggurat undead_plague_tower slaughterhouse
+
+def abomination
+is_undead 1
+is_a wc3_unit
+cost 240 70
+hp_max 1175
+speed 1.2
+time_cost 28
+population_cost 4
+mdg 30
+mdg_cd 1.35
+mdg_range 0.5
+aura_radius 2
+aura_enemy 1
+aura_buffs wc3_disease_debuff
+def necromancer
+is_undead 1
+is_a wc3_unit
+rdg 17
+rdg_cd 1.15
+rdg_range 7
+rdg_projectile 1
+rdg_projectile_speed 18
+cost 130 20
+hp_max 305
+speed 1.2
+time_cost 20
+population_cost 2
+mana_max 200
+mana_start 100
+mana_regen 2
+can_use_tech wc3_raise_dead wc3_cripple
+
+def death_knight
+is_undead 1
+is_a wc3_unit
+attribute strength 22 2.8
+attribute agility 13 1.5
+attribute intelligence 17 3
+attr_bonus strength hp_max 25 mdg 1
+attr_bonus agility mdf 1
+attr_bonus intelligence mana_max 15
+xp_thresholds 200 500 900 1400 2000 2700
+is_revivable 1
+revival_time 40
+revival_cost 100000 0
+cost 425 100
+hp_max 675
+speed 1.2
+time_cost 35
+population_cost 5
+mdg 30
+mdg_cd 1.05
+mdg_range 0.5
+mana_max 225
+mana_start 150
+mana_regen 2
+can_use_tech wc3_death_coil wc3_death_pact
+aura_radius 6
+aura_buffs wc3_vampiric_buff
+aura_include_self 1
+def wc3_death_coil
+class skill
+mana_cost 75
+cooldown 8
+effect heal 200 undead_heal
+effect_target ask
+effect_range 7
+harm_level 200
+
+def wc3_death_pact
+class skill
+mana_cost 50
+cooldown 10
+effect consume 150 hp
+effect_target ask
+effect_range 6
+
+def wc3_raise_dead
+class skill
+mana_cost 75
+cooldown 12
+effect raise_dead 40 2 zombie
+effect_target ask
+effect_range 8
+
+; ---------- Night Elf ----------
+
+def tree_of_life
+is_a wc3_building
+storable_resource_types resource1 resource2
+population_provided 10
+cost 400 205
+hp_max 1500
+time_cost 60
+can_train wisp
+can_upgrade_to tree_of_ages
+
+def tree_of_ages
+is_a wc3_building
+storable_resource_types resource1 resource2
+population_provided 10
+cost 300 150
+hp_max 1800
+time_cost 50
+can_train wisp
+can_upgrade_to tree_of_eternity
+
+def tree_of_eternity
+is_a wc3_building
+storable_resource_types resource1 resource2
+population_provided 10
+can_upgrade_to
+cost 350 200
+hp_max 2200
+time_cost 55
+can_train wisp
+
+def moon_well
+is_a wc3_building
+cost 60 20
+hp_max 450
+time_cost 15
+population_provided 6
+
+def hunters_hall
+is_a wc3_building
+cost 180 40
+hp_max 700
+time_cost 25
+can_train archer huntress druid_of_the_claw druid_of_the_talon priestess_of_the_moon
+
+def altar_of_elders
+is_a wc3_building
+cost 180 50
+hp_max 700
+time_cost 30
+can_train demon_hunter keeper_of_the_grove
+
+def ancient_protector
+is_a wc3_building
+cost 125 25
+hp_max 600
+time_cost 20
+rdg 12
+rdg_cd 1.1
+rdg_range 8
+rdg_projectile 1
+rdg_projectile_speed 18
+
+def wisp
+class worker
+can_gather_deposit gold_mine forest
+inventory_capacity 1
+cost 60 0
+hp_max 120
+speed 1.2
+time_cost 12
+mdg 5
+mdg_cd 1.2
+mdg_range 0.5
+can_build tree_of_life tree_of_ages tree_of_eternity moon_well hunters_hall altar_of_elders ancient_protector temple_of_moons chimera_roost ancient_of_war ancient_of_lore
+
+def archer
+is_a wc3_unit
+cost 130 10
+hp_max 245
+speed 1.2
+time_cost 15
+population_cost 2
+rdg 17
+rdg_cd 1.15
+rdg_range 7
+rdg_projectile 1
+rdg_projectile_speed 18
+
+def huntress
+is_a wc3_unit
+mdg 34
+mdg_cd 1.05
+mdg_range 0.5
+cost 195 20
+hp_max 600
+speed 1.6
+time_cost 22
+population_cost 3
+rdg 17
+rdg_cd 1.2
+rdg_range 6
+rdg_projectile 1
+rdg_projectile_speed 17
+
+def druid_of_the_claw
+is_a archer
+cost 135 0
+hp_max 340
+speed 1.2
+time_cost 20
+population_cost 2
+mana_max 200
+mana_start 100
+mana_regen 2
+can_use_tech wc3_entangling_roots wc3_roar
+can_change_to druid_of_the_claw_bear
+change_time 1
+def demon_hunter
+is_a wc3_unit
+attribute strength 21 2.2
+attribute agility 24 2.9
+attribute intelligence 15 1.5
+attr_bonus strength hp_max 25 mdg 1
+attr_bonus agility mdf 1
+attr_bonus intelligence mana_max 15
+xp_thresholds 200 500 900 1400 2000 2700
+is_revivable 1
+revival_time 40
+revival_cost 100000 0
+cost 425 100
+hp_max 625
+speed 1.4
+time_cost 35
+population_cost 5
+mdg 28
+mdg_cd 0.8
+mdg_range 0.5
+mana_max 180
+mana_start 120
+mana_regen 2
+can_use_tech wc3_mana_burn
+aura_radius 3
+aura_enemy 1
+aura_buffs wc3_immolation_debuff
+mdg_dodge_rate 25000
+rdg_dodge_rate 25000
+def wc3_mana_burn
+class skill
+mana_cost 50
+cooldown 10
+effect burn_mana 50
+effect_target ask
+effect_range 5
+
+def wc3_entangling_roots
+class skill
+mana_cost 60
+cooldown 12
+effect debuffs wc3_entangle_debuff
+effect_target ask
+effect_range 6
+
+def arcane_sanctum
+is_a wc3_building
+cost 140 80
+hp_max 600
+time_cost 25
+can_train sorceress spell_breaker
+def gryphon_aviary
+is_a wc3_building
+cost 180 40
+hp_max 700
+time_cost 25
+can_train gryphon_rider dragonhawk_rider
+def workshop
+is_a wc3_building
+cost 130 60
+hp_max 550
+time_cost 20
+can_train siege_engine flying_machine
+def beastiary
+is_a wc3_building
+cost 140 40
+hp_max 600
+time_cost 25
+can_train kodo_beast wind_rider troll_batrider
+def spirit_lodge
+is_a wc3_building
+cost 140 40
+hp_max 550
+time_cost 20
+can_train witch_doctor spirit_walker
+
+def tauren_totem
+is_a wc3_building
+requirements stronghold
+cost 135 155
+hp_max 900
+time_cost 35
+can_train spirit_walker tauren
+def slaughterhouse
+is_a wc3_building
+cost 140 40
+hp_max 600
+time_cost 25
+can_train banshee gargoyle frost_wyrm
+def temple_of_moons
+is_a wc3_building
+cost 140 40
+hp_max 600
+time_cost 25
+can_train druid_of_the_talon priestess_of_the_moon
+def chimera_roost
+is_a wc3_building
+cost 190 60
+hp_max 700
+time_cost 30
+can_train chimera faerie_dragon hippogryph
+def ancient_of_war
+is_a wc3_building
+cost 130 40
+hp_max 700
+time_cost 20
+can_train archer huntress
+def ancient_of_lore
+is_a wc3_building
+cost 140 40
+hp_max 700
+time_cost 25
+can_train druid_of_the_talon faerie_dragon
+def rifleman
+is_a wc3_unit
+requirements arcane_vault
+cost 205 30
+hp_max 535
+speed 1.2
+time_cost 26
+population_cost 3
+rdg 21
+rdg_cd 1.5
+rdg_range 6
+rdg_targets ground air
+rdg_projectile 1
+rdg_projectile_speed 20
+def sorceress
+is_a wc3_unit
+requirements arcane_sanctum
+cost 155 20
+hp_max 325
+speed 1.2
+time_cost 30
+population_cost 2
+mana_max 200
+mana_start 100
+mana_regen 2
+rdg 11
+rdg_cd 1.75
+rdg_range 7
+rdg_targets ground air
+rdg_projectile 1
+rdg_projectile_speed 16
+can_use_tech wc3_slow wc3_brilliance
+def spell_breaker
+is_a wc3_unit
+requirements arcane_sanctum
+cost 215 30
+hp_max 600
+speed 1.3
+time_cost 28
+population_cost 3
+mana_max 250
+mana_start 100
+mana_regen 1
+mdg 14
+mdg_cd 1.9
+mdg_range 4
+can_use_tech wc3_spell_steal
+def gryphon_rider
+is_a wc3_unit
+airground_type air
+requirements gryphon_aviary
+cost 280 70
+hp_max 825
+speed 1.4
+time_cost 45
+population_cost 4
+rdg 50
+rdg_cd 2.2
+rdg_range 6
+rdg_targets ground air
+rdg_projectile 1
+rdg_projectile_speed 14
+def dragonhawk_rider
+is_a wc3_unit
+airground_type air
+requirements gryphon_aviary
+cost 200 30
+hp_max 575
+speed 1.6
+time_cost 28
+population_cost 3
+rdg 19
+rdg_cd 1.75
+rdg_range 5
+rdg_targets ground air
+rdg_projectile 1
+rdg_projectile_speed 16
+def flying_machine
+is_a wc3_unit
+airground_type air
+requirements workshop
+cost 90 30
+hp_max 200
+speed 1.8
+time_cost 13
+population_cost 1
+rdg 7
+rdg_cd 2.5
+rdg_range 5
+rdg_targets ground air
+rdg_projectile 1
+rdg_projectile_speed 16
+sight_range 12
+def siege_engine
+is_a wc3_unit
+requirements workshop
+cost 195 60
+hp_max 700
+speed 1
+time_cost 55
+population_cost 3
+rdg 50
+rdg_cd 2.1
+rdg_range 6
+rdg_projectile 1
+rdg_projectile_speed 12
+rdg_splash 20
+rdg_radius 2
+def troll_headhunter
+is_a wc3_unit
+cost 135 20
+hp_max 350
+speed 1.2
+time_cost 20
+population_cost 2
+rdg 25
+rdg_cd 2.3
+rdg_range 6
+rdg_targets ground air
+rdg_projectile 1
+rdg_projectile_speed 16
+can_upgrade_to troll_berserker
+def troll_berserker
+is_a wc3_unit
+cost 135 20
+hp_max 450
+speed 1.2
+time_cost 22
+population_cost 2
+rdg 25
+rdg_cd 2.3
+rdg_range 6
+rdg_targets ground air
+rdg_projectile 1
+rdg_projectile_speed 16
+def witch_doctor
+is_a wc3_unit
+requirements spirit_lodge
+cost 145 25
+hp_max 315
+speed 1.2
+time_cost 30
+population_cost 2
+mana_max 200
+mana_start 100
+mana_regen 2
+can_use_tech wc3_healing_ward wc3_stasis_trap
+def spirit_walker
+heal_mana_cost 2
+is_a wc3_unit
+requirements spirit_lodge
+cost 195 35
+hp_max 500
+speed 1.2
+time_cost 38
+population_cost 3
+mana_max 200
+mana_start 100
+mana_regen 2
+heal_level 10
+heal_cd 1
+heal_range 6
+can_use_tech wc3_dis_enchant wc3_ancestral_spirit
+def kodo_beast
+is_a wc3_unit
+requirements beastiary
+cost 255 60
+hp_max 1000
+speed 1
+time_cost 30
+population_cost 4
+rdg 18
+rdg_cd 1.44
+rdg_range 6
+rdg_targets ground air
+rdg_projectile 1
+rdg_projectile_speed 14
+def wind_rider
+is_a wc3_unit
+airground_type air
+requirements beastiary
+cost 265 40
+hp_max 570
+speed 1.4
+time_cost 35
+population_cost 4
+rdg 40
+rdg_cd 2
+rdg_range 6
+rdg_targets ground air
+rdg_projectile 1
+rdg_projectile_speed 16
+def troll_batrider
+is_a wc3_unit
+airground_type air
+requirements beastiary
+cost 160 40
+hp_max 325
+speed 1.4
+time_cost 28
+population_cost 2
+rdg 14
+rdg_cd 1.8
+rdg_range 5
+rdg_targets ground
+rdg_projectile 1
+rdg_projectile_speed 14
+rdg_splash 10
+rdg_radius 1.5
+
+def tauren
+is_a wc3_unit
+requirements fortress
+cost 300 100
+hp_max 1300
+speed 1.1
+time_cost 39
+population_cost 5
+mdg 35
+mdg_cd 1.4
+mdg_range 0.5
+cleave_percent 35
+cleave_radius 2
+def demolisher
+is_a wc3_unit
+requirements stronghold
+cost 220 50
+hp_max 425
+speed 0.9
+time_cost 40
+population_cost 4
+rdg 40
+rdg_cd 2
+rdg_range 7
+rdg_targets ground
+rdg_projectile 1
+rdg_projectile_speed 12
+
+def banshee
+is_undead 1
+is_a wc3_unit
+requirements slaughterhouse
+cost 155 30
+hp_max 285
+speed 1.2
+time_cost 28
+population_cost 2
+mana_max 200
+mana_start 100
+mana_regen 2
+can_use_tech wc3_curse wc3_amplify_magic wc3_siphon_mana
+def gargoyle
+is_undead 1
+is_a wc3_unit
+airground_type air
+requirements slaughterhouse
+cost 185 30
+hp_max 410
+speed 1.6
+time_cost 35
+population_cost 2
+mdg 20
+mdg_cd 1.4
+mdg_range 0.5
+rdg 20
+rdg_cd 2.2
+rdg_range 5
+rdg_targets ground
+rdg_projectile 1
+rdg_projectile_speed 14
+def frost_wyrm
+is_undead 1
+is_a wc3_unit
+airground_type air
+requirements slaughterhouse
+cost 385 120
+hp_max 1350
+speed 1.2
+time_cost 65
+population_cost 7
+rdg 104
+rdg_cd 3
+rdg_range 6
+rdg_targets ground air
+rdg_projectile 1
+rdg_projectile_speed 12
+rdg_splash 15
+rdg_radius 2
+def druid_of_the_talon
+is_a wc3_unit
+requirements temple_of_moons
+cost 150 10
+hp_max 280
+speed 1.2
+time_cost 25
+population_cost 2
+mana_max 200
+mana_start 100
+mana_regen 2
+can_use_tech wc3_faerie_fire wc3_cyclone
+def priestess_of_the_moon
+is_a wc3_unit
+is_a archer
+requirements temple_of_moons
+cost 135 0
+hp_max 290
+speed 1.2
+time_cost 28
+population_cost 2
+mana_max 200
+mana_start 100
+mana_regen 2
+rdg 15
+rdg_cd 1.8
+rdg_range 7
+rdg_targets ground air
+rdg_projectile 1
+rdg_projectile_speed 18
+can_use_tech wc3_starfall wc3_scout
+def faerie_dragon
+is_a wc3_unit
+airground_type air
+requirements chimera_roost
+cost 155 25
+hp_max 450
+speed 1.6
+time_cost 28
+population_cost 2
+rdg 15
+rdg_cd 1.5
+rdg_range 5
+rdg_targets ground air
+rdg_projectile 1
+rdg_projectile_speed 18
+true_sight 1
+detection_range 7
+def hippogryph
+is_a wc3_unit
+airground_type air
+requirements chimera_roost
+cost 160 20
+hp_max 525
+speed 1.8
+time_cost 28
+population_cost 2
+mdg 53
+mdg_cd 1.5
+mdg_range 0.5
+def chimera
+is_a wc3_unit
+airground_type air
+requirements chimera_roost
+cost 330 70
+hp_max 1000
+speed 1.1
+time_cost 55
+population_cost 5
+rdg 75
+rdg_cd 2.5
+rdg_range 6
+rdg_targets ground air
+rdg_projectile 1
+rdg_projectile_speed 12
+rdg_splash 15
+rdg_radius 2
+def archmage
+is_a wc3_unit
+attribute strength 19 1.5
+attribute agility 14 1.5
+attribute intelligence 22 2.9
+attr_bonus strength hp_max 25 mdg 1
+attr_bonus agility mdf 1
+attr_bonus intelligence mana_max 15
+xp_thresholds 200 500 900 1400 2000 2700
+is_revivable 1
+revival_time 40
+cost 425 100
+hp_max 500
+speed 1.2
+time_cost 35
+population_cost 5
+mana_max 300
+mana_start 200
+mana_regen 3
+rdg 12
+rdg_cd 1.5
+rdg_range 7
+rdg_targets ground air
+rdg_projectile 1
+rdg_projectile_speed 14
+can_use_tech wc3_blizzard wc3_summon_water_elemental
+aura_radius 6
+aura_buffs wc3_brilliance_aura_buff
+aura_include_self 1
+def far_seer
+is_a wc3_unit
+attribute strength 20 1.8
+attribute agility 16 1.5
+attribute intelligence 21 2.7
+attr_bonus strength hp_max 25 mdg 1
+attr_bonus agility mdf 1
+attr_bonus intelligence mana_max 15
+xp_thresholds 200 500 900 1400 2000 2700
+is_revivable 1
+revival_time 40
+cost 425 100
+hp_max 525
+speed 1.2
+time_cost 35
+population_cost 5
+mana_max 300
+mana_start 200
+mana_regen 2
+rdg 25
+rdg_cd 1.8
+rdg_range 7
+rdg_targets ground air
+rdg_projectile 1
+rdg_projectile_speed 16
+can_use_tech wc3_chain_lightning wc3_farseye
+def lich
+is_undead 1
+is_a wc3_unit
+attribute strength 21 1.6
+attribute agility 14 1.5
+attribute intelligence 22 2.9
+attr_bonus strength hp_max 25 mdg 1
+attr_bonus agility mdf 1
+attr_bonus intelligence mana_max 15
+xp_thresholds 200 500 900 1400 2000 2700
+is_revivable 1
+revival_time 40
+cost 425 100
+hp_max 525
+speed 1.2
+time_cost 35
+population_cost 5
+mana_max 300
+mana_start 200
+mana_regen 3
+rdg 25
+rdg_cd 1.8
+rdg_range 7
+rdg_targets ground air
+rdg_projectile 1
+rdg_projectile_speed 16
+can_use_tech wc3_frost_nova wc3_dark_ritual wc3_frost_armor
+def keeper_of_the_grove
+is_a wc3_unit
+is_a archer
+attribute strength 23 2.7
+attribute agility 13 1.2
+attribute intelligence 18 2.2
+attr_bonus strength hp_max 25 mdg 1
+attr_bonus agility mdf 1
+attr_bonus intelligence mana_max 15
+xp_thresholds 200 500 900 1400 2000 2700
+is_revivable 1
+revival_time 40
+cost 425 100
+hp_max 650
+speed 1.2
+time_cost 35
+population_cost 5
+mana_max 240
+mana_start 160
+mana_regen 2
+rdg 15
+rdg_cd 1.6
+rdg_range 7
+rdg_targets ground air
+rdg_projectile 1
+rdg_projectile_speed 14
+can_use_tech wc3_entangling_roots wc3_force_of_nature
+aura_radius 6
+aura_buffs wc3_tranquility_buff
+aura_include_self 1
+def wc3_slow
+class skill
+mana_cost 50
+cooldown 8
+effect debuffs wc3_slow_debuff
+effect_target ask
+effect_range 7
+def wc3_brilliance
+class skill
+mana_cost 0
+cooldown 1
+effect buffs wc3_brilliance_buff
+effect_target ask
+effect_range 6
+def wc3_spell_steal
+class skill
+mana_cost 75
+cooldown 3
+effect steal
+effect_target ask
+effect_range 7
+def wc3_healing_ward
+class skill
+mana_cost 80
+cooldown 10
+effect deploy 30 wc3_healing_ward_fx
+effect_target ask
+effect_range 6
+def wc3_stasis_trap
+class skill
+mana_cost 50
+cooldown 10
+effect deploy 20 wc3_stasis_trap_fx
+effect_target ask
+effect_range 6
+def wc3_dis_enchant
+class skill
+mana_cost 50
+cooldown 5
+effect purge
+effect_target ask
+effect_range 7
+def wc3_ancestral_spirit
+class skill
+mana_cost 75
+cooldown 15
+effect buffs wc3_ancestral_buff
+def wc3_curse
+class skill
+mana_cost 50
+cooldown 8
+effect debuffs wc3_curse_debuff
+effect_target ask
+effect_range 7
+def wc3_amplify_magic
+class skill
+mana_cost 50
+cooldown 10
+effect debuffs wc3_amplify_debuff
+effect_target ask
+effect_range 7
+def wc3_faerie_fire
+class skill
+mana_cost 50
+cooldown 8
+effect debuffs wc3_faerie_debuff
+effect_target ask
+effect_range 7
+def wc3_cyclone
+class skill
+mana_cost 75
+cooldown 12
+effect debuffs wc3_cyclone_debuff
+effect_target ask
+effect_range 7
+def wc3_starfall
+class skill
+mana_cost 100
+cooldown 30
+effect harm_area 50 6
+effect_target ask
+effect_range 10
+def wc3_scout
+class skill
+mana_cost 50
+cooldown 10
+effect deploy 10 wc3_scout_fx
+effect_target ask
+effect_range 10
+def wc3_blizzard
+class skill
+mana_cost 175
+cooldown 20
+effect harm_area 100 4
+effect_target ask
+effect_range 10
+harm_level 100
+def wc3_summon_water_elemental
+class skill
+mana_cost 125
+cooldown 60
+effect summon 60 water_elemental
+effect_target ask
+effect_range 6
+def wc3_chain_lightning
+class skill
+mana_cost 75
+cooldown 8
+effect chain 80 3 6
+effect_target ask
+effect_range 8
+harm_level 80
+def wc3_farseye
+class skill
+mana_cost 50
+cooldown 10
+effect deploy 15 wc3_scout_fx
+effect_target ask
+effect_range 10
+def wc3_frost_nova
+class skill
+mana_cost 100
+cooldown 10
+effect harm_area 100 4 wc3_frost_debuff
+effect_target ask
+effect_range 8
+harm_level 100
+def wc3_dark_ritual
+class skill
+mana_cost 0
+cooldown 10
+effect dark_ritual 50
+effect_target ask
+effect_range 6
+def wc3_force_of_nature
+class skill
+mana_cost 125
+cooldown 60
+effect summon 60 3 treant
+effect_target ask
+effect_range 6
+def wc3_weapons_2
+class upgrade
+requirements wc3_weapons_1
+cost 125 50
+time_cost 35
+effect bonus mdg 2
+effect_bonus_targets footman knight paladin grunt raider ghoul abomination rifleman spell_breaker
+def wc3_armor_1
+class upgrade
+cost 100 50
+time_cost 30
+effect bonus mdf 1
+effect_bonus_targets footman knight paladin grunt raider ghoul abomination
+
+; ---------- factions ----------
+
+def human
+class faction
+townhall town_hall
+house farm
+peasant peasant
+footman footman
+archer priest
+knight knight
+barracks barracks
+upkeep_tiers 50 30 80 60
+upkeep_resources resource1
+beginner wc3_human_beginner
+intermediate wc3_human_intermediate
+advanced wc3_human_advanced
+expert wc3_human_expert
+nightmare wc3_human_nightmare
+easy wc3_human_beginner
+aggressive wc3_human_intermediate
+starting_units town_hall 1 peasant 5 paladin 1
+starting_resources 500 150
+
+def orc
+class faction
+townhall great_hall
+house farm
+peasant peon
+footman grunt
+archer shaman
+knight raider
+barracks orc_barracks
+upkeep_tiers 50 30 80 60
+upkeep_resources resource1
+beginner wc3_orc_beginner
+intermediate wc3_orc_intermediate
+advanced wc3_orc_advanced
+expert wc3_orc_expert
+nightmare wc3_orc_nightmare
+easy wc3_orc_beginner
+aggressive wc3_orc_intermediate
+starting_units great_hall 1 peon 5 blade_master 1
+starting_resources 500 150
+
+def undead
+class faction
+townhall necropolis
+house ziggurat
+peasant acolyte
+footman ghoul
+archer necromancer
+knight abomination
+barracks crypt
+upkeep_tiers 50 30 80 60
+upkeep_resources resource1
+beginner wc3_undead_beginner
+intermediate wc3_undead_intermediate
+advanced wc3_undead_advanced
+expert wc3_undead_expert
+nightmare wc3_undead_nightmare
+easy wc3_undead_beginner
+aggressive wc3_undead_intermediate
+starting_units necropolis 1 ghoul 5 death_knight 1
+starting_resources 500 150
+
+def night_elf
+class faction
+townhall tree_of_life
+house moon_well
+peasant wisp
+footman archer
+archer huntress
+knight demon_hunter
+barracks hunters_hall
+upkeep_tiers 50 30 80 60
+upkeep_resources resource1
+beginner wc3_night_elf_beginner
+intermediate wc3_night_elf_intermediate
+advanced wc3_night_elf_advanced
+expert wc3_night_elf_expert
+nightmare wc3_night_elf_nightmare
+easy wc3_night_elf_beginner
+aggressive wc3_night_elf_intermediate
+starting_units tree_of_life 1 wisp 5 demon_hunter 1
+starting_resources 500 150
+
+; ---------- legacy base-name shells ----------
+
+def townhall
+class building
+
+def house
+class building
+
+
+; ---------- canonical skill settlement (engine) ----------
+def wc3_divine_buff
+class buff
+temporary 1
+duration 15
+stack 1
+invulnerable 1
+
+def wc3_windwalk_buff
+class buff
+temporary 1
+duration 20
+stack 1
+speed_slow_percent 40
+invisible 1
+
+def wc3_entangle_debuff
+class buff
+temporary 1
+duration 10
+stack 1
+negative 1
+rooted 1
+
+def wc3_slow_debuff
+class buff
+temporary 1
+duration 12
+stack 1
+negative 1
+speed_slow_percent -40
+attack_slow_percent 40
+
+def wc3_brilliance_buff
+class buff
+temporary 1
+duration 15
+stack 1
+stat mana_regen
+v 2
+
+def wc3_ancestral_buff
+class buff
+temporary 1
+duration 15
+stack 1
+invulnerable 1
+
+def wc3_curse_debuff
+class buff
+temporary 1
+duration 12
+stack 1
+negative 1
+stat mdg rdg
+percentage -50
+
+def wc3_amplify_debuff
+class buff
+temporary 1
+duration 15
+stack 1
+negative 1
+spell_vuln_percent 35
+
+def wc3_faerie_debuff
+class buff
+temporary 1
+duration 20
+stack 1
+negative 1
+miss_chance_percent 35
+
+def wc3_cyclone_debuff
+class buff
+temporary 1
+duration 6
+stack 1
+negative 1
+stop_actions 1
+invulnerable 1
+
+def wc3_frost_debuff
+class buff
+temporary 1
+duration 6
+stack 1
+negative 1
+speed_slow_percent -40
+attack_slow_percent 40
+
+def wc3_heal_hot
+class buff
+temporary 1
+duration 2
+stack 1
+stat hp_regen
+v 4
+
+def wc3_healing_ward_fx
+class effect
+buffs wc3_heal_hot
+buff_radius 4
+
+def wc3_stasis_debuff
+class buff
+temporary 1
+duration 3
+stack 1
+negative 1
+stop_actions 1
+invulnerable 1
+
+def wc3_stasis_trap_fx
+class effect
+debuffs wc3_stasis_debuff
+debuff_radius 3
+
+def wc3_scout_fx
+class effect
+is_a_detector 1
+detection_range 11
+sight_range 11
+airground_type air
+
+def water_elemental
+class soldier
+population_cost 0
+hp_max 400
+speed 1.4
+mdg 20
+mdg_cd 1.5
+mdg_range 0.5
+corpse 0
+decay 60
+
+def treant
+class soldier
+population_cost 0
+hp_max 300
+speed 1.2
+mdg 17
+mdg_cd 1.5
+mdg_range 0.5
+corpse 0
+decay 60
+
+def zombie
+class soldier
+population_cost 0
+hp_max 120
+speed 1.3
+mdg 13
+mdg_cd 1.0
+mdg_range 0.5
+corpse 0
+decay 40
+is_undead 1
+is_healable 0
+
+def wc3_bash_stun
+class buff
+temporary 1
+duration 1
+stack 1
+negative 1
+stop_actions 1
+
+def wc3_devotion_buff
+class buff
+temporary 1
+duration 3
+stack 1
+stat mdf rdf
+v 1
+
+def wc3_brilliance_aura_buff
+class buff
+temporary 1
+duration 3
+stack 1
+stat mana_regen
+v 1
+
+def wc3_vampiric_buff
+class buff
+temporary 1
+duration 3
+stack 1
+lifesteal_percent 30
+
+def wc3_tranquility_buff
+class buff
+temporary 1
+duration 3
+stack 1
+stat hp_regen
+v 3
+
+def wc3_roar_buff
+class buff
+temporary 1
+duration 30
+stack 1
+stat mdg
+percentage 25
+
+def wc3_avatar_buff
+class buff
+temporary 1
+duration 60
+stack 1
+stat mdg hp_max
+percentage 30
+
+def wc3_frost_armor_buff
+class buff
+temporary 1
+duration 30
+stack 1
+stat mdf rdf
+v 2
+
+def wc3_lightning_shield_buff
+class buff
+temporary 1
+duration 30
+stack 1
+stat mdf rdf
+v 1
+reflect_percent 20
+
+def wc3_cripple_debuff
+class buff
+temporary 1
+duration 15
+stack 1
+negative 1
+speed_slow_percent -25
+attack_slow_percent 50
+
+def wc3_immolation_debuff
+class buff
+temporary 1
+duration 3
+stack 1
+negative 1
+stat hp
+v 0
+dv 2
+dt 1
+
+def wc3_disease_debuff
+class buff
+temporary 1
+duration 3
+stack 1
+negative 1
+stat hp
+v 0
+dv 1
+dt 1
+
+def wc3_thunder_clap
+class skill
+mana_cost 125
+cooldown 20
+effect harm_area 100 3 wc3_slow_debuff
+effect_target ask
+effect_range 7
+harm_level 100
+
+def wc3_storm_bolt
+class skill
+mana_cost 100
+cooldown 12
+effect harm_target 120 wc3_bash_stun
+effect_target ask
+effect_range 8
+harm_level 120
+
+def wc3_avatar
+class skill
+mana_cost 150
+cooldown 60
+effect buffs wc3_avatar_buff
+
+def mountain_king
+is_a wc3_unit
+is_a knight
+attribute strength 25 3.2
+attribute agility 15 1.8
+attribute intelligence 17 1.7
+attr_bonus strength hp_max 25 mdg 1
+attr_bonus agility mdf 1
+attr_bonus intelligence mana_max 15
+xp_thresholds 200 500 900 1400 2000 2700
+is_revivable 1
+revival_time 40
+revival_cost 100000 0
+cost 425 100
+hp_max 700
+speed 1.2
+time_cost 35
+population_cost 5
+mdg 35
+mdg_cd 1.1
+mdg_range 0.5
+mana_max 225
+mana_start 150
+mana_regen 2
+bash_chance_percent 25
+bash_damage_bonus 50
+bash_stun_buff wc3_bash_stun
+bash_stun_ms 1000
+can_use_tech wc3_thunder_clap wc3_storm_bolt wc3_avatar
+
+def druid_of_the_claw_bear
+change_time 1
+can_change_to druid_of_the_claw
+is_a wc3_unit
+cost 135 0
+hp_max 550
+speed 1.1
+time_cost 20
+population_cost 2
+mdg 30
+mdg_cd 1.3
+mdg_range 0.5
+
+def wc3_roar
+class skill
+mana_cost 50
+cooldown 20
+effect buffs wc3_roar_buff
+
+def wc3_frost_armor
+class skill
+mana_cost 75
+cooldown 20
+effect buffs wc3_frost_armor_buff
+effect_target ask
+effect_range 7
+
+def wc3_lightning_shield
+class skill
+mana_cost 75
+cooldown 20
+effect buffs wc3_lightning_shield_buff
+effect_target ask
+effect_range 7
+
+def wc3_cripple
+class skill
+mana_cost 75
+cooldown 12
+effect debuffs wc3_cripple_debuff
+effect_target ask
+effect_range 7
+
+def wc3_siphon_mana
+class skill
+mana_cost 0
+cooldown 1
+effect siphon_mana
+effect_target ask
+effect_range 8
+
+def wc3_dispel
+class skill
+mana_cost 50
+cooldown 5
+effect purge
+effect_target ask
+effect_range 7

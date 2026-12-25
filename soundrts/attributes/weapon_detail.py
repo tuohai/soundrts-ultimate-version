@@ -7,7 +7,7 @@ from ..lib.nofloat import PRECISION
 from ..lib.msgs import nb2msg, nb2msg_float
 from ..clientmedia import voice
 from ..definitions import style
-from .utils import format_class_text
+from .utils import format_class_text, push_saved_attributes_state
 
 
 class WeaponDetail:
@@ -28,14 +28,8 @@ class WeaponDetail:
                 voice.item(mp.NO_SUCH_ATTRIBUTE)
                 return
             
-            # 保存当前状态，以便返回
-            self.parent._saved_attributes_state = {
-                'unit': self.parent._attributes_screen_unit,
-                'attrs': self.parent._attributes_screen_attrs,
-                'index': self.parent._current_attribute_index,
-                'sub_index': self.parent._current_sub_item_index,
-                'sub_items': self.parent._current_attribute_sub_items
-            }
+            # 保存当前状态，以便返回（栈式，支持嵌套钻入；含子项身份）
+            push_saved_attributes_state(self.parent)
             
             # 切换到详细界面
             self.parent._in_detail_attributes_screen = True

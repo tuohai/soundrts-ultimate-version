@@ -1,0 +1,42 @@
+
+
+
+
+
+
+
+
+; ce5 — warcraft2 multiplayer skirmish map
+; Ported from res/multi/ce5.txt topology with warcraft2 economy.
+title 960014
+
+building_land meadow
+starting_units townhall 1 peasant 6
+starting_resources 300 150 0
+global_population_limit 100
+
+square_width 12
+nb_columns 4
+nb_lines 4
+west_east_paths a1 a4 b1 b4 c1 c4
+west_east_bridges a2 a3 c2 c3
+south_north_paths a1 a2 a3 d1 d2 d3
+south_north_bridges b1 b3 c1 c3
+#random_choice
+gold_mine 1500 a2 b4 c1 d3
+#end_choice
+gold_mine 4500 a3 b1 c4 d2
+#end_random_choice
+#random_choice
+forest 750 a2 b4 c1 d3
+#end_choice
+forest 4000 a3 b1 c4 d2
+#end_choice
+forest 4000 a2 b4 c1 d3
+#end_random_choice
+nb_meadows_by_square 3
+additional_meadows a1 a4 d1 d4
+remove_meadows b2 b3 c2 c3
+nb_players_min 2
+nb_players_max 4
+starting_squares b2 b3 c2 c3

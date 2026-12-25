@@ -1,0 +1,59 @@
+
+
+
+
+
+
+
+
+
+
+; sg1 — starcraft1 multiplayer skirmish map
+; Ported from res/multi/sg1.txt topology with starcraft1 economy.
+title 960083
+
+building_land build_site
+starting_units townhall 1 peasant 6
+starting_resources 200 100
+global_population_limit 200
+
+square_width 12
+
+nb_columns 11
+nb_lines 11
+
+
+
+west_east_paths a1 b2 c3 d4 e5 f5 c4 b5
+west_east_paths a11 b10 c9 d8 e7 c8 b7
+west_east_paths j1 i2 h3 g4 h4 i5
+west_east_paths j11 i10 h9 g8 f7 h8 i7
+west_east_paths a6 b6 c6 d6 g6 h6 i6 j6
+
+west_east_bridges e6 f6
+
+south_north_paths b1 c2 d3 e4 e5 c4 b5
+south_north_paths b10 c9 d8 e7 e6 c7 b6
+south_north_paths j1 i2 h3 g4 g5 i4 j5
+south_north_paths j10 i9 h8 g7 g6 i7 j6
+
+south_north_bridges f5 f6
+
+
+mineral_field 75 c3 c9 i3 i9
+mineral_field 200 a6 k6
+mineral_field 500 e6 g6
+mineral_field 2000 f6
+
+mineral_field 50 c3 c9 i3 i9
+mineral_field 75 a6 k6
+mineral_field 150 e6 g6
+mineral_field 350 f6
+
+nb_meadows_by_square 4
+
+
+nb_players_min 2
+nb_players_max 4
+
+starting_squares a1 a11 k1 k11

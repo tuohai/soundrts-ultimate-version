@@ -169,7 +169,12 @@ def aura_buildings(world):
     """
     if world is None:
         return ()
-    registry = getattr(world, "_aura_buildings", None)
+    # World.__init__ always creates the registry; direct read with the old
+    # lazy-create fallback for world-less stubs (685k calls / 2min cw1).
+    try:
+        registry = world._aura_buildings
+    except AttributeError:
+        registry = None
     if registry is None:
         registry = {}
         try:
@@ -407,16 +412,57 @@ def apply_building_aura(building) -> int:
     """
     if not is_aura_building(building):
         return 0
-    level = aura_heal_level(building)
-    if level <= 0:
-        return 0
     targets = aura_target_types(building)
-    if not targets:
-        return 0
     radius = aura_radius_mm(building)
     if radius <= 0:
         return 0
     world = getattr(building, "world", None)
+    cx = getattr(building, "x", 0)
+    cy = getattr(building, "y", 0)
+    # --- Generic buff aura (WC3 hero auras / SC2 detector auras) ---
+    _raw_buffs = getattr(building, "aura_buffs", ()) or ()
+    if isinstance(_raw_buffs, str):
+        _raw_buffs = _raw_buffs.split()
+    buff_names = [str(b) for b in _raw_buffs if b]
+    _single = getattr(building, "aura_buff", "") or ""
+    if isinstance(_single, (list, tuple)):
+        buff_names.extend(str(b) for b in _single if b)
+    elif _single:
+        buff_names.append(str(_single))
+    buff_name = buff_names[0] if buff_names else ""
+    enemy_aura = int(getattr(building, "aura_enemy", 0) or 0)
+    include_self = int(getattr(building, "aura_include_self", 0) or 0)
+    if buff_names:
+        try:
+            for unit in _all_units(world):
+                if getattr(unit, "hp", 0) <= 0:
+                    continue
+                if unit is building and not include_self:
+                    continue
+                if not _within(unit, cx, cy, radius):
+                    continue
+                if targets and not _matches_targets(unit, targets):
+                    continue
+                if getattr(unit, "player", None) is None:
+                    continue
+                try:
+                    is_enemy = building.is_an_enemy(unit)
+                except Exception:
+                    is_enemy = False
+                if enemy_aura and not is_enemy:
+                    continue
+                if not enemy_aura and is_enemy:
+                    continue
+                if hasattr(unit, "add_buff"):
+                    for _bn in buff_names:
+                        unit.add_buff(str(_bn), building)
+        except Exception as exc:  # pragma: no cover - defensive
+            warning("aura buff application failed: %s", exc)
+    level = aura_heal_level(building)
+    if level <= 0:
+        return 0
+    if not targets:
+        return 0
     now = int(getattr(world, "time", 0) or 0) if world is not None else 0
     next_time = int(getattr(building, "_aura_heal_next_time", 0) or 0)
     if now < next_time:
@@ -425,8 +471,6 @@ def apply_building_aura(building) -> int:
 
     hp = level * PRECISION
     healed = 0
-    cx = getattr(building, "x", 0)
-    cy = getattr(building, "y", 0)
     try:
         for unit in _all_units(world):
             if unit is building:

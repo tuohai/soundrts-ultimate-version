@@ -39,9 +39,33 @@ class CreatureStatusUpdate(Entity):
                 del self._cooldowns[t]
                 self.notify('cooldown_end,%s' % t.type_name)
 
+    def _out_of_combat_for(self, delay):
+        """True when the unit has been out of combat for at least *delay* seconds."""
+        try:
+            delay_ms = float(delay) * PRECISION
+        except (TypeError, ValueError):
+            return True
+        if delay_ms <= 0:
+            return True
+        last = max(
+            int(getattr(self, "last_combat_time", 0) or 0),
+            int(getattr(self, "last_attack_time", 0) or 0),
+        )
+        return self.world.time - last >= delay_ms
+
     def regenerate(self):
         """生命和法力回复，支持自定义冷却时间和前摇"""
         current_time = self.world.time
+        # EMP suppression: shield/energy wiped units do not regenerate
+        # shield or mana while the EMP debuff is active. Checked here so
+        # every regen path honours it without duplicating the gate.
+        try:
+            from ..worldbuff import has_buff_flag
+
+            if has_buff_flag(self, "block_regen"):
+                return
+        except Exception:
+            pass
         self._regenerate_shield(current_time)
         if self.hp_regen and self.hp < self.hp_max:
             # 规则驱动 ``hp_regen_in_combat_only 1``（契丹 Ordo Cavalry）：
@@ -53,6 +77,9 @@ class CreatureStatusUpdate(Entity):
                 )
                 if current_time - last > 10000:
                     return
+            # Rules-driven delay before regeneration resumes after combat.
+            if not self._out_of_combat_for(getattr(self, "hp_regen_out_of_combat_delay", 0)):
+                return
             if current_time >= self.hp_regen_next_time:
                 hp_regen_ready = getattr(self, 'hp_regen_ready', 0)
                 if hp_regen_ready > 0:
@@ -71,6 +98,8 @@ class CreatureStatusUpdate(Entity):
                     self.hp_regen_next_time = current_time + hp_regen_cd
                 self.hp_regen_prep_end_time = 0
         if self.mana_regen and self.mana < self.mana_max:
+            if not self._out_of_combat_for(getattr(self, "mana_regen_out_of_combat_delay", 0)):
+                return
             if current_time >= self.mana_regen_next_time:
                 mana_regen_ready = getattr(self, 'mana_regen_ready', 0)
                 if mana_regen_ready > 0:
@@ -508,12 +537,26 @@ class CreatureStatusUpdate(Entity):
                 self._cached_buffs_hash = buffs_hash
             for b in self._cached_sorted_buffs:
                 if b.should_stop():
-                    b.stop(self)
+                    try:
+                        b.stop(self, expired=True)
+                    except TypeError:
+                        b.stop(self)
                     self._buffs.remove(b)
                 else:
                     b.update(self)
                     if self.is_dead:
                         return
+        # Rule-driven status effects (定身/静滞/变羊): freeze action & orders,
+        # but keep buff timers running so the effect expires naturally.
+        try:
+            from ..worldbuff import has_buff_flag
+
+            if has_buff_flag(self, "stop_actions"):
+                if self.action:
+                    self.action = None
+                return
+        except Exception:
+            pass
         if self._cooldowns:
             self._update_cooldowns()
         self.is_moving = False
@@ -837,6 +880,7 @@ class CreatureStatusUpdate(Entity):
         self.notify('disappear')
         self.delete()
     heal_level = 0
+    heal_mana_cost = 0
     heal_garrisoned = 0
     heal_next_time = 0
     harm_next_time = 0
@@ -865,12 +909,28 @@ class CreatureStatusUpdate(Entity):
             hp = self.heal_level * PRECISION // 25
         heal_radius = getattr(self, 'heal_radius', 0)
         heal_range = getattr(self, 'heal_range', 0)
+        # 星际式耗蓝治疗（heal_mana_cost > 0）：法力不足时整轮不治疗。
+        # 未写该标签的旧模组保持免费被动治疗（帝国时代僧侣/AoE2 建筑）。
+        mana_cost_of_heal = int(getattr(self, 'heal_mana_cost', 0) or 0)
+        if mana_cost_of_heal > 0:
+            current_mana = int(getattr(self, 'mana', 0) or 0)
+            if current_mana < mana_cost_of_heal:
+                if heal_cd > 0:
+                    self.heal_next_time = current_time + heal_cd
+                self.heal_prep_end_time = 0
+                return
         if int(getattr(self, 'heal_garrisoned', 0) or 0):
-            self._heal_garrisoned_units(hp)
+            healed = self._heal_garrisoned_units(hp)
+            if mana_cost_of_heal > 0 and healed:
+                self.mana = max(0, int(getattr(self, 'mana', 0) or 0) - mana_cost_of_heal)
         elif heal_range > 0:
-            self._heal_targeted_unit(hp, heal_range)
+            before = self._heal_targeted_unit(hp, heal_range)
+            if mana_cost_of_heal > 0 and before:
+                self.mana = max(0, int(getattr(self, 'mana', 0) or 0) - mana_cost_of_heal)
         else:
-            self._heal_area_units(hp, heal_radius)
+            before = self._heal_area_units(hp, heal_radius)
+            if mana_cost_of_heal > 0 and before:
+                self.mana = max(0, int(getattr(self, 'mana', 0) or 0) - mana_cost_of_heal)
         if heal_cd > 0:
             self.heal_next_time = current_time + heal_cd
         self.heal_prep_end_time = 0
@@ -880,7 +940,8 @@ class CreatureStatusUpdate(Entity):
         inside = getattr(self, 'inside', None)
         objects = getattr(inside, 'objects', None) if inside is not None else None
         if not objects:
-            return
+            return False
+        healed = False
         for u in list(objects):
             if getattr(u, 'hp', 0) <= 0:
                 continue
@@ -889,6 +950,8 @@ class CreatureStatusUpdate(Entity):
             if not self._can_heal(u):
                 continue
             u.hp = min(u.hp_max, u.hp + hp)
+            healed = True
+        return healed
 
     def _heal_area_units(self, hp, radius):
         """范围治疗模式"""
@@ -901,6 +964,7 @@ class CreatureStatusUpdate(Entity):
                 unit_ids.add(id(u))
         for u in unique_units:
             u.hp = min(u.hp_max, u.hp + hp)
+        return bool(unique_units)
 
     def _heal_targeted_unit(self, hp, range_limit):
         """单体瞄准治疗模式"""
@@ -917,6 +981,8 @@ class CreatureStatusUpdate(Entity):
                 best_distance = distance
         if best_target:
             best_target.hp = min(best_target.hp_max, best_target.hp + hp)
+            return True
+        return False
     heal_target_type = ()
 
     def _can_heal(self, other):

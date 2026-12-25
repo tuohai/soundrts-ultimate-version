@@ -75,6 +75,7 @@
 def beginner
 defeat_score 10
 counter_skill 25
+starting_resources 10 10
 workers 8
 get 8 peasant 5 footman 15 archer
 get 9 peasant 10 knight 30 archer 5 catapult 1 new_flyingmachine 5 priest 10 mage 1 darkarcher 10 dragon 10 flyingmachine
@@ -108,7 +109,7 @@ attack
 goto_random rush phase2
 
 label rush
-; knight needs stables -> castle_age.  Keeping it on this line blocked the
+; knight needs stables (keep tier).  Keeping it on this line blocked the
 ; whole plan (get only advances when every pair is satisfied), so the AI
 ; never reached the next `attack` line and never built the phase2 archer
 ; wave: on jl1 seed 42 the first troop reached the human base at 617400 ms
@@ -117,8 +118,8 @@ get 9 peasant 5 footman
 attack
 
 label phase2
-; Feudal army first: archer needs only feudal_age, so the first attack wave is
-; not blocked behind the castle_age units (new_flyingmachine / knight / priest)
+; Archer army first: archer only needs townhall-tier access, so the first wave is
+; not blocked behind the keep-tier units (new_flyingmachine / knight / priest)
 ; that used to delay the barracks by ~2.5 minutes on jl1.
 get 9 peasant 15 archer
 attack

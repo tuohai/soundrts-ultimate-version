@@ -1,0 +1,37 @@
+
+
+
+
+
+
+
+
+; z5-mm — starcraft1 multiplayer skirmish map
+; Ported from res/multi/z5-mm.txt topology with starcraft1 economy.
+title 960095
+
+building_land build_site
+starting_units townhall 1 peasant 6
+starting_resources 200 100
+global_population_limit 200
+
+square_width 12
+nb_columns 3
+nb_lines 3
+
+
+square_name 荆州 1,1 1,2 1,3
+square_name 南阳郡 1,1 1,2 1,3
+square_name 宛城 1,1 心也 1,2 濮阳 1,3
+
+west_east_paths 1,3 2,3
+
+south_north_paths 1,1 2,1 3,1 1,2 2,2 3,2
+
+mineral_field 100 1,1 3,1
+mineral_field 75 1,1 3,1
+
+nb_meadows_by_square 10
+nb_players_min 2
+nb_players_max 2
+starting_squares a1 c1

@@ -1,0 +1,277 @@
+; coding: utf-8
+; Warcraft 2 mod menu labels
+
+8130 Church
+8131 Fortress
+8170 Build a Town Hall and recruit an army.
+8171 Gather gold, lumber and oil.
+776004 Warcraft 2: Beyond the Dark Portal
+8003 Human
+8004 Orc
+8006 Gold
+8007 Lumber
+8008 Oil
+8010 Gold Mine
+8011 Forest
+8012 Oil Patch
+
+8100 Town Hall
+8101 Farm
+8103 Barracks
+8104 Stable
+8105 Blacksmith
+8106 Lumber Mill
+8107 Tower
+8108 Shipyard
+8109 Oil Rig
+8110 Altar of Storms
+8111 Temple of the Damned
+8112 Peasant
+8113 Peon
+8114 Footman
+8115 Grunt
+8116 Archer
+8117 Spearman
+8118 Knight
+8119 Raider
+8120 Mage
+8121 Cleric
+8122 Catapult
+8123 Death Knight
+8124 Transport Ship
+8125 Battleship
+8126 Weapons Upgrade
+8127 Lightning
+8128 Fireball
+8177 Keep
+8178 Castle
+
+; Map / UI
+7201 Black Portal Skirmish
+7202 Gather gold, lumber and oil, build a Barracks and raise an army.
+7203 Establish your base and field an army.
+7399 Population limit reached.
+
+
+; Multiplayer map names
+960001 b1
+960101 Skirmish on b1.
+960002 b2
+960102 Skirmish on b2.
+960003 bs1
+960103 Skirmish on bs1.
+960004 bs2
+960104 Skirmish on bs2.
+960005 can1
+960105 Skirmish on can1.
+960006 can2
+960106 Skirmish on can2.
+960007 can3
+960107 Skirmish on can3.
+960008 can4
+960108 Skirmish on can4.
+960009 can5
+960109 Skirmish on can5.
+960010 ce1
+960110 Skirmish on ce1.
+960011 ce2
+960111 Skirmish on ce2.
+960012 ce3
+960112 Skirmish on ce3.
+960013 ce4
+960113 Skirmish on ce4.
+960014 ce5
+960114 Skirmish on ce5.
+960015 cw1-mm
+960115 Skirmish on cw1-mm.
+960016 cw1
+960116 Skirmish on cw1.
+960017 jl1
+960117 Skirmish on jl1.
+960018 jl2
+960118 Skirmish on jl2.
+960019 jl3
+960119 Skirmish on jl3.
+960020 jl5
+960120 Skirmish on jl5.
+960021 jl6
+960121 Skirmish on jl6.
+960022 jl7
+960122 Skirmish on jl7.
+960023 jl8
+960123 Skirmish on jl8.
+960024 js1
+960124 Skirmish on js1.
+960025 js10
+960125 Skirmish on js10.
+960026 js11
+960126 Skirmish on js11.
+960027 js12
+960127 Skirmish on js12.
+960028 js13
+960128 Skirmish on js13.
+960029 js14
+960129 Skirmish on js14.
+960030 js15
+960130 Skirmish on js15.
+960031 js2
+960131 Skirmish on js2.
+960032 js3
+960132 Skirmish on js3.
+960033 js4
+960133 Skirmish on js4.
+960034 js5
+960134 Skirmish on js5.
+960035 js6
+960135 Skirmish on js6.
+960036 js7
+960136 Skirmish on js7.
+960037 js8
+960137 Skirmish on js8.
+960038 js9
+960138 Skirmish on js9.
+960039 kel1
+960139 Skirmish on kel1.
+960040 kel2
+960140 Skirmish on kel2.
+960041 kel3
+960141 Skirmish on kel3.
+960042 kel4
+960142 Skirmish on kel4.
+960043 kel5
+960143 Skirmish on kel5.
+960044 kel6
+960144 Skirmish on kel6.
+960045 m1
+960145 Skirmish on m1.
+960046 m2
+960146 Skirmish on m2.
+960047 m3
+960147 Skirmish on m3.
+960048 m4
+960148 Skirmish on m4.
+960049 m5
+960149 Skirmish on m5.
+960050 mb1
+960150 Skirmish on mb1.
+960051 mb2
+960151 Skirmish on mb2.
+960052 mb3
+960152 Skirmish on mb3.
+960053 mb4
+960153 Skirmish on mb4.
+960054 mb5
+960154 Skirmish on mb5.
+960055 mb6
+960155 Skirmish on mb6.
+960056 mb7
+960156 Skirmish on mb7.
+960057 mb8
+960157 Skirmish on mb8.
+960058 mb9
+960158 Skirmish on mb9.
+960059 ms1000
+960159 Skirmish on ms1000.
+960060 ms200
+960160 Skirmish on ms200.
+960061 ms500
+960161 Skirmish on ms500.
+960062 onj1
+960162 Skirmish on onj1.
+960063 pm1
+960163 Skirmish on pm1.
+960064 pm2
+960164 Skirmish on pm2.
+960065 pm3
+960165 Skirmish on pm3.
+960066 pm4
+960166 Skirmish on pm4.
+960067 pm5
+960167 Skirmish on pm5.
+960068 pm6
+960168 Skirmish on pm6.
+960069 pra1
+960169 Skirmish on pra1.
+960070 pra10
+960170 Skirmish on pra10.
+960071 pra11
+960171 Skirmish on pra11.
+960072 pra2
+960172 Skirmish on pra2.
+960073 pra3
+960173 Skirmish on pra3.
+960074 pra4
+960174 Skirmish on pra4.
+960075 pra5
+960175 Skirmish on pra5.
+960076 pra6
+960176 Skirmish on pra6.
+960077 pra7
+960177 Skirmish on pra7.
+960078 pra8
+960178 Skirmish on pra8.
+960079 pra9
+960179 Skirmish on pra9.
+960080 qc1
+960180 Skirmish on qc1.
+960081 qc2
+960181 Skirmish on qc2.
+960082 qc3
+960182 Skirmish on qc3.
+960083 sg1
+960183 Skirmish on sg1.
+960084 sg2
+960184 Skirmish on sg2.
+960085 sg3
+960185 Skirmish on sg3.
+960086 sg4
+960186 Skirmish on sg4.
+960087 swk1
+960187 Skirmish on swk1.
+960088 swk2a
+960188 Skirmish on swk2a.
+960089 swk2b
+960189 Skirmish on swk2b.
+960090 swk2c
+960190 Skirmish on swk2c.
+960091 z1
+960191 Skirmish on z1.
+960092 z2
+960192 Skirmish on z2.
+960093 z3
+960193 Skirmish on z3.
+960094 z4
+960194 Skirmish on z4.
+960095 z5-mm
+960195 Skirmish on z5-mm.
+960096 z5
+960196 Skirmish on z5.
+8300 Gryphon Aviary
+8301 Dragon Roost
+8302 Elven Ranger
+8303 Troll Berserker
+8304 Paladin
+8305 Ogre
+8306 Ogre Mage
+8307 Destroyer
+8308 Submarine
+8309 Gryphon Rider
+8310 Dragon
+8311 Goblin Zeppelin
+8312 Holy Light
+8313 Weapons 2
+8314 Armor 1
+
+; canonical mechanics completion
+8400 Polymorph
+8401 Blizzard
+8402 Bloodlust
+8403 Haste
+8404 Slow
+8405 Invisibility
+8406 Heal
+8407 Raise Dead
+8408 Death Coil
+8409 Eye of Kilrogg
+8410 Scryer Detect
+8411 Zombie

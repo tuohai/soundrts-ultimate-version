@@ -1,0 +1,822 @@
+; coding: utf-8
+; Warcraft 2: Beyond the Dark Portal — standalone rule-driven total conversion.
+; Activate: SoundRTS.ini -> mods = warcraft2
+; Two factions (Human, Orc), gold + lumber + oil economy, naval units,
+; mage/cleric spellcasters, and town-hall upgrades.
+; Generic combat/economy SFX in ui/effects/ are reused from res;
+; spell-specific SFX are procedurally synthesized originals.
+
+clear
+
+def parameters
+nb_of_resource_types 3
+resource_names resource1 gold resource2 lumber resource3 oil
+achievements_enabled 0
+menace_armor_weight 1
+menace_dodge_weight 1
+menace_range_weight 0.15
+menace_speed_weight 0.2
+menace_hp_ref 50
+
+def gold_mine
+class deposit
+resource_type resource1
+; WC2 original: short stay inside mine, most of gold trip is walking.
+extraction_time 1
+extraction_qty 15
+
+def forest
+class deposit
+resource_type resource2
+; WC2 original: 51 chops per 100-lumber load; scaled to mod's 12/trip economy.
+extraction_time 12
+extraction_qty 12
+
+def oil_patch
+class deposit
+resource_type resource3
+extraction_time 2
+extraction_qty 10
+
+def meadow
+class building_land
+square_terrain meadows 50
+
+def wc2_building
+class building
+
+def wc2_unit
+class soldier
+is_healable 1
+
+; ---------- shared buildings ----------
+
+def town_hall
+is_a wc2_building
+cost 400 200 0
+hp_max 1500
+time_cost 60
+storable_resource_types resource1 resource2 resource3
+population_provided 10
+can_train peasant
+can_upgrade_to keep
+
+def keep
+is_a town_hall
+cost 300 150 0
+hp_max 1800
+time_cost 50
+can_upgrade_to castle
+
+def castle
+is_a keep
+cost 400 200 0
+hp_max 2200
+time_cost 60
+rdg 10
+rdg_cd 1.2
+rdg_range 7
+rdg_projectile 1
+rdg_projectile_speed 14
+
+def farm
+is_a wc2_building
+cost 80 20 0
+hp_max 450
+time_cost 15
+population_provided 6
+
+def barracks
+is_a wc2_building
+cost 150 60 0
+hp_max 700
+time_cost 25
+can_train footman archer catapult
+
+def stable
+is_a wc2_building
+cost 140 80 0
+hp_max 550
+time_cost 20
+can_train knight
+
+def orc_stable
+is_a wc2_building
+cost 140 80 0
+hp_max 550
+time_cost 20
+can_train knight ogre
+
+def blacksmith
+is_a wc2_building
+cost 120 60 0
+hp_max 550
+time_cost 20
+can_research wc2_weapons_1 wc2_weapons_2 wc2_armor_1
+
+def lumber_mill
+is_a wc2_building
+cost 100 50 0
+hp_max 550
+time_cost 20
+
+def tower
+is_a wc2_building
+cost 140 40 0
+hp_max 600
+time_cost 22
+rdg 10
+rdg_cd 1.1
+rdg_range 7
+rdg_projectile 1
+rdg_projectile_speed 14
+is_a_detector 1
+detection_range 7
+def shipyard
+is_a wc2_building
+cost 150 100 0
+hp_max 700
+time_cost 30
+can_train transport_ship battleship destroyer submarine
+building_land meadow
+
+def oil_rig
+is_a wc2_building
+cost 100 50 0
+hp_max 450
+time_cost 20
+is_an_extractor 1
+requires_deposit oil_patch
+resource_type resource3
+extraction_time 2
+extraction_qty 10
+auto_production 1
+production_type resource3
+production_qty 10
+
+def church
+is_a wc2_building
+cost 150 100 0
+hp_max 550
+time_cost 25
+can_train cleric mage
+
+def altar_of_storms
+is_a wc2_building
+cost 150 100 0
+hp_max 500
+time_cost 25
+can_research wc2_lightning
+
+def temple_of_the_damned
+is_a wc2_building
+cost 150 100 0
+hp_max 500
+time_cost 25
+can_train death_knight
+can_research wc2_fireball
+
+; ---------- shared units ----------
+
+def peasant
+class worker
+cost 50 0 0
+hp_max 30
+speed 1.2
+time_cost 10
+mdg 3
+mdg_cd 1.2
+mdg_range 0.5
+can_gather_deposit gold_mine forest oil_patch
+can_gather_building oil_rig
+inventory_capacity 1
+can_build town_hall farm barracks stable church blacksmith lumber_mill tower shipyard oil_rig gryphon_aviary
+
+def footman
+is_a wc2_unit
+cost 60 0 0
+hp_max 60
+speed 1.2
+time_cost 12
+population_cost 1
+mdg 8
+mdg_cd 1.0
+mdg_range 0.5
+
+def archer
+can_upgrade_to elven_ranger
+is_a wc2_unit
+cost 50 5 0
+hp_max 40
+speed 1.2
+time_cost 13
+population_cost 1
+rdg 7
+rdg_cd 1.1
+rdg_range 6
+rdg_projectile 1
+rdg_projectile_speed 13
+
+def knight
+can_upgrade_to paladin
+is_a wc2_unit
+cost 80 10 0
+hp_max 90
+speed 1.6
+time_cost 20
+population_cost 1
+mdg 13
+mdg_cd 0.95
+mdg_range 0.5
+
+def mage
+can_upgrade_to
+is_a wc2_unit
+cost 70 0 0
+hp_max 40
+speed 1
+time_cost 25
+population_cost 2
+rdg 8
+rdg_cd 1.4
+rdg_range 6
+rdg_projectile 1
+rdg_projectile_speed 14
+mana_max 80
+mana_start 40
+mana_regen 1
+can_use_tech wc2_lightning wc2_blizzard wc2_polymorph wc2_invisibility wc2_scryer_detect
+
+def cleric
+can_upgrade_to
+heal_mana_cost 2
+is_a wc2_unit
+rdg 7
+rdg_cd 1.1
+rdg_range 6
+rdg_projectile 1
+rdg_projectile_speed 13
+cost 70 0 0
+hp_max 40
+speed 1
+time_cost 25
+population_cost 2
+mana_max 80
+mana_start 40
+mana_regen 1
+heal_level 4
+heal_cd 1
+heal_range 5
+can_use_tech wc2_heal
+def transport_ship
+can_upgrade_to
+transport_volume 99
+is_a wc2_unit
+mdg 13
+mdg_cd 0.95
+mdg_range 0.5
+cost 60 20 20
+hp_max 220
+speed 1
+airground_type water
+time_cost 20
+population_cost 2
+transport_capacity 6
+
+def battleship
+can_upgrade_to
+transport_volume 99
+is_a wc2_unit
+mdg 13
+mdg_cd 0.95
+mdg_range 0.5
+cost 80 50 50
+hp_max 110
+speed 0.8
+airground_type water
+time_cost 35
+population_cost 4
+rdg 18
+rdg_cd 1.4
+rdg_range 8
+rdg_projectile 1
+rdg_projectile_speed 16
+
+def wc2_weapons_1
+class upgrade
+cost 100 50 0
+time_cost 25
+effect bonus mdg 2
+effect_bonus_targets footman knight grunt raider
+effect bonus rdg 2
+effect_bonus_targets archer mage spearman catapult
+
+def wc2_lightning
+class skill
+mana_cost 25
+cooldown 10
+effect harm_target 20
+effect_target ask
+effect_range 7
+harm_level 20
+
+def wc2_fireball
+class skill
+mana_cost 25
+cooldown 10
+effect harm_target 22
+effect_target ask
+effect_range 7
+harm_level 22
+
+; ---------- Orc counterparts ----------
+
+def great_hall
+is_a wc2_building
+storable_resource_types resource1 resource2 resource3
+population_provided 10
+cost 400 200 0
+hp_max 1600
+time_cost 60
+can_train peon
+can_upgrade_to fortress
+
+def fortress
+is_a great_hall
+cost 400 200 0
+hp_max 2200
+time_cost 60
+
+def peon
+class worker
+can_gather_deposit gold_mine forest oil_patch
+can_gather_building oil_rig
+inventory_capacity 1
+cost 50 0 0
+hp_max 30
+speed 1.2
+time_cost 10
+mdg 4
+mdg_cd 1.1
+mdg_range 0.5
+can_build great_hall farm barracks orc_stable lumber_mill blacksmith tower shipyard oil_rig altar_of_storms temple_of_the_damned dragon_roost
+
+def grunt
+is_a wc2_unit
+cost 70 0 0
+hp_max 60
+speed 1.2
+time_cost 12
+population_cost 1
+mdg 9
+mdg_cd 1.0
+mdg_range 0.5
+
+def spearman
+can_upgrade_to troll_berserker
+is_a wc2_unit
+cost 60 15 0
+hp_max 40
+speed 1.2
+time_cost 12
+population_cost 1
+rdg 6
+rdg_cd 1.2
+rdg_range 5
+rdg_projectile 1
+rdg_projectile_speed 14
+
+def raider
+can_upgrade_to
+is_a wc2_unit
+cost 110 40 0
+hp_max 90
+speed 1.6
+time_cost 20
+population_cost 1
+mdg 13
+mdg_cd 0.9
+mdg_range 0.5
+
+def catapult
+can_upgrade_to
+is_a wc2_unit
+mdg 13
+mdg_cd 0.95
+mdg_range 0.5
+cost 90 30 0
+hp_max 110
+speed 0.6
+time_cost 28
+population_cost 2
+rdg 22
+rdg_cd 2.4
+rdg_range 8
+rdg_projectile 1
+rdg_projectile_speed 12
+
+def death_knight
+can_upgrade_to
+is_a wc2_unit
+cost 120 0 0
+hp_max 60
+speed 1.2
+time_cost 28
+population_cost 2
+rdg 10
+rdg_cd 1.2
+rdg_range 6
+rdg_projectile 1
+rdg_projectile_speed 14
+mana_max 80
+mana_start 40
+mana_regen 1
+can_use_tech wc2_fireball wc2_death_coil wc2_raise_dead wc2_slow
+
+def gryphon_aviary
+is_a wc2_building
+cost 200 100 0
+hp_max 700
+time_cost 30
+can_train gryphon_rider goblin_zeppelin
+def dragon_roost
+is_a wc2_building
+cost 200 100 0
+hp_max 700
+time_cost 30
+can_train dragon goblin_zeppelin
+def elven_ranger
+is_a wc2_unit
+requirements gryphon_aviary
+cost 50 5 0
+hp_max 50
+speed 1.2
+time_cost 12
+population_cost 1
+rdg 9
+rdg_cd 1.1
+rdg_range 6
+rdg_projectile 1
+rdg_projectile_speed 14
+def troll_berserker
+is_a wc2_unit
+requirements dragon_roost
+cost 50 5 0
+hp_max 50
+speed 1.2
+time_cost 12
+population_cost 1
+rdg 9
+rdg_cd 1.1
+rdg_range 6
+rdg_projectile 1
+rdg_projectile_speed 14
+hp_regen 0.5
+hp_regen_cd 5
+def paladin
+heal_mana_cost 2
+is_a wc2_unit
+is_a knight
+requirements castle
+cost 80 10 0
+hp_max 90
+speed 1.6
+time_cost 15
+population_cost 1
+mdg 12
+mdg_cd 0.95
+mdg_range 0.5
+mana_max 80
+mana_start 40
+mana_regen 2
+heal_level 8
+heal_cd 1
+heal_range 5
+can_use_tech wc2_holy_light wc2_haste wc2_eye_of_kilrogg
+def ogre
+is_a wc2_unit
+cost 80 10 0
+hp_max 90
+speed 1.6
+time_cost 15
+population_cost 1
+mdg 12
+mdg_cd 0.95
+mdg_range 0.5
+can_upgrade_to ogre_mage
+def ogre_mage
+is_a wc2_unit
+is_a ogre
+requirements fortress
+cost 120 10 0
+hp_max 90
+speed 1.6
+time_cost 15
+population_cost 1
+mdg 12
+mdg_cd 0.95
+mdg_range 0.5
+mana_max 80
+mana_start 40
+mana_regen 2
+can_use_tech wc2_fireball wc2_lightning wc2_bloodlust
+def destroyer
+can_upgrade_to
+is_a wc2_unit
+mdg 13
+mdg_cd 0.95
+mdg_range 0.5
+airground_type water
+cost 70 35 70
+hp_max 100
+speed 1.2
+time_cost 15
+population_cost 2
+rdg 35
+rdg_cd 1.5
+rdg_range 6
+rdg_targets water air
+rdg_projectile 1
+rdg_projectile_speed 14
+def submarine
+can_upgrade_to
+is_a wc2_unit
+mdg 13
+mdg_cd 0.95
+mdg_range 0.5
+airground_type water
+cost 80 15 80
+hp_max 60
+speed 0.9
+time_cost 17
+population_cost 2
+rdg 50
+rdg_cd 2
+rdg_range 7
+rdg_targets water
+rdg_projectile 1
+rdg_projectile_speed 12
+is_invisible 1
+def gryphon_rider
+is_a wc2_unit
+airground_type air
+cost 250 0 0
+hp_max 100
+speed 1.7
+time_cost 42
+population_cost 2
+rdg 16
+rdg_cd 1.5
+rdg_range 5
+rdg_targets ground air
+rdg_projectile 1
+rdg_projectile_speed 12
+rdg_splash 8
+rdg_radius 1.5
+def dragon
+is_a wc2_unit
+airground_type air
+cost 250 0 0
+hp_max 100
+speed 1.7
+time_cost 42
+population_cost 2
+rdg 16
+rdg_cd 1.5
+rdg_range 5
+rdg_targets ground air
+rdg_projectile 1
+rdg_projectile_speed 12
+rdg_splash 8
+rdg_radius 1.5
+def goblin_zeppelin
+is_a wc2_unit
+airground_type air
+cost 140 0 0
+hp_max 120
+speed 1.4
+time_cost 20
+population_cost 2
+sight_range 10
+def wc2_holy_light
+class skill
+mana_cost 30
+cooldown 8
+effect heal 100 undead_harm 100
+effect_target ask
+effect_range 6
+def wc2_weapons_2
+class upgrade
+requirements wc2_weapons_1
+cost 120 60 0
+time_cost 30
+effect bonus mdg 2
+effect_bonus_targets footman knight grunt raider paladin ogre
+effect bonus rdg 2
+effect_bonus_targets archer mage spearman catapult elven_ranger troll_berserker
+def wc2_armor_1
+class upgrade
+cost 100 50 0
+time_cost 25
+effect bonus mdf 1
+effect_bonus_targets footman knight grunt raider peasant peon paladin ogre
+
+; ---------- factions ----------
+
+def human
+class faction
+townhall town_hall
+house farm
+peasant peasant
+footman footman
+archer archer
+knight knight
+barracks barracks
+beginner wc2_human_beginner
+intermediate wc2_human_intermediate
+advanced wc2_human_advanced
+expert wc2_human_expert
+nightmare wc2_human_nightmare
+easy wc2_human_beginner
+aggressive wc2_human_intermediate
+starting_units town_hall 1 peasant 5
+starting_resources 250 100 0
+
+def orc
+class faction
+townhall great_hall
+house farm
+peasant peon
+footman grunt
+archer spearman
+knight raider
+barracks barracks
+beginner wc2_orc_beginner
+intermediate wc2_orc_intermediate
+advanced wc2_orc_advanced
+expert wc2_orc_expert
+nightmare wc2_orc_nightmare
+easy wc2_orc_beginner
+aggressive wc2_orc_intermediate
+starting_units great_hall 1 peon 5
+starting_resources 250 100 0
+
+; ---------- legacy base-name shells ----------
+
+def townhall
+class building
+
+def house
+class building
+
+def wc2_polymorph
+class skill
+mana_cost 30
+cooldown 15
+effect polymorph wc2_polymorphed
+effect_target ask
+effect_range 7
+
+def wc2_polymorphed
+class buff
+temporary 1
+duration 8
+stack 1
+negative 1
+stop_actions 1
+
+def wc2_blizzard
+class skill
+mana_cost 70
+cooldown 20
+effect delay 0 harm_area 30 3
+effect_target ask
+effect_range 9
+harm_level 30
+
+def wc2_bloodlust
+class skill
+mana_cost 40
+cooldown 12
+effect buffs wc2_bloodlust_buff
+effect_target ask
+effect_range 7
+
+def wc2_bloodlust_buff
+class buff
+temporary 1
+duration 20
+stack 1
+stat mdg rdg
+percentage 25
+attack_slow_percent -25
+speed_slow_percent 25
+
+def wc2_haste
+class skill
+mana_cost 40
+cooldown 12
+effect buffs wc2_haste_buff
+effect_target ask
+effect_range 7
+
+def wc2_haste_buff
+class buff
+temporary 1
+duration 20
+stack 1
+attack_slow_percent -50
+speed_slow_percent 50
+
+def wc2_slow
+class skill
+mana_cost 40
+cooldown 12
+effect debuffs wc2_slow_debuff
+effect_target ask
+effect_range 7
+
+def wc2_slow_debuff
+class buff
+temporary 1
+duration 15
+stack 1
+negative 1
+speed_slow_percent -50
+attack_slow_percent 50
+
+def wc2_invisibility
+class skill
+mana_cost 50
+cooldown 15
+effect buffs wc2_invisibility_buff
+effect_target ask
+effect_range 6
+
+def wc2_invisibility_buff
+class buff
+temporary 1
+duration 20
+stack 1
+invisible 1
+
+def wc2_heal
+class skill
+mana_cost 35
+cooldown 8
+effect heal 80
+effect_target ask
+effect_range 7
+
+def wc2_raise_dead
+class skill
+mana_cost 60
+cooldown 15
+effect raise_dead 40 2 zombie
+effect_target ask
+effect_range 6
+
+def wc2_death_coil
+class skill
+mana_cost 50
+cooldown 10
+effect heal 100 undead_heal
+effect_target ask
+effect_range 7
+harm_level 100
+
+def wc2_eye_of_kilrogg
+class skill
+mana_cost 40
+cooldown 10
+effect deploy 20 wc2_eye_fx
+effect_target ask
+effect_range 10
+
+def wc2_eye_fx
+class effect
+is_a_detector 1
+detection_range 8
+sight_range 8
+airground_type air
+
+def zombie
+class soldier
+population_cost 0
+hp_max 120
+speed 1.3
+mdg 13
+mdg_cd 1.0
+mdg_range 0.5
+corpse 0
+decay 40
+is_undead 1
+is_healable 0
+
+def wc2_scryer_detect
+class skill
+mana_cost 40
+cooldown 12
+effect deploy 10 wc2_eye_fx
+effect_target ask
+effect_range 10

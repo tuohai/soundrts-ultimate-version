@@ -1,0 +1,545 @@
+; coding: utf-8
+; Warcraft 1: Orcs & Humans — standalone rule-driven total conversion.
+; Activate: SoundRTS.ini -> mods = warcraft1
+; Two factions (Human, Orc), gold + lumber economy, 8-bit era unit roster,
+; simple spellcasters and town hall upgrades.
+; Generic combat/economy SFX in ui/effects/ are reused from res;
+; spell-specific SFX are procedurally synthesized originals.
+
+clear
+
+def parameters
+nb_of_resource_types 2
+resource_names resource1 gold resource2 lumber
+achievements_enabled 0
+menace_armor_weight 1
+menace_dodge_weight 1
+menace_range_weight 0.15
+menace_speed_weight 0.2
+menace_hp_ref 50
+
+def gold_mine
+class deposit
+resource_type resource1
+; WC1 original: short stay inside mine, most of gold trip is walking.
+extraction_time 1
+extraction_qty 15
+
+def forest
+class deposit
+resource_type resource2
+; WC1 original: ~50 chops per 100-lumber load; scaled to mod's 12/trip economy.
+extraction_time 12
+extraction_qty 12
+
+def meadow
+class building_land
+square_terrain meadows 50
+
+def wc1_building
+class building
+
+def wc1_unit
+class soldier
+is_healable 1
+
+; ---------- shared / neutral ----------
+
+def town_hall
+is_a wc1_building
+cost 400 200
+hp_max 1200
+time_cost 60
+storable_resource_types resource1 resource2
+population_provided 10
+can_train peasant
+can_upgrade_to keep
+
+def keep
+is_a town_hall
+cost 300 150
+hp_max 1500
+time_cost 50
+
+def stronghold
+is_a great_hall
+cost 400 200
+hp_max 1800
+time_cost 60
+
+def farm
+is_a wc1_building
+cost 80 20
+hp_max 400
+time_cost 15
+population_provided 6
+
+def barracks
+is_a wc1_building
+cost 150 50
+hp_max 600
+time_cost 25
+can_train footman archer catapult
+
+def stable
+is_a wc1_building
+cost 140 80
+hp_max 500
+time_cost 20
+can_train knight
+
+def church
+is_a wc1_building
+cost 150 60
+hp_max 500
+time_cost 25
+can_train paladin cleric conjurer
+
+def lumber_mill
+is_a wc1_building
+cost 100 50
+hp_max 500
+time_cost 20
+can_research wc1_improved_lumber
+
+def blacksmith
+is_a wc1_building
+cost 120 60
+hp_max 500
+time_cost 20
+can_research wc1_weapons_1 wc1_weapons_2 wc1_armor_1
+
+def tower
+is_a wc1_building
+cost 120 40
+hp_max 500
+time_cost 22
+rdg 8
+rdg_cd 1.2
+rdg_range 6
+rdg_projectile 1
+rdg_projectile_speed 12
+
+def peasant
+class worker
+cost 40 0
+hp_max 40
+speed 1.4
+time_cost 10
+mdg 3
+mdg_cd 1.2
+mdg_range 0.5
+can_gather_deposit gold_mine forest
+inventory_capacity 1
+can_build town_hall farm barracks stable church lumber_mill blacksmith tower
+
+def footman
+is_a wc1_unit
+cost 40 0
+hp_max 60
+speed 1.2
+time_cost 10
+population_cost 1
+mdg 7
+mdg_cd 1.1
+mdg_range 0.5
+
+def archer
+is_a wc1_unit
+cost 45 5
+hp_max 60
+speed 1.4
+time_cost 14
+population_cost 1
+rdg 6
+rdg_cd 1.2
+rdg_range 5
+rdg_projectile 1
+rdg_projectile_speed 12
+
+def knight
+is_a wc1_unit
+cost 85 0
+hp_max 90
+speed 1.4
+time_cost 20
+population_cost 2
+mdg 12
+mdg_cd 1.0
+mdg_range 0.5
+
+def paladin
+is_a wc1_unit
+is_a knight
+cost 150 100
+hp_max 140
+speed 1.4
+time_cost 28
+population_cost 3
+mdg 14
+mdg_cd 1.0
+mdg_range 0.5
+mana_max 60
+mana_start 30
+mana_regen 1
+can_use_tech wc1_holy_light wc1_heal
+
+def wc1_holy_light
+class skill
+mana_cost 15
+cooldown 10
+effect heal 100 undead_harm 100
+effect_target ask
+effect_range 6
+
+def wc1_weapons_1
+class upgrade
+cost 100 50
+time_cost 25
+effect bonus mdg 2
+effect_bonus_targets footman knight paladin
+
+def wc1_improved_lumber
+class upgrade
+cost 75 50
+time_cost 20
+
+; ---------- Orc counterparts ----------
+
+def great_hall
+is_a wc1_building
+storable_resource_types resource1 resource2
+population_provided 10
+cost 400 200
+hp_max 1300
+time_cost 60
+can_train peon
+can_upgrade_to stronghold
+
+def temple
+is_a wc1_building
+cost 150 60
+hp_max 500
+time_cost 25
+can_train ogrun_mage warlock
+
+def peon
+class worker
+can_gather_deposit gold_mine forest
+inventory_capacity 1
+cost 50 0
+hp_max 40
+speed 1.4
+time_cost 10
+mdg 4
+mdg_cd 1.1
+mdg_range 0.5
+can_build great_hall farm barracks stable temple lumber_mill blacksmith tower
+
+def grunt
+is_a wc1_unit
+cost 40 0
+hp_max 60
+speed 1.2
+time_cost 12
+population_cost 1
+mdg 9
+mdg_cd 1.1
+mdg_range 0.5
+
+def spearman
+is_a wc1_unit
+cost 60 15
+hp_max 60
+speed 1.4
+time_cost 12
+population_cost 1
+rdg 6
+rdg_cd 1.2
+rdg_range 4
+rdg_projectile 1
+rdg_projectile_speed 14
+
+def raider
+is_a wc1_unit
+cost 100 40
+hp_max 90
+speed 1.4
+time_cost 20
+population_cost 2
+mdg 12
+mdg_cd 0.9
+mdg_range 0.5
+
+def ogrun_mage
+can_upgrade_to warlock
+is_a wc1_unit
+mdg 7
+mdg_cd 1.1
+mdg_range 0.5
+cost 150 100
+hp_max 90
+speed 1
+time_cost 26
+population_cost 3
+rdg 8
+rdg_cd 1.5
+rdg_range 5
+rdg_projectile 1
+rdg_projectile_speed 12
+mana_max 60
+mana_start 30
+mana_regen 1
+can_use_tech wc1_fireball
+
+def wc1_fireball
+class skill
+mana_cost 20
+cooldown 10
+effect harm_target 40
+effect_target ask
+effect_range 6
+
+def catapult
+is_a wc1_unit
+requirements lumber_mill
+cost 90 20
+hp_max 120
+speed 0.7
+time_cost 16
+population_cost 2
+rdg 25
+rdg_cd 2
+rdg_range 8
+rdg_projectile 1
+rdg_projectile_speed 10
+rdg_splash 15
+rdg_radius 2
+def cleric
+is_a wc1_unit
+cost 70 0
+hp_max 40
+speed 1
+time_cost 15
+population_cost 2
+mana_max 60
+mana_start 30
+mana_regen 1
+heal_level 6
+heal_cd 1
+heal_range 5
+can_use_tech wc1_holy_light wc1_heal
+can_upgrade_to conjurer
+def conjurer
+is_a wc1_unit
+requirements church
+cost 90 0
+hp_max 40
+speed 1
+time_cost 15
+population_cost 2
+mana_max 80
+mana_start 40
+mana_regen 1
+heal_level 6
+heal_cd 1
+heal_range 5
+can_use_tech wc1_summon_elemental wc1_holy_light wc1_paralyze wc1_invisibility
+def warlock
+is_a wc1_unit
+requirements temple
+cost 90 0
+hp_max 40
+speed 1
+time_cost 15
+population_cost 2
+mana_max 80
+mana_start 40
+mana_regen 1
+can_use_tech wc1_summon_daemon wc1_fireball wc1_raise_dead wc1_death_spell wc1_scry_detect
+def wc1_summon_elemental
+class skill
+mana_cost 50
+cooldown 60
+effect summon 60 elemental
+effect_target ask
+effect_range 6
+def wc1_summon_daemon
+class skill
+mana_cost 50
+cooldown 60
+effect summon 60 daemon
+effect_target ask
+effect_range 6
+def wc1_weapons_2
+class upgrade
+requirements wc1_weapons_1
+cost 120 60
+time_cost 30
+effect bonus mdg 2
+effect_bonus_targets footman knight paladin grunt raider
+def wc1_armor_1
+class upgrade
+cost 100 50
+time_cost 25
+effect bonus mdf 1
+effect_bonus_targets footman knight paladin grunt raider peasant peon
+
+; ---------- factions ----------
+
+def human
+class faction
+townhall town_hall
+house farm
+peasant peasant
+footman footman
+archer archer
+knight knight
+barracks barracks
+beginner wc1_human_beginner
+intermediate wc1_human_intermediate
+advanced wc1_human_advanced
+expert wc1_human_expert
+nightmare wc1_human_nightmare
+easy wc1_human_beginner
+aggressive wc1_human_intermediate
+starting_units town_hall 1 peasant 4
+starting_resources 200 100
+
+def orc
+class faction
+townhall great_hall
+house farm
+peasant peon
+footman grunt
+archer spearman
+knight raider
+barracks barracks
+beginner wc1_orc_beginner
+intermediate wc1_orc_intermediate
+advanced wc1_orc_advanced
+expert wc1_orc_expert
+nightmare wc1_orc_nightmare
+easy wc1_orc_beginner
+aggressive wc1_orc_intermediate
+starting_units great_hall 1 peon 4
+starting_resources 200 100
+
+; ---------- legacy base-name shells ----------
+
+def townhall
+class building
+
+def house
+class building
+
+def worker
+class worker
+
+
+; ---------- canonical skill settlement (engine) ----------
+def elemental
+class soldier
+population_cost 0
+hp_max 300
+speed 1.2
+mdg 18
+mdg_cd 1.5
+mdg_range 0.5
+corpse 0
+decay 60
+
+def daemon
+class soldier
+population_cost 0
+hp_max 500
+speed 1.4
+mdg 30
+mdg_cd 1.2
+mdg_range 0.5
+corpse 0
+decay 60
+
+def wc1_paralyze
+class skill
+mana_cost 30
+cooldown 12
+effect debuffs wc1_paralyze_debuff
+effect_target ask
+effect_range 6
+
+def wc1_paralyze_debuff
+class buff
+temporary 1
+duration 6
+stack 1
+negative 1
+stop_actions 1
+
+def wc1_invisibility
+class skill
+mana_cost 35
+cooldown 15
+effect buffs wc1_invisibility_buff
+effect_target ask
+effect_range 6
+
+def wc1_invisibility_buff
+class buff
+temporary 1
+duration 20
+stack 1
+invisible 1
+
+def wc1_heal
+class skill
+mana_cost 25
+cooldown 8
+effect heal 80
+effect_target ask
+effect_range 6
+
+def wc1_raise_dead
+class skill
+mana_cost 50
+cooldown 15
+effect raise_dead 40 2 zombie
+effect_target ask
+effect_range 6
+
+def wc1_death_spell
+class skill
+mana_cost 60
+cooldown 20
+effect harm_target 100
+effect_target ask
+effect_range 6
+harm_level 100
+
+def wc1_scry_detect
+class skill
+mana_cost 30
+cooldown 12
+effect deploy 10 wc1_scry_fx
+effect_target ask
+effect_range 8
+
+def wc1_scry_fx
+class effect
+is_a_detector 1
+detection_range 7
+sight_range 7
+airground_type air
+
+def zombie
+class soldier
+population_cost 0
+hp_max 120
+speed 1.3
+mdg 13
+mdg_cd 1.0
+mdg_range 0.5
+corpse 0
+decay 40
+is_undead 1
+is_healable 0

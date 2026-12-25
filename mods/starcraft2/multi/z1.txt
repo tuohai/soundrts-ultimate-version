@@ -1,0 +1,40 @@
+
+
+
+
+
+
+
+
+
+; z1 — starcraft2 multiplayer skirmish map
+; Ported from res/multi/z1.txt topology with starcraft2 economy.
+title 960091
+
+building_land build_site
+starting_units townhall 1 peasant 7
+starting_resources 250 100
+global_population_limit 200
+
+square_width 12
+nb_columns 5
+nb_lines 3
+
+west_east_paths a2 a3 b1 b2 b3 c2 c3 d2 d3
+
+west_east_bridges a3 b3 c3 d3
+
+south_north_paths a1 b1 c1 d1 e1 a2 b2 c2 d2 e2
+
+mineral_field 500 a1 a3 d3 e2 c3
+mineral_field 1750 b2 b3 c2 e1
+mineral_field 1250 c1 c3 d2 d3
+
+mineral_field 500 a1 a3 d2 e3 c1
+mineral_field 500 c3 c1 d2 b1 a2 a3
+
+nb_meadows_by_square 2
+nb_players_min 2
+nb_players_max 4
+
+starting_squares b1 b3 d1 d3

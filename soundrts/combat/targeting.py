@@ -56,7 +56,10 @@ _CAPTURE_CLAIM_TIMEOUT = 1000  # ms
 
 def _is_capture_on_contact(target):
     """敌方建筑夺取阈值为 100：接触即夺取，AI 应直接占领而非反复攻击。"""
-    return getattr(target, "capture_hp_threshold", 0) == 100
+    try:
+        return target.capture_hp_threshold == 100
+    except AttributeError:
+        return False
 
 
 class TargetingMixin:
@@ -65,10 +68,16 @@ class TargetingMixin:
     """
     def _capture_claimed_by_other(self, target):
         """该可占领建筑是否已被其他存活单位声明占领（声明仍在有效期内）。"""
-        claimer_id = getattr(target, "_capture_claimer_id", None)
+        try:
+            claimer_id = target._capture_claimer_id
+        except AttributeError:
+            claimer_id = None
         if claimer_id is None or claimer_id == self.id:
             return False
-        claim_time = getattr(target, "_capture_claim_time", 0)
+        try:
+            claim_time = target._capture_claim_time
+        except AttributeError:
+            claim_time = 0
         return (self.world.time - claim_time) <= _CAPTURE_CLAIM_TIMEOUT
 
     def _claim_capture(self, target):
@@ -84,25 +93,50 @@ class TargetingMixin:
         2. ``menace_mult_vs`` vs observer → auto multi-dim base × weight
         3. else ``self.menace`` (absolute menace / menace_mult / auto score)
         """
-        obs_type = getattr(observer, "type_name", None)
-        obs_isa = getattr(observer, "expanded_is_a", None)
-        vs = getattr(self, "menace_vs", None)
+        try:
+            obs_type = observer.type_name
+        except AttributeError:
+            obs_type = None
+        try:
+            obs_isa = observer.expanded_is_a
+        except AttributeError:
+            obs_isa = None
+        try:
+            vs = self.menace_vs
+        except AttributeError:
+            vs = None
         if vs:
             v = _vs_lookup(vs, obs_type, obs_isa)
             if v is not None:
                 return v
-        mult_vs = getattr(self, "menace_mult_vs", None)
+        try:
+            mult_vs = self.menace_mult_vs
+        except AttributeError:
+            mult_vs = None
         if mult_vs:
             m = _vs_lookup(mult_vs, obs_type, obs_isa)
             if m is not None:
-                if hasattr(self, "_auto_combat_menace_base"):
-                    base = self._auto_combat_menace_base()
+                try:
+                    base_fn = self._auto_combat_menace_base
+                except AttributeError:
+                    base_fn = None
+                if base_fn is not None:
+                    base = base_fn()
                 else:
-                    mdg = getattr(self, "mdg", 0) or 0
-                    rdg = getattr(self, "rdg", 0) or 0
+                    try:
+                        mdg = self.mdg or 0
+                    except AttributeError:
+                        mdg = 0
+                    try:
+                        rdg = self.rdg or 0
+                    except AttributeError:
+                        rdg = 0
                     base = mdg if mdg > rdg else rdg
                     if not base:
-                        tc = getattr(self, "transport_capacity", 0) or 0
+                        try:
+                            tc = self.transport_capacity or 0
+                        except AttributeError:
+                            tc = 0
                         if tc:
                             base = tc * PRECISION * 2
                 if not base:
@@ -139,21 +173,25 @@ class TargetingMixin:
             # Player 类默认声明 smart_units=False (base.py:147); 直读避开 getattr。
             smart = player.smart_units
             if smart:
-                skill = max(0, min(100, getattr(player, "counter_skill", 100)))
+                try:
+                    _cs = player.counter_skill
+                except AttributeError:
+                    _cs = 100
+                skill = max(0, min(100, _cs))
             else:
                 skill = 0
-            # Creature 类默认 can_capture=1 (worldcreature.py:1085); 缓存到循环外。
-            _can_capture = bool(getattr(self, "can_capture", 1))
+            # Creature 类默认 can_capture=1 (worldcreature.py); 缓存到循环外。
+            try:
+                _can_capture = bool(self.can_capture)
+            except AttributeError:
+                _can_capture = True
 
             def _enemy_sort_key(enemy):
                 dist2 = square_of_distance(self.x, self.y, enemy.x, enemy.y)
-                # enemy.menace_versus 是 Creature 子类的可选方法；保留 getattr 兜底。
-                menace_versus = getattr(enemy, "menace_versus", None)
-                threat = (
-                    menace_versus(self)
-                    if menace_versus is not None
-                    else enemy.menace
-                )
+                try:
+                    threat = enemy.menace_versus(self)
+                except AttributeError:
+                    threat = enemy.menace
                 if skill > 0:
                     score = (
                         self._get_vs_damage_bonus(enemy) * skill
@@ -364,7 +402,10 @@ class TargetingMixin:
         bucketed cache + damage_vs (已 §3.2 cython) + basic system 兼容性.
         Fallback 是 Python 等价实现 (见 _py_can_attack_if_in_range).
         """
-        prevent = getattr(self, "_garrison_shots_prevent_attack", None)
+        try:
+            prevent = self._garrison_shots_prevent_attack
+        except AttributeError:
+            prevent = None
         if prevent is not None and prevent():
             return False
         if _cf is not None:

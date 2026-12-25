@@ -1,0 +1,521 @@
+; coding: utf-8
+; WC2 style — names, shortcuts, and original synthesized SFX.
+; Generic combat/economy SFX (footman/knight/archer/peasant) are reused
+; from res/ui/effects numeric ids; spell-specific SFX remain the
+; synthesized wc*_*.ogg in this folder.
+
+def parameters
+resource1_title 8006
+resource2_title 8007
+resource3_title 8008
+main_menu_select_sound wc2_select
+main_menu_confirm_sound wc2_complete
+victory_sound wc2_complete
+defeat_sound wc2_die
+
+def messages
+not_enough_resource1 135 8006
+not_enough_resource2 135 8007
+not_enough_resource3 135 8008
+population_limit_reached 7399
+
+def resource1
+title 8006
+
+def resource2
+title 8007
+
+def resource3
+title 8008
+
+def gold_mine
+title 8010
+intro 8171
+store_resource1 1099
+
+def forest
+title 8011
+intro 8171
+store_resource2 1098
+
+def oil_patch
+title 8012
+intro 8171
+store_resource3 wc2_oil
+
+def town_hall
+is_a townhall
+title 8100
+intro 8170
+keyboard building1
+shortcut h
+noise repeat 6 1064
+complete wc2_complete
+
+def great_hall
+is_a townhall
+title 8100
+intro 8170
+keyboard building1
+shortcut h
+noise repeat 6 1064
+complete wc2_complete
+
+def keep
+is_a townhall
+title 8177
+shortcut k
+complete wc2_complete
+
+def castle
+is_a townhall
+title 8178
+shortcut c
+rdg_hit 1043
+
+def farm
+is_a building
+title 8101
+keyboard building2
+shortcut f
+noise_when_building repeat 4 1046 1048 1049
+
+def barracks
+is_a building
+title 8103
+keyboard building3
+shortcut b
+noise_when_building repeat 4 1046 1048 1049
+
+def stable
+is_a building
+title 8104
+shortcut s
+
+def orc_stable
+is_a building
+title 8104
+shortcut s
+
+def blacksmith
+is_a building
+title 8105
+shortcut k
+
+def lumber_mill
+is_a building
+title 8106
+shortcut l
+
+def tower
+is_a scouttower
+title 8107
+shortcut t
+rdg_hit 1043
+
+def shipyard
+is_a building
+title 8108
+shortcut y
+noise_when_building wc2_ship
+
+def oil_rig
+is_a building
+title 8109
+shortcut o
+store_resource3 wc2_oil
+
+def church
+is_a building
+title 8130
+shortcut c
+
+def fortress
+is_a building
+title 8131
+shortcut f
+
+def altar_of_storms
+is_a building
+title 8110
+shortcut a
+
+def temple_of_the_damned
+is_a building
+title 8111
+shortcut t
+
+def peasant
+noise_when_exploiting_gold_mine repeat 1.6 1038
+noise_when_exploiting_forest repeat 1.5 1034 1035 1036 1037
+noise_when_exploiting_oil_patch repeat 1.6 wc2_oil
+is_a walking_unit
+title 8112
+intro 8171
+keyboard worker
+shortcut p
+store_resource1 1099
+store_resource2 1098
+noise_when_building repeat 4 1046 1048 1049
+move 1053 1054
+death if_me 1310 else 1309 1051
+
+def peon
+is_a walking_unit
+noise_when_exploiting_gold_mine repeat 1.6 1038
+noise_when_exploiting_forest repeat 1.5 1034 1035 1036 1037
+noise_when_exploiting_oil_patch repeat 1.6 wc2_oil
+store_resource1 1099
+store_resource2 1098
+title 8113
+intro 8171
+keyboard worker
+shortcut p
+noise_when_building repeat 4 1046 1048 1049
+move 1053 1054
+death if_me 1310 else 1309 1051
+
+def footman
+is_a walking_unit
+title 8114
+keyboard soldier1
+shortcut f
+mdg_hit 1039 1040 1041
+mdg_hit_lv_1 1302
+move 1053 1054
+shouts 1854
+death if_me 1310 else 1309 1051
+
+def grunt
+is_a walking_unit
+mdg_hit_lv_1 1302
+move 1053 1054
+shouts 1854
+title 8115
+keyboard soldier1
+shortcut g
+mdg_hit 1039 1040 1041
+death if_me 1310 else 1309 1051
+
+def archer
+is_a walking_unit
+title 8116
+keyboard soldier2
+shortcut a
+launch_rdg 1042
+rdg_hit 1043
+rdg_hit_lv_1 1301
+death if_me 1310 else 1309 1051
+
+def spearman
+is_a walking_unit
+rdg_hit 1043
+rdg_hit_lv_1 1301
+title 8117
+keyboard soldier2
+shortcut s
+launch_rdg 1042
+death if_me 1310 else 1309 1051
+
+def knight
+is_a unit
+title 8118
+keyboard soldier3
+shortcut k
+mdg_hit 1039 1040 1041
+mdg_hit_lv_1 1302
+rdg_dodge 1040
+noise repeat 30 1305 1306
+move 1303 1304
+shouts 1854
+death if_me 1310 else 1309 1051
+
+def raider
+is_a unit
+mdg_hit_lv_1 1302
+rdg_dodge 1040
+noise repeat 30 1305 1306
+move 1303 1304
+shouts 1854
+title 8119
+keyboard soldier3
+shortcut r
+mdg_hit 1039 1040 1041
+death if_me 1310 else 1309 1051
+
+def mage
+keyboard soldier2
+rdg_hit 1043
+rdg_hit_lv_1 1301
+title 8120
+shortcut m
+launch_rdg wc2_lightning
+alert wc2_lightning
+death if_me 1310 else 1309 1051
+
+def cleric
+is_a walking_unit
+launch_rdg 1042
+rdg_hit 1043
+rdg_hit_lv_1 1301
+keyboard soldier6
+title 8121
+shortcut c
+alert wc2_alert
+death if_me 1310 else 1309 1051
+
+def catapult
+is_a unit
+mdg_hit 1039 1040 1041
+mdg_hit_lv_1 1302
+rdg_dodge 1040
+noise repeat 30 1305 1306
+move 1303 1304
+shouts 1854
+keyboard soldier4
+title 8122
+shortcut c
+launch_rdg wc2_fireball
+death if_me 1310 else 1309 1051
+
+def death_knight
+is_a walking_unit
+rdg_hit 1043
+rdg_hit_lv_1 1301
+keyboard soldier3
+title 8123
+shortcut d
+launch_rdg wc2_fireball
+alert wc2_fireball
+death if_me 1310 else 1309 1051
+
+def transport_ship
+is_a unit
+mdg_hit 1039 1040 1041
+mdg_hit_lv_1 1302
+rdg_dodge 1040
+noise repeat 30 1305 1306
+shouts 1854
+keyboard soldier7
+title 8124
+shortcut t
+move wc2_ship
+death if_me 1310 else 1309 1051
+
+def battleship
+keyboard soldier3
+mdg_hit 1039 1040 1041
+mdg_hit_lv_1 1302
+rdg_dodge 1040
+noise repeat 30 1305 1306
+move 1303 1304
+shouts 1854
+title 8125
+shortcut b
+launch_rdg wc2_ship
+death if_me 1310 else 1309 1051
+
+def wc2_weapons_1
+title 8126
+complete wc2_complete
+
+def wc2_lightning
+title 8127
+alert wc2_alert
+use_complete wc2_lightning
+
+def wc2_fireball
+title 8128
+alert wc2_alert
+use_complete wc2_fireball
+
+
+def gryphon_aviary
+is_a building
+title 8300
+shortcut g
+complete wc2_complete
+
+def dragon_roost
+is_a building
+title 8301
+shortcut d
+complete wc2_complete
+
+def elven_ranger
+is_a footman
+keyboard soldier2
+title 8302
+shortcut e
+launch_rdg 1042
+death if_me 1310 else 1309 1051
+
+def troll_berserker
+is_a footman
+keyboard soldier2
+title 8303
+shortcut t
+launch_rdg 1042
+death if_me 1310 else 1309 1051
+
+def paladin
+is_a footman
+keyboard soldier3
+title 8304
+shortcut p
+mdg_hit 1039 1040 1041
+death if_me 1310 else 1309 1051
+
+def ogre
+is_a footman
+title 8305
+shortcut o
+mdg_hit 1039 1040 1041
+death if_me 1310 else 1309 1051
+
+def ogre_mage
+is_a footman
+keyboard soldier6
+title 8306
+shortcut o
+launch_rdg wc2_fireball
+death if_me 1310 else 1309 1051
+
+def destroyer
+keyboard soldier1
+mdg_hit 1039 1040 1041
+mdg_hit_lv_1 1302
+move 1053 1054
+shouts 1854
+title 8307
+shortcut d
+launch_rdg 1042
+death if_me 1310 else 1309 1051
+
+def submarine
+keyboard soldier1
+mdg_hit 1039 1040 1041
+mdg_hit_lv_1 1302
+move 1053 1054
+shouts 1854
+title 8308
+shortcut s
+launch_rdg 1042
+death if_me 1310 else 1309 1051
+
+def gryphon_rider
+is_a footman
+keyboard soldier5
+title 8309
+shortcut g
+launch_rdg 1042
+death if_me 1310 else 1309 1051
+
+def dragon
+is_a footman
+title 8310
+shortcut d
+launch_rdg 1042
+death if_me 1310 else 1309 1051
+
+def goblin_zeppelin
+is_a footman
+keyboard soldier7
+title 8311
+shortcut g
+launch_rdg 1042
+death if_me 1310 else 1309 1051
+
+def wc2_holy_light
+title 8312
+alert wc2_alert
+use_complete wc2_fireball
+
+def wc2_weapons_2
+title 8313
+complete wc2_complete
+
+def wc2_armor_1
+title 8314
+complete wc2_complete
+
+def human
+title 8003
+
+def orc
+title 8004
+
+; ---------- canonical mechanics completion ----------
+
+def wc2_polymorph
+title 8400
+alert wc2_alert
+use_complete wc2_lightning
+
+
+def wc2_blizzard
+title 8401
+alert wc2_alert
+use_complete wc2_lightning
+
+
+def wc2_bloodlust
+title 8402
+alert wc2_alert
+use_complete wc2_lightning
+
+
+def wc2_haste
+title 8403
+alert wc2_alert
+use_complete wc2_lightning
+
+
+def wc2_slow
+title 8404
+alert wc2_alert
+use_complete wc2_lightning
+
+
+def wc2_invisibility
+title 8405
+alert wc2_alert
+use_complete wc2_lightning
+
+
+def wc2_heal
+title 8406
+alert wc2_alert
+use_complete wc2_lightning
+
+
+def wc2_raise_dead
+title 8407
+alert wc2_alert
+use_complete wc2_lightning
+
+
+def wc2_death_coil
+title 8408
+alert wc2_alert
+use_complete wc2_lightning
+
+
+def wc2_eye_of_kilrogg
+title 8409
+alert wc2_alert
+use_complete wc2_lightning
+
+
+def wc2_scryer_detect
+title 8410
+alert wc2_alert
+use_complete wc2_lightning
+
+
+def zombie
+is_a footman
+title 8411
+shortcut z
+mdg_hit 1039 1040 1041
+death if_me 1310 else 1309 1051

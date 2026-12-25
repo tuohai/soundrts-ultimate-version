@@ -1,0 +1,35 @@
+
+
+
+
+
+
+
+
+; kel1 — warcraft3 multiplayer skirmish map
+; Ported from res/multi/kel1.txt topology with warcraft3 economy.
+title 960039
+
+building_land meadow
+starting_units townhall 1 peasant 5
+starting_resources 500 150
+global_population_limit 100
+
+square_width 12
+nb_columns 3
+nb_lines 10
+west_east_paths a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10
+south_north_paths a1 a2 a3 a4 a5 a6 a7 a8 a9 b1 b2 b3 b4 b5 b6 b7 b8 b9 c1 c2 c3 c4 c5 c6 c7 c8 c9
+gold_mine 50 a2 a3 a4 a5 c6 c7 c8 c9
+gold_mine 150 b1 b10
+gold_mine 150 a1 a10 c1 c10
+gold_mine 2000 b5 b6
+forest 1000 b5 b6
+forest 75 a1 a10 c1 c10
+forest 50 b5 b6
+forest 50 c2 c3 c4 c5 a6 a7 a8 a9
+nb_meadows_by_square 1
+remove_meadows b1 b10 b5 b6 a2 a3 a4 a5 a6 a7 a8 a9 c2 c3 c4 c5 c6 c7 c8 c9
+nb_players_min 2
+nb_players_max 2
+starting_squares b1 b10

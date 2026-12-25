@@ -1,0 +1,377 @@
+; coding: utf-8
+; StarCraft 2 mod menu labels
+
+8154 Overlord
+8158 Ultralisk
+8170 Build a Command Center and train an army.
+8171 Gather minerals and vespene gas.
+8205 Hive
+8206 Greater Spire
+8207 Ultralisk Cavern
+776002 StarCraft 2: Legacy of the Void
+8003 Terran
+8004 Protoss
+8005 Zerg
+8006 Minerals
+8007 Vespene Gas
+
+; Terran
+8100 Command Center
+8101 Supply Depot
+8102 Refinery
+8103 Barracks
+8104 Engineering Bay
+8105 Factory
+8106 Starport
+8107 Bunker
+8108 SCV
+8109 Marine
+8112 Siege Tank
+8116 Battlecruiser
+8119 Infantry Weapons
+8175 Orbital Command
+8176 Marauder
+8177 Hellion
+8178 Medivac
+8179 Viking
+8180 Stimpack
+8181 Orbital Scan
+8182 Yamato Cannon
+8183 Infantry Armor
+
+; Protoss
+8120 Nexus
+8121 Pylon
+8122 Assimilator
+8123 Gateway
+8124 Forge
+8125 Cybernetics Core
+8126 Stargate
+8127 Robotics Facility
+8130 Photon Cannon
+8131 Probe
+8132 Zealot
+8133 Stalker
+8138 Carrier
+8140 Ground Weapons
+8184 Sentry
+8185 Immortal
+8186 Colossus
+8187 Phoenix
+8188 Void Ray
+8189 Blink
+8190 Force Field
+8191 Chrono Boost
+8192 Warp Research
+
+; Zerg
+8142 Hatchery
+8143 Extractor
+8144 Spawning Pool
+8145 Lair
+8146 Hydralisk Den
+8150 Spire
+8153 Drone
+8155 Zergling
+8156 Hydralisk
+8160 Mutalisk
+8163 Queen
+8193 Baneling Nest
+8194 Roach Warren
+8195 Infestor Pit
+8196 Spine Crawler
+8197 Baneling
+8198 Roach
+8199 Corruptor
+8200 Infestor
+8201 Spawn Larva
+8202 Fungal Growth
+8203 Baneling Speed
+8204 Muscular Augments
+
+; Map / UI
+7201 Legacy Skirmish
+7202 Gather minerals and vespene, build a Barracks and train an army.
+7203 Establish your base and field an army.
+7240 Psi Field
+7241 Creep
+7399 Supply limit reached.
+
+
+; Multiplayer map names
+960001 b1
+960101 Skirmish on b1.
+960002 b2
+960102 Skirmish on b2.
+960003 bs1
+960103 Skirmish on bs1.
+960004 bs2
+960104 Skirmish on bs2.
+960005 can1
+960105 Skirmish on can1.
+960006 can2
+960106 Skirmish on can2.
+960007 can3
+960107 Skirmish on can3.
+960008 can4
+960108 Skirmish on can4.
+960009 can5
+960109 Skirmish on can5.
+960010 ce1
+960110 Skirmish on ce1.
+960011 ce2
+960111 Skirmish on ce2.
+960012 ce3
+960112 Skirmish on ce3.
+960013 ce4
+960113 Skirmish on ce4.
+960014 ce5
+960114 Skirmish on ce5.
+960015 cw1-mm
+960115 Skirmish on cw1-mm.
+960016 cw1
+960116 Skirmish on cw1.
+960017 jl1
+960117 Skirmish on jl1.
+960018 jl2
+960118 Skirmish on jl2.
+960019 jl3
+960119 Skirmish on jl3.
+960020 jl5
+960120 Skirmish on jl5.
+960021 jl6
+960121 Skirmish on jl6.
+960022 jl7
+960122 Skirmish on jl7.
+960023 jl8
+960123 Skirmish on jl8.
+960024 js1
+960124 Skirmish on js1.
+960025 js10
+960125 Skirmish on js10.
+960026 js11
+960126 Skirmish on js11.
+960027 js12
+960127 Skirmish on js12.
+960028 js13
+960128 Skirmish on js13.
+960029 js14
+960129 Skirmish on js14.
+960030 js15
+960130 Skirmish on js15.
+960031 js2
+960131 Skirmish on js2.
+960032 js3
+960132 Skirmish on js3.
+960033 js4
+960133 Skirmish on js4.
+960034 js5
+960134 Skirmish on js5.
+960035 js6
+960135 Skirmish on js6.
+960036 js7
+960136 Skirmish on js7.
+960037 js8
+960137 Skirmish on js8.
+960038 js9
+960138 Skirmish on js9.
+960039 kel1
+960139 Skirmish on kel1.
+960040 kel2
+960140 Skirmish on kel2.
+960041 kel3
+960141 Skirmish on kel3.
+960042 kel4
+960142 Skirmish on kel4.
+960043 kel5
+960143 Skirmish on kel5.
+960044 kel6
+960144 Skirmish on kel6.
+960045 m1
+960145 Skirmish on m1.
+960046 m2
+960146 Skirmish on m2.
+960047 m3
+960147 Skirmish on m3.
+960048 m4
+960148 Skirmish on m4.
+960049 m5
+960149 Skirmish on m5.
+960050 mb1
+960150 Skirmish on mb1.
+960051 mb2
+960151 Skirmish on mb2.
+960052 mb3
+960152 Skirmish on mb3.
+960053 mb4
+960153 Skirmish on mb4.
+960054 mb5
+960154 Skirmish on mb5.
+960055 mb6
+960155 Skirmish on mb6.
+960056 mb7
+960156 Skirmish on mb7.
+960057 mb8
+960157 Skirmish on mb8.
+960058 mb9
+960158 Skirmish on mb9.
+960059 ms1000
+960159 Skirmish on ms1000.
+960060 ms200
+960160 Skirmish on ms200.
+960061 ms500
+960161 Skirmish on ms500.
+960062 onj1
+960162 Skirmish on onj1.
+960063 pm1
+960163 Skirmish on pm1.
+960064 pm2
+960164 Skirmish on pm2.
+960065 pm3
+960165 Skirmish on pm3.
+960066 pm4
+960166 Skirmish on pm4.
+960067 pm5
+960167 Skirmish on pm5.
+960068 pm6
+960168 Skirmish on pm6.
+960069 pra1
+960169 Skirmish on pra1.
+960070 pra10
+960170 Skirmish on pra10.
+960071 pra11
+960171 Skirmish on pra11.
+960072 pra2
+960172 Skirmish on pra2.
+960073 pra3
+960173 Skirmish on pra3.
+960074 pra4
+960174 Skirmish on pra4.
+960075 pra5
+960175 Skirmish on pra5.
+960076 pra6
+960176 Skirmish on pra6.
+960077 pra7
+960177 Skirmish on pra7.
+960078 pra8
+960178 Skirmish on pra8.
+960079 pra9
+960179 Skirmish on pra9.
+960080 qc1
+960180 Skirmish on qc1.
+960081 qc2
+960181 Skirmish on qc2.
+960082 qc3
+960182 Skirmish on qc3.
+960083 sg1
+960183 Skirmish on sg1.
+960084 sg2
+960184 Skirmish on sg2.
+960085 sg3
+960185 Skirmish on sg3.
+960086 sg4
+960186 Skirmish on sg4.
+960087 swk1
+960187 Skirmish on swk1.
+960088 swk2a
+960188 Skirmish on swk2a.
+960089 swk2b
+960189 Skirmish on swk2b.
+960090 swk2c
+960190 Skirmish on swk2c.
+960091 z1
+960191 Skirmish on z1.
+960092 z2
+960192 Skirmish on z2.
+960093 z3
+960193 Skirmish on z3.
+960094 z4
+960194 Skirmish on z4.
+960095 z5-mm
+960195 Skirmish on z5-mm.
+960096 z5
+960196 Skirmish on z5.
+8300 Armory
+8301 Fusion Core
+8302 Ghost Academy
+8303 Planetary Fortress
+8304 Missile Turret
+8305 Sensor Tower
+8306 Twilight Council
+8307 Robotics Bay
+8308 Fleet Beacon
+8309 Templar Archives
+8310 Dark Shrine
+8311 Shield Battery
+8312 Warp Gate
+8313 Evolution Chamber
+8314 Lurker Den
+8315 Spore Crawler
+8316 Reaper
+8317 Ghost
+8318 Hellbat
+8319 Widow Mine
+8320 Thor
+8321 Cyclone
+8322 Banshee
+8323 Raven
+8324 Liberator
+8325 Adept
+8326 High Templar
+8327 Dark Templar
+8328 Archon
+8329 Disruptor
+8330 Observer
+8331 Warp Prism
+8332 Oracle
+8333 Tempest
+8334 Mothership
+8335 Ravager
+8336 Lurker
+8337 Swarm Host
+8338 Overseer
+8339 Brood Lord
+8340 Viper
+8341 EMP Round
+8342 Steady Targeting
+8343 Auto Turret
+8344 Psionic Storm
+8345 Purification Nova
+8346 Time Warp
+8347 Spawn Locusts
+8348 Parasitic Bomb
+8349 Abduct
+8350 Infantry Weapons 2
+8351 Infantry Weapons 3
+8352 Infantry Armor 2
+8353 Infantry Armor 3
+8354 Vehicle Weapons 1
+8355 Ship Weapons 1
+8356 Vehicle Plating 1
+8357 Ground Armor 1
+8358 Shields 1
+8359 Air Weapons 1
+8360 Air Armor 1
+8361 Melee Attacks 1
+8362 Missile Attacks 1
+8363 Ground Carapace 1
+8364 Flyer Attacks 1
+8365 Metabolic Boost
+8366 Cloaked Ghost
+8367 Cloaked Banshee
+8368 Burrowed Lurker
+8369 Cloaking Field
+
+; canonical mechanics completion
+8400 Corruption
+8401 Seeker Missile
+8402 Lock-On
+8403 Feedback
+8404 Guardian Shield
+8405 Blinding Cloud
+8406 Neural Parasite
+8407 Transfuse
+8408 Corrosive Bile
+8409 Pulsar Beam
+8410 Revelation
+8411 Disruption Bolt

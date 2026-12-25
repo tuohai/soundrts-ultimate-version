@@ -13,6 +13,9 @@ class Deposit(Entity):
     extraction_time = None  # 提取时间
     extraction_qty = None  # 提取量
     deposit_volume = 0  # 默认储量（萃取建筑建成时，地图 qty 为 1 则用此值）
+    gather_slots = 0  # >0：同时开采工人上限（WC3 金矿入口=1）；0=不限制
+    gather_max_workers = 0  # >0：AI 最多派往该点的工人数（WC3 金矿=5）；0=不限
+    gather_trip_interval_ms = 0  # 两名工人进入同一采集点的最小间隔（毫秒）
     gather_from_shore = 0  # 1=地面工人可从相邻陆格采集水路矿床（岸边鱼）
     # 生成后多久自动消失（毫秒）。0 = 永不消失（默认，保持旧行为）。
     # 狩猎动物留下的食物尸体（food_carcass / food_livestock）用它设置时限。
@@ -218,6 +221,22 @@ class Corpse(Entity):
                     player_in_game = False
 
             if player_in_game and self.place.world.time >= self._time_of_revival:
+                # Rules-driven hero revival cost (``revival_cost`` on the unit
+                # type).  If the player cannot pay, wait until they can.
+                try:
+                    from .world_hero_attributes import can_pay_revival_cost, pay_revival_cost
+
+                    if not can_pay_revival_cost(self.unit.player, self.unit):
+                        self._time_of_revival = self.place.world.time + 2 * PRECISION
+                        return
+                except Exception:
+                    pass
+                try:
+                    from .world_hero_attributes import pay_revival_cost
+
+                    pay_revival_cost(self.unit.player, self.unit)
+                except Exception:
+                    pass
                 if hasattr(self.unit, 'altar') and self.unit.altar:
                     self.move_to(self.unit.altar)
                 self.resurrect()

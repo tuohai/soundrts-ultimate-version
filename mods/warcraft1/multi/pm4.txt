@@ -1,0 +1,50 @@
+
+
+
+
+
+
+
+
+
+
+; pm4 — warcraft1 multiplayer skirmish map
+; Ported from res/multi/pm4.txt topology with warcraft1 economy.
+title 960066
+
+building_land meadow
+starting_units townhall 1 peasant 5
+starting_resources 250 100
+global_population_limit 100
+
+square_width 12
+nb_lines 3
+nb_columns 3
+west_east_paths a1 b1 a2 b2
+west_east_bridges a3 b3
+south_north_paths a1 a2 b1 b2
+south_north_bridges c1 c2
+gold_mine 1000 a2 b2 c2
+gold_mine 5000 a2 b2 c2
+gold_mine 7500 a2 b2 c2
+gold_mine 10000 a2 b2 c2
+gold_mine 15000 a2 b2 c2
+gold_mine 20000 a2 b2 c2
+gold_mine 50000 a2 b2 c2
+gold_mine 100000 c2
+
+forest 1000 a2 b2 c2
+
+forest 5000 a2 b2 c2
+forest 7500 a2 b2 c2
+forest 10000 a2 b2 c2
+forest 15000 a2 b2 c2
+forest 20000 a2 b2 c2
+forest 50000 a2 b2 c2
+forest 100000 c2
+nb_meadows_by_square 9
+additional_meadows c2
+remove_meadows a2 b2
+nb_players_min 2
+nb_players_max 2
+starting_squares a1 c1

@@ -226,10 +226,17 @@ class PerceptionMixin(PerceptionCachesMixin):
         # 每次对全体敌人扫 is_inside）
         if self._enemy_units_set_time == current_time:
             enemy_units_set = self._enemy_units_set
-            inside_index = getattr(self, "_enemy_inside_index", None)
+            try:
+                inside_index = self._enemy_inside_index
+            except AttributeError:
+                inside_index = None
             if inside_index is None:
+                try:
+                    _inside_units = self._enemy_inside_units
+                except AttributeError:
+                    _inside_units = ()
                 inside_index = index_inside_units_visible_from_places(
-                    getattr(self, "_enemy_inside_units", ())
+                    _inside_units
                 )
                 self._enemy_inside_index = inside_index
         else:
@@ -308,7 +315,10 @@ class PerceptionMixin(PerceptionCachesMixin):
         # 将坐标转为网格坐标
         grid_x = x // A
         grid_y = y // A
-        buckets = getattr(self, "_buckets", None)
+        try:
+            buckets = self._buckets
+        except AttributeError:
+            buckets = None
         if buckets is None:
             buckets = self._buckets = {}
 
@@ -432,6 +442,16 @@ class PerceptionMixin(PerceptionCachesMixin):
         ECS SoA observer APIs are reserved for future *batch* visibility; the
         single-target path stays on warm ``_potential_neighbors`` (neighbor cache).
         """
+        try:
+            _owner = getattr(u, "player", None)
+            _allied = (getattr(_owner, "allied", ()) or ()) if _owner is not None else ()
+            if _owner is not None and _owner is not self and self not in _allied:
+                from ..worldbuff import has_buff_flag as _hbf
+
+                if _hbf(u, "invisible") and not self._is_detected_or_revealed(u):
+                    return False
+        except Exception:
+            pass
         if _fast is not None:
             return bool(_fast.is_seeing(self, u))
         return self._py_is_seeing(u)
@@ -449,7 +469,10 @@ class PerceptionMixin(PerceptionCachesMixin):
         if u in self.detected_units:
             return True
         revealed = getattr(self, "revealed_units", None)
-        return bool(revealed) and u in revealed
+        if bool(revealed) and u in revealed:
+            return True
+        # Buff-driven invisibility is handled in _is_seeing (fast path too).
+        return False
 
     def _py_is_seeing(self, u):
         """Python fallback — byte-equivalent to ``perception_fast.is_seeing``."""
@@ -778,9 +801,18 @@ class PerceptionMixin(PerceptionCachesMixin):
         self.strictly_observed_before_squares.update(self.observed_squares)
 
         # 视野方格未变时复用静态感知，跳过昂贵的 bulk 距离检查
-        prev_obs = getattr(self, "_prev_obs_squares", None)
-        prev_partial = getattr(self, "_prev_partial_squares", None)
-        cached_static = getattr(self, "_cached_static_perception", None)
+        try:
+            prev_obs = self._prev_obs_squares
+        except AttributeError:
+            prev_obs = None
+        try:
+            prev_partial = self._prev_partial_squares
+        except AttributeError:
+            prev_partial = None
+        try:
+            cached_static = self._cached_static_perception
+        except AttributeError:
+            cached_static = None
         vision_unchanged = (
             prev_obs is not None
             and prev_partial is not None
@@ -1470,9 +1502,10 @@ class PerceptionMixin(PerceptionCachesMixin):
 
         perception = self.perception
         observed = self.observed_squares
-        display_duration = getattr(
-            self, "display_memory_duration", self.memory_duration
-        )
+        try:
+            display_duration = self.display_memory_duration
+        except AttributeError:
+            display_duration = self.memory_duration
 
         if _FAST_SCAN_MEMORIES:
             to_forget, display_expired_initial_models = _fast.scan_memories_for_forget(
@@ -1682,13 +1715,21 @@ class PerceptionMixin(PerceptionCachesMixin):
         Idle perception skips must not delay same-square combat (e.g. z5 b3 knight).
         """
         perception = self.perception
+        seen_places = set()
         for unit in self.units:
             place = unit.place
-            if place is None:
+            if place is None or place in seen_places:
                 continue
-            if getattr(place, "is_inside_place", False):
+            seen_places.add(place)
+            try:
+                if place.is_inside_place:
+                    continue
+            except AttributeError:
                 continue
-            objs = getattr(place, "objects", None) or ()
+            try:
+                objs = place.objects
+            except AttributeError:
+                continue
             if not objs:
                 continue
             for obj in objs:
@@ -1717,7 +1758,10 @@ class PerceptionMixin(PerceptionCachesMixin):
         if not observed or not self.memory:
             return
         perception = self.perception
-        detected = getattr(self, "detected_units", None)
+        try:
+            detected = self.detected_units
+        except AttributeError:
+            detected = None
         by_place = self._ensure_memory_by_place()
         to_forget = []
         for place in observed:
@@ -1792,7 +1836,10 @@ class PerceptionMixin(PerceptionCachesMixin):
         stamp = memory.time_stamp
         mem_dur = self.memory_duration
         memory_expired = stamp + mem_dur < current_time
-        display_duration = getattr(self, "display_memory_duration", mem_dur)
+        try:
+            display_duration = self.display_memory_duration
+        except AttributeError:
+            display_duration = mem_dur
         display_expired = stamp + display_duration < current_time
         # Common case: still fresh for both timers — skip perception/_is_seeing.
         if not display_expired and not memory_expired:
@@ -1807,7 +1854,10 @@ class PerceptionMixin(PerceptionCachesMixin):
         unit = memory.initial_model
         if not unit.speed:
             return True
-        display_duration = getattr(self, "display_memory_duration", self.memory_duration)
+        try:
+            display_duration = self.display_memory_duration
+        except AttributeError:
+            display_duration = self.memory_duration
         return memory.time_stamp + display_duration >= current_time
 
     def memory_for_display(self):
@@ -1822,7 +1872,10 @@ class PerceptionMixin(PerceptionCachesMixin):
             and cache[2] == len(mem)
         ):
             return cache[3]
-        display_duration = getattr(self, "display_memory_duration", self.memory_duration)
+        try:
+            display_duration = self.display_memory_duration
+        except AttributeError:
+            display_duration = self.memory_duration
         result = set()
         add = result.add
         for memory in mem:
@@ -2074,7 +2127,10 @@ class PerceptionMixin(PerceptionCachesMixin):
                 continue
 
             # 读取上次覆盖（若有）
-            last_strict = getattr(unit, '_last_coverage_strict', None)
+            try:
+                last_strict = unit._last_coverage_strict
+            except AttributeError:
+                last_strict = None
 
             # 读取或计算本帧覆盖
             observed_data = unit.get_observed_squares_optimized()

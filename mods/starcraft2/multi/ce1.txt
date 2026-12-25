@@ -1,0 +1,33 @@
+
+
+
+
+
+
+
+
+; ce1 — starcraft2 multiplayer skirmish map
+; Ported from res/multi/ce1.txt topology with starcraft2 economy.
+title 960010
+
+building_land build_site
+starting_units townhall 1 peasant 7
+starting_resources 250 100
+global_population_limit 200
+
+square_width 12
+nb_columns 3
+nb_lines 6
+west_east_paths a1 a2 a3 a4 a5 a6 b1 b2 b3 b4 b5 b6
+south_north_paths a1 a2 a4 a5 b1 b2 b4 b5 c1 c2 c4 c5
+south_north_bridges a3 b3 c3
+mineral_field 1250 a1 a6 b1 b6 c1 c6
+mineral_field 24000 b3 b4
+mineral_field 750 a2 a5 b2 b5 c2 c5
+mineral_field 8500 a3 a4 c3 c4
+nb_meadows_by_square 4
+additional_meadows a3 a4 b3 b4 c3 c4
+remove_meadows a1 a1 a2 a2 a5 a5 a6 a6 b2 b2 b5 b5 c1 c1 c2 c2 c5 c5 c6 c6
+nb_players_min 2
+nb_players_max 2
+starting_squares b1 b6

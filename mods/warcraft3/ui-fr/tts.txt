@@ -1,0 +1,346 @@
+; coding: utf-8
+; warcraft3 localized menu labels (fr)
+
+
+8152 Acolyte
+8170 Construisez un hôtel de ville et recrutez une armée.
+8171 Récoltez de l'or et du bois.
+776005 Warcraft 3: Règne du Chaos
+8003 Humain
+8004 Orc
+8005 Mort-vivant
+8006 Or
+8007 Bois
+8010 Mine d'or
+8011 Forêt
+8009 Elfe de la nuit
+
+8100 Hôtel de ville
+8101 Ferme
+8103 Caserne
+8104 Autel de Rois
+8105 Arcane de Cave
+8106 Éclaireur de Tour
+8108 Paysan
+8110 Fantassin
+8112 Chevalier
+8114 Prêtre
+8116 Paladin
+8109 Serf
+8111 Brute
+8113 Pillard
+8115 Chaman
+8117 Lame de Maître
+8120 Garnison
+8121 Autel de Tempêtes
+8122 Bois de Scierie
+8123 Nécropole
+8124 Crypte
+8125 Autel de Ténèbres
+8126 Goule
+8127 Abomination
+8128 Nécromancien
+8129 Mort de Chevalier
+8130 Arbre de Vie
+8131 Arbre de Âges
+8133 Lunaire de Puits
+8134 Salle des Chasseurs
+8135 Autel de Anciens
+8136 Ancien de Protecteur
+8137 Feu follet
+8138 Archer
+8139 Chasseresse
+8140 Druide de Griffe
+8141 Démon de Chasseur
+8142 Sainte de Lumière
+8143 Divin de Bouclier
+8144 Amélioration des armes
+8145 Éclair de Éclair
+8146 Vent de Marche
+8147 Mort de Spirale
+8148 Mort de Pacte
+8149 Résurrection de Résurrection
+8150 Mana de Brûlure
+8151 Enlaçantes de Racines
+8177 Donjon
+8178 Château
+8179 Bastion
+8180 Forteresse
+8181 Salle des Morts
+8182 Citadelle Noire
+8183 Totem Tauren
+8184 Tauren
+8185 Démolisseur
+8186 Zombie
+8187 Arbre de l'Éternité
+
+7201 Escarmouche du Règne du Chaos
+7202 Récoltez or et bois, entraînez un héros et levez une armée.
+7203 Établissez votre base et déployez votre héros.
+7399 Limite de population atteinte.
+
+
+; Multiplayer map names
+960001 b1
+960101 b1 (ui-fr)
+960002 b2
+960102 b2 (ui-fr)
+960003 bs1
+960103 bs1 (ui-fr)
+960004 bs2
+960104 bs2 (ui-fr)
+960005 can1
+960105 can1 (ui-fr)
+960006 can2
+960106 can2 (ui-fr)
+960007 can3
+960107 can3 (ui-fr)
+960008 can4
+960108 can4 (ui-fr)
+960009 can5
+960109 can5 (ui-fr)
+960010 ce1
+960110 ce1 (ui-fr)
+960011 ce2
+960111 ce2 (ui-fr)
+960012 ce3
+960112 ce3 (ui-fr)
+960013 ce4
+960113 ce4 (ui-fr)
+960014 ce5
+960114 ce5 (ui-fr)
+960015 cw1-mm
+960115 cw1-mm (ui-fr)
+960016 cw1
+960116 cw1 (ui-fr)
+960017 jl1
+960117 jl1 (ui-fr)
+960018 jl2
+960118 jl2 (ui-fr)
+960019 jl3
+960119 jl3 (ui-fr)
+960020 jl5
+960120 jl5 (ui-fr)
+960021 jl6
+960121 jl6 (ui-fr)
+960022 jl7
+960122 jl7 (ui-fr)
+960023 jl8
+960123 jl8 (ui-fr)
+960024 js1
+960124 js1 (ui-fr)
+960025 js10
+960125 js10 (ui-fr)
+960026 js11
+960126 js11 (ui-fr)
+960027 js12
+960127 js12 (ui-fr)
+960028 js13
+960128 js13 (ui-fr)
+960029 js14
+960129 js14 (ui-fr)
+960030 js15
+960130 js15 (ui-fr)
+960031 js2
+960131 js2 (ui-fr)
+960032 js3
+960132 js3 (ui-fr)
+960033 js4
+960133 js4 (ui-fr)
+960034 js5
+960134 js5 (ui-fr)
+960035 js6
+960135 js6 (ui-fr)
+960036 js7
+960136 js7 (ui-fr)
+960037 js8
+960137 js8 (ui-fr)
+960038 js9
+960138 js9 (ui-fr)
+960039 kel1
+960139 kel1 (ui-fr)
+960040 kel2
+960140 kel2 (ui-fr)
+960041 kel3
+960141 kel3 (ui-fr)
+960042 kel4
+960142 kel4 (ui-fr)
+960043 kel5
+960143 kel5 (ui-fr)
+960044 kel6
+960144 kel6 (ui-fr)
+960045 m1
+960145 m1 (ui-fr)
+960046 m2
+960146 m2 (ui-fr)
+960047 m3
+960147 m3 (ui-fr)
+960048 m4
+960148 m4 (ui-fr)
+960049 m5
+960149 m5 (ui-fr)
+960050 mb1
+960150 mb1 (ui-fr)
+960051 mb2
+960151 mb2 (ui-fr)
+960052 mb3
+960152 mb3 (ui-fr)
+960053 mb4
+960153 mb4 (ui-fr)
+960054 mb5
+960154 mb5 (ui-fr)
+960055 mb6
+960155 mb6 (ui-fr)
+960056 mb7
+960156 mb7 (ui-fr)
+960057 mb8
+960157 mb8 (ui-fr)
+960058 mb9
+960158 mb9 (ui-fr)
+960059 ms1000
+960159 ms1000 (ui-fr)
+960060 ms200
+960160 ms200 (ui-fr)
+960061 ms500
+960161 ms500 (ui-fr)
+960062 onj1
+960162 onj1 (ui-fr)
+960063 pm1
+960163 pm1 (ui-fr)
+960064 pm2
+960164 pm2 (ui-fr)
+960065 pm3
+960165 pm3 (ui-fr)
+960066 pm4
+960166 pm4 (ui-fr)
+960067 pm5
+960167 pm5 (ui-fr)
+960068 pm6
+960168 pm6 (ui-fr)
+960069 pra1
+960169 pra1 (ui-fr)
+960070 pra10
+960170 pra10 (ui-fr)
+960071 pra11
+960171 pra11 (ui-fr)
+960072 pra2
+960172 pra2 (ui-fr)
+960073 pra3
+960173 pra3 (ui-fr)
+960074 pra4
+960174 pra4 (ui-fr)
+960075 pra5
+960175 pra5 (ui-fr)
+960076 pra6
+960176 pra6 (ui-fr)
+960077 pra7
+960177 pra7 (ui-fr)
+960078 pra8
+960178 pra8 (ui-fr)
+960079 pra9
+960179 pra9 (ui-fr)
+960080 qc1
+960180 qc1 (ui-fr)
+960081 qc2
+960181 qc2 (ui-fr)
+960082 qc3
+960182 qc3 (ui-fr)
+960083 sg1
+960183 sg1 (ui-fr)
+960084 sg2
+960184 sg2 (ui-fr)
+960085 sg3
+960185 sg3 (ui-fr)
+960086 sg4
+960186 sg4 (ui-fr)
+960087 swk1
+960187 swk1 (ui-fr)
+960088 swk2a
+960188 swk2a (ui-fr)
+960089 swk2b
+960189 swk2b (ui-fr)
+960090 swk2c
+960190 swk2c (ui-fr)
+960091 z1
+960191 z1 (ui-fr)
+960092 z2
+960192 z2 (ui-fr)
+960093 z3
+960193 z3 (ui-fr)
+960094 z4
+960194 z4 (ui-fr)
+960095 z5-mm
+960195 z5-mm (ui-fr)
+960096 z5
+960196 z5 (ui-fr)
+8300 Arcane Sanctum
+8301 Gryphon Aviary
+8302 Workshop
+8303 Beastiary
+8304 Spirit Lodge
+8305 Abattoir
+8306 Temple of Moons
+8307 Chimera Roost
+8308 Ancient of War
+8309 Ancient of Lore
+8310 Fusilier
+8311 Ensorceleuse
+8312 Spell Breaker
+8313 Gryphon Rider
+8314 Dragonhawk Rider
+8315 Flying Machine
+8316 Siege Engine
+8317 Troll Headhunter
+8318 Troll Berserker
+8319 Witch Doctor
+8320 Spirit Walker
+8321 Kodo Beast
+8322 Wind Rider
+8323 Troll Batrider
+8324 Banshee
+8325 Gargoyle
+8326 Frost Wyrm
+8327 Druide of the Talon
+8328 Prêtresse of the Moon
+8329 Faerie Dragon
+8330 Hippogryph
+8331 Chimera
+8333 Archmage
+8334 Far Seer
+8335 Lich
+8336 Keeper of the Grove
+8337 Slow
+8338 Brilliance Aura
+8339 Spell Steal
+8340 Healing Ward
+8341 Stasis Trap
+8342 Dis-Enchant
+8343 Ancestral Spirit
+8344 Curse
+8345 Amplify Magic
+8346 Faerie Fire
+8347 Cyclone
+8348 Starfall
+8349 Scout
+8350 Blizzard
+8351 Summon Water Elemental
+8352 Chain Lightning
+8353 Farsight
+8354 Frost Nova
+8355 Dark Ritual
+8356 Force of Nature
+8357 Weapons 2
+8358 Armor 1
+
+; canonical mechanics completion
+8400 Roi des montagnes
+8401 Forme d'ours du druide
+8402 Coup de tonnerre
+8403 Éclair de tempête
+8404 Avatar
+8405 Rugissement
+8406 Armure de givre
+8407 Bouclier de foudre
+8408 Estropier
+8409 Drenage de mana
+8410 Dissiper

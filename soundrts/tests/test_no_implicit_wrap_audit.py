@@ -54,6 +54,11 @@ _WRAP_ALLOWLIST: dict[str, str] = {
     "mods/crazyMod9beta10/multi/pra8.txt": "16x16 procedural arena",
     "mods/starcraft/multi/pra6.txt": "21x10 procedural arena",
     "mods/starcraft/multi/pra8.txt": "16x16 procedural arena",
+    "mods/starcraft1/multi/pra6.txt": "21x10 procedural arena (classic port)",
+    "mods/starcraft2/multi/pra6.txt": "21x10 procedural arena (classic port)",
+    "mods/warcraft1/multi/pra6.txt": "21x10 procedural arena (classic port)",
+    "mods/warcraft2/multi/pra6.txt": "21x10 procedural arena (classic port)",
+    "mods/warcraft3/multi/pra6.txt": "21x10 procedural arena (classic port)",
     "res/multi/pra6.txt": "21x10 procedural arena (vanilla)",
     "res/multi/pra8.txt": "16x16 procedural arena (vanilla)",
 }

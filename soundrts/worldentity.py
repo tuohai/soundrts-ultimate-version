@@ -68,6 +68,11 @@ class Entity:
     is_a_unit = False
     is_a_building = False
     is_creature = False
+    # NOTE: do NOT add resource_qty/resource_type class defaults here.
+    # Gather code uses hasattr(target, "resource_qty") as a *presence*
+    # test to distinguish resource buildings (which carry resource_qty)
+    # from Deposits (which carry qty instead). A class default of 0 makes
+    # every Deposit look depleted and breaks gathering entirely.
     _allied_control_controller_cache = None
     type_name = None
     is_a_gate = False  # worldexit.is_blocked 检查所有 blockers; 默认 False
@@ -92,6 +97,7 @@ class Entity:
     sight_range = 85 * PRECISION // 10
     is_a_detector = False
     detection_range = 85 * PRECISION // 10
+    true_sight = 0
     is_a_cloaker = False
     cloaking_range = 6 * PRECISION
 

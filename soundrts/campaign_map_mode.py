@@ -19,6 +19,8 @@ GRID_REF_RE = re.compile(r"^[a-z][0-9]+$", re.IGNORECASE)
 
 COOP_MARKER = "; co-op: 1-2 human allies (AoE-style cooperative campaign)"
 PARTNER_ECONOMY_MARKER = "; co-op symmetric partner economy"
+SOLO_PINNED_START_MARKER = "; solo: keep pinned start"
+SOLO_NO_DEINTENSIFY_MARKER = "; solo: do not deintensify"
 
 ALLIANCE_TRIGGERS = frozenset(
     {
@@ -145,6 +147,7 @@ def adapt_definition_for_solo(definition: str) -> str:
         return definition
 
     generated = COOP_MARKER in definition
+    no_deintensify = SOLO_NO_DEINTENSIFY_MARKER in definition
     lines = definition.splitlines()
     out: list[str] = []
     player_kept = False
@@ -163,7 +166,13 @@ def adapt_definition_for_solo(definition: str) -> str:
         # Removing it here sends the player to the partner slot with the
         # faction's generic fallback army (3 peasants + scout), which is
         # militarily meaningless in scenarios like Attila ch. 1.
-        if generated and stripped.startswith("random_starts "):
+        # A chapter that explicitly pins its start (see the ``; solo: keep
+        # pinned start`` marker in Raynor ch. 28) must keep ``random_starts 0``
+        # so puzzle items and spawn-specific triggers stay reachable.
+        keep_pinned_start = SOLO_PINNED_START_MARKER in definition
+        if generated and stripped.startswith("random_starts ") and not (
+            keep_pinned_start and stripped == "random_starts 0"
+        ):
             i += 1
             continue
         if _is_generated_coop_alliance_block(lines, i):
@@ -172,7 +181,7 @@ def adapt_definition_for_solo(definition: str) -> str:
         if stripped.startswith("; co-op duo version;"):
             i += 1
             continue
-        if stripped == COOP_MARKER:
+        if stripped.startswith("; solo:") or stripped.startswith("; co-op"):
             i += 1
             continue
         if stripped.startswith("; co-op alliances at start"):
@@ -207,7 +216,9 @@ def adapt_definition_for_solo(definition: str) -> str:
 
         if stripped.startswith("computer_only "):
             out.append(
-                _deintensify_computer_only_line(line) if generated else line
+                _deintensify_computer_only_line(line)
+                if generated and not no_deintensify
+                else line
             )
             i += 1
             continue

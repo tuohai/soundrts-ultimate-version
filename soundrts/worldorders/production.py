@@ -1623,6 +1623,84 @@ class ChangeToOrder(ProductionOrder):
         return not unit.orders
 
 
+class MergeIntoOrder(ProductionOrder):
+    """
+    两单位合并命令（can_merge_into）：本单位与另一名同玩家、同样列有
+    目标合并形态的自由单位合并为一个新的目标单位（星际 Archon）。
+    不额外收费、不额外占人口（两单位的人口已计），只用目标类型的
+    ``merge_time`` 计时；血量与护盾取两单位之和（不超新形态上限）。
+    """
+    unit_menu_attribute = "can_merge_into"
+    keyword = "merge_into"
+    cancel_order = "cancel_merging"
+    can_be_followed = False
+
+    @staticmethod
+    def _find_partner(unit, type_name):
+        player = getattr(unit, "player", None)
+        if player is None:
+            return None
+        for other in list(getattr(player, "units", ()) or ()):
+            if other is unit:
+                continue
+            if getattr(other, "hp", 0) <= 0 or getattr(other, "place", None) is None:
+                continue
+            if other.orders:
+                continue
+            listed = getattr(other, "can_merge_into", ()) or ()
+            if type_name in listed:
+                return other
+        return None
+
+    @property
+    def cost(self):
+        return (0,) * len(self.type.cost)
+
+    @property
+    def population_cost(self):
+        return 0
+
+    @property
+    def time_cost(self):
+        return getattr(self.type, "merge_time", 0) or 0
+
+    def complete(self):
+        partner = self._find_partner(self.unit, self.type.__name__)
+        if partner is None:
+            self.unit.notify("order_impossible")
+            return
+        player, place, x, y = (
+            self.player,
+            self.unit.place,
+            self.unit.x,
+            self.unit.y,
+        )
+        hp_sum = int(getattr(self.unit, "hp", 0) or 0) + int(
+            getattr(partner, "hp", 0) or 0
+        )
+        shield_sum = int(getattr(self.unit, "shield", 0) or 0) + int(
+            getattr(partner, "shield", 0) or 0
+        )
+        blocked_exit = self.unit.blocked_exit
+        self.unit.notify("merge_into,%s" % self.world.get_next_id(increment=False))
+        self.unit.delete()
+        partner.delete()
+        unit = self.type(player, place, x, y)
+        if blocked_exit:
+            unit.block(blocked_exit)
+        if hp_sum > 0:
+            unit.hp = min(unit.hp_max, hp_sum)
+        if getattr(unit, "shield_max", 0) > 0 and shield_sum > 0:
+            unit.shield = min(unit.shield_max, shield_sum)
+        unit.notify("complete")
+
+    @staticmethod
+    def additional_condition(unit, type_name):
+        if unit.orders:
+            return False
+        return MergeIntoOrder._find_partner(unit, type_name) is not None
+
+
 class BuildOrder(ComplexOrder):
 
     unit_menu_attribute = "can_build"

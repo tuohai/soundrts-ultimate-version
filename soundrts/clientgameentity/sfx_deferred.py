@@ -29,7 +29,11 @@ _PREFETCH_ATTRS = (
     "charge_rdg_hit",
     "mdg_missed",
     "rdg_missed",
-) + tuple(f"proportion_{i}" for i in range(11))
+) + tuple(f"proportion_{i}" for i in range(11)) + (
+    "noise",
+    "noise_when_building",
+    "noise_when_repairing",
+)
 
 _PENDING_ATTR = "_pending_sfx"
 _SEEN_ATTR = "_sfx_prefetched_types"
@@ -47,8 +51,15 @@ def _style_sound_names(type_name, attr):
     st = style.get(type_name, attr, warn_if_not_found=False)
     if not st:
         return
-    for item in st:
-        if not item or item == "if_me":
+    # ``noise`` attrs are parsed to ("repeat", interval, [sounds], ambient)
+    # or ("loop", sound, volume, ambient); flatten either shape.
+    stack = list(st)
+    while stack:
+        item = stack.pop(0)
+        if not item or item == "if_me" or item in ("repeat", "loop"):
+            continue
+        if isinstance(item, (list, tuple)):
+            stack[0:0] = list(item)
             continue
         try:
             float(item)
@@ -71,6 +82,18 @@ def prefetch_type_combat_sfx(interface, type_name) -> None:
     for attr in _PREFETCH_ATTRS:
         for name in _style_sound_names(type_name, attr):
             sounds.get_sound(name, allow_load=False, warn=False)
+    # Gather loops are named after the deposit type (``exploiting_<type>``),
+    # which is not known statically here; scan the resolved style dict.
+    try:
+        from ..definitions import style as _style
+
+        attrs = _style._dict.get(type_name, {}) if hasattr(_style, "_dict") else {}
+        for attr in list(attrs):
+            if attr.startswith("noise_when_exploiting_"):
+                for name in _style_sound_names(type_name, attr):
+                    sounds.get_sound(name, allow_load=False, warn=False)
+    except Exception:
+        pass
 
 
 def queue_pending_sfx(

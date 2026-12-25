@@ -1,0 +1,55 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+; jl6 — starcraft2 multiplayer skirmish map
+; Ported from res/multi/jl6.txt topology with starcraft2 economy.
+title 960021
+
+building_land build_site
+starting_units townhall 1 peasant 7
+starting_resources 250 100
+global_population_limit 200
+
+square_width 12
+nb_columns 3
+nb_lines 6
+
+
+west_east_paths a1 b1 a2 b2 a5 b5 a6 b6
+south_north_paths a1 c1 a5 c5
+
+
+
+mineral_field 1000 a1 c6
+mineral_field 1750 c2 a5
+mineral_field 750 c1 a6 c2 c2 a5 a5
+nb_meadows_by_square 2
+additional_meadows b1 b6
+
+water a3 b3 c3 a4 b4 c4
+terrain ocean a3 b3 c3 a4 b4 c4
+remove_meadows a3 b3 c3 a4 b4 c4
+remove_meadows a3 b3 c3 a4 b4 c4
+high_grounds c2 a5
+
+
+nb_players_min 2
+nb_players_max 2
+starting_squares b1 b6

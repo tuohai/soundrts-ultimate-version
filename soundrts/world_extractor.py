@@ -125,38 +125,239 @@ def gather_slot_available(target, unit=None):
     return count_gather_slot_holders(target, exclude=unit) < slots
 
 
-def count_workers_assigned_to_gather_target(target, exclude=None):
-    """Workers with an active gather order aimed at ``target`` (any mode)."""
+def count_workers_assigned_to_gather_target(target, exclude=None, limit=None):
+    """Workers with an active gather order aimed at ``target`` (any mode).
+
+    ``limit`` (optional) stops the scan as soon as the count reaches it;
+    callers that only compare against a cap get the same boolean answer
+    for a fraction of the walk.  Without ``limit`` the exact count is
+    returned, as before.
+    """
     if target is None:
         return 0
-    place = getattr(target, "place", None)
-    world = getattr(place, "world", None) if place is not None else None
+    if limit is not None and limit <= 0:
+        return 0
+    # Direct attribute reads (try/except keeps the old getattr-default
+    # behaviour for duck-typed stubs): this scans every unit of every
+    # player per call and was the top getattr caller in the cw1 profile
+    # (7.8M getattr calls / 2min).
+    try:
+        place = target.place
+    except AttributeError:
+        place = None
+    world = None
+    if place is not None:
+        try:
+            world = place.world
+        except AttributeError:
+            world = None
     if world is None:
-        world = getattr(target, "world", None)
+        try:
+            world = target.world
+        except AttributeError:
+            return 0
     if world is None:
         return 0
+    try:
+        players = world.players or ()
+    except AttributeError:
+        players = ()
     n = 0
-    for player in getattr(world, "players", ()) or ():
-        for unit in getattr(player, "units", ()) or ():
+    for player in players:
+        try:
+            punits = player.units or ()
+        except AttributeError:
+            continue
+        for unit in punits:
             if unit is exclude:
                 continue
-            orders = getattr(unit, "orders", None) or []
+            try:
+                orders = unit.orders
+            except AttributeError:
+                continue
             if not orders:
                 continue
             order = orders[0]
-            if getattr(order, "keyword", None) != "gather":
+            try:
+                if order.keyword != "gather":
+                    continue
+                if order.target is target:
+                    n += 1
+                    if limit is not None and n >= limit:
+                        return n
+            except AttributeError:
                 continue
-            if getattr(order, "target", None) is target:
-                n += 1
     return n
 
 
-def gather_target_wants_more_workers(target, unit=None):
-    """AI helper: respect gather_slots when assigning workers to a target."""
+def assigned_counts_by_target(targets, world=None, exclude=None):
+    """One-pass ``{id(target): count}`` of active gather orders.
+
+    Equivalent to calling :func:`count_workers_assigned_to_gather_target`
+    for every target, but walks every unit once instead of once per
+    target.  Targets match by identity (``order.target is t``), exactly
+    like the per-target counter.  ``exclude`` (a single unit) is skipped,
+    mirroring the per-target counter.
+    """
+    counts = {}
+    wanted = set()
+    for t in targets or ():
+        if t is not None:
+            wanted.add(id(t))
+            counts[id(t)] = 0
+    if not wanted:
+        return counts
+    if world is None:
+        # Resolve world the same way the per-target counter does.
+        for t in targets or ():
+            if t is None:
+                continue
+            try:
+                place = t.place
+            except AttributeError:
+                place = None
+            if place is not None:
+                try:
+                    world = place.world
+                except AttributeError:
+                    world = None
+            if world is None:
+                try:
+                    world = t.world
+                except AttributeError:
+                    world = None
+            if world is not None:
+                break
+    if world is None:
+        return counts
+    try:
+        players = world.players or ()
+    except AttributeError:
+        players = ()
+    for player in players:
+        try:
+            punits = player.units or ()
+        except AttributeError:
+            continue
+        for unit in punits:
+            if unit is exclude:
+                continue
+            try:
+                orders = unit.orders
+            except AttributeError:
+                continue
+            if not orders:
+                continue
+            order = orders[0]
+            try:
+                if order.keyword != "gather":
+                    continue
+                tgt = order.target
+            except AttributeError:
+                continue
+            key = id(tgt)
+            if key in wanted:
+                counts[key] += 1
+    return counts
+
+
+def gather_target_wants_more_workers(target, unit=None, assigned=None):
+    """AI helper: respect gather_slots/gather_max_workers when assigning workers.
+
+    ``gather_slots`` caps how many workers may extract *simultaneously*
+    (WC3 gold-mine entry == 1, SC gas == 3). ``gather_max_workers`` caps how
+    many workers the AI should assign to the point in total (WC3 gold mine
+    == 5): extras rotate through the single entry slot instead of piling up
+    inside the mine. Manual orders may still exceed the AI cap and queue.
+    """
     slots = gather_slots_of(target)
     if slots <= 0:
+        slots = 0
+    max_workers = gather_max_workers_of(target)
+    if assigned is None:
+        # No cap at all: the answer is always True and the expensive
+        # all-players scan can be skipped entirely (the common case for
+        # plain deposits).
+        if slots <= 0 and max_workers <= 0:
+            return True
+        # Only the smallest cap matters for the boolean answer.
+        cap = slots if max_workers <= 0 else max_workers
+        assigned = count_workers_assigned_to_gather_target(
+            target, exclude=unit, limit=cap
+        )
+    if max_workers > 0 and assigned >= max_workers:
+        return False
+    if slots <= 0:
         return True
-    return count_workers_assigned_to_gather_target(target, exclude=unit) < slots
+    # Without an explicit worker cap, never assign more workers than slots
+    # (legacy SC-gas behaviour). With a cap, rotation through the slots is
+    # intentional, so only the cap above limits assignment.
+    if max_workers <= 0 and assigned >= slots:
+        return False
+    return True
+
+
+def _gather_attr_int(target, name):
+    n = getattr(target, name, None)
+    if n is None:
+        n = getattr(type(target), name, 0)
+    try:
+        return int(n or 0)
+    except (TypeError, ValueError):
+        return 0
+
+
+def gather_max_workers_of(target):
+    """Max workers the AI assigns to target in total; 0 = no explicit cap."""
+    return _gather_attr_int(target, "gather_max_workers")
+
+
+def gather_trip_interval_ms_of(target):
+    """Min ms between two entries into the same gather point; 0 = no pacing."""
+    return _gather_attr_int(target, "gather_trip_interval_ms")
+
+
+def gather_entry_allowed(target, unit, now_ms):
+    """True if ``unit`` may enter extraction now (slot free + trip pacing).
+
+    WC3 gold mines admit one worker at a time and pace entries so the mine
+    completes at most one trip per interval (1 s inside). The pace stamps
+    are stored on the deposit instance (``_last_gather_entry_ms``), shared
+    by every worker targeting this exact mine instance.
+    """
+    if not gather_slot_available(target, unit):
+        return False
+    interval = gather_trip_interval_ms_of(target)
+    if interval <= 0:
+        return True
+    # AI gather_time percent scales the extraction cadence (50 = twice as
+    # fast); the entry pace must scale with it or high-difficulty AIs would
+    # wait at the mine mouth for the unscaled interval.
+    player = getattr(unit, "player", None) if unit is not None else None
+    pct = getattr(player, "ai_gather_time_percent", 100) if player else 100
+    try:
+        pct = int(pct)
+    except (TypeError, ValueError):
+        pct = 100
+    if pct != 100:
+        interval = int(interval * (pct if pct > 0 else 10) / 100.0)
+        if interval <= 0:
+            return True
+    last = getattr(target, "_last_gather_entry_ms", None)
+    if last is None:
+        return True
+    try:
+        return int(now_ms) - int(last) >= interval
+    except (TypeError, ValueError):
+        return True
+
+
+def stamp_gather_entry(target, now_ms):
+    """Record an extraction entry on ``target`` (arms the pacing gate)."""
+    try:
+        target._last_gather_entry_ms = int(now_ms)
+    except (TypeError, ValueError):
+        pass
 
 
 def effective_resource_volume_max(building):

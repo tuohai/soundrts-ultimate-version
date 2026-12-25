@@ -292,6 +292,11 @@ class CancelChangingOrder(ImmediateCancelOrder):
     keyword = "cancel_changing"
 
 
+class CancelMergingOrder(ImmediateCancelOrder):
+
+    keyword = "cancel_merging"
+
+
 class CancelBuildingOrder(ImmediateOrder):
 
     keyword = "cancel_building"

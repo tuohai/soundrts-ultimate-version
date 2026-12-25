@@ -9,7 +9,12 @@ from ..lib.msgs import format_signed_number, nb2msg, nb2msg_float
 from ..clientmedia import voice
 from ..definitions import style
 from ..level_up_stats import LEVEL_UP_INT_STAT_ATTRS, LEVEL_UP_STAT_ATTRS
-from .utils import NAVIGABLE_ITEM_TYPES, get_stat_tts_name, normalize_nav_item
+from .utils import (
+    NAVIGABLE_ITEM_TYPES,
+    get_stat_tts_name,
+    normalize_nav_item,
+    restore_sub_item_index,
+)
 
 
 class DisplayInterface:
@@ -171,6 +176,7 @@ class DisplayInterface:
             attrs.append(("", mp.TRANSPORT_CAPACITY, transport_capacity_text))
 
         self._add_transport_container_attributes(u, attrs)
+        self._add_new_mechanic_attributes(u, attrs)
         
         # 人口成本（只在大于1时显示）
         if hasattr(u.model, "population_cost") and u.model.population_cost > 1:
@@ -197,6 +203,294 @@ class DisplayInterface:
         
         if hasattr(u.model, "can_repair") and u.model.can_repair:
             attrs.append(("", mp.CAN_REPAIR, mp.YES))
+
+
+
+    # -- 五模组新增机制（WC1/2/3、星际1/2）的单位/建筑专属参数 --------------
+    @staticmethod
+    def _scalar_first(value, default=0):
+        if isinstance(value, (list, tuple)):
+            return value[0] if value else default
+        return value if value is not None else default
+
+    def _type_list_text(self, value):
+        if not value:
+            return None
+        if isinstance(value, str):
+            value = (value,)
+        text = []
+        for name in value:
+            if not isinstance(name, str):
+                name = str(name)
+            if name.startswith("-"):
+                name = name[1:]
+            title = style.get(name, "title", warn_if_not_found=False)
+            if title:
+                if isinstance(title, list):
+                    text.extend(title)
+                else:
+                    text.append(str(title))
+            else:
+                text.append(name)
+            text.extend(mp.COMMA)
+        if text and text[-1] in mp.COMMA:
+            text = text[:-len(mp.COMMA)]
+        return text or None
+
+    def _add_new_mechanic_attributes(self, u, attrs):
+        """英雄三维/复活、维护税、光环、击晕/顺劈/吸血、变形/合并、
+
+        打包架设、真视/无敌/缠绕等新机制参数。数值语义按
+        ``definitions.py`` 的属性集划分（PRECISION 尺度 / 原始整数 / 百分比）。
+        """
+        model = getattr(u, "model", u)
+
+        def _num(name, default=0):
+            v = self._scalar_first(getattr(model, name, None), default)
+            try:
+                return float(v)
+            except (TypeError, ValueError):
+                return default
+
+        def _int(name, default=0):
+            return int(_num(name, default))
+
+        def _pct(name):
+            v = _num(name, 0)
+            if v:
+                attrs.append(("", getattr(mp, name.upper(), [name]),
+                              format_signed_number(int(v)) + mp.PERCENT))
+
+        # 英雄主属性三行（attribute <name> <base> <每级>）：当前值取实例
+        # hero_attr_values，缺省用 base（详情界面的类型代理也如此）。
+        specs = {}
+        for row in (getattr(model, "hero_attributes", None)
+                    or getattr(model, "attribute", None) or ()):
+            if isinstance(row, (list, tuple)) and len(row) >= 3:
+                try:
+                    specs[str(row[0])] = (float(row[1]), float(row[2]))
+                except (TypeError, ValueError):
+                    continue
+        if specs:
+            values = getattr(u, "hero_attr_values", None) or {}
+            for name in sorted(specs):
+                base, per_level = specs[name]
+                current = values.get(name, base)
+                try:
+                    current = float(current)
+                except (TypeError, ValueError):
+                    current = base
+                if current == int(current):
+                    current_text = nb2msg(int(current))
+                else:
+                    current_text = nb2msg_float(current)
+                grown = list(current_text) + [" "] + mp.PER_LEVEL + \
+                    nb2msg_float(per_level) + mp.GROWTH
+                attrs.append(("", mp.HERO_ATTRIBUTE + [" "] + [name], grown))
+
+        # 每点主属性加成（attr_bonus <主属性> <stat> <amount> ...）
+        bonuses = {}
+        for row in (getattr(model, "hero_attribute_bonuses", None)
+                    or getattr(model, "attr_bonus", None) or ()):
+            if not isinstance(row, (list, tuple)) or len(row) < 3:
+                continue
+            owner = str(row[0])
+            for stat, amount in zip(row[1::2], row[2::2]):
+                try:
+                    amount = float(amount)
+                except (TypeError, ValueError):
+                    continue
+                bonuses.setdefault(owner, []).append((str(stat), amount))
+        for owner in sorted(bonuses):
+            parts = []
+            for stat, amount in bonuses[owner]:
+                label = get_stat_tts_name(stat)
+                parts.extend(label if isinstance(label, list) else [str(label)])
+                parts.extend(nb2msg_float(amount))
+                parts.extend(mp.COMMA)
+            if parts:
+                attrs.append(("", mp.ATTR_BONUS + [" "] + [owner],
+                              parts[:-len(mp.COMMA)]))
+
+        # 复活/经验（WC3 英雄）
+        if _int("is_revivable"):
+            attrs.append(("", mp.IS_REVIVABLE, mp.YES))
+        revival_time = _num("revival_time", 0)
+        if revival_time > 0:
+            attrs.append(("", mp.REVIVAL_TIME,
+                          nb2msg_float(revival_time / PRECISION) + mp.SECONDS))
+        xp_thresholds = getattr(model, "xp_thresholds", None) or ()
+        if isinstance(xp_thresholds, (list, tuple)) and xp_thresholds:
+            xp_text = []
+            for value in xp_thresholds:
+                try:
+                    xp_text.extend(nb2msg(int(float(value))))
+                except (TypeError, ValueError):
+                    continue
+                xp_text.extend(mp.COMMA)
+            if xp_text:
+                attrs.append(("", mp.XP_THRESHOLDS, xp_text[:-len(mp.COMMA)]))
+        revival_cost = getattr(model, "revival_cost", None) or ()
+        if isinstance(revival_cost, (list, tuple)) and revival_cost:
+            cost_text = []
+            for i, amount in enumerate(revival_cost):
+                try:
+                    amount = float(amount)
+                except (TypeError, ValueError):
+                    continue
+                if amount <= 0:
+                    continue
+                cost_text.extend(nb2msg(int(amount / PRECISION)))
+                rtitle = style.get("resource%d" % (i + 1), "title")
+                if rtitle:
+                    cost_text.extend(rtitle if isinstance(rtitle, list)
+                                       else [str(rtitle)])
+                cost_text.extend(mp.COMMA)
+            if cost_text:
+                attrs.append(("", mp.REVIVAL_COST, cost_text[:-len(mp.COMMA)]))
+
+        # 人口维护税（WC3 parameters；全局经济参数，只在建筑上显示，避免每个单位重复播报）
+        class _SkipUpkeep(Exception):
+            pass
+
+        try:
+            if not getattr(model, "is_a_building", False):
+                raise _SkipUpkeep
+            from ..definitions import rules as _rules
+            from ..world_upkeep import _pairs as _upkeep_pairs
+
+            tiers = _upkeep_pairs(_rules.get("parameters", "upkeep_tiers"))
+            if tiers:
+                tier_text = []
+                for threshold, tax in tiers:
+                    tier_text.extend(nb2msg(int(threshold)))
+                    tier_text.extend(mp.PERCENT)
+                    tier_text.extend(nb2msg(int(tax)))
+                    tier_text.extend(mp.PERCENT)
+                    tier_text.extend(mp.COMMA)
+                attrs.append(("", mp.UPKEEP_TIERS, tier_text[:-len(mp.COMMA)]))
+            upkeep_res = _rules.get("parameters", "upkeep_resources") or ()
+            res_text = self._type_list_text(
+                (upkeep_res,) if isinstance(upkeep_res, str) else upkeep_res)
+            if res_text:
+                attrs.append(("", mp.UPKEEP_RESOURCES, res_text))
+        except Exception:
+            pass
+
+        # 战斗机制百分比/数值
+        _pct("bash_chance_percent")
+        bash_bonus = _num("bash_damage_bonus", 0)
+        if bash_bonus:
+            attrs.append(("", mp.BASH_DAMAGE_BONUS,
+                          nb2msg(int(bash_bonus))))
+        bash_stun_ms = _num("bash_stun_ms", 0)
+        if bash_stun_ms > 0:
+            attrs.append(("", mp.BASH_STUN_DURATION,
+                          nb2msg_float(round(bash_stun_ms / 1000.0, 1)) + mp.SECONDS))
+        bash_buff = self._type_list_text(getattr(model, "bash_stun_buff", None))
+        if bash_buff:
+            attrs.append(("", mp.BASH_STUN_BUFF, bash_buff))
+        _pct("cleave_percent")
+        cleave_radius = _num("cleave_radius", 0)
+        if cleave_radius:
+            attrs.append(("", mp.CLEAVE_RADIUS, nb2msg(int(cleave_radius))))
+        _pct("lifesteal_percent")
+        _pct("reflect_percent")
+        _pct("miss_chance_percent")
+        _pct("spell_vuln_percent")
+        _pct("damage_taken_percent")
+        _pct("attack_slow_percent")
+        _pct("speed_slow_percent")
+
+        # 状态开关
+        for flag, const in (
+            ("block_ranged", mp.BLOCK_RANGED),
+            ("block_regen", mp.BLOCK_REGEN),
+            ("stop_actions", mp.STOP_ACTIONS),
+            ("invulnerable", mp.INVULNERABLE),
+            ("rooted", mp.ROOTED),
+            ("true_sight", mp.TRUE_SIGHT),
+            ("aura_enemy", mp.AURA_ENEMY),
+            ("aura_include_self", mp.AURA_INCLUDE_SELF),
+        ):
+            if _int(flag):
+                attrs.append(("", const, mp.YES))
+
+        # 光环（WC3 光环 / 星际2 光环）
+        aura_radius = _num("aura_radius", 0)
+        if aura_radius:
+            attrs.append(("", mp.AURA_RADIUS, nb2msg(int(aura_radius))))
+        for field in ("aura_buffs", "aura_buff"):
+            buff_text = self._type_list_text(getattr(model, field, None))
+            if buff_text:
+                attrs.append(("", mp.AURA_BUFFS, buff_text))
+                break
+
+        # 技能/效果附加减益与范围（风暴之锤等 debuffs/debuff_radius；
+        # buffs 与 buff_radius 已有标签，数值在 _add_remaining_attributes 之外补这里）
+        debuff_text = self._type_list_text(getattr(model, "debuffs", None))
+        if debuff_text:
+            attrs.append(("", mp.DEBUFFS, debuff_text))
+        debuff_radius = _num("debuff_radius", 0)
+        if debuff_radius:
+            radius_tiles = debuff_radius / PRECISION if debuff_radius >= 100 else debuff_radius
+            attrs.append(("", mp.DEBUFF_RADIUS,
+                          nb2msg_float(radius_tiles)))
+        buff_text = self._type_list_text(getattr(model, "buffs", None))
+        if buff_text:
+            attrs.append(("", mp.BUFFS, buff_text))
+        buff_radius = _num("buff_radius", 0)
+        if buff_radius:
+            radius_tiles = buff_radius / PRECISION if buff_radius >= 100 else buff_radius
+            attrs.append(("", mp.BUFF_RADIUS, nb2msg_float(radius_tiles)))
+
+        # 变形 / 合成（德鲁伊变熊、双圣堂合成执政官）
+        change_text = self._type_list_text(getattr(model, "can_change_to", None))
+        if change_text:
+            attrs.append(("", mp.CAN_CHANGE_TO, change_text))
+        merge_text = self._type_list_text(getattr(model, "can_merge_into", None))
+        if merge_text:
+            attrs.append(("", mp.CAN_MERGE_INTO, merge_text))
+        merge_time = _num("merge_time", 0)
+        if merge_time > 0:
+            attrs.append(("", mp.MERGE_TIME,
+                          nb2msg_float(merge_time / PRECISION) + mp.SECONDS))
+        if _int("morph_as_train"):
+            attrs.append(("", mp.MORPH_AS_TRAIN, mp.YES))
+
+        # 打包/架设（星际1 攻城坦克、AoE2 投石机）
+        if _int("packable"):
+            attrs.append(("", mp.PACKABLE, mp.YES))
+        if _int("spawn_packed"):
+            attrs.append(("", mp.SPAWN_PACKED, mp.YES))
+        unpack_time = _num("unpack_time", 0)
+        if unpack_time > 0:
+            attrs.append(("", mp.UNPACK_TIME,
+                          nb2msg_float(unpack_time / PRECISION) + mp.SECONDS))
+        pack_time = _num("pack_time", 0)
+        if pack_time > 0:
+            attrs.append(("", mp.PACK_TIME,
+                          nb2msg_float(pack_time / PRECISION) + mp.SECONDS))
+        packed_mdf = _num("packed_mdf", 0)
+        if packed_mdf:
+            attrs.append(("", mp.PACKED_MDF,
+                          nb2msg_float(packed_mdf / PRECISION)))
+        packed_rdf = _num("packed_rdf", 0)
+        if packed_rdf:
+            attrs.append(("", mp.PACKED_RDF,
+                          nb2msg_float(packed_rdf / PRECISION)))
+
+        # 容器载客类型限制（星际2 运输机仅 ground 等）
+        passenger_text = self._type_list_text(
+            getattr(model, "transport_passenger_types", None))
+        if passenger_text:
+            attrs.append(("", mp.TRANSPORT_PASSENGER_TYPES, passenger_text))
+
+        # 技能冷却（cooldown PRECISION 毫秒；已有 COOLDOWN 标签）
+        cooldown = _num("cooldown", 0)
+        if cooldown > 0:
+            attrs.append(("", mp.COOLDOWN,
+                          nb2msg_float(cooldown / PRECISION) + mp.SECONDS))
 
     def _normalize_transport_bonus(self, bonus):
         """将 load_bonus / passenger_bonus 规范为 {stat: value}（rules 中常为列表）。"""
@@ -483,6 +777,16 @@ class DisplayInterface:
         attrs_old = getattr(mi, "_attributes_screen_attrs", None) or []
         if 0 <= idx < len(attrs_old):
             prev_name = attrs_old[idx][1]
+        # Remember focused sub-item so rebuilding the list does not jump
+        # back to the first item of a horizontally navigable row.
+        prev_sub_index = getattr(mi, "_current_sub_item_index", 0)
+        prev_sub_items = getattr(mi, "_current_attribute_sub_items", None) or []
+        prev_sub_item = None
+        try:
+            if 0 <= int(prev_sub_index) < len(prev_sub_items):
+                prev_sub_item = normalize_nav_item(prev_sub_items[int(prev_sub_index)])
+        except Exception:
+            prev_sub_item = None
 
         attrs = []
         self.populate_unit_attributes(u, attrs)
@@ -498,7 +802,19 @@ class DisplayInterface:
                 mi._current_attribute_index = min(idx, max(0, len(attrs) - 1))
         else:
             mi._current_attribute_index = min(idx, max(0, len(attrs) - 1))
-        mi._current_sub_item_index = 0
+        # Restore the same sub-item when the row is still navigable.
+        new_items = []
+        ci = mi._current_attribute_index
+        if 0 <= ci < len(attrs):
+            value = attrs[ci][2]
+            if isinstance(value, tuple) and len(value) == 2 and value[0] in NAVIGABLE_ITEM_TYPES:
+                new_items = value[1]
+        if new_items:
+            mi._current_sub_item_index = restore_sub_item_index(
+                new_items, prev_sub_index, prev_sub_item)
+            mi._current_attribute_sub_items = new_items
+        else:
+            mi._current_sub_item_index = 0
         return True
 
     def _display_current_attribute(self, show_attribute_name=True):

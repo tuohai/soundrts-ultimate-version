@@ -1,0 +1,2045 @@
+; coding: utf-8
+; StarCraft 2: Legacy of the Void — standalone rule-driven total conversion.
+; Activate: SoundRTS.ini -> mods = starcraft2
+; Uses the shared StarCraft engine mechanics (shields, creep, psionic fields,
+; addons, lift-off, gas extracting, worker slots, SC2 vs armor tags).
+; All sounds in ui/effects/ are procedurally synthesized originals.
+
+clear
+
+def parameters
+nb_of_resource_types 2
+resource_names resource1 minerals resource2 vespene
+achievements_enabled 0
+default_building_land build_site
+menace_armor_weight 1
+menace_dodge_weight 1
+menace_range_weight 0.15
+menace_speed_weight 0.2
+menace_hp_ref 50
+
+; ---------- armor categories ----------
+
+def sc_light
+class armor
+collision 0
+
+def sc_armored
+class armor
+collision 0
+
+def sc_massive
+class armor
+collision 0
+
+def sc_structure
+class armor
+
+def zerg_unit
+class soldier
+hp_regen 0.5
+hp_regen_cd 5
+hp_regen_ready 8
+hp_regen_out_of_combat_delay 6
+collision 0
+
+def mineral_field
+class deposit
+resource_type resource1
+extraction_time 2
+extraction_qty 8
+
+def geyser
+class deposit
+resource_type resource2
+deposit_volume 2500
+
+def meadow
+class building_land
+square_terrain meadows 40
+
+def build_site
+class building_land
+square_terrain build_sites 50
+
+; ---------- shared building templates ----------
+
+def sc_building
+class building
+is_a sc_structure
+burn_hp_threshold_pct 33
+burn_damage 5
+burn_interval 1
+
+def protoss_building
+is_a sc_building
+requires_build_field psi
+is_buildable_anywhere 1
+self_constructs 1
+loses_power_without_field 1
+
+def zerg_building
+is_a sc_building
+requires_build_field creep
+requires_build_field_on_square 1
+is_buildable_anywhere 1
+self_constructs 1
+
+def terran_building
+is_a sc_building
+addon_max 1
+
+def sc_gas_building
+is_a sc_building
+is_buildable_anywhere 0
+requires_deposit geyser
+is_an_extractor 1
+resource_type resource2
+extraction_time 2
+extraction_qty 4
+auto_production 0
+is_gather 1
+production_type resource2
+production_qty 4
+depleted_production_qty 2
+gather_slots 3
+resource_volume_max 2500
+resource_volume_start 0
+
+; ---------- Terran ----------
+
+def command_center
+is_a terran_building
+cost 400 0
+hp_max 1500
+time_cost 60
+storable_resource_types resource1 resource2
+population_provided 10
+can_train scv
+can_upgrade_to orbital_command planetary_fortress
+
+def orbital_command
+is_a command_center
+cost 150 0
+hp_max 1500
+time_cost 35
+can_train scv
+can_use_tech sc2_scan
+
+def supply_depot
+is_a terran_building
+cost 100 0
+hp_max 400
+time_cost 18
+population_provided 8
+
+def bunker
+transport_volume 99
+transport_capacity 4
+is_a terran_building
+cost 100 0
+hp_max 400
+time_cost 18
+population_provided 8
+rdg 6
+rdg_cd 1.5
+rdg_range 6
+
+def refinery
+is_a sc_gas_building
+cost 75 0
+hp_max 500
+time_cost 20
+gather_slots 3
+
+def barracks
+is_a terran_building
+cost 150 0
+hp_max 1000
+time_cost 30
+can_train marine marauder reaper ghost
+addon_max 1
+
+def factory
+is_a terran_building
+cost 150 100
+hp_max 1000
+time_cost 35
+can_train hellion siege_tank widow_mine thor cyclone
+addon_max 1
+
+def starport
+is_a terran_building
+cost 150 100
+hp_max 1300
+time_cost 40
+can_train medivac viking battlecruiser banshee raven liberator
+addon_max 1
+
+def engineering_bay
+is_a terran_building
+cost 125 0
+hp_max 500
+time_cost 20
+can_research sc2_infantry_weapons_1 sc2_infantry_armor_1 sc2_infantry_weapons_2 sc2_infantry_weapons_3 sc2_infantry_armor_2 sc2_infantry_armor_3
+
+def scv
+is_a peasant
+build_mode assisted
+can_repair 1
+can_gather_deposit mineral_field
+can_gather_building refinery
+inventory_capacity 1
+cost 50 0
+hp_max 60
+speed 1.5
+time_cost 12
+mdg 5
+mdg_cd 1.1
+mdg_range 0.5
+can_build command_center supply_depot refinery barracks factory starport engineering_bay bunker armory fusion_core ghost_academy missile_turret sensor_tower
+
+def marine
+is_a footman
+is_a sc_light
+cost 50 0
+hp_max 45
+speed 1.2
+time_cost 13
+population_cost 1
+rdg 6
+rdg_cd 0.8
+rdg_range 5
+rdg_projectile 1
+rdg_projectile_speed 14
+is_healable 1
+can_use_tech sc2_infantry_weapons_1 sc2_stimpack
+
+def marauder
+is_a footman
+is_a sc_armored
+cost 100 25
+hp_max 125
+speed 1.2
+time_cost 18
+population_cost 2
+rdg 10
+rdg_cd 1.4
+rdg_range 6
+rdg_projectile 1
+rdg_projectile_speed 16
+rdg_vs sc_massive 10
+rdg_vs sc_structure 10
+is_healable 1
+can_use_tech sc2_infantry_weapons_1 sc2_stimpack
+
+def hellion
+change_time 2
+can_change_to hellbat
+is_a knight
+is_a sc_light
+cost 100 0
+hp_max 90
+speed 2.3
+time_cost 18
+population_cost 2
+rdg 8
+rdg_cd 0.7
+rdg_range 4
+rdg_projectile 1
+rdg_projectile_speed 18
+
+def siege_tank
+transport_volume 4
+is_a knight
+is_a sc_armored
+cost 150 125
+hp_max 160
+speed 1.2
+time_cost 28
+population_cost 3
+rdg 20
+rdg_cd 2.2
+rdg_range 7
+rdg_projectile 1
+rdg_projectile_speed 20
+rdg_vs sc_armored 5
+rdg_vs sc_massive 5
+
+def medivac
+transport_passenger_types ground
+heal_range 5
+heal_mana_cost 2
+heal_cd 0.5
+heal_level 2
+transport_volume 99
+transport_capacity 8
+is_a footman
+is_a sc_light
+cost 100 100
+hp_max 80
+speed 1.3
+airground_type air
+time_cost 26
+population_cost 2
+is_healable 1
+mana_max 200
+mana_start 50
+mana_regen 2
+
+def viking
+is_a footman
+is_a sc_armored
+cost 100 75
+hp_max 120
+speed 1.5
+airground_type air
+time_cost 24
+population_cost 2
+rdg 10
+rdg_cd 1.0
+rdg_range 6
+rdg_projectile 1
+rdg_projectile_speed 18
+
+def battlecruiser
+transport_volume 99
+is_a knight
+is_a sc_massive
+cost 400 300
+hp_max 550
+speed 1
+airground_type air
+time_cost 55
+population_cost 6
+rdg 18
+rdg_cd 0.9
+rdg_range 6
+rdg_projectile 1
+rdg_projectile_speed 20
+can_use_tech sc2_yamato
+
+def sc2_stimpack
+class skill
+cost 0 0
+cooldown 12
+effect buffs sc2_stim_buff sc2_stim_wound
+
+def sc2_scan
+class skill
+cost 0 0
+cooldown 15
+effect deploy 4 sc2_scan_fx
+effect_target ask
+effect_range 10
+
+def sc2_yamato
+class skill
+cost 0 0
+cooldown 25
+effect harm_target 300
+effect_target ask
+effect_range 10
+
+def sc2_infantry_weapons_1
+class upgrade
+cost 100 100
+time_cost 25
+
+def sc2_infantry_armor_1
+class upgrade
+cost 100 100
+time_cost 25
+
+; ---------- Protoss ----------
+
+def nexus
+is_a protoss_building
+requires_build_field 0
+provides_build_field psi
+build_field_radius_m 18
+cost 400 0
+hp_max 1000
+shield_max 500
+shield_regen 2
+time_cost 60
+storable_resource_types resource1 resource2
+population_provided 10
+can_train probe mothership
+can_use_tech sc2_chronoboost
+
+def pylon
+is_a protoss_building
+requires_build_field 0
+provides_build_field psi
+build_field_radius_m 12
+cost 100 0
+hp_max 300
+shield_max 300
+shield_regen 2
+time_cost 18
+population_provided 8
+
+def assimilator
+is_a protoss_building
+is_a sc_gas_building
+cost 75 0
+hp_max 300
+shield_max 300
+time_cost 20
+
+def gateway
+can_upgrade_to warp_gate
+is_a protoss_building
+cost 150 0
+hp_max 600
+shield_max 300
+time_cost 30
+can_train zealot stalker sentry adept high_templar dark_templar
+
+def cybernetics_core
+is_a protoss_building
+cost 150 100
+hp_max 500
+shield_max 300
+time_cost 30
+can_research sc2_warp_research sc2_air_weapons_1 sc2_air_armor_1
+
+def robotics_facility
+is_a protoss_building
+cost 200 100
+hp_max 500
+shield_max 300
+time_cost 35
+can_train immortal colossus disruptor observer warp_prism
+
+def stargate
+is_a protoss_building
+cost 150 150
+hp_max 600
+shield_max 300
+time_cost 35
+can_train phoenix void_ray carrier oracle tempest
+
+def forge
+is_a protoss_building
+cost 150 0
+hp_max 500
+shield_max 300
+time_cost 25
+can_research sc2_ground_weapons_1 sc2_ground_armor_1 sc2_shields_1
+
+def photon_cannon
+is_a protoss_building
+cost 150 0
+hp_max 300
+shield_max 300
+time_cost 25
+rdg 12
+rdg_cd 1.2
+rdg_range 7
+rdg_projectile 1
+rdg_projectile_speed 18
+
+def probe
+is_a peasant
+is_a sc_light
+build_mode place_and_leave
+can_repair 0
+auto_repair 0
+can_gather_deposit mineral_field
+can_gather_building assimilator
+inventory_capacity 1
+cost 50 0
+hp_max 20
+shield_max 20
+shield_regen 1
+speed 1.5
+time_cost 12
+mdg 5
+mdg_cd 1.0
+mdg_range 0.5
+can_build nexus pylon assimilator gateway cybernetics_core robotics_facility stargate forge photon_cannon twilight_council robotics_bay fleet_beacon templar_archives dark_shrine shield_battery
+
+def zealot
+is_a footman
+is_a sc_light
+cost 100 0
+hp_max 100
+shield_max 50
+speed 1.2
+time_cost 18
+population_cost 2
+mdg 16
+mdg_cd 0.7
+mdg_range 0.5
+is_healable 1
+
+def stalker
+is_a footman
+is_a sc_armored
+cost 125 50
+hp_max 80
+shield_max 80
+speed 1.6
+time_cost 20
+population_cost 2
+rdg 14
+rdg_cd 1.4
+rdg_range 6
+rdg_projectile 1
+rdg_projectile_speed 18
+can_use_tech sc2_blink
+
+def sentry
+is_a footman
+is_a sc_armored
+cost 100 100
+hp_max 60
+shield_max 80
+speed 1.2
+time_cost 18
+population_cost 2
+rdg 6
+rdg_cd 1.2
+rdg_range 6
+rdg_projectile 1
+rdg_projectile_speed 16
+can_use_tech sc2_force_field sc2_guardian_shield
+
+def immortal
+is_a knight
+is_a sc_armored
+cost 250 100
+hp_max 200
+shield_max 100
+speed 1.2
+time_cost 28
+population_cost 4
+rdg 20
+rdg_cd 1.4
+rdg_range 6
+rdg_vs sc_armored 15
+rdg_vs sc_massive 15
+
+def colossus
+transport_volume 99
+is_a knight
+is_a sc_massive
+cost 300 200
+hp_max 200
+shield_max 150
+speed 1.2
+time_cost 35
+population_cost 6
+rdg 15
+rdg_cd 1.2
+rdg_range 8
+rdg_vs sc_light 10
+
+def phoenix
+is_a footman
+is_a sc_light
+cost 150 100
+hp_max 60
+shield_max 60
+speed 2.3
+airground_type air
+time_cost 22
+population_cost 2
+rdg 5
+rdg_cd 0.4
+rdg_range 5
+rdg_projectile 1
+rdg_projectile_speed 20
+
+def void_ray
+is_a footman
+is_a sc_armored
+cost 150 150
+hp_max 100
+shield_max 100
+speed 1.3
+airground_type air
+time_cost 25
+population_cost 3
+rdg 12
+rdg_cd 0.8
+rdg_range 6
+rdg_projectile 1
+rdg_projectile_speed 18
+rdg_vs sc_armored 6
+rdg_vs sc_massive 6
+
+def carrier
+transport_volume 99
+is_a knight
+is_a sc_massive
+cost 350 250
+hp_max 300
+shield_max 250
+speed 1
+airground_type air
+time_cost 45
+population_cost 6
+rdg 10
+rdg_cd 0.8
+rdg_range 7
+rdg_projectile 1
+rdg_projectile_speed 16
+
+def sc2_blink
+class skill
+cost 0 0
+cooldown 10
+effect blink
+effect_target ask
+
+def sc2_force_field
+class skill
+cost 0 0
+cooldown 14
+effect deploy 6 sc2_force_field_fx
+effect_target ask
+effect_range 8
+
+def sc2_chronoboost
+class skill
+cost 0 0
+cooldown 12
+effect buffs sc2_chronoboost_buff
+effect_target ask
+effect_range 8
+
+def sc2_warp_research
+class upgrade
+cost 150 150
+time_cost 30
+can_use_tech sc2_blink
+
+def sc2_ground_weapons_1
+class upgrade
+cost 100 100
+time_cost 25
+
+; ---------- Zerg ----------
+
+def hatchery
+is_a zerg_building
+requires_build_field 0
+provides_build_field creep
+build_field_radius_m 12
+build_field_persists 1
+build_field_spreads 1
+spawns_unit larva
+larva_cap 3
+larva_spawn_time 11
+cost 300 0
+hp_max 1500
+time_cost 50
+storable_resource_types resource1 resource2
+population_provided 10
+can_train drone
+can_use_tech sc2_spawn_larva
+
+def extractor
+is_a zerg_building
+is_a sc_gas_building
+cost 25 0
+hp_max 500
+time_cost 15
+
+def spawning_pool
+can_research sc2_metabolic_boost
+is_a zerg_building
+cost 200 0
+hp_max 750
+time_cost 25
+can_train zergling baneling queen
+
+def baneling_nest
+is_a zerg_building
+cost 150 100
+hp_max 500
+time_cost 20
+can_research sc2_baneling_speed
+
+def roach_warren
+is_a zerg_building
+cost 150 100
+hp_max 750
+time_cost 25
+can_train roach ravager
+
+def hydralisk_den
+is_a zerg_building
+cost 100 100
+hp_max 750
+time_cost 25
+can_train hydralisk
+
+def lair
+is_a zerg_building
+requires_build_field 0
+provides_build_field creep
+build_field_radius_m 12
+build_field_persists 1
+build_field_spreads 1
+spawns_unit larva
+larva_cap 3
+larva_spawn_time 11
+cost 200 100
+hp_max 1200
+time_cost 35
+can_train overlord overseer lurker
+can_upgrade_to hive
+can_research sc2_muscular_augments
+
+def spire
+can_research sc2_flyer_attacks_1
+is_a zerg_building
+cost 200 200
+hp_max 750
+time_cost 30
+can_train mutalisk corrupter
+can_upgrade_to greater_spire
+
+def infestor_pit
+is_a zerg_building
+cost 150 150
+hp_max 750
+time_cost 30
+can_train infestor swarm_host
+
+def spine_crawler
+is_a zerg_building
+cost 125 0
+hp_max 300
+time_cost 15
+rdg 12
+rdg_cd 1.0
+rdg_range 7
+rdg_projectile 1
+rdg_projectile_speed 16
+
+def ultralisk_cavern
+is_a zerg_building
+cost 150 200
+hp_max 600
+time_cost 40
+can_train ultralisk
+
+def hive
+is_a zerg_building
+requirements lair
+requires_build_field 0
+provides_build_field creep
+build_field_radius_m 12
+build_field_persists 1
+build_field_spreads 1
+spawns_unit larva
+larva_cap 3
+larva_spawn_time 11
+cost 200 150
+hp_max 1800
+time_cost 50
+storable_resource_types resource1 resource2
+population_provided 10
+can_train drone ultralisk viper
+can_use_tech sc2_spawn_larva
+
+def greater_spire
+is_a zerg_building
+requirements spire
+cost 150 150
+hp_max 750
+time_cost 40
+can_train mutalisk corrupter brood_lord
+
+def overlord
+morph_as_train 1
+can_change_to overseer
+class soldier
+is_a zerg_unit
+is_a sc_massive
+airground_type air
+cost 50 0
+population_cost 0
+population_provided 8
+time_cost 18
+hp_max 200
+speed 0.5
+sight_range 8
+corpse 0
+
+def drone
+is_a peasant
+is_a zerg_unit
+build_mode sacrifice
+can_repair 0
+auto_repair 0
+can_gather_deposit mineral_field
+can_gather_building extractor
+inventory_capacity 1
+cost 50 0
+hp_max 40
+speed 1.5
+time_cost 12
+mdg 5
+mdg_cd 1.1
+mdg_range 0.5
+can_build hatchery extractor spawning_pool roach_warren baneling_nest hydralisk_den lair hive spire greater_spire infestor_pit spine_crawler ultralisk_cavern evolution_chamber lurker_den spore_crawler
+
+def zergling
+is_a footman
+is_a zerg_unit
+is_a sc_light
+cost 25 0
+hp_max 35
+speed 1.6
+time_cost 10
+population_cost 1
+mdg 5
+mdg_cd 0.55
+mdg_range 0.5
+
+def baneling
+is_a footman
+is_a zerg_unit
+is_a sc_light
+cost 50 25
+hp_max 30
+speed 1.3
+time_cost 12
+population_cost 1
+mdg 15
+mdg_cd 1.0
+mdg_range 0.5
+
+def roach
+is_a footman
+is_a zerg_unit
+is_a sc_armored
+cost 75 25
+hp_max 145
+speed 1.2
+time_cost 14
+population_cost 2
+rdg 9
+rdg_cd 1.0
+rdg_range 5
+rdg_projectile 1
+rdg_projectile_speed 14
+hp_regen 0.6
+hp_regen_cd 4
+
+def hydralisk
+is_a footman
+is_a zerg_unit
+is_a sc_light
+cost 100 50
+hp_max 90
+speed 1.2
+time_cost 16
+population_cost 2
+rdg 12
+rdg_cd 0.75
+rdg_range 6
+rdg_projectile 1
+rdg_projectile_speed 18
+
+def mutalisk
+is_a footman
+is_a zerg_unit
+is_a sc_light
+cost 100 100
+hp_max 80
+speed 2.1
+airground_type air
+time_cost 22
+population_cost 2
+rdg 9
+rdg_cd 0.8
+rdg_range 4
+rdg_projectile 1
+rdg_projectile_speed 16
+
+def corrupter
+morph_as_train 1
+can_change_to brood_lord
+is_a footman
+is_a zerg_unit
+is_a sc_armored
+cost 150 100
+hp_max 200
+speed 1.9
+airground_type air
+time_cost 29
+population_cost 2
+rdg 14
+rdg_cd 1.4
+rdg_range 6
+rdg_targets air
+rdg_vs sc_massive 6
+can_use_tech sc2_corruption
+def infestor
+is_a footman
+is_a zerg_unit
+is_a sc_armored
+cost 100 150
+hp_max 90
+speed 1.2
+time_cost 24
+population_cost 2
+mana_max 100
+mana_start 50
+mana_regen 1
+can_use_tech sc2_fungal_growth sc2_neural_parasite
+
+def queen
+is_a footman
+is_a zerg_unit
+is_a sc_armored
+cost 150 100
+hp_max 175
+speed 0.5
+time_cost 25
+population_cost 3
+rdg 8
+rdg_cd 0.9
+rdg_range 6
+rdg_projectile 1
+rdg_projectile_speed 16
+can_use_tech sc2_spawn_larva sc2_transfuse
+
+def ultralisk
+transport_volume 99
+is_a knight
+is_a zerg_unit
+is_a sc_massive
+cost 275 200
+hp_max 500
+speed 1.6
+time_cost 40
+population_cost 6
+mdg 35
+mdg_cd 1.2
+mdg_range 1.0
+mdg_splash 5
+mdg_radius 1
+
+def sc2_spawn_larva
+class skill
+cost 0 0
+cooldown 20
+effect summon 15 larva
+
+def sc2_fungal_growth
+class skill
+cost 0 50
+cooldown 12
+effect harm_area 30 3 sc2_fungal_debuff
+effect_target ask
+effect_range 9
+
+def sc2_baneling_speed
+class upgrade
+cost 100 100
+time_cost 25
+
+def sc2_muscular_augments
+class upgrade
+cost 100 100
+time_cost 25
+
+def armory
+can_research sc2_vehicle_weapons_1 sc2_ship_weapons_1 sc2_vehicle_plating_1
+is_a terran_building
+requirements factory
+cost 150 50
+hp_max 1300
+time_cost 35
+def fusion_core
+is_a terran_building
+requirements starport
+cost 150 150
+hp_max 1300
+time_cost 40
+def ghost_academy
+is_a terran_building
+requirements barracks
+cost 150 50
+hp_max 1300
+time_cost 35
+can_research sc2_cloaking_field
+def planetary_fortress
+is_a command_center
+cost 150 150
+hp_max 2000
+time_cost 35
+can_train scv
+def missile_turret
+detection_range 7
+is_a terran_building
+cost 100 0
+hp_max 250
+time_cost 18
+rdg 12
+rdg_cd 0.9
+rdg_range 7
+rdg_targets air
+rdg_projectile 1
+rdg_projectile_speed 18
+is_a_detector 1
+def sensor_tower
+is_a terran_building
+requirements engineering_bay
+cost 100 0
+hp_max 300
+time_cost 15
+sight_range 14
+def twilight_council
+is_a protoss_building
+requirements cybernetics_core
+cost 150 100
+hp_max 500
+shield_max 300
+time_cost 35
+def robotics_bay
+is_a protoss_building
+requirements robotics_facility
+cost 150 150
+hp_max 500
+shield_max 300
+time_cost 40
+def fleet_beacon
+is_a protoss_building
+requirements stargate
+cost 300 200
+hp_max 600
+shield_max 300
+time_cost 45
+def templar_archives
+is_a protoss_building
+requirements twilight_council
+cost 150 200
+hp_max 500
+shield_max 300
+time_cost 40
+def dark_shrine
+is_a protoss_building
+requirements twilight_council
+cost 150 150
+hp_max 500
+shield_max 300
+time_cost 40
+def shield_battery
+is_a protoss_building
+requirements nexus
+cost 100 0
+hp_max 200
+shield_max 200
+time_cost 25
+def warp_gate
+is_a gateway
+cost 50 0
+hp_max 600
+shield_max 300
+time_cost 20
+can_train zealot stalker sentry adept high_templar dark_templar
+def evolution_chamber
+can_research sc2_melee_1 sc2_missile_1 sc2_carapace_1
+is_a zerg_building
+cost 75 0
+hp_max 750
+time_cost 20
+def lurker_den
+is_a zerg_building
+requirements hydralisk_den lair
+cost 100 100
+hp_max 750
+time_cost 25
+can_train lurker
+def spore_crawler
+detection_range 7
+is_a zerg_building
+cost 75 0
+hp_max 300
+time_cost 15
+rdg 15
+rdg_cd 1.1
+rdg_range 7
+rdg_targets air
+rdg_projectile 1
+rdg_projectile_speed 16
+is_a_detector 1
+def reaper
+is_a footman
+is_a sc_light
+cost 50 50
+hp_max 60
+speed 2
+time_cost 32
+population_cost 1
+rdg 4
+rdg_cd 0.4
+rdg_range 5
+rdg_projectile 1
+rdg_projectile_speed 16
+is_healable 1
+def ghost
+change_time 1
+can_change_to cloaked_ghost
+is_a footman
+is_a sc_light
+requirements ghost_academy
+cost 150 125
+hp_max 125
+speed 1.5
+time_cost 29
+population_cost 2
+mana_max 200
+mana_start 75
+mana_regen 2
+rdg 10
+rdg_cd 1.1
+rdg_range 6
+rdg_targets ground air
+rdg_projectile 1
+rdg_projectile_speed 18
+rdg_vs sc_light 10
+can_use_tech sc2_emp_round sc2_steady_targeting
+def hellbat
+transport_volume 2
+change_time 2
+can_change_to hellion
+is_a knight
+is_a sc_armored
+cost 100 0
+hp_max 135
+speed 1.2
+time_cost 18
+population_cost 2
+mdg 18
+mdg_cd 1.5
+mdg_range 1
+mdg_splash 6
+mdg_radius 1.5
+def widow_mine
+is_a footman
+is_a sc_armored
+cost 75 25
+hp_max 90
+speed 1.5
+time_cost 22
+population_cost 2
+rdg 20
+rdg_cd 2
+rdg_range 6
+rdg_projectile 1
+rdg_projectile_speed 14
+def thor
+transport_volume 99
+is_a knight
+is_a sc_massive
+requirements armory
+cost 300 200
+hp_max 400
+speed 1
+time_cost 43
+population_cost 6
+rdg 30
+rdg_cd 0.9
+rdg_range 7
+rdg_targets ground air
+rdg_projectile 1
+rdg_projectile_speed 18
+rdg_splash 6
+rdg_radius 1
+is_repairable 1
+def cyclone
+is_a knight
+is_a sc_armored
+cost 150 100
+hp_max 180
+speed 1.6
+time_cost 28
+population_cost 3
+rdg 6
+rdg_cd 0.5
+rdg_range 6
+rdg_targets ground air
+rdg_projectile 1
+rdg_projectile_speed 18
+can_use_tech sc2_lock_on
+def banshee
+change_time 1
+can_change_to cloaked_banshee
+is_a footman
+is_a sc_light
+airground_type air
+cost 150 100
+hp_max 140
+speed 1.5
+time_cost 43
+population_cost 3
+mana_max 200
+mana_start 50
+mana_regen 2
+rdg 12
+rdg_cd 0.45
+rdg_range 6
+rdg_targets ground
+rdg_projectile 1
+rdg_projectile_speed 18
+def raven
+detection_range 9
+is_a footman
+is_a sc_light
+airground_type air
+cost 100 150
+hp_max 140
+speed 1.6
+time_cost 34
+population_cost 2
+mana_max 200
+mana_start 50
+mana_regen 2
+is_a_detector 1
+can_use_tech sc2_auto_turret sc2_seeker_missile
+def liberator
+is_a footman
+is_a sc_armored
+airground_type air
+requirements fusion_core
+cost 150 125
+hp_max 180
+speed 1.8
+time_cost 36
+population_cost 3
+rdg 10
+rdg_cd 0.8
+rdg_range 6
+rdg_targets ground air
+rdg_projectile 1
+rdg_projectile_speed 18
+def adept
+is_a footman
+is_a sc_light
+cost 100 25
+hp_max 70
+shield_max 70
+speed 1.3
+time_cost 30
+population_cost 2
+rdg 10
+rdg_cd 1.6
+rdg_range 4
+rdg_projectile 1
+rdg_projectile_speed 18
+rdg_vs sc_light 12
+def high_templar
+can_merge_into archon
+is_a footman
+is_a sc_light
+requirements templar_archives
+cost 50 150
+hp_max 40
+shield_max 40
+speed 1
+time_cost 22
+population_cost 2
+mana_max 200
+mana_start 50
+mana_regen 2
+can_use_tech sc2_psionic_storm sc2_feedback
+def dark_templar
+is_a footman
+is_a sc_light
+requirements dark_shrine
+cost 125 125
+hp_max 160
+shield_max 80
+speed 1.5
+time_cost 25
+population_cost 2
+mdg 45
+mdg_cd 1.1
+mdg_range 0.5
+is_invisible 1
+can_use_tech sc2_blink
+def archon
+merge_time 2
+is_a knight
+is_a sc_massive
+requirements templar_archives
+cost 0 0
+hp_max 350
+shield_max 350
+speed 1.5
+time_cost 12
+population_cost 4
+mdg 40
+mdg_cd 1.2
+mdg_range 1
+mdg_splash 6
+mdg_radius 1
+def disruptor
+is_a knight
+is_a sc_armored
+requirements robotics_bay
+cost 150 150
+hp_max 100
+shield_max 100
+speed 1.2
+time_cost 36
+population_cost 4
+can_use_tech sc2_purification_nova
+def observer
+detection_range 10
+is_a footman
+is_a sc_light
+airground_type air
+cost 25 75
+hp_max 40
+shield_max 30
+speed 1.1
+time_cost 18
+population_cost 1
+sight_range 11
+is_a_detector 1
+corpse 0
+def warp_prism
+transport_volume 99
+is_a footman
+is_a sc_armored
+airground_type air
+cost 250 0
+hp_max 80
+shield_max 100
+speed 1.6
+time_cost 36
+population_cost 2
+transport_capacity 8
+def oracle
+is_a footman
+is_a sc_armored
+airground_type air
+cost 150 150
+hp_max 100
+shield_max 60
+speed 2.1
+time_cost 37
+population_cost 3
+mana_max 200
+mana_start 50
+mana_regen 2
+rdg 15
+rdg_cd 0.6
+rdg_range 4
+rdg_targets ground
+rdg_projectile 1
+rdg_projectile_speed 18
+rdg_vs sc_light 7
+can_use_tech sc2_oracle_pulsar sc2_oracle_revelation
+def tempest
+is_a knight
+is_a sc_massive
+airground_type air
+requirements fleet_beacon
+cost 250 175
+hp_max 200
+shield_max 100
+speed 1.2
+time_cost 43
+population_cost 4
+rdg 30
+rdg_cd 2.4
+rdg_range 9
+rdg_targets air
+rdg_projectile 1
+rdg_projectile_speed 16
+rdg_vs sc_massive 22
+can_use_tech sc2_tempest_disruption
+def mothership
+is_a knight
+is_a sc_massive
+airground_type air
+requirements fleet_beacon
+cost 400 400
+hp_max 350
+shield_max 350
+speed 0.9
+time_cost 89
+population_cost 8
+sight_range 14
+can_use_tech sc2_time_warp
+aura_radius 6
+aura_buffs sc2_mothership_cloak_buff
+aura_include_self 1
+def ravager
+is_a footman
+is_a zerg_unit
+is_a sc_light
+cost 25 75
+hp_max 120
+speed 1.5
+time_cost 12
+population_cost 2
+rdg 16
+rdg_cd 1.1
+rdg_range 6
+rdg_targets ground
+rdg_projectile 1
+rdg_projectile_speed 16
+can_use_tech sc2_corrosive_bile
+def lurker
+change_time 2
+can_change_to burrowed_lurker
+is_a footman
+is_a zerg_unit
+is_a sc_armored
+cost 50 100
+hp_max 190
+speed 1.6
+time_cost 18
+population_cost 2
+rdg 20
+rdg_cd 1.4
+rdg_range 8
+rdg_targets ground
+rdg_projectile 1
+rdg_projectile_speed 16
+rdg_vs sc_armored 10
+rdg_pierce_line 1
+def swarm_host
+is_a footman
+is_a zerg_unit
+is_a sc_armored
+requirements infestor_pit
+cost 100 75
+hp_max 160
+speed 1.2
+time_cost 29
+population_cost 3
+can_use_tech sc2_spawn_locusts
+def overseer
+detection_range 9
+is_a footman
+is_a zerg_unit
+is_a sc_armored
+airground_type air
+requirements lair
+cost 50 50
+hp_max 200
+speed 1
+time_cost 12
+population_cost 1
+is_a_detector 1
+corpse 0
+def brood_lord
+is_a knight
+is_a zerg_unit
+is_a sc_massive
+airground_type air
+requirements greater_spire
+cost 150 150
+hp_max 225
+speed 0.8
+time_cost 24
+population_cost 2
+rdg 20
+rdg_cd 1.8
+rdg_range 8
+rdg_targets ground
+rdg_projectile 1
+rdg_projectile_speed 14
+def viper
+is_a footman
+is_a zerg_unit
+is_a sc_armored
+airground_type air
+requirements hive
+cost 100 200
+hp_max 150
+speed 1.6
+time_cost 29
+population_cost 3
+mana_max 200
+mana_start 50
+mana_regen 2
+can_use_tech sc2_parasitic_bomb sc2_abduct sc2_blinding_cloud
+def sc2_emp_round
+class skill
+cost 0 0
+mana_cost 75
+cooldown 14
+effect emp 3 sc2_emp_suppress
+effect_target ask
+effect_range 8
+def sc2_steady_targeting
+class skill
+cost 0 0
+mana_cost 50
+cooldown 5
+effect harm_target 130
+effect_target ask
+effect_range 9
+harm_level 130
+def sc2_auto_turret
+class skill
+cost 0 0
+mana_cost 50
+cooldown 10
+effect summon 15 auto_turret
+effect_range 6
+def sc2_psionic_storm
+class skill
+cost 0 0
+mana_cost 75
+cooldown 2
+effect harm_area 80 3
+effect_target ask
+effect_range 7
+def sc2_purification_nova
+class skill
+cost 0 0
+cooldown 17
+effect harm_area 100 2
+effect_target ask
+effect_range 7
+def sc2_time_warp
+class skill
+cost 0 0
+mana_cost 50
+cooldown 10
+effect deploy 8 sc2_time_warp_fx
+effect_target ask
+effect_range 8
+def sc2_spawn_locusts
+class skill
+cost 0 0
+cooldown 43
+effect summon 15 2 locust
+def sc2_parasitic_bomb
+class skill
+cost 0 0
+mana_cost 100
+cooldown 10
+effect debuffs sc2_parasitic_debuff
+effect_target ask
+effect_range 8
+def sc2_abduct
+class skill
+cost 0 0
+mana_cost 50
+cooldown 5
+effect pull 8
+effect_target ask
+effect_range 8
+def sc2_infantry_weapons_2
+class upgrade
+requirements sc2_infantry_weapons_1
+cost 100 100
+time_cost 25
+def sc2_infantry_weapons_3
+class upgrade
+requirements sc2_infantry_weapons_2
+cost 100 100
+time_cost 25
+def sc2_infantry_armor_2
+class upgrade
+requirements sc2_infantry_armor_1
+cost 100 100
+time_cost 25
+def sc2_infantry_armor_3
+class upgrade
+requirements sc2_infantry_armor_2
+cost 100 100
+time_cost 25
+def sc2_vehicle_weapons_1
+class upgrade
+cost 100 100
+time_cost 25
+def sc2_ship_weapons_1
+class upgrade
+cost 100 100
+time_cost 25
+def sc2_vehicle_plating_1
+class upgrade
+cost 100 100
+time_cost 25
+def sc2_ground_armor_1
+class upgrade
+cost 100 100
+time_cost 25
+def sc2_shields_1
+class upgrade
+cost 100 100
+time_cost 25
+def sc2_air_weapons_1
+class upgrade
+cost 100 100
+time_cost 25
+def sc2_air_armor_1
+class upgrade
+cost 100 100
+time_cost 25
+def sc2_melee_1
+class upgrade
+cost 100 100
+time_cost 25
+def sc2_missile_1
+class upgrade
+cost 100 100
+time_cost 25
+def sc2_carapace_1
+class upgrade
+cost 100 100
+time_cost 25
+def sc2_flyer_attacks_1
+class upgrade
+cost 100 100
+time_cost 25
+def sc2_metabolic_boost
+class upgrade
+cost 100 100
+time_cost 25
+
+
+def cloaked_ghost
+is_a footman
+is_a sc_light
+requirements sc2_cloaking_field
+cost 150 125
+hp_max 125
+speed 1.5
+time_cost 29
+population_cost 2
+mana_max 200
+mana_start 75
+mana_regen 2
+rdg 10
+rdg_cd 1.1
+rdg_range 6
+rdg_targets ground air
+rdg_projectile 1
+rdg_projectile_speed 18
+rdg_vs sc_light 10
+change_time 1
+is_invisible 1
+can_change_to ghost
+can_use_tech sc2_emp_round sc2_steady_targeting
+corpse 0
+
+def cloaked_banshee
+is_a footman
+is_a sc_light
+airground_type air
+requirements sc2_cloaking_field
+cost 150 100
+hp_max 140
+speed 1.5
+time_cost 43
+population_cost 3
+mana_max 200
+mana_start 50
+mana_regen 2
+rdg 12
+rdg_cd 0.45
+rdg_range 6
+rdg_targets ground
+rdg_projectile 1
+rdg_projectile_speed 18
+change_time 1
+is_invisible 1
+can_change_to banshee
+corpse 0
+
+def burrowed_lurker
+is_a footman
+is_a zerg_unit
+is_a sc_armored
+requirements lurker_den
+population_cost 2
+hp_max 190
+speed 0
+rdg 20
+rdg_cd 1.4
+rdg_range 8
+rdg_targets ground
+rdg_projectile 1
+rdg_projectile_speed 16
+rdg_vs sc_armored 10
+rdg_pierce_line 1
+change_time 2
+is_invisible 1
+can_change_to lurker
+corpse 0
+
+def sc2_cloaking_field
+class upgrade
+cost 150 150
+time_cost 60
+
+; ---------- factions ----------
+
+def terran
+class faction
+townhall command_center
+house supply_depot
+peasant scv
+footman marine
+archer marauder
+knight siege_tank
+barracks barracks
+beginner sc2_terran_beginner
+intermediate sc2_terran_intermediate
+advanced sc2_terran_advanced
+expert sc2_terran_expert
+nightmare sc2_terran_nightmare
+easy sc2_terran_beginner
+aggressive sc2_terran_intermediate
+starting_units command_center 1 scv 6
+starting_resources 100 0
+
+def protoss
+class faction
+townhall nexus
+house pylon
+peasant probe
+footman zealot
+archer stalker
+knight immortal
+barracks gateway
+beginner sc2_protoss_beginner
+intermediate sc2_protoss_intermediate
+advanced sc2_protoss_advanced
+expert sc2_protoss_expert
+nightmare sc2_protoss_nightmare
+easy sc2_protoss_beginner
+aggressive sc2_protoss_intermediate
+starting_units nexus 1 probe 5
+starting_resources 100 0
+
+def zerg
+class faction
+townhall hatchery
+house overlord
+peasant drone
+footman zergling
+archer roach
+knight hydralisk
+barracks spawning_pool
+beginner sc2_zerg_beginner
+intermediate sc2_zerg_intermediate
+advanced sc2_zerg_advanced
+expert sc2_zerg_expert
+nightmare sc2_zerg_nightmare
+easy sc2_zerg_beginner
+aggressive sc2_zerg_intermediate
+starting_units hatchery 1 drone 6
+starting_resources 100 0
+
+; ---------- legacy base-name shells ----------
+
+def footman
+class soldier
+
+def archer
+class soldier
+
+def knight
+class soldier
+
+def townhall
+class building
+
+def peasant
+class worker
+
+def house
+class building
+
+def barracks
+class building
+
+
+; ---------- canonical skill settlement (engine) ----------
+def sc2_emp_suppress
+class buff
+temporary 1
+duration 10
+stack 1
+negative 1
+block_regen 1
+
+def sc2_fungal_debuff
+class buff
+temporary 1
+duration 5
+stack 1
+negative 1
+rooted 1
+speed_slow_percent -60
+
+def sc2_chronoboost_buff
+class buff
+temporary 1
+duration 20
+stack 1
+stat time_cost
+percentage -30
+
+def sc2_stim_buff
+class buff
+temporary 1
+duration 10
+stack 1
+stat speed rdg
+percentage 50
+v 0 1
+
+def sc2_stim_wound
+class buff
+temporary 1
+duration 1
+stack 1
+negative 1
+stat hp
+v 10
+
+def sc2_timewarp_debuff
+class buff
+temporary 1
+duration 8
+stack 1
+negative 1
+speed_slow_percent -50
+attack_slow_percent 100
+
+def sc2_time_warp_fx
+class effect
+debuffs sc2_timewarp_debuff
+debuff_radius 3
+
+def sc2_parasitic_debuff
+class buff
+temporary 1
+duration 7
+stack 1
+negative 1
+explode_harm 55
+explode_radius 3
+
+def sc2_scan_fx
+class effect
+is_a_detector 1
+detection_range 11
+sight_range 11
+airground_type air
+
+def sc2_force_field_fx
+class effect
+collision 1
+harm_level 0
+
+def larva
+class soldier
+morph_as_train 1
+population_cost 0
+hp_max 25
+speed 0
+corpse 0
+no_number 1
+mdg 0
+mdg_range 0
+can_upgrade_to drone overlord zergling baneling roach hydralisk lurker infestor mutalisk corrupter ultralisk queen swarm_host viper brood_lord
+
+def locust
+class soldier
+population_cost 0
+hp_max 30
+speed 2.2
+mdg 6
+mdg_cd 0.8
+mdg_range 0.5
+airground_type air
+corpse 0
+decay 15
+
+def auto_turret
+class soldier
+population_cost 0
+hp_max 150
+speed 0
+rdg 12
+rdg_cd 1.1
+rdg_range 7
+rdg_targets ground air
+corpse 0
+decay 15
+
+def sc2_corruption_debuff
+class buff
+temporary 1
+duration 15
+stack 1
+negative 1
+damage_taken_percent 20
+
+def sc2_lockon_mark
+class buff
+temporary 1
+duration 10
+stack 1
+negative 1
+damage_taken_percent 15
+
+def sc2_seeker_slow
+class buff
+temporary 1
+duration 5
+stack 1
+negative 1
+speed_slow_percent -50
+
+def sc2_guardian_buff
+class buff
+temporary 1
+duration 15
+stack 1
+stat rdf
+v 2
+
+def sc2_mothership_cloak_buff
+class buff
+temporary 1
+duration 3
+stack 1
+invisible 1
+
+def sc2_tempest_mark
+class buff
+temporary 1
+duration 5
+stack 1
+negative 1
+damage_taken_percent 30
+
+def sc2_blind_debuff
+class buff
+temporary 1
+duration 8
+stack 1
+negative 1
+stat rdg
+percentage -100
+
+def sc2_corruption
+class skill
+mana_cost 75
+cooldown 10
+effect debuffs sc2_corruption_debuff
+effect_target ask
+effect_range 8
+
+def sc2_seeker_missile
+class skill
+mana_cost 100
+cooldown 15
+effect harm_target 100 sc2_seeker_slow
+effect_target ask
+effect_range 9
+harm_level 100
+
+def sc2_lock_on
+class skill
+mana_cost 50
+cooldown 12
+effect harm_target 10 sc2_lockon_mark
+effect_target ask
+effect_range 8
+harm_level 10
+
+def sc2_feedback
+class skill
+mana_cost 50
+cooldown 10
+effect burn_mana 50
+effect_target ask
+effect_range 8
+
+def sc2_guardian_shield
+class skill
+mana_cost 75
+cooldown 15
+effect buffs sc2_guardian_buff
+effect_target ask
+effect_range 7
+
+def sc2_blinding_cloud
+class skill
+mana_cost 75
+cooldown 15
+effect debuffs_area 3 sc2_blind_debuff
+effect_target ask
+effect_range 8
+
+def sc2_neural_parasite
+class skill
+mana_cost 100
+cooldown 20
+effect conversion
+effect_target ask
+effect_range 6
+
+def sc2_transfuse
+class skill
+mana_cost 50
+cooldown 10
+effect heal 75
+effect_target ask
+effect_range 7
+
+def sc2_corrosive_bile
+class skill
+mana_cost 50
+cooldown 10
+effect harm_area 60 2
+effect_target ask
+effect_range 8
+harm_level 60
+
+def sc2_oracle_pulsar
+class skill
+mana_cost 50
+cooldown 5
+effect harm_target 80
+effect_target ask
+effect_range 6
+harm_level 80
+
+def sc2_oracle_revelation
+class skill
+mana_cost 50
+cooldown 10
+effect deploy 10 sc2_revelation_fx
+effect_target ask
+effect_range 9
+
+def sc2_revelation_fx
+class effect
+is_a_detector 1
+detection_range 11
+sight_range 11
+airground_type air
+
+def sc2_tempest_disruption
+class skill
+mana_cost 75
+cooldown 12
+effect harm_target 40 sc2_tempest_mark
+effect_target ask
+effect_range 9
+harm_level 40

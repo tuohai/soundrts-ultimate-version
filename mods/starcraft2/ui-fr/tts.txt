@@ -1,0 +1,374 @@
+; coding: utf-8
+; starcraft2 localized menu labels (fr)
+
+
+8154 Seigneur
+8158 Ultralisk
+8170 Construisez un Centre de commandement et entraînez une armée.
+8171 Récoltez des minerais et du gaz vespène.
+8205 Ruche
+8206 Grande Tour
+8207 Caverne de l'ultralisk
+776002 StarCraft 2: Héritage du Vide
+8003 Terran
+8004 Protoss
+8005 Zerg
+8006 Minerais
+8007 gaz vespène
+
+8100 Centre de commandement
+8101 Dépôt de ravitaillement
+8102 Raffinerie
+8103 Caserne
+8104 Baie d'ingénierie
+8105 Usine
+8106 Port spatial
+8107 Bunker
+8108 SCV
+8109 Marine
+8112 Char de siège
+8116 Croiseur de bataille
+8119 Armes d'infanterie
+8175 Orbital de Centre de commandement
+8176 Maraudeur
+8177 Hellion
+8178 Medivac
+8179 Viking
+8180 Stimulant
+8181 Orbital de Analyse
+8182 Canon Yamato de canon
+8183 Armure d'infanterie
+
+8120 Nexus
+8121 Pylône
+8122 Assimilateur
+8123 Portail
+8124 Forge
+8125 Noyau cybernétique
+8126 Porte stellaire
+8127 Robotique de Installation
+8130 Photonique de canon
+8131 Sonde
+8132 Zélote
+8133 Traqueur
+8138 Porteur
+8140 Armes terrestres
+8184 Sentinelle
+8185 Immortel
+8186 Colosse
+8187 Phénix
+8188 Vide de Rayon
+8189 Transfert
+8190 Champ de force de champ
+8191 Chrono de Accélération
+8192 Déformation de Recherche
+
+8142 Couvoir
+8143 Extracteur
+8144 Frayère de Bassin
+8145 Antre
+8146 Hydralisk de Antre
+8150 Flèche
+8153 Drone
+8155 Zergling
+8156 Hydralisk
+8160 Mutalisk
+8163 Reine
+8193 Baneling de Nid
+8194 Cafard de Terrier
+8195 Infesteur de Fosse
+8196 Épine de Rampant
+8197 Baneling
+8198 Cafard
+8199 Corrupteur
+8200 Infesteur
+8201 Éclosion de Larves
+8202 Fongique de Croissance
+8203 Vitesse des Banelings
+8204 Améliorations musculaires
+
+7201 Escarmouche de l'Héritage
+7202 Récoltez minerais et vespène, construisez une Caserne et entraînez une armée.
+7203 Établissez votre base et déployez une armée.
+7240 psi de champ
+7241 Bave
+7399 Limite de ravitaillement atteinte.
+
+
+; Multiplayer map names
+960001 b1
+960101 b1 (ui-fr)
+960002 b2
+960102 b2 (ui-fr)
+960003 bs1
+960103 bs1 (ui-fr)
+960004 bs2
+960104 bs2 (ui-fr)
+960005 can1
+960105 can1 (ui-fr)
+960006 can2
+960106 can2 (ui-fr)
+960007 can3
+960107 can3 (ui-fr)
+960008 can4
+960108 can4 (ui-fr)
+960009 can5
+960109 can5 (ui-fr)
+960010 ce1
+960110 ce1 (ui-fr)
+960011 ce2
+960111 ce2 (ui-fr)
+960012 ce3
+960112 ce3 (ui-fr)
+960013 ce4
+960113 ce4 (ui-fr)
+960014 ce5
+960114 ce5 (ui-fr)
+960015 cw1-mm
+960115 cw1-mm (ui-fr)
+960016 cw1
+960116 cw1 (ui-fr)
+960017 jl1
+960117 jl1 (ui-fr)
+960018 jl2
+960118 jl2 (ui-fr)
+960019 jl3
+960119 jl3 (ui-fr)
+960020 jl5
+960120 jl5 (ui-fr)
+960021 jl6
+960121 jl6 (ui-fr)
+960022 jl7
+960122 jl7 (ui-fr)
+960023 jl8
+960123 jl8 (ui-fr)
+960024 js1
+960124 js1 (ui-fr)
+960025 js10
+960125 js10 (ui-fr)
+960026 js11
+960126 js11 (ui-fr)
+960027 js12
+960127 js12 (ui-fr)
+960028 js13
+960128 js13 (ui-fr)
+960029 js14
+960129 js14 (ui-fr)
+960030 js15
+960130 js15 (ui-fr)
+960031 js2
+960131 js2 (ui-fr)
+960032 js3
+960132 js3 (ui-fr)
+960033 js4
+960133 js4 (ui-fr)
+960034 js5
+960134 js5 (ui-fr)
+960035 js6
+960135 js6 (ui-fr)
+960036 js7
+960136 js7 (ui-fr)
+960037 js8
+960137 js8 (ui-fr)
+960038 js9
+960138 js9 (ui-fr)
+960039 kel1
+960139 kel1 (ui-fr)
+960040 kel2
+960140 kel2 (ui-fr)
+960041 kel3
+960141 kel3 (ui-fr)
+960042 kel4
+960142 kel4 (ui-fr)
+960043 kel5
+960143 kel5 (ui-fr)
+960044 kel6
+960144 kel6 (ui-fr)
+960045 m1
+960145 m1 (ui-fr)
+960046 m2
+960146 m2 (ui-fr)
+960047 m3
+960147 m3 (ui-fr)
+960048 m4
+960148 m4 (ui-fr)
+960049 m5
+960149 m5 (ui-fr)
+960050 mb1
+960150 mb1 (ui-fr)
+960051 mb2
+960151 mb2 (ui-fr)
+960052 mb3
+960152 mb3 (ui-fr)
+960053 mb4
+960153 mb4 (ui-fr)
+960054 mb5
+960154 mb5 (ui-fr)
+960055 mb6
+960155 mb6 (ui-fr)
+960056 mb7
+960156 mb7 (ui-fr)
+960057 mb8
+960157 mb8 (ui-fr)
+960058 mb9
+960158 mb9 (ui-fr)
+960059 ms1000
+960159 ms1000 (ui-fr)
+960060 ms200
+960160 ms200 (ui-fr)
+960061 ms500
+960161 ms500 (ui-fr)
+960062 onj1
+960162 onj1 (ui-fr)
+960063 pm1
+960163 pm1 (ui-fr)
+960064 pm2
+960164 pm2 (ui-fr)
+960065 pm3
+960165 pm3 (ui-fr)
+960066 pm4
+960166 pm4 (ui-fr)
+960067 pm5
+960167 pm5 (ui-fr)
+960068 pm6
+960168 pm6 (ui-fr)
+960069 pra1
+960169 pra1 (ui-fr)
+960070 pra10
+960170 pra10 (ui-fr)
+960071 pra11
+960171 pra11 (ui-fr)
+960072 pra2
+960172 pra2 (ui-fr)
+960073 pra3
+960173 pra3 (ui-fr)
+960074 pra4
+960174 pra4 (ui-fr)
+960075 pra5
+960175 pra5 (ui-fr)
+960076 pra6
+960176 pra6 (ui-fr)
+960077 pra7
+960177 pra7 (ui-fr)
+960078 pra8
+960178 pra8 (ui-fr)
+960079 pra9
+960179 pra9 (ui-fr)
+960080 qc1
+960180 qc1 (ui-fr)
+960081 qc2
+960181 qc2 (ui-fr)
+960082 qc3
+960182 qc3 (ui-fr)
+960083 sg1
+960183 sg1 (ui-fr)
+960084 sg2
+960184 sg2 (ui-fr)
+960085 sg3
+960185 sg3 (ui-fr)
+960086 sg4
+960186 sg4 (ui-fr)
+960087 swk1
+960187 swk1 (ui-fr)
+960088 swk2a
+960188 swk2a (ui-fr)
+960089 swk2b
+960189 swk2b (ui-fr)
+960090 swk2c
+960190 swk2c (ui-fr)
+960091 z1
+960191 z1 (ui-fr)
+960092 z2
+960192 z2 (ui-fr)
+960093 z3
+960193 z3 (ui-fr)
+960094 z4
+960194 z4 (ui-fr)
+960095 z5-mm
+960195 z5-mm (ui-fr)
+960096 z5
+960196 z5 (ui-fr)
+8300 Armory
+8301 Fusion Core
+8302 Ghost Academy
+8303 Planetary Fortress
+8304 Missile Turret
+8305 Sensor Tower
+8306 Twilight Council
+8307 Robotics Bay
+8308 Fleet Beacon
+8309 Templar Archives
+8310 Dark Shrine
+8311 Shield Battery
+8312 Warp Gate
+8313 Evolution Chamber
+8314 Lurker Den
+8315 Spore Crawler
+8316 Faucheur
+8317 Ghost
+8318 Hellbat
+8319 Widow Mine
+8320 Thor
+8321 Cyclone
+8322 Banshee
+8323 Corbeau
+8324 Liberator
+8325 Adept
+8326 High Templar
+8327 Dark Templar
+8328 Archon
+8329 Disruptor
+8330 Observateur
+8331 Warp Prism
+8332 Oracle
+8333 Tempest
+8334 Mothership
+8335 Ravager
+8336 Lurker
+8337 Swarm Host
+8338 Overseer
+8339 Brood Lord
+8340 Viper
+8341 EMP Round
+8342 Steady Targeting
+8343 Auto Turret
+8344 Psionic Storm
+8345 Purification Nova
+8346 Time Warp
+8347 Spawn Locusts
+8348 Parasitic Bomb
+8349 Abduct
+8350 Infantry Weapons 2
+8351 Infantry Weapons 3
+8352 Infantry Armor 2
+8353 Infantry Armor 3
+8354 Vehicle Weapons 1
+8355 Ship Weapons 1
+8356 Vehicle Plating 1
+8357 Ground Armor 1
+8358 Shields 1
+8359 Air Weapons 1
+8360 Air Armor 1
+8361 Melee Attacks 1
+8362 Missile Attacks 1
+8363 Ground Carapace 1
+8364 Flyer Attacks 1
+8365 Metabolic Boost
+8366 Cloaked Ghost
+8367 Cloaked Banshee
+8368 Burrowed Lurker
+8369 Cloaking Field
+
+; canonical mechanics completion
+8400 Corruption
+8401 Missile chercheur
+8402 Verrouillage
+8403 Rétroaction
+8404 Bouclier gardien
+8405 Nuage aveuglant
+8406 Parasite neural
+8407 Transfuser
+8408 Bile corrosive
+8409 Faisceau pulsar
+8410 Révélation
+8411 Éclair de perturbation

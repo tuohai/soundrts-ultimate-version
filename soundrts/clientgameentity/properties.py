@@ -33,6 +33,40 @@ def carcass_short_title(model, type_name=None):
     return compute_title(type_name)
 
 
+def _map_select_number_msg(view):
+    """播报与触发器序号选择符一致的 NPC 刷出编号（从 1 号起全报）。
+
+    触发器按 ``(方格, 类型)`` 或 ``类型`` 的刷出顺序把单位编为 1..N，
+    这些 ``map_select_*`` 字段在客户端的 ``model`` 上同样存在。
+    同格有多个同类型时用格内序号 ``map_select_index``，否则用全局序号
+    ``map_select_global_index``；只有该类型确实只刷出 1 个时才不报号。
+    """
+    model = getattr(view, "model", None)
+    if model is None or not getattr(getattr(model, "player", None), "is_script_npc", False):
+        return []
+    local = getattr(model, "map_select_index", None)
+    global_ = getattr(model, "map_select_global_index", None)
+    if local is None:
+        return []
+    dobjets = getattr(getattr(view, "interface", None), "dobjets", None) or {}
+    type_name = getattr(model, "type_name", None)
+    same_type = [
+        o for o in dobjets.values()
+        if getattr(getattr(o, "model", None), "type_name", None) == type_name
+        and getattr(getattr(o, "model", None), "map_select_index", None) is not None
+    ]
+    if len(same_type) < 2:
+        return []
+    square = getattr(model, "map_select_square", None)
+    same_square = sum(
+        1 for o in same_type
+        if getattr(getattr(o, "model", None), "map_select_square", None) == square
+    )
+    if same_square > 1:
+        return nb2msg(local)
+    return nb2msg(global_ if global_ is not None else local)
+
+
 def unit_has_no_number(model):
     return bool(getattr(model, "no_number", 0))
 
@@ -271,6 +305,7 @@ class EntityViewProperties:
                 if self.number and unit_should_show_number(self.model):
                     title += nb2msg(self.number)
             else:
+                title += _map_select_number_msg(self)
                 # 触发器脚本电脑（无具体身份）播报其归属时统一用 "NPC"，而不是读出
                 # 内部 login "ai_timers"。判据集中在 Player.is_script_npc：覆盖战役
                 # 电脑（含被升格的）与普通地图（如 td2）里的 timers 脚本 AI。

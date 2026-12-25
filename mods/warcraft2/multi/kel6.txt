@@ -1,0 +1,71 @@
+
+
+
+; kel6 — warcraft2 multiplayer skirmish map
+; Ported from res/multi/kel6.txt topology with warcraft2 economy.
+title 960044
+
+building_land meadow
+starting_units townhall 1 peasant 6
+starting_resources 300 150 0
+global_population_limit 100
+
+square_width 12
+nb_columns 5
+nb_lines 5
+west_east_paths a1 b1 c1 d1 a2 d2 a4 d4 a5 b5 c5 d5
+
+south_north_paths a1 a2 a3 a4 b1 b4 d1 d4 e1 e2 e3 e4
+
+gold_mine 10000 c3
+gold_mine 5000 a3 c1 c5 e3
+gold_mine 750 a1 b2 a5 b4 e1 d2 e5 d4
+
+forest 5000 c3
+forest 500 b1 a2 a4 b5 d1 e2 d5 e4
+forest 2500 a3 c1 c5 e3
+
+nb_meadows_by_square 6
+
+
+nb_players_min 2
+nb_players_max 4
+#random_choice
+starting_squares a1
+#end_choice
+starting_squares b1
+#end_choice
+starting_squares a2
+#end_choice
+starting_squares b2
+#end_random_choice
+
+#random_choice
+starting_squares a4
+#end_choice
+starting_squares b4
+#end_choice
+starting_squares a5
+#end_choice
+starting_squares b5
+#end_random_choice
+
+#random_choice
+starting_squares d1
+#end_choice
+starting_squares e1
+#end_choice
+starting_squares d2
+#end_choice
+starting_squares e2
+#end_random_choice
+
+#random_choice
+starting_squares d4
+#end_choice
+starting_squares d5
+#end_choice
+starting_squares e4
+#end_choice
+starting_squares e5
+#end_random_choice

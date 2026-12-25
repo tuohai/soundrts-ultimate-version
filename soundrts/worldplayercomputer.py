@@ -2175,6 +2175,12 @@ class Computer(Player):
                         continue
                 except TypeError:
                     continue
+                # Morph-source makers (SC2 larva) already owned mean this
+                # type is producible now; a later building maker (lair)
+                # must not be treated as the pending unpaid building.
+                if nb(maker) > 0 or future_nb(maker) > 0:
+                    owned_maker = True
+                    break
                 if not getattr(mc, "is_a_building", False):
                     continue
                 if land_only and self._type_needs_water(maker):
@@ -2224,7 +2230,27 @@ class Computer(Player):
             if uc is not None and getattr(uc, "is_a_building", False):
                 if nb(name) == 0 and future_nb(name) == 0:
                     return True
-            for maker in rules.get_makers(name) or ():
+            makers = list(rules.get_makers(name) or ())
+            # Any owned maker (building or morph source such as SC2 larva)
+            # makes this type producible now; checking makers in list
+            # order and returning on the first unpaid building (lair)
+            # falsely flagged the whole line as unpaid (SC2 zerg overlord).
+            producible = False
+            for maker in makers:
+                mc = rules.unit_class(maker)
+                if mc is None:
+                    continue
+                try:
+                    if issubclass(mc, Worker):
+                        continue
+                except TypeError:
+                    pass
+                if nb(maker) > 0 or future_nb(maker) > 0:
+                    producible = True
+                    break
+            if producible:
+                continue
+            for maker in makers:
                 mc = rules.unit_class(maker)
                 if mc is None:
                     continue
@@ -2235,8 +2261,6 @@ class Computer(Player):
                     continue
                 if not getattr(mc, "is_a_building", False):
                     continue
-                if nb(maker) > 0 or future_nb(maker) > 0:
-                    break
                 cost = getattr(mc, "cost", None) or ()
                 if any(c > 0 for c in cost):
                     return True
@@ -2409,6 +2433,12 @@ class Computer(Player):
                 # treated as an already-owned barracks army.
                 if getattr(uc, "is_a_building", False):
                     return False
+                # Supply providers (SC2 overlord: +8 pop) must never be
+                # held to save for a building: at the pop cap nothing else
+                # can train either, so deferring the supplier deadlocks the
+                # whole economy (SC2 zerg sitting at 10/10 for 10 minutes).
+                if getattr(uc, "population_provided", 0):
+                    return False
                 own_owned = False
                 for maker in rules.get_makers(type_name) or ():
                     mc = rules.unit_class(maker)
@@ -2420,6 +2450,15 @@ class Computer(Player):
                             continue
                     except TypeError:
                         pass
+                    # Only a building maker counts as "my production
+                    # building is up". Morph sources (SC2 larva, a Soldier)
+                    # listed as makers of their targets must not trigger
+                    # the hold: overlord's makers are lair+larva, and
+                    # counting larva as the owned producer made the AI bank
+                    # for the lair forever without ever morphing (SC2 zerg
+                    # on b2 capped at 10/10 with 1900 minerals unspent).
+                    if mc is None or not getattr(mc, "is_a_building", False):
+                        continue
                     fut = future_nb(maker) if callable(future_nb) else 0
                     if nb(maker) > 0 or fut > 0:
                         own_owned = True
@@ -2441,9 +2480,24 @@ class Computer(Player):
                         res = getattr(self, "resources", None) or ()
                         gold = res[0] if len(res) > 0 else 0
                         wood = res[1] if len(res) > 1 else 0
-                        if pw and sw and wood - sw < pw:
+                        # A later-line building may only freeze this wave's
+                        # training when it is a genuinely big spend (at
+                        # least twice the soldier's cost in that resource,
+                        # e.g. AoE2 workshop 200 wood vs archer 25).  When
+                        # the pending building costs about the same as one
+                        # soldier (WC3 altar 180 gold vs footman 135 /
+                        # grunt 200), the old rule deadlocked forever: the
+                        # stockpile is *always* below building+soldier, so
+                        # the soldier never trains, the building is never
+                        # reached (it sits on a later get line), and the
+                        # army stays at zero (WC3 b2 intermediate: human /
+                        # orc / night-elf barracks idle for 15 minutes with
+                        # hundreds of wood banked).  Training the soldier
+                        # and letting continued income pay the building
+                        # next is strictly better.
+                        if pw and sw and wood - sw < pw and pw >= 2 * sw:
                             return True
-                        if pg and sg and gold - sg < pg:
+                        if pg and sg and gold - sg < pg and pg >= 2 * sg:
                             return True
         return False
 
@@ -2796,7 +2850,17 @@ class Computer(Player):
         # at 2 lumberjacks and the AI never built a farm (jl3 britons AI).
         # Any *positive* reserve must count — the reserve is a sum of
         # independent wood commitments, not a single big one.
-        if cost >= to_int("100"):
+        #
+        # 100 was still far too high for the classic-RTS conversions:
+        # Warcraft 3's barracks/altar cost only 50 lumber, so the reserve
+        # always returned 0, ``_keep_lumberjacks()`` stayed False, the wood
+        # need ratio stayed positive while gold was pinned at -2.5, and
+        # every worker mined gold forever (wood frozen at 84, barracks
+        # never training — the reported WC3 b2 intermediate stall).  The
+        # floor is the generic low threshold (40): res cheap buildings
+        # (barracks 9 wood) stay below it and keep reserve 0 as before,
+        # while any real building cost (>= 50 in WC1/WC2/WC3, AoE2) counts.
+        if cost >= to_int("40"):
             return cost
         return 0
 
@@ -3376,7 +3440,18 @@ class Computer(Player):
                     return max(2, (n_w * 2) // 5)
                 return 2
             return 2
-        if self._plan_expensive_wood_reserve(ignore_age_defer=True):
+        reserve = self._plan_expensive_wood_reserve(ignore_age_defer=True)
+        if reserve:
+            # Once the stockpile already covers the pending building, a
+            # huge wood crew is pure waste: WC3 b2 kept 5 of 7-9 workers
+            # chopping (wood 196-738, reserve only 50) while 2 miners
+            # could never afford a 135-200 gold soldier and the barracks
+            # stood idle.  Only keep a big crew while wood is still short
+            # of the reserve (AoE2 workshop/barracks cases above).
+            res = getattr(self, "resources", None) or ()
+            wood = res[1] if len(res) > 1 else 0
+            if wood >= reserve:
+                return max(2, n_w // 5)
             return max(5, (n_w * 3) // 4)
         if self._need_wood_for_age_up_farms():
             return max(5, (n_w * 2) // 3)
@@ -3849,45 +3924,93 @@ class Computer(Player):
     ):
         if from_place is None:
             return []
+        # Per-play() memo: the same (origin, resource, worker) question is
+        # asked repeatedly within one AI turn (remote-expansion checks,
+        # has-reachable probes).  The expensive parts -- the candidate
+        # scan and the amphibious-crossing search for every unreachable
+        # deposit -- are pure functions of perception/memory and the
+        # path caches *within* the turn, so caching the answer (a copy)
+        # is equivalent.  ``first_only`` is part of the key: a truncated
+        # answer must never be served for a full-list request.
+        _memo = getattr(self, "_play_memo", None)
+        _memo_key = None
+        if _memo is not None:
+            try:
+                _ri_key = (
+                    tuple(resource_index)
+                    if isinstance(resource_index, (list, tuple))
+                    else resource_index
+                )
+                _memo_key = (
+                    "reach_dep",
+                    id(from_place),
+                    _ri_key,
+                    id(worker) if worker is not None else 0,
+                    bool(first_only),
+                )
+                _hit = _memo.get(_memo_key)
+                if _hit is not None:
+                    return list(_hit)
+            except TypeError:
+                _memo_key = None
+        # Shared candidate scan: _known_ok_deposits() is already memoised
+        # per play() turn and contains exactly the Deposit objects passing
+        # _gather_target_ok over perception+memory (the predicate this
+        # method used to re-apply by walking both sets on every call --
+        # 9M _consider calls / 5min window, mostly re-scanning the same
+        # sets once per resource index).  The per-worker place/index
+        # resolution is memoised alongside it; only the Euclidean sort
+        # (origin-dependent) runs per call.  _gather_target_ok is
+        # re-applied so a stubbed _known_ok_deposits cannot smuggle in
+        # deposits the old scan would have rejected.
+        def _scan():
+            base = []
+            for o in self._known_ok_deposits():
+                if not isinstance(o, Deposit) or not self._gather_target_ok(o):
+                    continue
+                idx = self._deposit_resource_index(o)
+                if worker is not None and not self._worker_can_gather_deposit(
+                    worker, o
+                ):
+                    continue
+                place = Worker.gather_path_place_for_plane(o, "ground")
+                if worker is not None:
+                    place = Worker.gather_stand_place(worker, o) or place
+                if place is None:
+                    continue
+                oid = o.id
+                if oid is None:
+                    oid = 0
+                # 稳定的 tie-break（见 ``_pick_nearest_reachable``）：不用
+                # ``id(o)``（内存地址），跨进程会变，导致同距离矿点顺序随机。
+                tie = (getattr(place, "x", 0), getattr(place, "y", 0))
+                base.append((idx, oid, tie, o, place))
+            return base
+
         candidates = []
-        # Round 8: ``self.perception.union(self.memory)`` allocated a copy of
-        # every known entity on each call (5.2k calls / 40min cw1 profile,
-        # 16.2s cumtime).  The candidates are sorted by a stable key below,
-        # so the iteration order does not matter — walk the two sets
-        # directly instead of materialising the union.
-        def _consider(o):
-            if not isinstance(o, Deposit) or not self._gather_target_ok(o):
-                return
-            idx = self._deposit_resource_index(o)
+        for idx, oid, tie, o, place in self._play_memo_get(
+            ("reach_dep_scan", id(worker) if worker is not None else 0), _scan
+        ):
             if resource_index is not None and idx != resource_index:
-                return
-            if worker is not None and not self._worker_can_gather_deposit(worker, o):
-                return
-            place = Worker.gather_path_place_for_plane(o, "ground")
-            if worker is not None:
-                place = Worker.gather_stand_place(worker, o) or place
-            if place is None:
-                return
+                continue
             try:
                 euclid = square_of_distance(
                     from_place.x, from_place.y, place.x, place.y
                 )
             except Exception:
                 euclid = 0
-            oid = o.id
-            if oid is None:
-                oid = 0
-            # 稳定的 tie-break（见 ``_pick_nearest_reachable``）：不用
-            # ``id(o)``（内存地址），跨进程会变，导致同距离矿点顺序随机。
-            tie = (getattr(place, "x", 0), getattr(place, "y", 0))
             candidates.append((euclid, oid, tie, o, place))
-
-        for o in self.perception:
-            _consider(o)
-        for o in self.memory:
-            if o not in self.perception:
-                _consider(o)
         candidates.sort(key=lambda t: (t[0], t[1], t[2]))
+        # On a land-only map find_amphibious_crossing can never succeed
+        # (no water neighbours), so skip its shore scan per unreachable
+        # deposit.  When there is no world at all (duck-typed stubs) keep
+        # the old behaviour and still ask.
+        _want_amphibious = True
+        if getattr(self, "world", None) is not None:
+            try:
+                _want_amphibious = bool(self._map_has_water())
+            except Exception:
+                _want_amphibious = True
         found = []
         for _, _, _, o, place in candidates:
             if place is from_place:
@@ -3896,14 +4019,20 @@ class Computer(Player):
                 dist = from_place.shortest_path_distance_to(place, self, avoid=True)
             if dist is not None and dist < float("inf"):
                 found.append((dist, o, "ground"))
-            elif find_amphibious_crossing(from_place, place, self):
+            elif _want_amphibious and find_amphibious_crossing(from_place, place, self):
                 found.append((float("inf"), o, "amphibious"))
             else:
                 continue
             if first_only:
                 break
         found.sort(key=lambda x: (0 if x[2] == "ground" else 1, x[0]))
-        return [(o, mode) for _, o, mode in found]
+        result = [(o, mode) for _, o, mode in found]
+        if _memo_key is not None and _memo is not None:
+            try:
+                _memo[_memo_key] = list(result)
+            except TypeError:
+                pass
+        return result
 
     def _has_reachable_deposit(self, resource_index):
         # Existence only: stop at the first reachable deposit (AoE2 cw1 has
@@ -5433,6 +5562,48 @@ class Computer(Player):
     def _choose_gather_target_compute(self, worker, origin, resource_indices=None):
         candidates = self._gather_candidates(worker, resource_indices)
 
+        # Honor per-point AI crew caps before need/distance sorting: a WC3
+        # gold mine takes at most gather_max_workers (5) assigned workers and
+        # a legacy slot-only point (SC gas) takes at most gather_slots.
+        # Workers beyond the cap fall through to the next resource (lumber)
+        # instead of queueing uselessly at a saturated mine. Manual orders
+        # are unaffected (they bypass AI assignment entirely).
+        if candidates:
+            try:
+                from .world_extractor import (
+                    assigned_counts_by_target,
+                    gather_target_wants_more_workers,
+                )
+
+                # One pass over all units for every candidate, instead of
+                # one full scan per candidate (the old listcomp was
+                # O(candidates x all units) and dominated late-game
+                # re-picks when deposits deplete).  Counts match
+                # count_workers_assigned_to_gather_target(t, exclude=worker)
+                # exactly: identity match on order.target, worker excluded.
+                _world = getattr(self, "world", None)
+                if _world is not None and not hasattr(_world, "players"):
+                    _world = None
+                _counts = assigned_counts_by_target(
+                    candidates, world=_world, exclude=worker
+                )
+                capped = [
+                    t
+                    for t in candidates
+                    if gather_target_wants_more_workers(
+                        t, worker, assigned=_counts.get(id(t), 0)
+                    )
+                ]
+                if capped:
+                    candidates = capped
+                elif capped is not None and len(capped) == 0:
+                    # Every known point is at its crew cap; stay idle this
+                    # turn (the crew already mining keeps the economy moving)
+                    # rather than piling a 6th worker onto a saturated mine.
+                    return None
+            except Exception:
+                pass
+
         if candidates:
             # AoE2 food comes from two very different places: the AI's own
             # *farm* (renewable — replanted for 60 wood, yields 175 food over
@@ -5539,9 +5710,46 @@ class Computer(Player):
                 values = [loads.get(t, 0) for t in preferred]
                 min_load = min(values)
                 if min_load < max(values):
-                    preferred = [
+                    least_loaded = [
                         t for t in preferred if loads.get(t, 0) == min_load
                     ]
+                    # Balancing must not send a worker across the map just
+                    # because a far deposit is empty (WC3 b2: a peasant was
+                    # sent 3 bridges north to an empty mine while the home
+                    # mine stood beside the town hall, halving gold income
+                    # and stalling `get 6 peasant ...` on line 1).  Only
+                    # spread to sources on the worker's own or an adjacent
+                    # square; if the least-loaded bucket is all far away,
+                    # keep the full preferred set and let distance pick.
+                    try:
+                        # id() set, not the objects themselves: some place
+                        # objects (e.g. SimpleNamespace stubs) are unhashable,
+                        # and a set literal over them would raise here and
+                        # silently disable balancing via the except below.
+                        near_ids = {id(origin)}
+                        has_adjacency = False
+                        for _attr in ("neighbors", "strict_neighbors"):
+                            _ns = getattr(origin, _attr, None)
+                            if _ns:
+                                has_adjacency = True
+                            for _n in _ns or ():
+                                near_ids.add(id(_n))
+                        if not has_adjacency:
+                            # No adjacency info on this square object (stub /
+                            # synthetic places): the distance guard cannot be
+                            # evaluated, so keep the plain least-loaded bucket
+                            # instead of silently disabling balancing.
+                            preferred = least_loaded
+                        else:
+                            near_least = [
+                                t
+                                for t in least_loaded
+                                if id(_gather_place(t)) in near_ids
+                            ]
+                            if near_least:
+                                preferred = near_least
+                    except Exception:
+                        pass
 
             pick_from = origin
             if (
@@ -5704,6 +5912,8 @@ class Computer(Player):
             return True
         if kw in ("build", "repair"):
             return False
+        if self._worker_is_carrying(worker) or self._worker_is_returning_home(worker):
+            return False
         # Keep lumberjacks and walks toward known piles. Farm/gold gatherers
         # may scout only after a later age unlocks a production building
         # (workshop). Doing this in feudal empties farms and walks into fights.
@@ -5739,6 +5949,8 @@ class Computer(Player):
         kw = getattr(orders[0], "keyword", None) if orders else None
         if kw == "go":
             return True
+        if self._worker_is_carrying(worker) or self._worker_is_returning_home(worker):
+            return False
         if kw == "auto_explore" and not self._need_later_age_production_wood():
             return True
         dest = neighbors[0]
@@ -5810,7 +6022,11 @@ class Computer(Player):
                 res = getattr(self, "resources", None) or ()
                 gold = res[0] if len(res) > 0 else 0
                 if gold_need and gold < gold_need:
-                    return max(2, n_w // 4)
+                    # At least half the workforce on gold while soldiers
+                    # are unaffordable: n_w//4 capped WC3 b2 at 2 miners
+                    # with 7-9 workers, so a 135-200 gold footman/grunt
+                    # took forever while 5 workers chopped surplus wood.
+                    return max(2, n_w // 2)
                 if (
                     "resource1" in self._age_up_missing_resource_types()
                     and not self._keep_lumberjacks()
@@ -7117,6 +7333,10 @@ class Computer(Player):
                 and not (u.orders and u.orders[0].keyword == "upgrade_to")
                 and not self._is_livestock_unit(u)
                 and not self._unit_is_on_transport_mission(u)
+                # A worker carrying cargo must finish its trip home first;
+                # conscripting it as scout here threw the load away and
+                # walked it across the map (WC3 b2 repro).
+                and not self._worker_is_carrying(u)
             ],
             key=value_as_an_explorer,
             reverse=True,
@@ -9685,6 +9905,11 @@ class Computer(Player):
             ):
                 u.take_order(["stop"])
             if requisition or not u.orders:
+                # Take cargo home before building: re-tasking a carrier
+                # discards its load (WC3 b2: wood carrier became builder,
+                # then stood in repair with 4 wood for 15s).
+                if self._worker_is_carrying(u):
+                    continue
                 if u.orders and u.orders[0].keyword in ("build", "repair"):
                     continue
                 if order[0] == "build" and len(order) >= 2:
@@ -9824,6 +10049,28 @@ class Computer(Player):
         return [semantic]
 
     def _get(self, nb, types):
+        # Cycle guard: maker resolution can bounce between types (e.g. a
+        # worker whose makers collapse back to itself via is_a/equivalents);
+        # nested get() calls reset _safe_cnt, so the counter alone cannot
+        # stop the recursion. Track in-flight requests and bail out on a cycle.
+        stack = getattr(self, "_get_stack", None)
+        if stack is None:
+            stack = set()
+            self._get_stack = stack
+        _items = types if isinstance(types, (list, tuple)) else [types]
+        key = tuple(
+            t if isinstance(t, str) else getattr(t, "__name__", repr(t))
+            for t in _items
+        )
+        if key in stack:
+            return False
+        stack.add(key)
+        try:
+            return self._get_body(nb, types)
+        finally:
+            stack.discard(key)
+
+    def _get_body(self, nb, types):
         if not hasattr(self, "_safe_cnt"):
             self._safe_cnt = 0
         if isinstance(types, str):

@@ -1,0 +1,346 @@
+; coding: utf-8
+; warcraft3 localized menu labels (es)
+
+
+8152 Acólito
+8170 Construye un ayuntamiento y recluta un ejército.
+8171 Recoge oro y madera.
+776005 Warcraft 3: Reino del Caos
+8003 Humano
+8004 Orco
+8005 No-muerto
+8006 Oro
+8007 Madera
+8010 Mina de oro
+8011 Bosque
+8009 Elfo nocturno
+
+8100 Ayuntamiento
+8101 Granja
+8103 Cuartel
+8104 Altar de Reyes
+8105 Arcano de Bóveda
+8106 Vigía de Torre
+8108 Campesino
+8110 Soldado
+8112 Caballero
+8114 Sacerdote
+8116 Paladín
+8109 Peón
+8111 Bruto
+8113 Asaltante
+8115 Chamán
+8117 Filo de Maestro
+8120 Guarnición
+8121 Altar de Tormentas
+8122 Madera de Aserradero
+8123 Necrópolis
+8124 Cripta
+8125 Altar de Oscuridad
+8126 Necrófago
+8127 Abominación
+8128 Nigromante
+8129 Muerte de Caballero
+8130 Árbol de Vida
+8131 Árbol de Eras
+8133 Lunar de Pozo
+8134 Sala de Cazadores
+8135 Altar de Ancianos
+8136 Anciano de Protector
+8137 Espíritu
+8138 Arquero
+8139 Cazadora
+8140 Druida de Garra
+8141 Demonio de Cazador
+8142 Sagrada de Luz
+8143 Divino de Escudo
+8144 Mejora de armas
+8145 Rayo de Rayo
+8146 Viento de Paso
+8147 Muerte de Espiral
+8148 Muerte de Pacto
+8149 Resucitar de Resucitar
+8150 Maná de Quemadura
+8151 Enredadoras de Raíces
+8177 Fortaleza
+8178 Castillo
+8179 Fortaleza
+8180 Fortaleza
+8181 Sala de los Muertos
+8182 Ciudadela Negra
+8183 Tótem de los Tauren
+8184 Tauro
+8185 Demoledor
+8186 Zombi
+8187 Árbol de la Eternidad
+
+7201 Escaramuza del Reino del Caos
+7202 Recolecta oro y madera, entrena un héroe y reúne un ejército.
+7203 Establece tu base y despliega a tu héroe.
+7399 Límite de población alcanzado.
+
+
+; Multiplayer map names
+960001 b1
+960101 b1 (ui-es)
+960002 b2
+960102 b2 (ui-es)
+960003 bs1
+960103 bs1 (ui-es)
+960004 bs2
+960104 bs2 (ui-es)
+960005 can1
+960105 can1 (ui-es)
+960006 can2
+960106 can2 (ui-es)
+960007 can3
+960107 can3 (ui-es)
+960008 can4
+960108 can4 (ui-es)
+960009 can5
+960109 can5 (ui-es)
+960010 ce1
+960110 ce1 (ui-es)
+960011 ce2
+960111 ce2 (ui-es)
+960012 ce3
+960112 ce3 (ui-es)
+960013 ce4
+960113 ce4 (ui-es)
+960014 ce5
+960114 ce5 (ui-es)
+960015 cw1-mm
+960115 cw1-mm (ui-es)
+960016 cw1
+960116 cw1 (ui-es)
+960017 jl1
+960117 jl1 (ui-es)
+960018 jl2
+960118 jl2 (ui-es)
+960019 jl3
+960119 jl3 (ui-es)
+960020 jl5
+960120 jl5 (ui-es)
+960021 jl6
+960121 jl6 (ui-es)
+960022 jl7
+960122 jl7 (ui-es)
+960023 jl8
+960123 jl8 (ui-es)
+960024 js1
+960124 js1 (ui-es)
+960025 js10
+960125 js10 (ui-es)
+960026 js11
+960126 js11 (ui-es)
+960027 js12
+960127 js12 (ui-es)
+960028 js13
+960128 js13 (ui-es)
+960029 js14
+960129 js14 (ui-es)
+960030 js15
+960130 js15 (ui-es)
+960031 js2
+960131 js2 (ui-es)
+960032 js3
+960132 js3 (ui-es)
+960033 js4
+960133 js4 (ui-es)
+960034 js5
+960134 js5 (ui-es)
+960035 js6
+960135 js6 (ui-es)
+960036 js7
+960136 js7 (ui-es)
+960037 js8
+960137 js8 (ui-es)
+960038 js9
+960138 js9 (ui-es)
+960039 kel1
+960139 kel1 (ui-es)
+960040 kel2
+960140 kel2 (ui-es)
+960041 kel3
+960141 kel3 (ui-es)
+960042 kel4
+960142 kel4 (ui-es)
+960043 kel5
+960143 kel5 (ui-es)
+960044 kel6
+960144 kel6 (ui-es)
+960045 m1
+960145 m1 (ui-es)
+960046 m2
+960146 m2 (ui-es)
+960047 m3
+960147 m3 (ui-es)
+960048 m4
+960148 m4 (ui-es)
+960049 m5
+960149 m5 (ui-es)
+960050 mb1
+960150 mb1 (ui-es)
+960051 mb2
+960151 mb2 (ui-es)
+960052 mb3
+960152 mb3 (ui-es)
+960053 mb4
+960153 mb4 (ui-es)
+960054 mb5
+960154 mb5 (ui-es)
+960055 mb6
+960155 mb6 (ui-es)
+960056 mb7
+960156 mb7 (ui-es)
+960057 mb8
+960157 mb8 (ui-es)
+960058 mb9
+960158 mb9 (ui-es)
+960059 ms1000
+960159 ms1000 (ui-es)
+960060 ms200
+960160 ms200 (ui-es)
+960061 ms500
+960161 ms500 (ui-es)
+960062 onj1
+960162 onj1 (ui-es)
+960063 pm1
+960163 pm1 (ui-es)
+960064 pm2
+960164 pm2 (ui-es)
+960065 pm3
+960165 pm3 (ui-es)
+960066 pm4
+960166 pm4 (ui-es)
+960067 pm5
+960167 pm5 (ui-es)
+960068 pm6
+960168 pm6 (ui-es)
+960069 pra1
+960169 pra1 (ui-es)
+960070 pra10
+960170 pra10 (ui-es)
+960071 pra11
+960171 pra11 (ui-es)
+960072 pra2
+960172 pra2 (ui-es)
+960073 pra3
+960173 pra3 (ui-es)
+960074 pra4
+960174 pra4 (ui-es)
+960075 pra5
+960175 pra5 (ui-es)
+960076 pra6
+960176 pra6 (ui-es)
+960077 pra7
+960177 pra7 (ui-es)
+960078 pra8
+960178 pra8 (ui-es)
+960079 pra9
+960179 pra9 (ui-es)
+960080 qc1
+960180 qc1 (ui-es)
+960081 qc2
+960181 qc2 (ui-es)
+960082 qc3
+960182 qc3 (ui-es)
+960083 sg1
+960183 sg1 (ui-es)
+960084 sg2
+960184 sg2 (ui-es)
+960085 sg3
+960185 sg3 (ui-es)
+960086 sg4
+960186 sg4 (ui-es)
+960087 swk1
+960187 swk1 (ui-es)
+960088 swk2a
+960188 swk2a (ui-es)
+960089 swk2b
+960189 swk2b (ui-es)
+960090 swk2c
+960190 swk2c (ui-es)
+960091 z1
+960191 z1 (ui-es)
+960092 z2
+960192 z2 (ui-es)
+960093 z3
+960193 z3 (ui-es)
+960094 z4
+960194 z4 (ui-es)
+960095 z5-mm
+960195 z5-mm (ui-es)
+960096 z5
+960196 z5 (ui-es)
+8300 Arcane Sanctum
+8301 Gryphon Aviary
+8302 Workshop
+8303 Beastiary
+8304 Spirit Lodge
+8305 Matadero
+8306 Temple of Moons
+8307 Chimera Roost
+8308 Ancient of War
+8309 Ancient of Lore
+8310 Fusilero
+8311 Hechicera
+8312 Spell Breaker
+8313 Gryphon Rider
+8314 Dragonhawk Rider
+8315 Flying Machine
+8316 Siege Engine
+8317 Troll Headhunter
+8318 Troll Berserker
+8319 Witch Doctor
+8320 Spirit Walker
+8321 Kodo Beast
+8322 Wind Rider
+8323 Troll Batrider
+8324 Banshee
+8325 Gargoyle
+8326 Frost Wyrm
+8327 Druida of the Talon
+8328 Sacerdotisa of the Moon
+8329 Faerie Dragón
+8330 Hippogryph
+8331 Chimera
+8333 Archmage
+8334 Far Seer
+8335 Lich
+8336 Keeper of the Grove
+8337 Slow
+8338 Brilliance Aura
+8339 Spell Steal
+8340 Healing Ward
+8341 Stasis Trap
+8342 Dis-Enchant
+8343 Ancestral Spirit
+8344 Curse
+8345 Amplify Magic
+8346 Faerie Fire
+8347 Cyclone
+8348 Starfall
+8349 Scout
+8350 Blizzard
+8351 Summon Water Elemental
+8352 Chain Lightning
+8353 Farsight
+8354 Frost Nova
+8355 Dark Ritual
+8356 Force of Nature
+8357 Weapons 2
+8358 Armor 1
+
+; canonical mechanics completion
+8400 Rey de la Montaña
+8401 Forma de oso del druida
+8402 Trueno
+8403 Rayo de tormenta
+8404 Avatar
+8405 Rugido
+8406 Armadura de escarcha
+8407 Escudo relámpago
+8408 Mutilar
+8409 Drenar maná
+8410 Disipar

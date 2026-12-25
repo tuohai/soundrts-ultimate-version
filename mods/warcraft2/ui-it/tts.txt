@@ -1,0 +1,277 @@
+; coding: utf-8
+; warcraft2 localized menu labels (it)
+
+
+8130 Chiesa
+8131 Fortezza
+8170 Costruisci un municipio e arruola un esercito.
+8171 Raccogli oro, legname e petrolio.
+776004 Warcraft 2: Oltre il Portale Oscuro
+8003 Umano
+8004 Orco
+8006 Oro
+8007 Legname
+8008 Petrolio
+8010 Miniera d'oro
+8011 Foresta
+8012 Giacimento di petrolio
+
+8100 Municipio
+8101 Fattoria
+8103 Caserma
+8104 Scuderia
+8105 Fabbro
+8106 Legname di Segheria
+8107 Torre
+8108 Cantiere navale
+8109 Petrolio di Piattaforma
+8110 Altare di Tempeste
+8111 Tempio di Dannati
+8112 Contadino
+8113 Servo
+8114 Fante
+8115 Bruto
+8116 Arciere
+8117 Lanciere
+8118 Cavaliere
+8119 Raider
+8120 Mago
+8121 Chierico
+8122 Catapulta
+8123 Morte di Cavaliere
+8124 Trasporto di Nave
+8125 Nave da battaglia
+8126 Potenziamento armi
+8127 Fulmine
+8128 Palla di fuoco
+8177 Fortezza
+8178 Castello
+
+7201 Schermaglia del Portale Oscuro
+7202 Raccogli oro, legname e petrolio, costruisci una Caserma e raduna un esercito.
+7203 Stabilisci la tua base e schiera un esercito.
+7399 Limite di popolazione raggiunto.
+
+
+; Multiplayer map names
+960001 b1
+960101 b1 (ui-it)
+960002 b2
+960102 b2 (ui-it)
+960003 bs1
+960103 bs1 (ui-it)
+960004 bs2
+960104 bs2 (ui-it)
+960005 can1
+960105 can1 (ui-it)
+960006 can2
+960106 can2 (ui-it)
+960007 can3
+960107 can3 (ui-it)
+960008 can4
+960108 can4 (ui-it)
+960009 can5
+960109 can5 (ui-it)
+960010 ce1
+960110 ce1 (ui-it)
+960011 ce2
+960111 ce2 (ui-it)
+960012 ce3
+960112 ce3 (ui-it)
+960013 ce4
+960113 ce4 (ui-it)
+960014 ce5
+960114 ce5 (ui-it)
+960015 cw1-mm
+960115 cw1-mm (ui-it)
+960016 cw1
+960116 cw1 (ui-it)
+960017 jl1
+960117 jl1 (ui-it)
+960018 jl2
+960118 jl2 (ui-it)
+960019 jl3
+960119 jl3 (ui-it)
+960020 jl5
+960120 jl5 (ui-it)
+960021 jl6
+960121 jl6 (ui-it)
+960022 jl7
+960122 jl7 (ui-it)
+960023 jl8
+960123 jl8 (ui-it)
+960024 js1
+960124 js1 (ui-it)
+960025 js10
+960125 js10 (ui-it)
+960026 js11
+960126 js11 (ui-it)
+960027 js12
+960127 js12 (ui-it)
+960028 js13
+960128 js13 (ui-it)
+960029 js14
+960129 js14 (ui-it)
+960030 js15
+960130 js15 (ui-it)
+960031 js2
+960131 js2 (ui-it)
+960032 js3
+960132 js3 (ui-it)
+960033 js4
+960133 js4 (ui-it)
+960034 js5
+960134 js5 (ui-it)
+960035 js6
+960135 js6 (ui-it)
+960036 js7
+960136 js7 (ui-it)
+960037 js8
+960137 js8 (ui-it)
+960038 js9
+960138 js9 (ui-it)
+960039 kel1
+960139 kel1 (ui-it)
+960040 kel2
+960140 kel2 (ui-it)
+960041 kel3
+960141 kel3 (ui-it)
+960042 kel4
+960142 kel4 (ui-it)
+960043 kel5
+960143 kel5 (ui-it)
+960044 kel6
+960144 kel6 (ui-it)
+960045 m1
+960145 m1 (ui-it)
+960046 m2
+960146 m2 (ui-it)
+960047 m3
+960147 m3 (ui-it)
+960048 m4
+960148 m4 (ui-it)
+960049 m5
+960149 m5 (ui-it)
+960050 mb1
+960150 mb1 (ui-it)
+960051 mb2
+960151 mb2 (ui-it)
+960052 mb3
+960152 mb3 (ui-it)
+960053 mb4
+960153 mb4 (ui-it)
+960054 mb5
+960154 mb5 (ui-it)
+960055 mb6
+960155 mb6 (ui-it)
+960056 mb7
+960156 mb7 (ui-it)
+960057 mb8
+960157 mb8 (ui-it)
+960058 mb9
+960158 mb9 (ui-it)
+960059 ms1000
+960159 ms1000 (ui-it)
+960060 ms200
+960160 ms200 (ui-it)
+960061 ms500
+960161 ms500 (ui-it)
+960062 onj1
+960162 onj1 (ui-it)
+960063 pm1
+960163 pm1 (ui-it)
+960064 pm2
+960164 pm2 (ui-it)
+960065 pm3
+960165 pm3 (ui-it)
+960066 pm4
+960166 pm4 (ui-it)
+960067 pm5
+960167 pm5 (ui-it)
+960068 pm6
+960168 pm6 (ui-it)
+960069 pra1
+960169 pra1 (ui-it)
+960070 pra10
+960170 pra10 (ui-it)
+960071 pra11
+960171 pra11 (ui-it)
+960072 pra2
+960172 pra2 (ui-it)
+960073 pra3
+960173 pra3 (ui-it)
+960074 pra4
+960174 pra4 (ui-it)
+960075 pra5
+960175 pra5 (ui-it)
+960076 pra6
+960176 pra6 (ui-it)
+960077 pra7
+960177 pra7 (ui-it)
+960078 pra8
+960178 pra8 (ui-it)
+960079 pra9
+960179 pra9 (ui-it)
+960080 qc1
+960180 qc1 (ui-it)
+960081 qc2
+960181 qc2 (ui-it)
+960082 qc3
+960182 qc3 (ui-it)
+960083 sg1
+960183 sg1 (ui-it)
+960084 sg2
+960184 sg2 (ui-it)
+960085 sg3
+960185 sg3 (ui-it)
+960086 sg4
+960186 sg4 (ui-it)
+960087 swk1
+960187 swk1 (ui-it)
+960088 swk2a
+960188 swk2a (ui-it)
+960089 swk2b
+960189 swk2b (ui-it)
+960090 swk2c
+960190 swk2c (ui-it)
+960091 z1
+960191 z1 (ui-it)
+960092 z2
+960192 z2 (ui-it)
+960093 z3
+960193 z3 (ui-it)
+960094 z4
+960194 z4 (ui-it)
+960095 z5-mm
+960195 z5-mm (ui-it)
+960096 z5
+960196 z5 (ui-it)
+8300 Gryphon Aviary
+8301 Drago Roost
+8302 Elven Ranger
+8303 Troll Berserker
+8304 Paladino
+8305 Ogre
+8306 Ogre Mago
+8307 Cacciatorpediniere
+8308 Sommergibile
+8309 Gryphon Rider
+8310 Drago
+8311 Goblin Zeppelin
+8312 Holy Light
+8313 Weapons 2
+8314 Armor 1
+
+; canonical mechanics completion
+8400 Polimorfismo
+8401 Bufera di neve
+8402 Sete di sangue
+8403 Fretta
+8404 Rallentamento
+8405 Invisibilità
+8406 Cura
+8407 Risveglia morti
+8408 Spirale di morte
+8409 Occhio di Kilrogg
+8410 Rilevamento
+8411 Zombie

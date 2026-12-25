@@ -242,6 +242,12 @@ class Skill(CreatureAttributes):  # or UnitOption or UnitMenuItem or ActiveSkill
         """
         # 默认实现：根据effect属性执行对应的效果
         if not hasattr(cls, 'effect') or not cls.effect:
+            # Direct-damage fallback: legacy skills that only declare
+            # harm_level (e.g. WC2 lightning before effect wiring) now
+            # actually deal that damage instead of silently doing nothing.
+            harm = int(getattr(cls, "harm_level", 0) or 0)
+            if harm > 0 and target is not None and target is not caster:
+                return bool(cls._skill_direct_harm(caster, target, harm, cls))
             return False
             
         effect_type = cls.effect[0] if isinstance(cls.effect, (list, tuple)) else cls.effect
@@ -911,7 +917,472 @@ class Skill(CreatureAttributes):  # or UnitOption or UnitMenuItem or ActiveSkill
             return True
         return False
 
-    # --- 武侠/通用技能 effect：burst / harm_area / harm_target / push ---
+    # --- Classic RTS canonical settlement effects (SC1/SC2/WC1/WC2/WC3) ---
+    # All rule-driven: mods declare e.g. "effect heal 250 undead_harm 250",
+    # "effect emp 3", "effect purge", "effect cleanse 3", "effect blink",
+    # "effect pull 8", "effect chain 80 3 6", "effect burn_mana 50",
+    # "effect consume 150" / "effect consume 200 hp", "effect steal".
+
+    @classmethod
+    def _remove_buffs(cls, unit, negative_only=False, positive_only=False):
+        buffs = getattr(unit, "_buffs", None)
+        if not buffs:
+            return False
+        removed = False
+        for b in list(buffs):
+            is_neg = bool(int(getattr(b, "negative", 0) or 0))
+            if negative_only and not is_neg:
+                continue
+            if positive_only and is_neg:
+                continue
+            try:
+                b.stop(unit)
+            except TypeError:
+                b.stop(unit, expired=False)
+            if b in unit._buffs:
+                unit._buffs.remove(b)
+            removed = True
+        return removed
+
+    @classmethod
+    def _execute_heal(cls, caster, target, world):
+        """effect heal N [undead_harm M | undead_heal] — Holy Light / Death Coil."""
+        parts = cls.effect if isinstance(cls.effect, (list, tuple)) else [cls.effect]
+        if target is None or len(parts) < 2:
+            return False
+        try:
+            amount = int(parts[1])
+        except (TypeError, ValueError):
+            return False
+        if amount <= 0:
+            return False
+        mode = str(parts[2]) if len(parts) > 2 else ""
+        if getattr(target, "is_undead", False):
+            if mode == "undead_harm":
+                try:
+                    harm = int(parts[3]) if len(parts) > 3 else amount
+                except (TypeError, ValueError):
+                    harm = amount
+                return bool(cls._skill_direct_harm(caster, target, harm, cls))
+            if mode == "undead_heal":
+                pass  # living branch below would harm; heal undead instead
+            else:
+                pass
+        elif mode == "undead_heal":
+            # Death Coil on a living target deals damage.
+            return bool(cls._skill_direct_harm(caster, target, amount, cls))
+        if getattr(target, "player", None) is None or getattr(target, "hp", 0) <= 0:
+            return False
+        if not getattr(target, "is_vulnerable", False):
+            return False
+        try:
+            if caster.is_an_enemy(target):
+                return False
+        except Exception:
+            pass
+        target.hp = min(int(target.hp_max), int(target.hp) + amount * PRECISION)
+        if getattr(target, "player", None) is not None:
+            try:
+                target.player.observe(caster)
+            except Exception:
+                pass
+        return True
+
+    @classmethod
+    def _execute_emp(cls, caster, target, world):
+        """effect emp R — EMP Shockwave / EMP Round: wipe shields + energy."""
+        parts = cls.effect if isinstance(cls.effect, (list, tuple)) else [cls.effect]
+        radius = to_int(str(parts[1])) if len(parts) > 1 else 3 * PRECISION
+        if radius <= 0 or target is None or world is None:
+            return False
+        x, y = cls._skill_target_xy(target)
+        if x is None:
+            return False
+        units = world.get_objects2(
+            x, y, radius,
+            filter=lambda u: getattr(u, "is_vulnerable", False)
+            and getattr(u, "hp", 0) > 0 and getattr(u, "player", None) is not None
+            and caster.is_an_enemy(u),
+            skip_cache=True,
+        )
+        hit = False
+        debuff = str(parts[2]) if len(parts) > 2 else ""
+        for u in units:
+            if int(getattr(u, "shield_max", 0) or 0) > 0:
+                u.shield = 0
+            if int(getattr(u, "mana_max", 0) or 0) > 0:
+                u.mana = 0
+            if debuff and hasattr(u, "add_buff"):
+                u.add_buff(debuff, caster)
+            hit = True
+        return hit
+
+    @classmethod
+    def _execute_purge(cls, caster, target, world):
+        """effect purge — strip every buff/debuff from the target (Purge/Disenchant)."""
+        if target is None:
+            return False
+        return bool(cls._remove_buffs(target))
+
+    @classmethod
+    def _execute_cleanse(cls, caster, target, world):
+        """effect cleanse [R] — Restoration: strip negative effects (area if R)."""
+        parts = cls.effect if isinstance(cls.effect, (list, tuple)) else [cls.effect]
+        if target is None:
+            return False
+        if len(parts) > 1 and world is not None:
+            try:
+                radius = to_int(str(parts[1]))
+            except (TypeError, ValueError):
+                radius = 0
+            x, y = cls._skill_target_xy(target)
+            if radius > 0 and x is not None:
+                units = world.get_objects2(
+                    x, y, radius,
+                    filter=lambda u: getattr(u, "is_vulnerable", False)
+                    and getattr(u, "hp", 0) > 0
+                    and getattr(u, "player", None) is not None
+                    and not caster.is_an_enemy(u),
+                    skip_cache=True,
+                )
+                removed = False
+                for u in units:
+                    if cls._remove_buffs(u, negative_only=True):
+                        removed = True
+                return removed or bool(units)
+        return bool(cls._remove_buffs(target, negative_only=True))
+
+    @classmethod
+    def _execute_steal(cls, caster, target, world):
+        """effect steal — Spell Steal: take the target's beneficial buffs."""
+        if target is None or caster is None:
+            return False
+        buffs = list(getattr(target, "_buffs", ()) or ())
+        stolen = []
+        for b in buffs:
+            if int(getattr(b, "negative", 0) or 0):
+                continue
+            name = getattr(b, "type_name", None) or type(b).__name__
+            stolen.append(name)
+            try:
+                b.stop(target)
+            except TypeError:
+                b.stop(target, expired=False)
+            if b in target._buffs:
+                target._buffs.remove(b)
+        for name in stolen:
+            if hasattr(caster, "add_buff"):
+                caster.add_buff(name, caster)
+        return bool(stolen)
+
+    @classmethod
+    def _execute_blink(cls, caster, target, world):
+        """effect blink — short-range teleport of the caster to the target point."""
+        if target is None or caster is None:
+            return False
+        if not cls._skill_effect_range_met(cls, caster, target):
+            return False
+        x, y = cls._skill_target_xy(target)
+        if x is None:
+            return False
+        place = getattr(target, "place", None) or getattr(caster, "place", None)
+        if place is None:
+            return False
+        new_x, new_y = place.find_free_space_for(caster, x, y)
+        if new_x is None:
+            return False
+        caster.move_to(place, new_x, new_y)
+        return True
+
+    @classmethod
+    def _execute_pull(cls, caster, target, world):
+        """effect pull D — drag the target straight toward the caster (Abduct)."""
+        if not cls._skill_can_harm(caster, cls, target):
+            return False
+        if not cls._skill_effect_range_met(cls, caster, target):
+            return False
+        parts = cls.effect if isinstance(cls.effect, (list, tuple)) else [cls.effect]
+        if len(parts) < 2:
+            return False
+        distance = to_int(str(parts[1]))
+        if distance <= 0:
+            return False
+        from soundrts.lib.nofloat import int_distance
+
+        place = getattr(target, "place", None)
+        if place is None:
+            return False
+        dx = caster.x - target.x
+        dy = caster.y - target.y
+        dist = int_distance(caster.x, caster.y, target.x, target.y)
+        if dist <= 0:
+            return False
+        if distance > dist:
+            distance = dist  # never drag past the caster
+        new_x = target.x + dx * distance // dist
+        new_y = target.y + dy * distance // dist
+        new_x, new_y = place.find_free_space_for(target, new_x, new_y)
+        if new_x is None:
+            return False
+        target.move_to(place, new_x, new_y)
+        return True
+
+    @classmethod
+    def _execute_chain(cls, caster, target, world):
+        """effect chain N JUMPS R — Chain Lightning: bounce to nearby enemies."""
+        parts = cls.effect if isinstance(cls.effect, (list, tuple)) else [cls.effect]
+        if len(parts) < 2 or target is None or world is None:
+            return False
+        try:
+            damage = int(parts[1])
+            jumps = int(parts[2]) if len(parts) > 2 else 0
+            jump_radius = to_int(str(parts[3])) if len(parts) > 3 else 6 * PRECISION
+        except (TypeError, ValueError):
+            return False
+        if damage <= 0 or jumps < 0:
+            return False
+        visited = set()
+        current = target
+        hit_any = False
+        for _ in range(jumps + 1):
+            if current is None or id(current) in visited:
+                break
+            visited.add(id(current))
+            if cls._skill_direct_harm(caster, current, damage, cls):
+                hit_any = True
+            if _ >= jumps:
+                break
+            units = world.get_objects2(
+                current.x, current.y, jump_radius,
+                filter=lambda u: id(u) not in visited
+                and cls._skill_can_harm(caster, cls, u),
+                skip_cache=True,
+            )
+            best = None
+            best_d2 = None
+            for u in units:
+                d2 = (u.x - current.x) ** 2 + (u.y - current.y) ** 2
+                if best_d2 is None or d2 < best_d2:
+                    best, best_d2 = u, d2
+            current = best
+        return hit_any
+
+    @staticmethod
+    def _mana_internal(amount_display, unit):
+        """Display mana -> internal units, tolerating unscaled test fakes."""
+        scale = PRECISION if int(getattr(unit, "mana_max", 0) or 0) >= PRECISION else 1
+        return int(amount_display) * scale
+
+    @classmethod
+    def _execute_burn_mana(cls, caster, target, world):
+        """effect burn_mana N — drain up to N energy, deal that much damage."""
+        parts = cls.effect if isinstance(cls.effect, (list, tuple)) else [cls.effect]
+        if len(parts) < 2 or target is None:
+            return False
+        try:
+            amount = int(parts[1])
+        except (TypeError, ValueError):
+            return False
+        have = int(getattr(target, "mana", 0) or 0)
+        if amount <= 0 or have <= 0:
+            return False
+        want = cls._mana_internal(amount, target)
+        drained = min(want, have)
+        target.mana = have - drained
+        harm = drained // PRECISION if drained >= PRECISION else drained
+        if harm > 0:
+            cls._skill_direct_harm(caster, target, harm, cls)
+        return True
+
+    @classmethod
+    def _execute_consume(cls, caster, target, world):
+        """effect consume N [hp] — sacrifice a friendly unit for caster energy (+HP)."""
+        parts = cls.effect if isinstance(cls.effect, (list, tuple)) else [cls.effect]
+        if len(parts) < 2 or target is None or caster is None:
+            return False
+        try:
+            amount = int(parts[1])
+        except (TypeError, ValueError):
+            return False
+        if amount <= 0 or getattr(target, "hp", 0) <= 0:
+            return False
+        if getattr(target, "is_a_building", False):
+            return False
+        try:
+            if caster.is_an_enemy(target):
+                return False
+        except Exception:
+            pass
+        gain = cls._mana_internal(amount, caster)
+        caster.mana = min(
+            int(getattr(caster, "mana_max", 0) or 0),
+            int(getattr(caster, "mana", 0) or 0) + gain,
+        )
+        if len(parts) > 2 and str(parts[2]) == "hp":
+            caster.hp = min(
+                int(getattr(caster, "hp_max", 0) or 0),
+                int(getattr(caster, "hp", 0) or 0) + gain,
+            )
+        try:
+            target.die(caster)
+        except TypeError:
+            target.die()
+        return True
+
+    @classmethod
+    def _is_debuffs_area_necessary(cls, caster, target):
+        return target is not None
+
+    @classmethod
+    def _execute_debuffs_area(cls, caster, target, world):
+        """effect debuffs_area R NAME... — apply debuffs to enemies around target."""
+        parts = cls.effect if isinstance(cls.effect, (list, tuple)) else [cls.effect]
+        if len(parts) < 3 or target is None or world is None:
+            return False
+        radius = to_int(str(parts[1]))
+        if radius <= 0:
+            return False
+        x, y = cls._skill_target_xy(target)
+        if x is None:
+            return False
+        try:
+            from .worldbuff import has_buff_flag
+        except Exception:
+            has_buff_flag = None
+        units = world.get_objects2(
+            x, y, radius,
+            filter=lambda u: getattr(u, "is_vulnerable", False)
+            and getattr(u, "hp", 0) > 0 and getattr(u, "player", None) is not None
+            and caster.is_an_enemy(u)
+            and not (has_buff_flag and has_buff_flag(u, "invulnerable")),
+            skip_cache=True,
+        )
+        hit = False
+        for u in units:
+            if hasattr(u, "add_buff"):
+                for name in parts[2:]:
+                    u.add_buff(str(name), caster)
+                hit = True
+        return hit
+
+    @classmethod
+    def _execute_dark_ritual(cls, caster, target, world):
+        """effect dark_ritual N — caster sacrifices N HP, target gains N mana."""
+        parts = cls.effect if isinstance(cls.effect, (list, tuple)) else [cls.effect]
+        if len(parts) < 2 or target is None or caster is None:
+            return False
+        try:
+            amount = int(parts[1])
+        except (TypeError, ValueError):
+            return False
+        if amount <= 0 or getattr(target, "hp", 0) <= 0:
+            return False
+        try:
+            if caster.is_an_enemy(target):
+                return False
+        except Exception:
+            pass
+        gain = cls._mana_internal(amount, target)
+        target.mana = min(
+            int(getattr(target, "mana_max", 0) or 0),
+            int(getattr(target, "mana", 0) or 0) + gain,
+        )
+        caster.hp = int(getattr(caster, "hp", 0) or 0) - amount * PRECISION
+        if caster.hp <= 0:
+            try:
+                caster.die(target)
+            except TypeError:
+                caster.die()
+        return True
+
+    @classmethod
+    def _execute_effect_parts(cls, caster, target, world, parts):
+        """Dispatch an explicit effect tuple (used by delayed effects)."""
+        if not parts:
+            return False
+        saved = cls.effect
+        cls.effect = list(parts)
+        try:
+            method_name = "_execute_%s" % parts[0]
+            if hasattr(cls, method_name):
+                return bool(getattr(cls, method_name)(caster, target, world))
+            return bool(cls._execute_generic_effect(caster, target, world))
+        finally:
+            cls.effect = saved
+
+    @classmethod
+    def _execute_siphon_mana(cls, caster, target, world):
+        """effect siphon_mana [N] — drain up to N energy from target to caster."""
+        parts = cls.effect if isinstance(cls.effect, (list, tuple)) else [cls.effect]
+        if target is None or caster is None:
+            return False
+        have = int(getattr(target, "mana", 0) or 0)
+        if have <= 0:
+            return False
+        if len(parts) > 1:
+            try:
+                amount = int(parts[1])
+            except (TypeError, ValueError):
+                return False
+            if amount <= 0:
+                return False
+            drained = min(cls._mana_internal(amount, target), have)
+        else:
+            drained = have
+        if drained <= 0:
+            return False
+        target.mana = have - drained
+        caster.mana = min(
+            int(getattr(caster, "mana_max", 0) or 0),
+            int(getattr(caster, "mana", 0) or 0) + drained,
+        )
+        return True
+
+    @classmethod
+    def _execute_polymorph(cls, caster, target, world):
+        """effect polymorph [BUFF] — timed harmless transform (WC1/WC2 Polymorph)."""
+        if target is None or getattr(target, "hp", 0) <= 0:
+            return False
+        if getattr(target, "is_a_building", False):
+            return False
+        if not hasattr(target, "add_buff"):
+            return False
+        try:
+            from .worldbuff import has_buff_flag
+
+            if has_buff_flag(target, "invulnerable"):
+                return False
+        except Exception:
+            pass
+        parts = cls.effect if isinstance(cls.effect, (list, tuple)) else [cls.effect]
+        buff_name = str(parts[1]) if len(parts) > 1 else "polymorphed"
+        # The polymorph buff carries stop_actions; the status tick freezes
+        # orders while it lasts and the unit resumes when it expires.
+        target.add_buff(buff_name, caster)
+        return True
+
+    @classmethod
+    def _execute_delay(cls, caster, target, world):
+        """effect delay SECONDS INNER... — fire INNER at the target point later."""
+        parts = cls.effect if isinstance(cls.effect, (list, tuple)) else [cls.effect]
+        if len(parts) < 3 or world is None:
+            return False
+        try:
+            delay = float(parts[1])
+        except (TypeError, ValueError):
+            return False
+        if delay < 0:
+            return False
+        inner = [str(p) for p in parts[2:]]
+        caster_ref, target_ref, world_ref = caster, target, world
+
+        def _fire():
+            if caster_ref is not None and getattr(caster_ref, "hp", 1) <= 0 and getattr(caster_ref, "player", None) is None:
+                return
+            cls._execute_effect_parts(caster_ref, target_ref, world_ref, inner)
+
+        world.schedule_after(int(delay * 1000), _fire)
+        return True
 
     @staticmethod
     def _skill_target_xy(target):
@@ -1028,11 +1499,33 @@ class Skill(CreatureAttributes):  # or UnitOption or UnitMenuItem or ActiveSkill
             return False
         if victim is None or not getattr(victim, "is_vulnerable", False):
             return False
+        try:
+            from .worldbuff import has_buff_flag
+
+            if has_buff_flag(victim, "invulnerable"):
+                return False
+        except Exception:
+            pass
         if victim.player is None or victim.hp <= 0:
             return False
         if Skill._skill_treaty_blocks_harm(caster, victim):
             return False
         hp = int(harm_level) * PRECISION
+        # Amplify Magic (WC3): outgoing direct spell damage is scaled by
+        # the victim's spell_vuln_percent buffs (faerie-fire style rules).
+        try:
+            from .worldbuff import unit_buff_list
+
+            vuln = sum(int(getattr(b, "spell_vuln_percent", 0) or 0) for b in unit_buff_list(victim))
+            if vuln:
+                hp = hp * max(0, 100 + vuln) // 100
+            # Corruption / lock-on markers (damage_taken_percent) also scale
+            # direct skill damage, matching the melee/ranged pipeline.
+            dt_pct = sum(int(getattr(b, "damage_taken_percent", 0) or 0) for b in unit_buff_list(victim))
+            if dt_pct:
+                hp = hp * max(0, 100 + dt_pct) // 100
+        except Exception:
+            pass
         if victim.player:
             victim.player.observe(caster)
             victim.last_attacker = caster
@@ -1180,6 +1673,18 @@ class Skill(CreatureAttributes):  # or UnitOption or UnitMenuItem or ActiveSkill
         )
         seen = set()
         hit_any = False
+        extra_debuffs = ()
+        try:
+            extra_debuffs = tuple(getattr(cls, "debuffs", ()) or ())
+        except Exception:
+            extra_debuffs = ()
+        if not extra_debuffs and len(effect_parts) > 3:
+            # harm_area N R DEBUFF... — area damage plus a debuff on hit
+            # (Fungal Growth, Frost Nova). Non-numeric tokens only.
+            extra_debuffs = tuple(
+                str(p) for p in effect_parts[3:]
+                if not str(p).replace(".", "", 1).replace("-", "", 1).isdigit()
+            )
         for u in units:
             uid = id(u)
             if uid in seen:
@@ -1187,6 +1692,9 @@ class Skill(CreatureAttributes):  # or UnitOption or UnitMenuItem or ActiveSkill
             seen.add(uid)
             if apply_harm(u):
                 hit_any = True
+                if extra_debuffs and getattr(u, "hp", 0) > 0 and hasattr(u, "add_buff"):
+                    for _dn in extra_debuffs:
+                        u.add_buff(_dn, caster)
         return hit_any
 
     @classmethod
@@ -1200,7 +1708,21 @@ class Skill(CreatureAttributes):  # or UnitOption or UnitMenuItem or ActiveSkill
         if parsed[0] in ("mdg", "rdg"):
             return cls._skill_combat_harm(caster, target, parsed[0], cls)
         _mode, harm_level = parsed
-        return cls._skill_direct_harm(caster, target, harm_level)
+        ok = cls._skill_direct_harm(caster, target, harm_level, cls)
+        if ok and getattr(target, "hp", 0) > 0 and hasattr(target, "add_buff"):
+            # Trailing non-numeric tokens apply debuffs on a successful hit
+            # (e.g. harm_target 50 sc2_lockon_mark, Seeker Missile slow).
+            for _tok in effect_parts[2:]:
+                _s = str(_tok)
+                try:
+                    int(_s)
+                    continue
+                except ValueError:
+                    pass
+                if _s.replace(".", "", 1).replace("-", "", 1).isdigit():
+                    continue
+                target.add_buff(_s, caster)
+        return ok
 
     @classmethod
     def _execute_push(cls, caster, target, world):

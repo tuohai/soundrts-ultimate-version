@@ -4,6 +4,59 @@ Release notes
 
 .. contents::
 
+1.5.3.2
+-------
+
+**Added: five classic RTS mods — StarCraft 1, StarCraft 2, Warcraft 1, Warcraft 2 and Warcraft 3**
+
+- **Added**: five standalone, rule-driven total conversions. Set ``mods = starcraft1``, ``mods = starcraft2``, ``mods = warcraft1``, ``mods = warcraft2`` or ``mods = warcraft3`` in ``SoundRTS.ini`` to play them. Each mod ships 96 multiplayer maps and complete UI/TTS sets in 13 languages.
+- **Added**: ``starcraft1`` (Brood War, title 776001) and ``starcraft2`` (Legacy of the Void, 776002) use a minerals and vespene gas economy with the shared StarCraft mechanics — shields, creep and psionic fields, addons, lift-off, burning buildings and gas extracting — plus their own unit rosters, skills and AI scripts.
+- **Added**: ``warcraft1`` (Orcs & Humans, 776003) has Human and Orc factions with a gold and lumber economy and simple spellcasters. ``warcraft2`` (Beyond the Dark Portal, 776004) adds oil, naval units and mage/cleric spellcasters. ``warcraft3`` (Reign of Chaos, 776005) has four factions (Human, Orc, Undead, Night Elf) with gold and lumber, upkeep taxation, heroes and spellcasters.
+- **Added**: generic combat and economy sounds are reused from the base game where suitable; every spell-specific sound in the new mods is a newly synthesized original kept in each mod's ``ui/effects/``.
+- **Scope**: ``mods/starcraft1/``, ``mods/starcraft2/``, ``mods/warcraft1/``, ``mods/warcraft2/``, ``mods/warcraft3/``, ``soundrts/tests/test_classic_rts_mods.py``.
+
+**Added: generic engine mechanics — hero attributes, upkeep, extractor buildings, skill effects and combat statuses**
+
+- **Added**: rules-driven hero primary attributes: ``attribute`` rows (base value and per-level gain), ``attr_bonus`` rows that convert each attribute point into derived stats, ``xp_thresholds`` level gates, and ``is_revivable`` heroes whose corpse resurrects only after paying ``revival_cost``. No attribute name is hardcoded.
+- **Added**: ``upkeep_tiers`` / ``upkeep_resources`` income tax: once a player's used population passes a percentage threshold, the matching percentage is deducted from gathered income on the listed resource slots only.
+- **Added**: extractor buildings with ``is_an_extractor``, ``deposit_volume`` and ``depleted_production_qty`` (an extractor swallows its deposit's stock, depletes with production, then continues at the depleted rate), plus gather pacing: ``gather_slots`` (workers extracting at once), ``gather_max_workers`` (workers the AI assigns in total) and ``gather_trip_interval_ms`` — Warcraft 3 gold mines use 1 / 5 / 1000 so one mine can never exceed one trip per second.
+- **Added**: ``hp_regen_out_of_combat_delay`` / ``mana_regen_out_of_combat_delay`` so regeneration can wait until a unit has been out of combat for a while.
+- **Added**: rule-driven buff statuses — ``stop_actions``, ``invulnerable``, ``rooted``, ``block_ranged``, ``block_regen``, ``invisible``, ``attack_slow_percent``, ``speed_slow_percent``, ``spell_vuln_percent``, ``damage_taken_percent``, ``miss_chance_percent`` and expiring ``explode_harm`` / ``explode_radius`` — and new skill effects settling through heal / emp / purge / cleanse / blink / pull / chain / burn_mana / consume / steal / dark_ritual / debuffs_area paths.
+- **Added**: new combat mechanics — ``lifesteal_percent`` / ``lifesteal_flat``, melee ``bash_chance_percent`` (with ``bash_damage_bonus``, ``bash_stun_ms`` and ``bash_stun_buff``), ``cleave_percent`` / ``cleave_radius``, ``true_sight`` detection, auras through ``aura_buff`` / ``aura_buffs`` / ``aura_enemy`` / ``aura_include_self``, burning buildings, morphing, unit merging through ``can_merge_into`` / ``MergeIntoOrder`` (for example two High Templar into an Archon), and packable units that unpack / pack with ``unpack_time`` / ``pack_time``.
+- **Added**: every new parameter above now appears in the attributes interface, with spoken labels in all 13 UI languages.
+- **Scope**: ``soundrts/world_hero_attributes.py``, ``soundrts/world_upkeep.py``, ``soundrts/definitions.py``, ``soundrts/worldbuff.py``, ``soundrts/worldskill.py``, ``soundrts/world_extractor.py``, ``soundrts/worldresource.py``, ``soundrts/msgparts.py``, ``soundrts/tests/test_classic_rts_engine.py``, ``soundrts/tests/test_classic_skill_settlement.py``, ``soundrts/tests/test_new_mechanic_attributes_ui.py``.
+
+**Changed: performance work on perception, AI decisions and the per-tick unit update**
+
+- **Changed**: the hottest reflection lookups (``getattr`` / ``hasattr``) were removed from target selection, ``decide`` / ``can_attack``, perception (``known_enemies``, ``_update_perception``, ``_update_memory``), actual-speed calculation and rule lookups, replaced by direct attribute reads with ``try`` / ``except AttributeError`` fallbacks for duck-typed objects. On the internal ``cw1`` bench (15 beginner AIs, 5 in-game minutes) the average tick dropped from about 235 ms to about 92 ms, and ``getattr`` calls in the same window fell from about 61 million to about 40 million.
+- **Scope**: ``soundrts/combat/targeting.py``, ``soundrts/combat/damage_calculation.py``, ``soundrts/definitions.py``, ``soundrts/worldplayerbase/perception.py``, ``soundrts/worldplayerbase/resources.py``, ``soundrts/worldunit/world_ai_decision.py``, ``soundrts/worldunit/worldcreature.py``, ``soundrts/worldunit/worldworker.py``, ``soundrts/world/world_game.py``.
+
+**Fixed: the attributes screen remembers left/right focus when you return from a detail**
+
+- **Problem**: in the attributes screen, drilling into a sub-item (train / research / use / upgrade) with Enter and pressing Esc jumped back to the first sub-item instead of the one you came from, because the terrain-driven refresh rebuilt the list and reset the horizontal (left/right) focus index to 0. Nested drill-in lost the outer level too.
+- **Fix**: entering a detail now pushes the current focus (``push_saved_attributes_state``) onto a stack keyed by the sub-item itself, and Esc restores it by identity, so focus stays on the same item even when the rebuilt list reorders it. Nested details unwind one level at a time.
+- **Scope**: ``soundrts/attributes/utils.py``, ``soundrts/attributes/key_bindings.py``, ``soundrts/attributes/display_interface.py``, ``soundrts/tests/test_attributes_focus_restore.py``.
+
+**Fixed: gathering and ambient loop sounds no longer stay silent for a whole trip**
+
+- **Problem**: repeat gather noises (``RepeatNoise``) waited a random first-hit delay of up to one interval (~1.5 s) before the first strike sound, while gather phases in the WC/SC mods can be as short as 2 s — so a whole mining/chopping trip often played no sound at all. Sounds that were still decoding (or had no free channel) also burned a full interval slot on silence, and gather/building/repair loop sounds were not prefetched at all.
+- **Fix**: the first hit of a repeat noise now plays immediately; if the sound is not decoded yet or no channel is free, it retries after 0.15 s instead of waiting a full interval. The deferred-SFX prefetcher now also loads ``noise``, ``noise_when_building``, ``noise_when_repairing`` and every ``noise_when_exploiting_<type>`` gather loop for the unit type.
+- **Scope**: ``soundrts/animation.py``, ``soundrts/clientgameentity/sfx_deferred.py``.
+
+**Fixed: The Legend of Raynor chapter 28 — Assassin Alley is passable and Envoy Cross is friendly**
+
+- **Problem**: the nine ``demo_marker_footman`` targets at Assassin Alley spawned on mountain / high_grounds squares (``ad30``) and drowned on the first tick, and delivering the short sword to the third messenger at Envoy Cross triggered retaliation from the neutral camp there.
+- **Problem**: in solo play the co-op de-intensification step also shrank the ``ad30 3 demo_marker_footman`` puzzle targets from 3 footmen to 2, so the ``killed_target 3`` objective could never work as authored.
+- **Fix**: the mountain and high_grounds squares moved from ``ad30`` to ``31,30`` so Assassin Alley is passable, and the neutral camp at ``o15`` is now named ``envoy_camp`` with alliance 1, so Envoy Cross no longer attacks you. The Chinese and English objective texts were clarified to match.
+- **Fix**: chapter 28 now carries the ``; solo: do not deintensify`` marker, so the solo adapter no longer divides its ``computer_only`` counts by 1.5: ``ad30 3 demo_marker_footman`` stays 3 footmen in solo instead of quietly becoming 2. The ``; solo: keep pinned start`` marker likewise keeps ``random_starts 0`` so the pinned start and its spawn-specific triggers stay reachable in solo.
+- **Fix**: pressing Tab to inspect these NPCs now also announces their number: when several units of the same type exist, the spoken title reports the number matching the trigger's ``map_select_index`` (within the same square) or ``map_select_global_index`` (otherwise), numbered from 1 — the same numbering the ``killed_target`` / ``npc_has_item`` selectors use. A type that only spawned once stays unnumbered.
+- **Scope**: ``res/single/The Legend of Raynor/28.txt``, ``res/single/The Legend of Raynor/ui/tts.txt``, ``res/single/The Legend of Raynor/ui-zh/tts.txt``, ``soundrts/campaign_map_mode.py``, ``soundrts/clientgameentity/properties.py``, ``soundrts/tests/test_give_item_to_npc.py``.
+
+**Fixed: cyclic or self-referencing ``is_a`` rule definitions no longer crash the loader**
+
+- **Fix**: rule inheritance lookup (``_val`` in ``soundrts/definitions.py``) now tracks visited definitions, so a self-referencing ``is_a`` chain (for example ``def footman`` / ``is_a footman`` in a mod style file) terminates instead of recursing until ``RecursionError``.
+- **Scope**: ``soundrts/definitions.py``.
+
 1.5.3.1
 -------
 

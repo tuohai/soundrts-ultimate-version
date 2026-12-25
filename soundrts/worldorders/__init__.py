@@ -18,6 +18,7 @@ from .immediate import (
     CancelTrainingOrder,
     CancelUpgradingOrder,
     CancelChangingOrder,
+    CancelMergingOrder,
     CancelBuildingOrder,
     EnableAutoGather,
     DisableAutoGather,
@@ -61,6 +62,7 @@ from .production import (
     AdvanceOrder,
     UpgradeToOrder,
     ChangeToOrder,
+    MergeIntoOrder,
     BuildOrder,
 )
 

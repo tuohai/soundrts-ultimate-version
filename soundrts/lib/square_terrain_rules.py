@@ -253,12 +253,20 @@ def unit_list_value(unit, unit_list, default=None):
     """
     if unit is None or not unit_list:
         return default
-    type_name = getattr(unit, "type_name", None)
+    # type_name / expanded_is_a have Entity/Creature class defaults;
+    # direct reads with try/except keep stub behaviour (212k calls/2min).
+    try:
+        type_name = unit.type_name
+    except AttributeError:
+        type_name = None
     if not type_name:
         return default
     tokens = list(unit_list)
     inherited = None
-    expanded = getattr(unit, "expanded_is_a", ()) or ()
+    try:
+        expanded = unit.expanded_is_a or ()
+    except AttributeError:
+        expanded = ()
     i = 0
     while i + 1 < len(tokens):
         name = tokens[i]

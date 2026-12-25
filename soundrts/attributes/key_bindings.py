@@ -9,7 +9,12 @@ from ..lib.nofloat import PRECISION
 from ..lib.msgs import nb2msg, nb2msg_float
 from ..clientmedia import voice
 from ..definitions import style
-from .utils import NAVIGABLE_ITEM_TYPES
+from .utils import (
+    NAVIGABLE_ITEM_TYPES,
+    peek_saved_attributes_state,
+    pop_saved_attributes_state,
+    restore_sub_item_index,
+)
 
 
 class KeyBindings:
@@ -794,34 +799,43 @@ class KeyBindings:
             return
             
         # 如果在详细属性界面，返回到原始属性界面
-        if self.parent._in_detail_attributes_screen and self.parent._saved_attributes_state:
+        if self.parent._in_detail_attributes_screen and peek_saved_attributes_state(self.parent):
+            saved = pop_saved_attributes_state(self.parent)
             # 恢复原始状态
-            self.parent._attributes_screen_unit = self.parent._saved_attributes_state['unit']
-            self.parent._attributes_screen_attrs = self.parent._saved_attributes_state['attrs']
-            self.parent._current_attribute_index = self.parent._saved_attributes_state['index']
-            self.parent._current_sub_item_index = self.parent._saved_attributes_state['sub_index']
-            self.parent._current_attribute_sub_items = self.parent._saved_attributes_state['sub_items']
-            
-            # 清理详细属性界面状态
-            self.parent._in_detail_attributes_screen = False
-            self.parent._saved_attributes_state = None
-            
-            # 播放返回音并显示当前属性
+            self.parent._attributes_screen_unit = saved.get('unit')
+            self.parent._attributes_screen_attrs = saved.get('attrs')
+            self.parent._current_attribute_index = saved.get('index', 0)
+            self.parent._current_attribute_sub_items = list(saved.get('sub_items') or [])
+            # 按子项身份恢复左右导航焦点（回车时选中的那一项），找不到再用数值索引
+            self.parent._current_sub_item_index = restore_sub_item_index(
+                self.parent._current_attribute_sub_items,
+                saved.get('sub_index', 0),
+                saved.get('sub_item'),
+            )
+            if 'terrain_type' in saved:
+                self.parent._attrs_terrain_type = saved.get('terrain_type')
+
+            # 嵌套钻入时仍在详情界面；返回最外层才清除标志
+            stack = getattr(self.parent, "_saved_attributes_stack", None)
+            self.parent._in_detail_attributes_screen = bool(stack)
+
+            # 播放返回音并显示当前属性（保持选中的子项焦点）
             voice.item(mp.BEEP)
             self.parent.main_display._display_current_attribute()
-            
+
             # 重新设置键盘绑定以确保正确的按键处理
             self._setup_attributes_screen_bindings()
         else:
             # 完全退出属性界面
             self.parent._in_attributes_screen = False
             voice.item(mp.EXITING_ATTRIBUTES_SCREEN)
-            
+
             # 重置状态变量
             self.parent._current_sub_item_index = 0
             self.parent._current_attribute_sub_items = []
             self.parent._in_detail_attributes_screen = False
             self.parent._saved_attributes_state = None
+            self.parent._saved_attributes_stack = []
             
             # 恢复原始按键绑定
             if self.parent._original_bindings is not None:

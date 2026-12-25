@@ -127,6 +127,12 @@ def apply_level_stat_bonuses(unit) -> None:
         mana_max = getattr(unit, "mana_max", 0)
         if mana_max:
             unit.mana = mana_max
+    try:
+        from .world_hero_attributes import on_level_up
+
+        on_level_up(unit)
+    except Exception:
+        pass
 
 
 def apply_level_up_to(unit, target_level: int, *, notify: bool = False) -> None:

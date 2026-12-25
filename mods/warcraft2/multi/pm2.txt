@@ -1,0 +1,35 @@
+
+
+
+
+
+
+
+
+
+; pm2 — warcraft2 multiplayer skirmish map
+; Ported from res/multi/pm2.txt topology with warcraft2 economy.
+title 960064
+
+building_land meadow
+starting_units townhall 1 peasant 6
+starting_resources 300 150 0
+global_population_limit 100
+
+starting_squares a1 a2
+
+square_width 12
+nb_lines 4
+nb_columns 4
+west_east_paths a1 c1 a2 c2
+west_east_bridges b1 b2
+south_north_paths b2 a2 d2 b1 a1 d1
+gold_mine 1000 a1 b1 c1 d1 a2 b2 c2 d2
+gold_mine 10000 b1 b2 a1 a2
+forest 1000 a1 b1 c1 d1 a2 b2 c2 d2
+forest 10000 a2 b2
+nb_meadows_by_square 9
+additional_meadows b1 b2
+remove_meadows a1 b1 a2 b2
+nb_players_min 2
+nb_players_max 2

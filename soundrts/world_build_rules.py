@@ -935,10 +935,16 @@ def _unit_type(unit):
     # Client views forward most attrs via __getattr__, but units often have no
     # ``.type`` field — only ``type(unit)``. Unwrapping ``.model`` first keeps
     # build/train menu checks working on EntityView.
-    model = getattr(unit, "model", None)
+    try:
+        model = unit.model
+    except AttributeError:
+        model = None
     if model is not None and model is not unit:
         return _unit_type(model)
-    typed = unit.__dict__.get("type") if hasattr(unit, "__dict__") else None
+    try:
+        typed = unit.__dict__.get("type")
+    except AttributeError:
+        typed = None
     if typed is not None:
         return typed
     return type(unit)

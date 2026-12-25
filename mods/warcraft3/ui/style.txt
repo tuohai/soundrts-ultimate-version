@@ -1,0 +1,1051 @@
+; coding: utf-8
+; WC3 style — names, shortcuts, and original synthesized SFX.
+; Generic combat/economy SFX (footman/knight/archer/peasant) are reused
+; from res/ui/effects numeric ids; spell-specific SFX remain the
+; synthesized wc*_*.ogg in this folder.
+
+def parameters
+resource1_title 8006
+resource2_title 8007
+main_menu_select_sound wc3_select
+main_menu_confirm_sound wc3_complete
+victory_sound wc3_complete
+defeat_sound wc3_die
+
+def messages
+not_enough_resource1 135 8006
+not_enough_resource2 135 8007
+population_limit_reached 7399
+
+def resource1
+title 8006
+
+def resource2
+title 8007
+
+def gold_mine
+title 8010
+intro 8171
+store_resource1 1099
+
+def forest
+title 8011
+intro 8171
+store_resource2 1098
+
+; ---------- Human ----------
+
+def town_hall
+is_a townhall
+title 8100
+intro 8170
+keyboard building1
+shortcut h
+noise repeat 6 1064
+complete wc3_complete
+
+def keep
+is_a townhall
+title 8177
+shortcut k
+complete wc3_complete
+
+def castle
+is_a townhall
+title 8178
+shortcut c
+rdg_hit 1043
+
+def farm
+is_a building
+title 8101
+keyboard building2
+shortcut f
+noise_when_building repeat 4 1046 1048 1049
+
+def barracks
+is_a building
+title 8103
+keyboard building3
+shortcut b
+noise_when_building repeat 4 1046 1048 1049
+
+def orc_barracks
+is_a building
+title 8103
+keyboard building3
+shortcut b
+noise_when_building repeat 4 1046 1048 1049
+
+def altar_of_kings
+is_a building
+title 8104
+shortcut a
+complete wc3_level_up
+
+def arcane_vault
+is_a building
+title 8105
+shortcut v
+
+def scout_tower
+is_a scouttower
+title 8106
+shortcut t
+rdg_hit 1043
+
+def peasant
+noise_when_exploiting_gold_mine repeat 1.6 1038
+noise_when_exploiting_forest repeat 1.5 1034 1035 1036 1037
+is_a walking_unit
+title 8108
+intro 8171
+keyboard worker
+shortcut p
+store_resource1 1099
+store_resource2 1098
+noise_when_building repeat 4 1046 1048 1049
+move 1053 1054
+death if_me 1310 else 1309 1051
+
+def footman
+is_a walking_unit
+title 8110
+keyboard soldier1
+shortcut f
+mdg_hit 1039 1040 1041
+mdg_hit_lv_1 1302
+move 1053 1054
+shouts 1854
+death if_me 1310 else 1309 1051
+
+def knight
+is_a unit
+title 8112
+keyboard soldier3
+shortcut k
+mdg_hit 1039 1040 1041
+mdg_hit_lv_1 1302
+rdg_dodge 1040
+noise repeat 30 1305 1306
+move 1303 1304
+shouts 1854
+death if_me 1310 else 1309 1051
+
+def priest
+is_a walking_unit
+keyboard soldier2
+launch_rdg 1042
+rdg_hit 1043
+rdg_hit_lv_1 1301
+title 8114
+shortcut r
+alert wc3_holy_light
+death if_me 1310 else 1309 1051
+
+def paladin
+is_a knight
+title 8116
+keyboard soldier3
+shortcut l
+mdg_hit 1039 1040 1041
+alert wc3_level_up
+noise_if_damaged wc3_upkeep
+death if_me 1310 else 1309 1051
+
+; ---------- Orc ----------
+
+def great_hall
+is_a townhall
+title 8100
+intro 8170
+keyboard building1
+shortcut h
+noise repeat 6 1064
+
+def stronghold
+is_a townhall
+title 8179
+shortcut s
+complete wc3_complete
+
+def fortress
+is_a townhall
+title 8180
+shortcut f
+complete wc3_complete
+
+def peon
+is_a walking_unit
+noise_when_exploiting_gold_mine repeat 1.6 1038
+noise_when_exploiting_forest repeat 1.5 1034 1035 1036 1037
+store_resource1 1099
+store_resource2 1098
+move 1053 1054
+title 8109
+intro 8171
+keyboard worker
+shortcut p
+noise_when_building repeat 4 1046 1048 1049
+death if_me 1310 else 1309 1051
+
+def garrison
+is_a building
+title 8120
+shortcut g
+
+def altar_of_storms
+is_a building
+title 8121
+shortcut a
+complete wc3_level_up
+
+def lumber_mill
+is_a building
+title 8122
+shortcut l
+
+def watch_tower
+is_a scouttower
+title 8106
+shortcut t
+rdg_hit 1043
+
+def grunt
+is_a walking_unit
+mdg_hit_lv_1 1302
+move 1053 1054
+shouts 1854
+title 8111
+keyboard soldier1
+shortcut g
+mdg_hit 1039 1040 1041
+death if_me 1310 else 1309 1051
+
+def raider
+is_a unit
+mdg_hit_lv_1 1302
+rdg_dodge 1040
+noise repeat 30 1305 1306
+move 1303 1304
+shouts 1854
+title 8113
+keyboard soldier3
+shortcut r
+mdg_hit 1039 1040 1041
+death if_me 1310 else 1309 1051
+
+def shaman
+is_a walking_unit
+rdg_hit 1043
+rdg_hit_lv_1 1301
+keyboard soldier6
+title 8115
+shortcut s
+launch_rdg wc3_lightning
+death if_me 1310 else 1309 1051
+
+def blade_master
+is_a unit
+mdg_hit_lv_1 1302
+rdg_dodge 1040
+noise repeat 30 1305 1306
+move 1303 1304
+shouts 1854
+title 8117
+keyboard soldier3
+shortcut b
+mdg_hit 1039 1040 1041
+alert wc3_level_up
+death if_me 1310 else 1309 1051
+
+; ---------- Undead ----------
+
+def necropolis
+is_a townhall
+title 8123
+intro 8170
+keyboard building1
+shortcut n
+noise repeat 6 1064
+
+def halls_of_the_dead
+is_a townhall
+title 8181
+shortcut h
+complete wc3_complete
+
+def black_citadel
+is_a townhall
+title 8182
+shortcut b
+complete wc3_complete
+
+def crypt
+is_a building
+title 8124
+shortcut c
+
+def altar_of_darkness
+is_a building
+title 8125
+shortcut a
+complete wc3_level_up
+
+def ziggurat
+is_a building
+title 8101
+keyboard building2
+shortcut z
+
+def undead_plague_tower
+is_a scouttower
+title 8106
+shortcut t
+rdg_hit wc3_frost_bolt
+
+def ghoul
+noise_when_exploiting_gold_mine repeat 1.6 1038
+noise_when_exploiting_forest repeat 1.5 1034 1035 1036 1037
+is_a footman
+title 8126
+keyboard worker
+shortcut g
+mdg_hit 1039 1040 1041
+death if_me 1310 else 1309 1051
+
+def acolyte
+is_a peasant
+title 8152
+intro 8171
+keyboard worker
+shortcut a
+noise_when_building repeat 4 1046 1048 1049
+move 1053 1054
+death if_me 1310 else 1309 1051
+
+def abomination
+is_a unit
+mdg_hit_lv_1 1302
+rdg_dodge 1040
+noise repeat 30 1305 1306
+move 1303 1304
+shouts 1854
+title 8127
+keyboard soldier3
+shortcut a
+mdg_hit 1039 1040 1041
+death if_me 1310 else 1309 1051
+
+def necromancer
+keyboard soldier2
+rdg_hit 1043
+rdg_hit_lv_1 1301
+title 8128
+shortcut n
+launch_rdg wc3_coil
+death if_me 1310 else 1309 1051
+
+def death_knight
+is_a unit
+mdg_hit_lv_1 1302
+rdg_dodge 1040
+noise repeat 30 1305 1306
+move 1303 1304
+shouts 1854
+title 8129
+keyboard soldier3
+shortcut d
+mdg_hit 1039 1040 1041
+alert wc3_level_up
+use_complete wc3_coil
+death if_me 1310 else 1309 1051
+
+; ---------- Night Elf ----------
+
+def tree_of_life
+is_a townhall
+title 8130
+intro 8170
+keyboard building1
+shortcut t
+noise repeat 6 1064
+
+def tree_of_ages
+is_a townhall
+title 8131
+shortcut t
+
+def tree_of_eternity
+is_a townhall
+title 8187
+shortcut e
+complete wc3_complete
+
+def moon_well
+is_a building
+title 8133
+keyboard building2
+shortcut m
+
+def hunters_hall
+is_a building
+title 8134
+keyboard building3
+shortcut h
+
+def altar_of_elders
+is_a building
+title 8135
+shortcut a
+complete wc3_level_up
+
+def ancient_protector
+is_a scouttower
+title 8136
+shortcut p
+rdg_hit 1043
+
+def wisp
+is_a walking_unit
+noise_when_exploiting_gold_mine repeat 1.6 1038
+noise_when_exploiting_forest repeat 1.5 1034 1035 1036 1037
+store_resource1 1099
+store_resource2 1098
+move 1053 1054
+title 8137
+intro 8171
+keyboard worker
+shortcut w
+noise_when_building repeat 4 1046 1048 1049
+death if_me 1310 else 1309 1051
+
+def archer
+is_a walking_unit
+title 8138
+keyboard soldier2
+shortcut a
+launch_rdg 1042
+rdg_hit 1043
+rdg_hit_lv_1 1301
+death if_me 1310 else 1309 1051
+
+def huntress
+is_a unit
+mdg_hit 1039 1040 1041
+mdg_hit_lv_1 1302
+rdg_dodge 1040
+noise repeat 30 1305 1306
+shouts 1854
+title 8139
+keyboard soldier3
+shortcut h
+launch_rdg 1042
+move 1053 1054
+death if_me 1310 else 1309 1051
+
+def druid_of_the_claw
+is_a archer
+keyboard soldier6
+title 8140
+shortcut d
+alert wc3_fireball
+death if_me 1310 else 1309 1051
+
+def demon_hunter
+is_a unit
+mdg_hit_lv_1 1302
+rdg_dodge 1040
+noise repeat 30 1305 1306
+move 1303 1304
+shouts 1854
+title 8141
+keyboard soldier3
+shortcut d
+mdg_hit 1039 1040 1041
+alert wc3_level_up
+death if_me 1310 else 1309 1051
+
+; ---------- skills & upgrades ----------
+
+def wc3_holy_light
+title 8142
+alert wc3_holy_light
+use_complete wc3_holy_light
+
+def wc3_divine_shield
+title 8143
+alert wc3_alert
+use_complete wc3_holy_light
+
+def wc3_weapons_1
+title 8144
+complete wc3_complete
+
+def wc3_lightning_bolt
+title 8145
+alert wc3_lightning
+use_complete wc3_lightning
+
+def wc3_wind_walk
+title 8146
+alert wc3_level_up
+use_complete 1039 1040 1041
+
+def wc3_death_coil
+title 8147
+alert wc3_coil
+use_complete wc3_frost_bolt
+
+def wc3_death_pact
+title 8148
+alert wc3_coil
+use_complete wc3_coil
+
+def wc3_raise_dead
+title 8149
+alert wc3_coil
+use_complete wc3_coil
+
+def wc3_mana_burn
+title 8150
+alert wc3_fireball
+use_complete wc3_fireball
+
+def wc3_entangling_roots
+title 8151
+alert wc3_fireball
+use_complete wc3_fireball
+
+
+def arcane_sanctum
+is_a building
+title 8300
+shortcut a
+complete wc3_complete
+
+def gryphon_aviary
+is_a building
+title 8301
+shortcut g
+complete wc3_complete
+
+def workshop
+is_a building
+title 8302
+shortcut w
+complete wc3_complete
+
+def beastiary
+is_a building
+title 8303
+shortcut b
+complete wc3_complete
+
+def spirit_lodge
+is_a building
+title 8304
+shortcut s
+complete wc3_complete
+
+def tauren_totem
+is_a building
+title 8183
+shortcut t
+complete wc3_complete
+
+def slaughterhouse
+is_a building
+title 8305
+shortcut s
+complete wc3_complete
+
+def temple_of_moons
+is_a building
+title 8306
+shortcut t
+complete wc3_complete
+
+def chimera_roost
+is_a building
+title 8307
+shortcut c
+complete wc3_complete
+
+def ancient_of_war
+is_a building
+title 8308
+shortcut a
+complete wc3_complete
+
+def ancient_of_lore
+is_a building
+title 8309
+shortcut a
+complete wc3_complete
+
+def rifleman
+is_a footman
+keyboard soldier2
+title 8310
+shortcut r
+launch_rdg 1042
+death if_me 1310 else 1309 1051
+
+def sorceress
+is_a footman
+keyboard soldier6
+title 8311
+shortcut s
+launch_rdg wc3_fireball
+death if_me 1310 else 1309 1051
+
+def spell_breaker
+is_a footman
+title 8312
+shortcut s
+mdg_hit 1039 1040 1041
+death if_me 1310 else 1309 1051
+
+def gryphon_rider
+is_a footman
+keyboard soldier5
+title 8313
+shortcut g
+launch_rdg 1042
+death if_me 1310 else 1309 1051
+
+def dragonhawk_rider
+is_a footman
+keyboard soldier5
+title 8314
+shortcut d
+launch_rdg 1042
+death if_me 1310 else 1309 1051
+
+def flying_machine
+is_a footman
+keyboard soldier7
+title 8315
+shortcut f
+launch_rdg 1042
+death if_me 1310 else 1309 1051
+
+def siege_engine
+is_a footman
+keyboard soldier4
+title 8316
+shortcut s
+launch_rdg 1042
+death if_me 1310 else 1309 1051
+
+def troll_headhunter
+is_a footman
+keyboard soldier2
+title 8317
+shortcut t
+launch_rdg 1042
+death if_me 1310 else 1309 1051
+
+def troll_berserker
+is_a footman
+keyboard soldier2
+title 8318
+shortcut t
+launch_rdg 1042
+death if_me 1310 else 1309 1051
+
+def witch_doctor
+is_a footman
+keyboard soldier6
+title 8319
+shortcut w
+launch_rdg wc3_fireball
+death if_me 1310 else 1309 1051
+
+def spirit_walker
+is_a footman
+keyboard soldier6
+title 8320
+shortcut s
+launch_rdg wc3_fireball
+death if_me 1310 else 1309 1051
+
+def kodo_beast
+is_a footman
+keyboard soldier3
+title 8321
+shortcut k
+launch_rdg 1042
+death if_me 1310 else 1309 1051
+
+def tauren
+is_a knight
+keyboard soldier3
+title 8184
+shortcut t
+mdg_hit 1039 1040 1041
+death if_me 1310 else 1309 1051
+
+def demolisher
+is_a footman
+keyboard soldier3
+title 8185
+shortcut d
+launch_rdg 1042
+death if_me 1310 else 1309 1051
+
+def zombie
+is_a footman
+title 8186
+shortcut z
+mdg_hit 1039 1040 1041
+death if_me 1310 else 1309 1051
+
+def wind_rider
+is_a footman
+keyboard soldier5
+title 8322
+shortcut w
+launch_rdg 1042
+death if_me 1310 else 1309 1051
+
+def troll_batrider
+is_a footman
+keyboard soldier5
+title 8323
+shortcut t
+launch_rdg 1042
+death if_me 1310 else 1309 1051
+
+def banshee
+is_a footman
+keyboard soldier6
+title 8324
+shortcut b
+launch_rdg wc3_fireball
+death if_me 1310 else 1309 1051
+
+def gargoyle
+is_a footman
+keyboard soldier5
+title 8325
+shortcut g
+launch_rdg 1042
+death if_me 1310 else 1309 1051
+
+def frost_wyrm
+is_a footman
+keyboard soldier5
+title 8326
+shortcut f
+launch_rdg 1042
+death if_me 1310 else 1309 1051
+
+def druid_of_the_talon
+is_a footman
+keyboard soldier6
+title 8327
+shortcut d
+launch_rdg wc3_fireball
+death if_me 1310 else 1309 1051
+
+def priestess_of_the_moon
+is_a unit
+mdg_hit 1039 1040 1041
+mdg_hit_lv_1 1302
+rdg_dodge 1040
+noise repeat 30 1305 1306
+move 1303 1304
+shouts 1854
+keyboard soldier2
+title 8328
+shortcut p
+launch_rdg 1042
+death if_me 1310 else 1309 1051
+
+def faerie_dragon
+is_a footman
+keyboard soldier5
+title 8329
+shortcut f
+launch_rdg 1042
+death if_me 1310 else 1309 1051
+
+def hippogryph
+is_a footman
+keyboard soldier5
+title 8330
+shortcut h
+mdg_hit 1039 1040 1041
+death if_me 1310 else 1309 1051
+
+def chimera
+is_a footman
+keyboard soldier5
+title 8331
+shortcut c
+launch_rdg 1042
+death if_me 1310 else 1309 1051
+
+def archmage
+is_a unit
+mdg_hit 1039 1040 1041
+mdg_hit_lv_1 1302
+rdg_dodge 1040
+noise repeat 30 1305 1306
+move 1303 1304
+shouts 1854
+keyboard soldier6
+title 8333
+shortcut a
+launch_rdg 1042
+death if_me 1310 else 1309 1051
+
+def far_seer
+is_a unit
+mdg_hit 1039 1040 1041
+mdg_hit_lv_1 1302
+rdg_dodge 1040
+noise repeat 30 1305 1306
+move 1303 1304
+shouts 1854
+keyboard soldier6
+title 8334
+shortcut f
+launch_rdg 1042
+death if_me 1310 else 1309 1051
+
+def lich
+is_a unit
+mdg_hit 1039 1040 1041
+mdg_hit_lv_1 1302
+rdg_dodge 1040
+noise repeat 30 1305 1306
+move 1303 1304
+shouts 1854
+keyboard soldier6
+title 8335
+shortcut l
+launch_rdg 1042
+death if_me 1310 else 1309 1051
+
+def keeper_of_the_grove
+is_a unit
+mdg_hit 1039 1040 1041
+mdg_hit_lv_1 1302
+rdg_dodge 1040
+noise repeat 30 1305 1306
+move 1303 1304
+shouts 1854
+keyboard soldier6
+title 8336
+shortcut k
+launch_rdg 1042
+death if_me 1310 else 1309 1051
+
+def wc3_slow
+title 8337
+alert wc3_alert
+use_complete wc3_fireball
+
+def wc3_brilliance
+title 8338
+alert wc3_alert
+use_complete wc3_fireball
+
+def wc3_spell_steal
+title 8339
+alert wc3_alert
+use_complete wc3_fireball
+
+def wc3_healing_ward
+title 8340
+alert wc3_alert
+use_complete wc3_fireball
+
+def wc3_stasis_trap
+title 8341
+alert wc3_alert
+use_complete wc3_fireball
+
+def wc3_dis_enchant
+title 8342
+alert wc3_alert
+use_complete wc3_fireball
+
+def wc3_ancestral_spirit
+title 8343
+alert wc3_alert
+use_complete wc3_fireball
+
+def wc3_curse
+title 8344
+alert wc3_alert
+use_complete wc3_fireball
+
+def wc3_amplify_magic
+title 8345
+alert wc3_alert
+use_complete wc3_fireball
+
+def wc3_faerie_fire
+title 8346
+alert wc3_alert
+use_complete wc3_fireball
+
+def wc3_cyclone
+title 8347
+alert wc3_alert
+use_complete wc3_fireball
+
+def wc3_starfall
+title 8348
+alert wc3_alert
+use_complete wc3_fireball
+
+def wc3_scout
+title 8349
+alert wc3_alert
+use_complete wc3_fireball
+
+def wc3_blizzard
+title 8350
+alert wc3_alert
+use_complete wc3_fireball
+
+def wc3_summon_water_elemental
+title 8351
+alert wc3_alert
+use_complete wc3_fireball
+
+def wc3_chain_lightning
+title 8352
+alert wc3_alert
+use_complete wc3_fireball
+
+def wc3_farseye
+title 8353
+alert wc3_alert
+use_complete wc3_fireball
+
+def wc3_frost_nova
+title 8354
+alert wc3_alert
+use_complete wc3_fireball
+
+def wc3_dark_ritual
+title 8355
+alert wc3_alert
+use_complete wc3_fireball
+
+def wc3_force_of_nature
+title 8356
+alert wc3_alert
+use_complete wc3_fireball
+
+def wc3_weapons_2
+title 8357
+complete wc3_complete
+
+def wc3_armor_1
+title 8358
+complete wc3_complete
+
+def human
+title 8003
+
+def orc
+title 8004
+
+def undead
+title 8005
+
+def night_elf
+title 8009
+
+def water_elemental
+is_a footman
+title 8351
+keyboard soldier6
+shortcut x
+def treant
+is_a footman
+title 8356
+keyboard soldier1
+shortcut x
+
+; ---------- canonical mechanics completion ----------
+
+def mountain_king
+is_a knight
+title 8400
+keyboard soldier3
+shortcut m
+mdg_hit 1039 1040 1041
+alert wc3_level_up
+noise_if_damaged wc3_upkeep
+death if_me 1310 else 1309 1051
+
+
+def druid_of_the_claw_bear
+is_a archer
+keyboard soldier6
+title 8401
+shortcut b
+alert wc3_fireball
+death if_me 1310 else 1309 1051
+
+
+def wc3_thunder_clap
+title 8402
+alert wc3_alert
+use_complete wc3_holy_light
+
+
+def wc3_storm_bolt
+title 8403
+alert wc3_alert
+use_complete wc3_holy_light
+
+
+def wc3_avatar
+title 8404
+alert wc3_alert
+use_complete wc3_holy_light
+
+
+def wc3_roar
+title 8405
+alert wc3_alert
+use_complete wc3_holy_light
+
+
+def wc3_frost_armor
+title 8406
+alert wc3_alert
+use_complete wc3_holy_light
+
+
+def wc3_lightning_shield
+title 8407
+alert wc3_alert
+use_complete wc3_holy_light
+
+
+def wc3_cripple
+title 8408
+alert wc3_alert
+use_complete wc3_holy_light
+
+
+def wc3_siphon_mana
+title 8409
+alert wc3_alert
+use_complete wc3_holy_light
+
+
+def wc3_dispel
+title 8410
+alert wc3_alert
+use_complete wc3_holy_light

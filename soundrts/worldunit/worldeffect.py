@@ -101,6 +101,9 @@ class Effect(Unit):
             if current_time - self.last_application_time >= getattr(self, 'application_interval', 1000):
                 # 重新应用效果到友军
                 self.apply_buffs_to_allies()
+                # 持续区域减益（时间扭曲区域、黑暗蜂群外的 debuff_radius 效果等）
+                if getattr(self, 'debuffs', None):
+                    self.apply_debuffs_area()
                 self.last_application_time = current_time
         
         # 检查是否超时：到期消失不算阵亡（与 CreatureStatusUpdate.on_disappear 一致）
@@ -244,6 +247,34 @@ class Effect(Unit):
                 
         return None
 
+    def apply_debuffs_area(self):
+        """对 debuff_radius 内的敌人持续应用 debuff（区域技能结算）。"""
+        if not self.debuffs:
+            return
+        radius = getattr(self, 'debuff_radius', 0) or getattr(self, 'buff_radius', 0)
+        if not radius:
+            radius = 6 * 1000
+        elif radius < 100:
+            # rules.txt writes debuff_radius in tiles (only harm_radius is
+            # PRECISION-scaled by the loader); the world works in
+            # PRECISION units, so scale tile radii here.
+            radius = radius * 1000
+        try:
+            from ..worldbuff import has_buff_flag
+        except Exception:
+            has_buff_flag = None
+        units = self.world.get_objects2(
+            self.x, self.y, radius,
+            filter=lambda x: (x.is_vulnerable and getattr(x, 'hp', 0) > 0
+                             and getattr(x, 'place', None) is not None
+                             and self.is_valid_enemy_target(x)
+                             and not (has_buff_flag and has_buff_flag(x, 'invulnerable'))),
+            skip_cache=True,
+        )
+        for unit in units:
+            for debuff_name in self.debuffs:
+                unit.add_buff(debuff_name, self)
+
     def apply_debuffs_to_enemies(self, enemies):
         """对敌人应用debuff"""
         if not self.debuffs or not enemies:
@@ -262,6 +293,8 @@ class Effect(Unit):
         buff_radius = getattr(self, 'buff_radius', 0)
         if buff_radius == 0:
             buff_radius = 6 * 1000  # 默认6格范围
+        elif buff_radius < 100:
+            buff_radius = buff_radius * 1000  # rules.txt writes tiles
             
         # 查找范围内的友军
         units = self.world.get_objects2(
@@ -294,6 +327,13 @@ class Effect(Unit):
         """检查是否可以伤害目标单位"""
         if not other.is_vulnerable:
             return False
+        try:
+            from ..worldbuff import has_buff_flag
+
+            if has_buff_flag(other, "invulnerable"):
+                return False
+        except Exception:
+            pass
         from .world_public_method import passes_harm_diplomacy_filter
 
         harm_target_type = getattr(self, "harm_target_type", ()) or ()

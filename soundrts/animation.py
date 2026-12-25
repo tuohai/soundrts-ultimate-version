@@ -59,15 +59,25 @@ class RepeatNoise(_Noise):
         _, self._interval, self._sounds, self.ambient = style
 
     def update(self):
+        now = time.time()
         if self._next is None:
-            self._next = time.time() + random.random() * self._interval
+            # Play the first hit immediately: gather phases can be as short
+            # as 2 s (WC/SC mods) while the repeat interval is ~1.5 s, so a
+            # random first-hit delay often meant a whole trip stayed silent.
+            self._next = now
         # don't start a new "repeat sound" if the previous "repeat sound" hasn't stopped yet
-        elif time.time() > self._next and getattr(self._source, "ended", True):
+        if now >= self._next and getattr(self._source, "ended", True):
+            sound = sounds.get_sound(random.choice(self._sounds), allow_load=False)
+            if sound is None:
+                # Not decoded yet (background load in flight): retry soon
+                # instead of burning a full interval slot on silence.
+                self._next = now + 0.15
+                return
             volume = 1
             if self.obj.fow:
                 volume *= parameters.d.get("fog_of_war_factor", 0.5)
-            self._source = psounds.play(
-                sounds.get_sound(random.choice(self._sounds), allow_load=False),
+            source = psounds.play(
+                sound,
                 volume,
                 self.obj.x,
                 self.obj.y,
@@ -75,7 +85,12 @@ class RepeatNoise(_Noise):
                 0,
                 self.ambient,
             )
-            self._next = time.time() + self._interval * (0.8 + random.random() * 0.4)
+            if source is None:
+                # No channel / too quiet right now: retry shortly.
+                self._next = now + 0.15
+                return
+            self._source = source
+            self._next = now + self._interval * (0.8 + random.random() * 0.4)
 
 
 def noise(obj, style):

@@ -1,0 +1,44 @@
+
+
+
+
+
+
+
+
+
+
+
+; swk2b — warcraft2 multiplayer skirmish map
+; Ported from res/multi/swk2b.txt topology with warcraft2 economy.
+title 960089
+
+building_land meadow
+starting_units townhall 1 peasant 6
+starting_resources 300 150 0
+global_population_limit 100
+
+square_width 12
+nb_columns 3
+nb_lines 3
+
+west_east_paths a1   b3
+
+west_east_bridges a2 b2
+
+south_north_paths a2 c1
+
+south_north_bridges b1 b2
+
+
+gold_mine 10000 b2
+forest 5000 b2
+
+nb_meadows_by_square 10
+
+
+
+nb_players_min 2
+nb_players_max 4
+
+starting_squares a1 c1 a3 c3

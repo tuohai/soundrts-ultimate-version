@@ -134,15 +134,30 @@ class DamageCalculationMixin:
         damage = self._compute_damage_vs_with_formation(
             "mdg", "mdg_vs", target, self._py_get_melee_damage_vs
         )
-        pct_table = getattr(self, "mdg_vs_pct", None) or {}
+        # mdg_vs_pct has a Creature-level {} default; direct read with the
+        # getattr fallback for mixin-only stubs (500k calls / 2min cw1).
+        try:
+            pct_table = self.mdg_vs_pct or {}
+        except AttributeError:
+            pct_table = {}
         pct = _vs_lookup(pct_table, target.type_name, target.expanded_is_a)
         if pct:
             damage += damage * int(pct) // 100
-        cap = int(getattr(self, "hp_loss_damage_max", 0) or 0)
+        try:
+            cap = int(self.hp_loss_damage_max or 0)
+        except AttributeError:
+            cap = 0
         if cap > 0:
-            hp_max = int(getattr(self, "hp_max", 0) or 0)
+            try:
+                hp_max = int(self.hp_max or 0)
+            except AttributeError:
+                hp_max = 0
             if hp_max > 0:
-                damage += cap * max(0, hp_max - int(getattr(self, "hp", hp_max))) // hp_max
+                try:
+                    _hp = int(self.hp)
+                except AttributeError:
+                    _hp = hp_max
+                damage += cap * max(0, hp_max - _hp) // hp_max
         terrain_mod = 0
         on_terrain = self.mdg_on_terrain
         if on_terrain:
@@ -200,7 +215,10 @@ class DamageCalculationMixin:
         damage = self._compute_damage_vs_with_formation(
             "rdg", "rdg_vs", target, self._py_get_ranged_damage_vs
         )
-        pct_table = getattr(self, "rdg_vs_pct", None) or {}
+        try:
+            pct_table = self.rdg_vs_pct or {}
+        except AttributeError:
+            pct_table = {}
         pct = _vs_lookup(pct_table, target.type_name, target.expanded_is_a)
         if pct:
             damage += damage * int(pct) // 100

@@ -637,6 +637,80 @@ class EquipmentAbilities:
         if regen_text:
             attrs.append(("", mp.RESOURCE_REGEN, regen_text))
 
+        # 采集点并发/轮换机制（WC3 金矿三参数、星际气矿槽位等）
+        gather_slots = getattr(model, "gather_slots", 0) or 0
+        if isinstance(gather_slots, (list, tuple)):
+            gather_slots = gather_slots[0] if gather_slots else 0
+        if gather_slots and int(gather_slots) > 0:
+            attrs.append(("", mp.GATHER_SLOTS, nb2msg(int(gather_slots))))
+
+        gather_max_workers = getattr(model, "gather_max_workers", 0) or 0
+        if isinstance(gather_max_workers, (list, tuple)):
+            gather_max_workers = gather_max_workers[0] if gather_max_workers else 0
+        if gather_max_workers and int(gather_max_workers) > 0:
+            attrs.append(("", mp.GATHER_MAX_WORKERS, nb2msg(int(gather_max_workers))))
+
+        trip_ms = getattr(model, "gather_trip_interval_ms", 0) or 0
+        if isinstance(trip_ms, (list, tuple)):
+            trip_ms = trip_ms[0] if trip_ms else 0
+        if trip_ms and int(trip_ms) > 0:
+            trip_text = nb2msg_float(round(int(trip_ms) / 1000.0, 1)) + mp.SECONDS
+            attrs.append(("", mp.GATHER_TRIP_INTERVAL, trip_text))
+
+        # 萃取建筑（星际精炼厂等）：耗尽后产量 / 矿床默认储量
+        if getattr(model, "is_an_extractor", 0):
+            attrs.append(("", mp.IS_AN_EXTRACTOR, mp.YES))
+        depleted_qty = getattr(model, "depleted_production_qty", None)
+        if depleted_qty is not None and not isinstance(depleted_qty, (list, tuple)):
+            if getattr(model, "is_an_extractor", 0):
+                attrs.append(("", mp.DEPLETED_PRODUCTION_QTY, nb2msg(int(depleted_qty))))
+        elif isinstance(depleted_qty, (list, tuple)) and depleted_qty:
+            attrs.append(("", mp.DEPLETED_PRODUCTION_QTY, nb2msg(int(depleted_qty[0]))))
+
+        deposit_volume = getattr(model, "deposit_volume", 0) or 0
+        if isinstance(deposit_volume, (list, tuple)):
+            deposit_volume = deposit_volume[0] if deposit_volume else 0
+        if deposit_volume and int(deposit_volume) > 0:
+            attrs.append(("", mp.DEPOSIT_VOLUME, nb2msg(int(deposit_volume))))
+
+        # 建筑燃烧（星际建筑低血燃烧）
+        burn_hp = getattr(model, "burn_damage", 0) or 0
+        if isinstance(burn_hp, (list, tuple)):
+            burn_hp = burn_hp[0] if burn_hp else 0
+        if burn_hp and int(burn_hp) > 0:
+            attrs.append(("", mp.BURN_DAMAGE, nb2msg(int(burn_hp) // PRECISION)))
+            burn_interval_text = self._scalar_time_text(
+                getattr(model, "burn_interval", None)
+            )
+            if burn_interval_text:
+                attrs.append(("", mp.BURN_INTERVAL, burn_interval_text))
+            threshold = getattr(model, "burn_hp_threshold_pct", 0) or 0
+            if isinstance(threshold, (list, tuple)):
+                threshold = threshold[0] if threshold else 0
+            if threshold and int(threshold) > 0:
+                attrs.append(
+                    ("", mp.BURN_HP_THRESHOLD_PCT,
+                     nb2msg(int(threshold)) + mp.PERCENT)
+                )
+
+        # 建筑用地类型（WC2 建筑地形 / 星际 default_building_land 体系）
+        building_land = getattr(model, "building_land", None) or getattr(
+            u, "building_land", None
+        )
+        if building_land and building_land != "0":
+            land_value = building_land
+            if isinstance(land_value, (list, tuple)):
+                land_value = land_value[0] if land_value else None
+            if land_value:
+                land_title = style.get(
+                    "building_land_%s" % land_value, "title", warn_if_not_found=False
+                ) or style.get(str(land_value), "title", warn_if_not_found=False)
+                if land_title:
+                    land_text = list(land_title) if isinstance(land_title, list) else [str(land_title)]
+                else:
+                    land_text = [str(land_value)]
+                attrs.append(("", mp.BUILDING_LAND_TYPE, land_text))
+
     def add_production_attributes(self, u, attrs):
         """添加生产相关属性（资源入库 / 建筑储量 / 生产物品）"""
         model = u.model

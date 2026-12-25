@@ -148,6 +148,21 @@ class Creature(CreatureAttributes, CreatureMovement, CreatureAttack, CreatureSta
     mdg_dodge_rate_vs: dict = dict()
     rdg_dodge_rate_vs: dict = dict()
     speed_vs: dict = dict()
+    # --- Classic RTS canonical passives/auras (WC3/SC1/SC2 heroes) ---
+    aura_radius = 0
+    aura_buff = ""
+    aura_buffs = ()
+    aura_enemy = 0
+    aura_include_self = 0
+    bash_chance_percent = 0
+    bash_damage_bonus = 0
+    bash_stun_ms = 0
+    bash_stun_buff = ""
+    cleave_percent = 0
+    cleave_radius = 0
+    lifesteal_percent = 0
+    lifesteal_flat = 0
+    true_sight = 0
     mdg_splash_vs: dict = dict()
     rdg_splash_vs: dict = dict()
     mdg_splash_decay_min_vs: dict = dict()
@@ -825,17 +840,26 @@ class Creature(CreatureAttributes, CreatureMovement, CreatureAttack, CreatureSta
                 self.orders[0].on_queued()
     def is_an_enemy(self, c):
         # Fast reject: most callers pass Creature; avoid full isinstance when possible.
-        if not getattr(c, "is_creature", False) and not isinstance(c, Creature):
+        try:
+            _is_creature = c.is_creature
+        except AttributeError:
+            _is_creature = False
+        if not _is_creature and not isinstance(c, Creature):
             return False
         # 玩家已对目标下达攻击命令时视为敌人（普通 attack，或强制 go）。
         # 仅检查队首命令类型，避免 gather/build 路径上无谓查目标。
         orders = self.orders
         if orders:
             order = orders[0]
-            kw = getattr(order, "keyword", None)
-            if kw == "attack" or (
-                getattr(order, "is_imperative", False) and kw == "go"
-            ):
+            try:
+                kw = order.keyword
+            except AttributeError:
+                kw = None
+            try:
+                _imperative = order.is_imperative
+            except AttributeError:
+                _imperative = False
+            if kw == "attack" or (_imperative and kw == "go"):
                 if self._player_ordered_attack_on(c):
                     return True
 
@@ -865,16 +889,22 @@ class Creature(CreatureAttributes, CreatureMovement, CreatureAttack, CreatureSta
             if ctrl.unit_under_allied_control(c):
                 return False
             cp = c.player
-            if cp is not None and (cp is ctrl or cp in getattr(ctrl, "allied", ())):
+            try:
+                _ctrl_allied = ctrl.allied
+            except AttributeError:
+                _ctrl_allied = ()
+            if cp is not None and (cp is ctrl or cp in _ctrl_allied):
                 return False
             if cp is not None:
                 return ctrl.player_is_an_enemy(cp)
             return False
         ctrl_other = _allied_control_controller_for(c)
         if ctrl_other is not None and self.player is not None:
-            if self.player is ctrl_other or self.player in getattr(
-                ctrl_other, "allied", ()
-            ):
+            try:
+                _other_allied = ctrl_other.allied
+            except AttributeError:
+                _other_allied = ()
+            if self.player is ctrl_other or self.player in _other_allied:
                 return False
         return bool(self.player) and self.player.player_is_an_enemy(c.player)
     def get_action_target(self):
@@ -1002,6 +1032,7 @@ class Creature(CreatureAttributes, CreatureMovement, CreatureAttack, CreatureSta
     train_time = 0
     time_cost = 0
     change_time = 0
+    merge_time = 0  # 秒（PRECISION ms）：两单位合并（Archon）耗时
     morph_as_train = 0  # can_upgrade_to / can_change_to 均按目标单位训练成本/时间计费
     population_cost = 0
     no_auto_upgrade = 0  # phase units_auto_upgrade skips this morph target when 1
@@ -1096,6 +1127,7 @@ class Creature(CreatureAttributes, CreatureMovement, CreatureAttack, CreatureSta
     can_advance = ()
     can_upgrade_to = ()
     can_change_to = ()
+    can_merge_into = ()
     can_repair_ships = 0  # 0表示不允许修理船只，1表示允许
     mdg = 0  # 近战基础伤害
     rdg = 0  # 远程基础伤害
@@ -1256,6 +1288,9 @@ class Creature(CreatureAttributes, CreatureMovement, CreatureAttack, CreatureSta
     reflect_percent = 0  # % of melee damage reflected to the attacker
     friendly_fire_damage_taken_pct = 100  # damage taken from allies (100 = normal)
     hp_regen_in_combat_only = 0  # 1 = hp_regen only while in combat
+    hp_regen_out_of_combat_delay = 0  # seconds after combat before hp regen
+    mana_regen_out_of_combat_delay = 0  # seconds after combat before mana regen
+    revival_cost = ()  # per-resource cost paid on hero revival
     melee_upgrade_multiplier = 1  # blacksmith melee attack upgrade multiplier
     repair_cost_free = 0  # 1 = repairs cost no resources
     food_deposit_no_decay = 0  # 1 = hunt/livestock carcasses never decay
@@ -2396,6 +2431,19 @@ class Building(_Building):
     aura_heal_cd = 0  # SECONDS between heal pulses
     aura_speed_bonus_pct = 0  # % speed bonus applied to the aura targets
     aura_target_types = ()  # type names affected by the aura
+    aura_buff = ""
+    aura_buffs = ()
+    aura_enemy = 0
+    aura_include_self = 0
+    bash_chance_percent = 0
+    bash_damage_bonus = 0
+    bash_stun_ms = 0
+    bash_stun_buff = ""
+    cleave_percent = 0
+    cleave_radius = 0
+    lifesteal_percent = 0
+    lifesteal_flat = 0
+    true_sight = 0
 
     # --- Warp-in / Nydus (StarCraft 2) ---
     # A building that can summon units onto a remote square.  See

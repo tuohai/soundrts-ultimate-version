@@ -53,6 +53,13 @@ class Unit(Creature):
         self.player.nb_units_produced += 1
         if self.is_revivable:
             self.altar = self.place
+        # Initialise generic rules-driven hero attributes (no-op for non-heroes).
+        try:
+            from ..world_hero_attributes import on_spawn
+
+            on_spawn(self)
+        except Exception:
+            pass
         self.mdg_next_attack_time = 0
         self.mdg_prep_end_time = 0
         self.rdg_next_attack_time = 0

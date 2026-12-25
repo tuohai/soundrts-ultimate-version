@@ -3,6 +3,59 @@
 
 .. contents::
 
+1.5.3.2
+-------
+
+**新增：五个经典 RTS 模组 —— 星际争霸 1、星际争霸 2、魔兽争霸 1、魔兽争霸 2 和魔兽争霸 3**
+
+- **新增**：五款独立、由规则驱动的完全转换模组。在 ``SoundRTS.ini`` 中设置 ``mods = starcraft1``、``mods = starcraft2``、``mods = warcraft1``、``mods = warcraft2`` 或 ``mods = warcraft3`` 即可游玩。每个模组都带有 96 张多人地图和 13 种语言的完整界面/TTS 文本。
+- **新增**：``starcraft1``（母巢之战，标题 776001）和 ``starcraft2``（虚空之遗，776002）使用水晶矿与高能瓦斯经济，并共享星际系列机制 —— 护盾、菌毯与灵能场、插件、建筑升空、建筑燃烧与采集气矿 —— 外加各自的单位阵容、技能与 AI 脚本。
+- **新增**：``warcraft1``（人类与兽人，776003）有 人类与兽人 两大阵营，黄金 + 木材经济和简单的施法者。``warcraft2``（黑暗之门，776004）新增石油、海军单位和法师/牧师施法者。``warcraft3``（混乱之治，776005）有 人类、兽人、不死族、暗夜精灵 四大阵营，黄金 + 木材、维护税、英雄与施法者。
+- **新增**：通用战斗与经济音效在合适处复用主游戏资源；新模组中每个技能专属音效都是新合成的原创声音，存放在各模组的 ``ui/effects/`` 目录下。
+- **改动范围**：``mods/starcraft1/``、``mods/starcraft2/``、``mods/warcraft1/``、``mods/warcraft2/``、``mods/warcraft3/``、``soundrts/tests/test_classic_rts_mods.py``。
+
+**新增：通用引擎机制 —— 英雄属性、维护税、萃取建筑、技能效果与战斗状态**
+
+- **新增**：规则驱动的英雄主属性：``attribute`` 行（基础值与每级成长）、把每点主属性换算成衍生属性的 ``attr_bonus`` 行、``xp_thresholds`` 升级门槛，以及 ``is_revivable`` 英雄 —— 其尸体只有支付 ``revival_cost`` 后才能复活。引擎不硬编码任何属性名。
+- **新增**：``upkeep_tiers`` / ``upkeep_resources`` 收入税：玩家已用人口超过某一百分比门槛后，只对所列资源槽的采集收入按对应百分比扣税。
+- **新增**：萃取建筑 ``is_an_extractor``、``deposit_volume`` 与 ``depleted_production_qty``（萃取建筑建成时吞并矿床储量，随生产消耗，耗尽后按耗尽产量继续生产），以及采集节奏控制：``gather_slots``（同时开采的工人数）、``gather_max_workers``（AI 派往该点的工人数上限）和 ``gather_trip_interval_ms`` —— 魔兽 3 金矿使用 1 / 5 / 1000，保证单个金矿永远不会超过每秒一趟的出矿节奏。
+- **新增**：``hp_regen_out_of_combat_delay`` / ``mana_regen_out_of_combat_delay``，让生命与法力回复可以等单位脱战一段时间后再开始。
+- **新增**：规则驱动的 Buff 状态 —— ``stop_actions``、``invulnerable``、``rooted``、``block_ranged``、``block_regen``、``invisible``、``attack_slow_percent``、``speed_slow_percent``、``spell_vuln_percent``、``damage_taken_percent``、``miss_chance_percent`` 与到期爆炸的 ``explode_harm`` / ``explode_radius`` —— 以及经 heal / emp / purge / cleanse / blink / pull / chain / burn_mana / consume / steal / dark_ritual / debuffs_area 路径结算的新技能效果。
+- **新增**：新的战斗机制 —— ``lifesteal_percent`` / ``lifesteal_flat`` 吸血、近战 ``bash_chance_percent`` 击晕（附带 ``bash_damage_bonus``、``bash_stun_ms`` 与 ``bash_stun_buff``）、``cleave_percent`` / ``cleave_radius`` 顺劈、``true_sight`` 真视探测、通过 ``aura_buff`` / ``aura_buffs`` / ``aura_enemy`` / ``aura_include_self`` 的光环、建筑燃烧、变形、通过 ``can_merge_into`` / ``MergeIntoOrder`` 的单位合并（例如双高阶圣堂合成为一名执政官），以及带 ``unpack_time`` / ``pack_time`` 打包与架设的单位。
+- **新增**：以上每个新参数都会出现在属性界面中，并在全部 13 种界面语言中提供朗读标签。
+- **改动范围**：``soundrts/world_hero_attributes.py``、``soundrts/world_upkeep.py``、``soundrts/definitions.py``、``soundrts/worldbuff.py``、``soundrts/worldskill.py``、``soundrts/world_extractor.py``、``soundrts/worldresource.py``、``soundrts/msgparts.py``、``soundrts/tests/test_classic_rts_engine.py``、``soundrts/tests/test_classic_skill_settlement.py``、``soundrts/tests/test_new_mechanic_attributes_ui.py``。
+
+**变更：感知、AI 决策与单位每 tick 更新的性能优化**
+
+- **变更**：已去除目标选择、``decide`` / ``can_attack``、感知系统（``known_enemies``、``_update_perception``、``_update_memory``）、实际速度计算和规则查询等热路径上的反射查找（``getattr`` / ``hasattr``），改为直接属性读取，并以 ``try`` / ``except AttributeError`` 兜底鸭子类型对象。在内部 ``cw1`` 基准（15 个初级 AI，5 分钟游戏内时间）中，平均 tick 从约 235 ms 降到约 92 ms，同一窗口内的 ``getattr`` 调用从约 6100 万次降到约 4000 万次。
+- **改动范围**：``soundrts/combat/targeting.py``、``soundrts/combat/damage_calculation.py``、``soundrts/definitions.py``、``soundrts/worldplayerbase/perception.py``、``soundrts/worldplayerbase/resources.py``、``soundrts/worldunit/world_ai_decision.py``、``soundrts/worldunit/worldcreature.py``、``soundrts/worldunit/worldworker.py``、``soundrts/world/world_game.py``。
+
+**修复：属性界面回车查看详情后，按 Esc 返回时焦点仍停留在该项目上**
+
+- **问题**：在属性界面按回车进入子项详情（训练 / 研究 / 使用 / 升级）后按 Esc 返回，焦点会跳回第一个子项，而不是停留在进入前的那一项；原因是地形刷新重建了属性列表，并无条件把左右（横向）焦点索引重置为 0。嵌套钻入详情时，外层焦点也会丢失。
+- **修复**：进入详情时现在用 ``push_saved_attributes_state`` 把当前焦点（按子项本身标识）压入栈中，Esc 返回时按标识恢复，即使重建后的列表顺序变了，焦点仍跟着同一项；嵌套详情逐层返回，各层焦点互不覆盖。
+- **改动范围**：``soundrts/attributes/utils.py``、``soundrts/attributes/key_bindings.py``、``soundrts/attributes/display_interface.py``、``soundrts/tests/test_attributes_focus_restore.py``。
+
+**修复：采集与循环环境音不再整趟行程都听不到声音**
+
+- **问题**：重复采集音效（``RepeatNoise``）第一次敲击前要随机等待至多一个间隔（约 1.5 秒），而 WC/SC 模组里一段采集阶段可能只有短短 2 秒 —— 于是整趟采矿/砍木常常一声不响。音效尚未解码（或没有空闲声道）时，还会白白耗掉一个完整间隔的静默；采集、建造与修理的循环音效此前也没有预加载。
+- **修复**：重复音效的第一下现在立即播放；音效还没解码好或没有空闲声道时，改为 0.15 秒后重试，而不是等满一个间隔。延迟音效预加载器现在还会加载 ``noise``、``noise_when_building``、``noise_when_repairing`` 以及每种 ``noise_when_exploiting_<type>`` 采集循环音效。
+- **改动范围**：``soundrts/animation.py``、``soundrts/clientgameentity/sfx_deferred.py``。
+
+**修复：雷诺传说第 28 章 —— 刺客巷恢复通行，使节十字路口不再敌对**
+
+- **问题**：刺客巷（Assassin Alley）的九个 ``demo_marker_footman`` 目标刷在山地/高地格子（``ad30``）上，第一 tick 就被淹死；把短剑送给使节十字路口的第三位信使时，还会引来当地中立营地的反击。
+- **问题**：单人游玩时，合作模式的单人适配（除强）还会把 ``ad30 3 demo_marker_footman`` 的谜题目标从 3 个步兵压成 2 个，``killed_target 3`` 的目标判定就永远凑不齐了。
+- **修复**：山地与高地格子从 ``ad30`` 移到 ``31,30``，刺客巷恢复通行；``o15`` 的中立营地现在命名为 ``envoy_camp`` 并设为联盟 1，使节十字路口不再攻击玩家。中英文目标文本同步澄清。
+- **修复**：第 28 章新增 ``; solo: do not deintensify`` 标记，单人适配不再把该章的 ``computer_only`` 数量除以 1.5：单人模式下 ``ad30 3 demo_marker_footman`` 现在正常生成 3 个步兵，不再被悄悄压成 2 个；``; solo: keep pinned start`` 标记同样保留 ``random_starts 0``，固定出生点及其专属触发器在单人模式下也仍可达。
+- **修复**：按 Tab 查看这些 NPC 时，现在也会播报它们的编号：同类型有多个单位时，播报与触发器选择器一致的编号（同格内用 ``map_select_index``，否则用 ``map_select_global_index``），从 1 号起全报；该类型只刷出过 1 个时不报号。
+- **改动范围**：``res/single/The Legend of Raynor/28.txt``、``res/single/The Legend of Raynor/ui/tts.txt``、``res/single/The Legend of Raynor/ui-zh/tts.txt``、``soundrts/campaign_map_mode.py``、``soundrts/clientgameentity/properties.py``、``soundrts/tests/test_give_item_to_npc.py``。
+
+**修复：循环或自引用的 ``is_a`` 规则定义不再让加载器崩溃**
+
+- **修复**：规则继承查找（``soundrts/definitions.py`` 中的 ``_val``）现在会记录已访问的定义，自引用的 ``is_a`` 链（例如模组 style 文件里的 ``def footman`` / ``is_a footman``）会正常终止，而不是递归到 ``RecursionError``。
+- **改动范围**：``soundrts/definitions.py``。
+
 1.5.3.1
 -------
 

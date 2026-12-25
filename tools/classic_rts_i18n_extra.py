@@ -1,0 +1,73 @@
+"""Second-word term translations used to compose compound unit/building names.
+
+Merged into each locale's term table by ``tools/gen_classic_rts_ai_i18n.py``.
+Keys are the English tokens that appear as the head of compound names in the
+five classic-RTS mods' ``ui/tts.txt`` files.
+"""
+from __future__ import annotations
+
+LOCALES = ("be", "cs", "de", "es", "fr", "it", "pl", "pt-BR", "ru", "sk", "vi", "zh")
+
+# token: tuple of 12 translations, in LOCALES order
+EXTRA_TERMS = {
+    "Archives": ("Архівы", "Archiv", "Archiv", "Archivos", "Archives", "Archivi", "Archiwa", "Arquivos", "Архивы", "Archív", "Lưu trữ", "档案"),
+    "Bay": ("Аддзел", "Hala", "Bucht", "Bahía", "Baie", "Baia", "Hala", "Baía", "Отсек", "Hala", "Khoang", "舱"),
+    "Beacon": ("Маяк", "Maják", "Leuchtfeuer", "Faro", "Phare", "Faro", "Latarnia", "Farol", "Маяк", "Maják", "Ngọn đèn", "信标"),
+    "Beyond": ("За", "Za", "Jenseits", "Más allá", "Au-delà", "Oltre", "Za", "Além", "За", "Za", "Bên kia", " beyond"),
+    "Bolt": ("Удар", "úder", "Blitz", "Rayo", "Éclair", "Fulmine", "Uderzenie", "Raio", "Удар", "úder", "Tia", "箭"),
+    "Boost": ("паскарэнне", "posílení", "Beschleunigung", "Aceleración", "Accélération", "Accelerazione", "Przyspieszenie", "Aceleração", "Ускорение", "posilnenie", "Tăng tốc", "加速"),
+    "Brood": ("Выводак", "Plemeno", "Brut", "Enjambre", "Essaim", "Schiusa", "Plemię", "Enxame", "Рой", "Plemeno", "Ấp", "母巢"),
+    "Burn": ("Спаленне", "Vypálení", "Verbrennung", "Quemadura", "Brûlure", "Bruciatura", "Spalenie", "Queimadura", "Выжигание", "Vypálenie", "Thiêu đốt", "灼烧"),
+    "Cannon": ("гармата", "kanón", "Kanone", "Cañón", "Canon", "Cannone", "Działo", "Canhão", "Пушка", "delo", "Pháo", "炮"),
+    "Cavern": ("Пячора", "Jeskyně", "Höhle", "Caverna", "Caverne", "Caverna", "Jaskinia", "Caverna", "Пещера", "Jaskyňa", "Hang", "洞穴"),
+    "Center": ("цэнтр", "centrum", "Zentrum", "Centro", "Centre", "Centro", "Centrum", "Centro", "центр", "centrum", "Trung tâm", "中心"),
+    "Chaos": ("Хаосу", "chaosu", "Chaos", "Caos", "Chaos", "Caos", "Chaosu", "Caos", "Хаоса", "chaosu", "Hỗn Loạn", "混乱"),
+    "Claw": ("кіпцюра", "drápu", "Klaue", "Garra", "Griffe", "Artiglio", "Szponu", "Garra", "Когтя", "pazúra", "Vuốt", "利爪"),
+    "Coil": ("звіў", "smyčka", "Bann", "Espiral", "Spirale", "Spirale", "Pętla", "Espiral", "Змей", "slučka", "Xoắn", "缠绕"),
+    "Colony": ("калонія", "kolonie", "Kolonie", "Colonia", "Colonie", "Colonia", "Kolonia", "Colônia", "Колония", "kolónia", "Thuộc địa", "群落"),
+    "Core": ("ядро", "jádro", "Kern", "Núcleo", "Noyau", "Nucleo", "Rdzeń", "Núcleo", "Ядро", "jadro", "Lõi", "核心"),
+    "Crawler": ("паўзучы", "plaz", "Kriecher", "Rastreante", "Rampant", "Strisciante", "Pełzacz", "Rastejante", "Ползучий", "plaz", "Bò", "爬行"),
+    "Damned": ("праклятых", "prokletých", "Verdammten", "Condenados", "Damnés", "Dannati", "Potępionych", "Condenados", "Проклятых", "prekliatych", "Bị Nguyền Rủa", "被诅咒者"),
+    "Dead": ("Ускрысенне", "Vzkříšení", "Auferweckung", "Resucitar", "Résurrection", "Resurrezione", "Wskrzeszenie", "Ressuscitar", "Воскрешение", "Vzkriesenie", "Hồi Sinh", "复活"),
+    "Den": ("Логава", "Doupě", "Bau", "Guarida", "Antre", "Tana", "Legowisko", "Toca", "Логово", "Doupě", "Hang ổ", "巢穴"),
+    "Depot": ("склад", "sklad", "Lager", "Depósito", "Dépôt", "Deposito", "Magazyn", "Depósito", "Склад", "sklad", "Kho", "仓储"),
+    "Elf": ("эльф", "elf", "Elf", "Elfo", "Elfe", "Elfo", "Elf", "Elfo", "Эльф", "elf", "Yêu Tinh", "精灵"),
+    "Facility": ("цэнтр", "zařízení", "Anlage", "Instalación", "Installation", "Struttura", "Obiekt", "Instalação", "Комплекс", "zariadenie", "Cơ sở", "设施"),
+    "Field": ("поле", "pole", "Feld", "Campo", "Champ", "Campo", "Pole", "Campo", "Поле", "pole", "Trường", "力场"),
+    "Gas": ("газ", "plyn", "Gas", "Gas", "Gaz", "Gas", "Gaz", "Gás", "Газ", "plyn", "Khí", "瓦斯"),
+    "Growth": ("рост", "růst", "Wachstum", "Crecimiento", "Croissance", "Crescita", "Wzrost", "Crescimento", "Рост", "rast", "Sinh Trưởng", "生长"),
+    "Hall": ("Зала", "Síň", "Halle", "Sala", "Salle", "Sala", "Sala", "Salão", "Зал", "Sieň", "Sảnh", "大厅"),
+    "Humans": ("людзі", "lidé", "Menschen", "Humanos", "Humains", "Umani", "Ludzie", "Humanos", "Люди", "ľudia", "Nhân loại", "人类"),
+    "Hunter": ("Паляўнічы", "lovec", "Jäger", "Cazador", "Chasseur", "Cacciatore", "Łowca", "Caçador", "Охотник", "lovec", "Thợ Săn", "猎手"),
+    "Larva": ("лічынак", "larev", "Larven", "Larvas", "Larves", "Larve", "Larw", "Larvas", "Личинок", "lariev", "Ấu Trùng", "幼虫"),
+    "Light": ("Святло", "světlo", "Licht", "Luz", "Lumière", "Luce", "Światło", "Luz", "Свет", "svetlo", "Ánh Sáng", "圣光"),
+    "Master": ("Майстар", "mistr", "Meister", "Maestro", "Maître", "Maestro", "Mistrz", "Mestre", "Мастер", "majster", "Bậc Thầy", "大师"),
+    "Mill": ("пільня", "pila", "Mühle", "Aserradero", "Scierie", "Segheria", "Tartak", "Serraria", "Лесопилка", "píla", "Xưởng Gỗ", "磨坊"),
+    "Mound": ("Курган", "Mohyla", "Hügel", "Montículo", "Tumulus", "Tumulo", "Kopiec", "Monte", "Курган", "Mohyla", "Gò", "土丘"),
+    "Nest": ("Гняздо", "Hnízdo", "Nest", "Nido", "Nid", "Nido", "Gniazdo", "Ninho", "Гнездо", "Hniezdo", "Tổ", "巢"),
+    "Orcs": ("аркі", "orcovia", "Orcs", "Orcos", "Orcs", "Orc", "Orkowie", "Orcs", "Орки", "orcovia", "Orc", "兽人"),
+    "Pact": ("Дагавор", "pakt", "Pakt", "Pacto", "Pacte", "Patto", "Pakt", "Pacto", "Пакт", "pakt", "Khế Ước", "契约"),
+    "Pit": ("Яма", "Jáma", "Grube", "Foso", "Fosse", "Fossa", "Dół", "Poço", "Яма", "Jama", "Hố", "坑"),
+    "Pool": ("Няресцішча", "Tůň", "Teich", "Estanque", "Bassin", "Vasca", "Staw", "Lagoa", "Нерестилище", "Tôňa", "Bể", "池"),
+    "Portal": ("парталам", "bránou", "Portal", "Portal", "Portail", "Portale", "Portalem", "Portal", "порталом", "bránou", "Cổng", "传送门"),
+    "Protector": ("ахоўнік", "ochránce", "Beschützer", "Protector", "Protecteur", "Protettore", "Opiekun", "Protetor", "Защитник", "ochranca", "Người Bảo Vệ", "守护者"),
+    "Ray": ("Прамень", "paprsek", "Strahl", "Rayo", "Rayon", "Raggio", "Promień", "Raio", "Луч", "lúč", "Tia", "射线"),
+    "Reign": ("Панаванне", "Vláda", "Herrschaft", "Reino", "Règne", "Regno", "Panowanie", "Reino", "Власть", "Vláda", "Thời đại", "统治"),
+    "Rig": ("вышка", "plošina", "Plattform", "Plataforma", "Plate-forme", "Piattaforma", "Platforma", "Plataforma", "Вышка", "plošina", "Giàn", "平台"),
+    "Roots": ("карані", "kořeny", "Wurzeln", "Raíces", "Racines", "Radici", "Korzenie", "Raízes", "Корни", "korene", "Rễ", "根须"),
+    "Scan": ("сканіраванне", "sken", "Scan", "Escaneo", "Analyse", "Scansione", "Skan", "Varredura", "Сканирование", "sken", "Quét", "扫描"),
+    "Science": ("Навуковы", "Vědecká", "Wissenschafts", "Científico", "Scientifique", "Scientifico", "Naukowy", "Científico", "Научный", "Vedecká", "Khoa Học", "科学"),
+    "Shields": ("шчыты", "štíty", "Schilde", "Escudos", "Boucliers", "Scudi", "Tarcze", "Escudos", "Щиты", "štíty", "Khiên", "护盾"),
+    "Ship": ("карабель", "loď", "Schiff", "Barco", "Navire", "Nave", "Statek", "Navio", "Корабль", "loď", "Tàu", "船"),
+    "Shockwave": ("хваля", "rázová vlna", "Schockwelle", "Onda de choque", "Onde de choc", "Onda d'urto", "Fala uderzeniowa", "Onda de choque", "Волна", "rázová vlna", "Sóng xung kích", "冲击波"),
+    "Stargate": ("Зорная брама", "Hvězdná brána", "Sternentor", "Portal estelar", "Porte stellaire", "Portale stellare", "Brama gwiazd", "Portal Estelar", "Звёздная брама", "Hviezdna brána", "Cổng V sao", "星门"),
+    "Starport": ("Зоркапорт", "Hvězdné letiště", "Sternhafen", "Puerto estelar", "Port spatial", "Porto stellare", "Port gwiazdowy", "Porto Estelar", "Звёздный порт", "Hviezdny prístav", "Cảng V sao", "星港"),
+    "Storm": ("шторм", "bouře", "Sturm", "Tormenta", "Tempête", "Tempesta", "Burza", "Tempestade", "Шторм", "búrka", "Bão", "风暴"),
+    "Tank": ("танк", "tank", "Panzer", "Tanque", "Char", "Carro", "Czołg", "Tanque", "Танк", "tank", "Xe tăng", "坦克"),
+    "Vault": ("склеп", "klenba", "Gewölbe", "Bóveda", "Cave", "Volta", "Skarbiec", "Cofre", "Хранилище", "klenba", "Kho", "密库"),
+    "Vessel": ("карабель", "loď", "Schiff", "Nave", "Vaisseau", "Nave", "Okręt", "Navio", "Корабль", "loď", "Tàu", "舰船"),
+    "Walk": ("хада", "chůze", "Schritt", "Paso", "Marche", "Passo", "Chód", "Passo", "Хода", "chôdza", "Bước", "步"),
+    "Warren": ("Логава", "Úly", "Bau", "Madriguera", "Terrier", "Tana", "Norzysko", "Toca", "Логово", "Úly", "Hang", "巢穴"),
+    "Well": ("крыніца", "studánka", "Brunnen", "Pozo", "Puits", "Pozzo", "Studnia", "Poço", "Колодец", "studňa", "Giếng", "井"),
+    "World": ("Сусветнае", "světa", "Welt", "Mundo", "Monde", "Mondo", "Świata", "Mundo", "Мировое", "sveta", "Thế Giới", "世界"),
+}

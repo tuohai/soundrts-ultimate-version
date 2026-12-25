@@ -1,0 +1,374 @@
+; coding: utf-8
+; starcraft2 localized menu labels (cs)
+
+
+8154 Pán
+8158 Ultralisk
+8170 Postavte Velitelské centrum a vycvičte armádu.
+8171 Těžte minerály a vespenský plyn.
+8205 Úl
+8206 Větší věž
+8207 Jeskyně ultraliska
+776002 StarCraft 2: Odkaz prázdnoty
+8003 Terran
+8004 Protoss
+8005 Zerg
+8006 Minerály
+8007 vespenský plyn
+
+8100 Velitelské centrum
+8101 Sklad zásob
+8102 Rafinerie
+8103 Kasárny
+8104 Inženýrská hala
+8105 Továrna
+8106 Hvězdné letiště
+8107 Bunkr
+8108 SCV
+8109 Marinák
+8112 Oblehový tank
+8116 Bitevní křižník
+8119 Zbraně pěchoty
+8175 Orbitální Velitelské
+8176 Nájezdník
+8177 Pekelník
+8178 Medivac
+8179 Viking
+8180 Stimulátor
+8181 Orbitální sken
+8182 Kanón Jamato dělo
+8183 Zbroj pěchoty
+
+8120 Nexus
+8121 Pylon
+8122 Asimilátor
+8123 Brána
+8124 Kovárna
+8125 Kybernetické jádro
+8126 Hvězdná brána
+8127 Robotické zařízení
+8130 Fotonové dělo
+8131 Sonda
+8132 Zélot
+8133 Stalker
+8138 Nosič
+8140 Pozemní zbraně
+8184 Hlídka
+8185 Nesmrtelný
+8186 Kolos
+8187 Fénix
+8188 prázdnoty paprsek
+8189 Blink
+8190 Sílové pole
+8191 Chrono posílení
+8192 warpů Výzkum
+
+8142 Líhniště
+8143 Extraktor
+8144 Tůň Tůň
+8145 Doupě
+8146 Hydralisk Doupě
+8150 Věž
+8153 Drone
+8155 Zergling
+8156 Hydralisk
+8160 Mutalisk
+8163 Královna
+8193 Baneling Hnízdo
+8194 Roach Úly
+8195 Infestor Jáma
+8196 Páteřní plaz
+8197 Baneling
+8198 Roach
+8199 Kazitel
+8200 Infestor
+8201 Plížení larev
+8202 Hubní růst
+8203 Rychlost Banelingů
+8204 Svalové vylepšení
+
+7201 Potyčka Odkazu
+7202 Těžte minerály a plyn, postavte Kasárny a vycvičte armádu.
+7203 Založte základnu a vyveďte armádu.
+7240 psi pole
+7241 Slimák
+7399 Dosažen limit zásob.
+
+
+; Multiplayer map names
+960001 b1
+960101 b1 (ui-cs)
+960002 b2
+960102 b2 (ui-cs)
+960003 bs1
+960103 bs1 (ui-cs)
+960004 bs2
+960104 bs2 (ui-cs)
+960005 can1
+960105 can1 (ui-cs)
+960006 can2
+960106 can2 (ui-cs)
+960007 can3
+960107 can3 (ui-cs)
+960008 can4
+960108 can4 (ui-cs)
+960009 can5
+960109 can5 (ui-cs)
+960010 ce1
+960110 ce1 (ui-cs)
+960011 ce2
+960111 ce2 (ui-cs)
+960012 ce3
+960112 ce3 (ui-cs)
+960013 ce4
+960113 ce4 (ui-cs)
+960014 ce5
+960114 ce5 (ui-cs)
+960015 cw1-mm
+960115 cw1-mm (ui-cs)
+960016 cw1
+960116 cw1 (ui-cs)
+960017 jl1
+960117 jl1 (ui-cs)
+960018 jl2
+960118 jl2 (ui-cs)
+960019 jl3
+960119 jl3 (ui-cs)
+960020 jl5
+960120 jl5 (ui-cs)
+960021 jl6
+960121 jl6 (ui-cs)
+960022 jl7
+960122 jl7 (ui-cs)
+960023 jl8
+960123 jl8 (ui-cs)
+960024 js1
+960124 js1 (ui-cs)
+960025 js10
+960125 js10 (ui-cs)
+960026 js11
+960126 js11 (ui-cs)
+960027 js12
+960127 js12 (ui-cs)
+960028 js13
+960128 js13 (ui-cs)
+960029 js14
+960129 js14 (ui-cs)
+960030 js15
+960130 js15 (ui-cs)
+960031 js2
+960131 js2 (ui-cs)
+960032 js3
+960132 js3 (ui-cs)
+960033 js4
+960133 js4 (ui-cs)
+960034 js5
+960134 js5 (ui-cs)
+960035 js6
+960135 js6 (ui-cs)
+960036 js7
+960136 js7 (ui-cs)
+960037 js8
+960137 js8 (ui-cs)
+960038 js9
+960138 js9 (ui-cs)
+960039 kel1
+960139 kel1 (ui-cs)
+960040 kel2
+960140 kel2 (ui-cs)
+960041 kel3
+960141 kel3 (ui-cs)
+960042 kel4
+960142 kel4 (ui-cs)
+960043 kel5
+960143 kel5 (ui-cs)
+960044 kel6
+960144 kel6 (ui-cs)
+960045 m1
+960145 m1 (ui-cs)
+960046 m2
+960146 m2 (ui-cs)
+960047 m3
+960147 m3 (ui-cs)
+960048 m4
+960148 m4 (ui-cs)
+960049 m5
+960149 m5 (ui-cs)
+960050 mb1
+960150 mb1 (ui-cs)
+960051 mb2
+960151 mb2 (ui-cs)
+960052 mb3
+960152 mb3 (ui-cs)
+960053 mb4
+960153 mb4 (ui-cs)
+960054 mb5
+960154 mb5 (ui-cs)
+960055 mb6
+960155 mb6 (ui-cs)
+960056 mb7
+960156 mb7 (ui-cs)
+960057 mb8
+960157 mb8 (ui-cs)
+960058 mb9
+960158 mb9 (ui-cs)
+960059 ms1000
+960159 ms1000 (ui-cs)
+960060 ms200
+960160 ms200 (ui-cs)
+960061 ms500
+960161 ms500 (ui-cs)
+960062 onj1
+960162 onj1 (ui-cs)
+960063 pm1
+960163 pm1 (ui-cs)
+960064 pm2
+960164 pm2 (ui-cs)
+960065 pm3
+960165 pm3 (ui-cs)
+960066 pm4
+960166 pm4 (ui-cs)
+960067 pm5
+960167 pm5 (ui-cs)
+960068 pm6
+960168 pm6 (ui-cs)
+960069 pra1
+960169 pra1 (ui-cs)
+960070 pra10
+960170 pra10 (ui-cs)
+960071 pra11
+960171 pra11 (ui-cs)
+960072 pra2
+960172 pra2 (ui-cs)
+960073 pra3
+960173 pra3 (ui-cs)
+960074 pra4
+960174 pra4 (ui-cs)
+960075 pra5
+960175 pra5 (ui-cs)
+960076 pra6
+960176 pra6 (ui-cs)
+960077 pra7
+960177 pra7 (ui-cs)
+960078 pra8
+960178 pra8 (ui-cs)
+960079 pra9
+960179 pra9 (ui-cs)
+960080 qc1
+960180 qc1 (ui-cs)
+960081 qc2
+960181 qc2 (ui-cs)
+960082 qc3
+960182 qc3 (ui-cs)
+960083 sg1
+960183 sg1 (ui-cs)
+960084 sg2
+960184 sg2 (ui-cs)
+960085 sg3
+960185 sg3 (ui-cs)
+960086 sg4
+960186 sg4 (ui-cs)
+960087 swk1
+960187 swk1 (ui-cs)
+960088 swk2a
+960188 swk2a (ui-cs)
+960089 swk2b
+960189 swk2b (ui-cs)
+960090 swk2c
+960190 swk2c (ui-cs)
+960091 z1
+960191 z1 (ui-cs)
+960092 z2
+960192 z2 (ui-cs)
+960093 z3
+960193 z3 (ui-cs)
+960094 z4
+960194 z4 (ui-cs)
+960095 z5-mm
+960195 z5-mm (ui-cs)
+960096 z5
+960196 z5 (ui-cs)
+8300 Armory
+8301 Fusion Core
+8302 Duch Academy
+8303 Planetary Fortress
+8304 Missile Turret
+8305 Sensor Tower
+8306 Twilight Council
+8307 Robotics Bay
+8308 Fleet Beacon
+8309 Templar Archives
+8310 Dark Shrine
+8311 Shield Battery
+8312 Warp Gate
+8313 Evolution Chamber
+8314 Lurker Den
+8315 Spore Crawler
+8316 Reaper
+8317 Duch
+8318 Hellbat
+8319 Widow Mine
+8320 Thor
+8321 Cyclone
+8322 Banshee
+8323 Havran
+8324 Liberator
+8325 Adept
+8326 High Templar
+8327 Dark Templar
+8328 Archon
+8329 Disruptor
+8330 Pozorovatel
+8331 Warp Prism
+8332 Orákulum
+8333 Tempest
+8334 Mothership
+8335 Ravager
+8336 Lurker
+8337 Swarm Host
+8338 Overseer
+8339 Brood Lord
+8340 Viper
+8341 EMP Round
+8342 Steady Targeting
+8343 Auto Turret
+8344 Psionic Storm
+8345 Purification Nova
+8346 Time Warp
+8347 Spawn Locusts
+8348 Parasitic Bomb
+8349 Abduct
+8350 Infantry Weapons 2
+8351 Infantry Weapons 3
+8352 Infantry Armor 2
+8353 Infantry Armor 3
+8354 Vehicle Weapons 1
+8355 Ship Weapons 1
+8356 Vehicle Plating 1
+8357 Ground Armor 1
+8358 Shields 1
+8359 Air Weapons 1
+8360 Air Armor 1
+8361 Melee Attacks 1
+8362 Missile Attacks 1
+8363 Ground Carapace 1
+8364 Flyer Attacks 1
+8365 Metabolic Boost
+8366 Cloaked Ghost
+8367 Cloaked Banshee
+8368 Burrowed Lurker
+8369 Cloaking Field
+
+; canonical mechanics completion
+8400 Zkažení
+8401 Naváděná střela
+8402 Zaměření
+8403 Zpětná vazba
+8404 Ochranný štít
+8405 Oslňující mrak
+8406 Neuronový parazit
+8407 Transfuze
+8408 Žíravá žluč
+8409 Pulsní paprsek
+8410 Odhalení
+8411 Rušívcí blesk

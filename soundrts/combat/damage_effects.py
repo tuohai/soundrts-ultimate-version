@@ -248,6 +248,22 @@ class DamageEffectsMixin(DamageCalculationMixin):
         # immune to every damage path -- not just to auto-targeting.
         if not getattr(self, "is_vulnerable", True):
             return
+        # Rule-driven status effects: invulnerable (静滞/神圣护盾) blocks all
+        # damage; block_ranged (黑暗蜂群) blocks ranged damage only.
+        try:
+            from ..worldbuff import has_buff_flag
+
+            if has_buff_flag(self, "invulnerable"):
+                return
+            _melee = is_melee
+            if _melee is None:
+                _melee = attacker.in_melee_range(self) if (
+                    attacker is not None and hasattr(attacker, "in_melee_range")
+                ) else True
+            if not _melee and has_buff_flag(self, "block_ranged"):
+                return
+        except Exception:
+            pass
         if self.player is None or self.hp <= 0:
             return
 
@@ -547,6 +563,18 @@ class DamageEffectsMixin(DamageCalculationMixin):
                     if pct < 0:
                         pct = 0
                     actual_damage = (int(actual_damage) * pct + 50) // 100
+            except Exception:
+                pass
+
+        # Rule-driven damage-taken markers (Corruption / lock-on):
+        # damage_taken_percent buffs scale all damage taken by the victim.
+        if actual_damage > 0 and not is_reflect:
+            try:
+                from ..worldbuff import damage_taken_percent_total
+
+                _dt_pct = damage_taken_percent_total(self)
+                if _dt_pct:
+                    actual_damage = max(0, int(actual_damage) * max(0, 100 + _dt_pct) // 100)
             except Exception:
                 pass
 
@@ -1437,6 +1465,61 @@ class DamageEffectsMixin(DamageCalculationMixin):
                             extra_melee_damage=extra_melee,
                         )
                         damage_target.apply_damage_over_time(is_melee=is_melee, base_damage=damage)
+
+                        # Rule-driven combat passives (WC3 heroes / SC2):
+                        # lifesteal, bash stun and cleave on a successful melee hit.
+                        if is_melee and getattr(self, "hp", 0) > 0:
+                            try:
+                                _ls_pct = int(getattr(self, "lifesteal_percent", 0) or 0)
+                                for _b in getattr(self, "_buffs", ()) or ():
+                                    _ls_pct += int(getattr(_b, "lifesteal_percent", 0) or 0)
+                                _ls_flat = int(getattr(self, "lifesteal_flat", 0) or 0)
+                                _heal = max(0, int(final_damage)) * max(0, _ls_pct) // 100 + _ls_flat * 1000
+                                if _heal > 0 and getattr(self, "hp_max", 0):
+                                    self.hp = min(int(self.hp_max), int(self.hp) + _heal)
+                            except Exception:
+                                pass
+                            try:
+                                _bash = int(getattr(self, "bash_chance_percent", 0) or 0)
+                                if _bash > 0 and self.world.random.randint(1, 100) <= _bash:
+                                    _bonus = int(getattr(self, "bash_damage_bonus", 0) or 0) * 1000
+                                    if _bonus > 0 and getattr(damage_target, "hp", 0) > 0:
+                                        damage_target.hp -= _bonus
+                                        if damage_target.hp <= 0:
+                                            try:
+                                                damage_target.die(self)
+                                            except TypeError:
+                                                damage_target.die()
+                                    _stun = getattr(self, "bash_stun_buff", "") or ""
+                                    if isinstance(_stun, (list, tuple)):
+                                        _stun = str(_stun[0]) if _stun else ""
+                                    if _stun and getattr(damage_target, "hp", 0) > 0 and hasattr(damage_target, "add_buff"):
+                                        damage_target.add_buff(str(_stun), self)
+                            except Exception:
+                                pass
+                            try:
+                                _cleave = int(getattr(self, "cleave_percent", 0) or 0)
+                                _crad = int(getattr(self, "cleave_radius", 0) or 0)
+                                if _cleave > 0 and _crad > 0 and final_damage > 0:
+                                    _world = getattr(self, "world", None)
+                                    if _world is not None:
+                                        _cdmg = max(0, int(final_damage)) * _cleave // 100
+                                        for _u in _world.get_objects2(
+                                            damage_target.x, damage_target.y, _crad * 1000,
+                                            skip_cache=True,
+                                        ):
+                                            if _u is damage_target or getattr(_u, "hp", 0) <= 0:
+                                                continue
+                                            if not getattr(_u, "is_vulnerable", False):
+                                                continue
+                                            try:
+                                                if not self.is_an_enemy(_u):
+                                                    continue
+                                            except Exception:
+                                                continue
+                                            _u.receive_hit(_cdmg, self, is_melee=True, is_crit=False, is_charge=False, is_reflect=True)
+                            except Exception:
+                                pass
 
                         # 规则驱动的燃烧伤害（吴 Red Cliffs Tactics）：
                         # ``flame_damage_vs <type>… <duration>`` 命中匹配目标时

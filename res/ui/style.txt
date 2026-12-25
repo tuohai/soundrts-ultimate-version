@@ -250,7 +250,7 @@ title 4248 $1
 index 8
 
 def advance
-title 4214 4219 $1 ; if the order is "advance feudal_age", $1 is replaced with the title of "feudal_age"
+title 4214 4219 $1 ; generic advance order (unused by base res tiers)
 index 8.5
 
 ;def upgrade
@@ -1239,18 +1239,6 @@ title 4710
 add 6122 ;6119
 noise 6121
 del 6122; 6120
-
-def dark_age
-title 4981
-
-def feudal_age
-title 4982
-
-def castle_age
-title 4983
-
-def imperial_age
-title 4984
 
 def ai_timers
 title "NPC"

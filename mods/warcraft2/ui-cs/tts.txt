@@ -1,0 +1,277 @@
+; coding: utf-8
+; warcraft2 localized menu labels (cs)
+
+
+8130 Kostel
+8131 Pevnost
+8170 Postavte radnici a verboujte armádu.
+8171 Těžte zlato, dřevo a ropu.
+776004 Warcraft 2: Za Temnou bránou
+8003 Člověk
+8004 Orc
+8006 Zlato
+8007 Dřevo
+8008 Ropa
+8010 Zlatý důl
+8011 Les
+8012 Ropné pole
+
+8100 Radnice
+8101 Farma
+8103 Kasárny
+8104 Stáj
+8105 Kovář
+8106 Dřevo pila
+8107 Věž
+8108 Loděnice
+8109 Ropa plošina
+8110 Oltář bouří
+8111 Chrám prokletých
+8112 Sedlák
+8113 Dělník
+8114 Pěšák
+8115 Grunt
+8116 Lukostřelec
+8117 Kopiník
+8118 Rytíř
+8119 Nájezdník
+8120 Mág
+8121 Klerik
+8122 Katapult
+8123 Smrti Rytíř
+8124 Dopravní loď
+8125 Bitevní loď
+8126 Vylepšení zbraní
+8127 Blesk
+8128 Ohňová koule
+8177 Hrad
+8178 Zámek
+
+7201 Potyčka u Temné brány
+7202 Těžte zlato, dřevo a ropu, postavte Kasárny a shromážděte armádu.
+7203 Založte základnu a vyveďte armádu.
+7399 Dosažen limit obyvatel.
+
+
+; Multiplayer map names
+960001 b1
+960101 b1 (ui-cs)
+960002 b2
+960102 b2 (ui-cs)
+960003 bs1
+960103 bs1 (ui-cs)
+960004 bs2
+960104 bs2 (ui-cs)
+960005 can1
+960105 can1 (ui-cs)
+960006 can2
+960106 can2 (ui-cs)
+960007 can3
+960107 can3 (ui-cs)
+960008 can4
+960108 can4 (ui-cs)
+960009 can5
+960109 can5 (ui-cs)
+960010 ce1
+960110 ce1 (ui-cs)
+960011 ce2
+960111 ce2 (ui-cs)
+960012 ce3
+960112 ce3 (ui-cs)
+960013 ce4
+960113 ce4 (ui-cs)
+960014 ce5
+960114 ce5 (ui-cs)
+960015 cw1-mm
+960115 cw1-mm (ui-cs)
+960016 cw1
+960116 cw1 (ui-cs)
+960017 jl1
+960117 jl1 (ui-cs)
+960018 jl2
+960118 jl2 (ui-cs)
+960019 jl3
+960119 jl3 (ui-cs)
+960020 jl5
+960120 jl5 (ui-cs)
+960021 jl6
+960121 jl6 (ui-cs)
+960022 jl7
+960122 jl7 (ui-cs)
+960023 jl8
+960123 jl8 (ui-cs)
+960024 js1
+960124 js1 (ui-cs)
+960025 js10
+960125 js10 (ui-cs)
+960026 js11
+960126 js11 (ui-cs)
+960027 js12
+960127 js12 (ui-cs)
+960028 js13
+960128 js13 (ui-cs)
+960029 js14
+960129 js14 (ui-cs)
+960030 js15
+960130 js15 (ui-cs)
+960031 js2
+960131 js2 (ui-cs)
+960032 js3
+960132 js3 (ui-cs)
+960033 js4
+960133 js4 (ui-cs)
+960034 js5
+960134 js5 (ui-cs)
+960035 js6
+960135 js6 (ui-cs)
+960036 js7
+960136 js7 (ui-cs)
+960037 js8
+960137 js8 (ui-cs)
+960038 js9
+960138 js9 (ui-cs)
+960039 kel1
+960139 kel1 (ui-cs)
+960040 kel2
+960140 kel2 (ui-cs)
+960041 kel3
+960141 kel3 (ui-cs)
+960042 kel4
+960142 kel4 (ui-cs)
+960043 kel5
+960143 kel5 (ui-cs)
+960044 kel6
+960144 kel6 (ui-cs)
+960045 m1
+960145 m1 (ui-cs)
+960046 m2
+960146 m2 (ui-cs)
+960047 m3
+960147 m3 (ui-cs)
+960048 m4
+960148 m4 (ui-cs)
+960049 m5
+960149 m5 (ui-cs)
+960050 mb1
+960150 mb1 (ui-cs)
+960051 mb2
+960151 mb2 (ui-cs)
+960052 mb3
+960152 mb3 (ui-cs)
+960053 mb4
+960153 mb4 (ui-cs)
+960054 mb5
+960154 mb5 (ui-cs)
+960055 mb6
+960155 mb6 (ui-cs)
+960056 mb7
+960156 mb7 (ui-cs)
+960057 mb8
+960157 mb8 (ui-cs)
+960058 mb9
+960158 mb9 (ui-cs)
+960059 ms1000
+960159 ms1000 (ui-cs)
+960060 ms200
+960160 ms200 (ui-cs)
+960061 ms500
+960161 ms500 (ui-cs)
+960062 onj1
+960162 onj1 (ui-cs)
+960063 pm1
+960163 pm1 (ui-cs)
+960064 pm2
+960164 pm2 (ui-cs)
+960065 pm3
+960165 pm3 (ui-cs)
+960066 pm4
+960166 pm4 (ui-cs)
+960067 pm5
+960167 pm5 (ui-cs)
+960068 pm6
+960168 pm6 (ui-cs)
+960069 pra1
+960169 pra1 (ui-cs)
+960070 pra10
+960170 pra10 (ui-cs)
+960071 pra11
+960171 pra11 (ui-cs)
+960072 pra2
+960172 pra2 (ui-cs)
+960073 pra3
+960173 pra3 (ui-cs)
+960074 pra4
+960174 pra4 (ui-cs)
+960075 pra5
+960175 pra5 (ui-cs)
+960076 pra6
+960176 pra6 (ui-cs)
+960077 pra7
+960177 pra7 (ui-cs)
+960078 pra8
+960178 pra8 (ui-cs)
+960079 pra9
+960179 pra9 (ui-cs)
+960080 qc1
+960180 qc1 (ui-cs)
+960081 qc2
+960181 qc2 (ui-cs)
+960082 qc3
+960182 qc3 (ui-cs)
+960083 sg1
+960183 sg1 (ui-cs)
+960084 sg2
+960184 sg2 (ui-cs)
+960085 sg3
+960185 sg3 (ui-cs)
+960086 sg4
+960186 sg4 (ui-cs)
+960087 swk1
+960187 swk1 (ui-cs)
+960088 swk2a
+960188 swk2a (ui-cs)
+960089 swk2b
+960189 swk2b (ui-cs)
+960090 swk2c
+960190 swk2c (ui-cs)
+960091 z1
+960191 z1 (ui-cs)
+960092 z2
+960192 z2 (ui-cs)
+960093 z3
+960193 z3 (ui-cs)
+960094 z4
+960194 z4 (ui-cs)
+960095 z5-mm
+960195 z5-mm (ui-cs)
+960096 z5
+960196 z5 (ui-cs)
+8300 Gryphon Aviary
+8301 Drak Roost
+8302 Elven Ranger
+8303 Troll Berserker
+8304 Paladin
+8305 Ogre
+8306 Ogre Mág
+8307 Ničitel
+8308 Ponorka
+8309 Gryphon Rider
+8310 Drak
+8311 Goblin Zeppelin
+8312 Holy Light
+8313 Weapons 2
+8314 Armor 1
+
+; canonical mechanics completion
+8400 Polymorfie
+8401 Vánice
+8402 Krvilačnost
+8403 Spěch
+8404 Zpomalení
+8405 Neviditelnost
+8406 Léčení
+8407 Probuď mrtvé
+8408 Svit smrti
+8409 Kilroggovo oko
+8410 Věštění
+8411 Zombie

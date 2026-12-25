@@ -5,7 +5,7 @@ cost 10 15
 population_provided 0
 hp_max 266.7;  800/3
 time_cost 90
-requirements castle_age
+requirements keep
 can_train catapult horse_and_cart big_cart new_flyingmachine flyingmachine
 
 def horse_and_cart

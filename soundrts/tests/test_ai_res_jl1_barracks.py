@@ -129,7 +129,7 @@ def test_res_barracks_army_not_held_for_darkarcher_or_shipyard(res_loaded):
             "get 9 peasant 10 knight 1 darkarcher",
             "get 9 peasant 1 lumbermill 1 shipyard 2 destroyer",
         ],
-        upgrades=["dark_age", "feudal_age"],
+        upgrades=[],
         faction="human_faction",
     )
     ai.resources = [to_int("200"), to_int("200"), to_int("200"), 0]
@@ -194,7 +194,7 @@ def test_res_jl1_intermediate_builds_barracks(res_loaded):
     assert mil_at <= 8 * 60 * 1000, mil_at
 
 
-def test_res_jl1_beginner_reaches_feudal_or_barracks(res_loaded):
+def test_res_jl1_beginner_builds_barracks(res_loaded):
     """Beginner opener is peasants+footmen: must not ping-pong gold/wood forever."""
     if not JL1.is_file():
         pytest.skip("res jl1 map not present")
@@ -231,12 +231,12 @@ def test_res_jl1_beginner_reaches_feudal_or_barracks(res_loaded):
         world.update()
         names = _type_names(c)
         upg = list(getattr(c, "upgrades", []) or [])
-        if any(n in wanted for n in names) or "feudal_age" in upg:
+        if any(n in wanted for n in names):
             done_at = world.time
             break
 
     assert done_at is not None, (
-        "beginner on jl1 stayed idle (no feudal/barracks); "
+        "beginner on jl1 stayed idle (no barracks); "
         f"types={_type_names(c)} upgrades={list(getattr(c, 'upgrades', []) or [])} "
         f"res={list(getattr(c, 'resources', []) or [])} line={getattr(c, '_line_nb', None)}"
     )

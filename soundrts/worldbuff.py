@@ -49,6 +49,54 @@ def buff_stat_display_value(stat, stored_delta, temporary=True):
 # - revival_time (temporary buffs are removed after death)
 
 
+def unit_buff_list(unit):
+    # ``_buffs`` is set on every Unit at init; the try/except keeps the old
+    # "missing attribute -> empty" behaviour for duck-typed stubs without
+    # paying a getattr() call on the hot path (2.8M calls / 2min cw1).
+    try:
+        return unit._buffs or ()
+    except AttributeError:
+        return ()
+
+
+def has_buff_flag(unit, attr):
+    """True when any active buff on *unit* sets the named status flag."""
+    for b in unit_buff_list(unit):
+        if getattr(b, attr, 0):
+            return True
+    return False
+
+
+def attack_slow_percent_total(unit):
+    total = 0
+    for b in unit_buff_list(unit):
+        total += int(getattr(b, "attack_slow_percent", 0) or 0)
+    return total
+
+
+def speed_slow_percent_total(unit):
+    total = 0
+    for b in unit_buff_list(unit):
+        total += int(getattr(b, "speed_slow_percent", 0) or 0)
+    return total
+
+
+def damage_taken_percent_total(unit):
+    """Sum of damage_taken_percent over active buffs (Corruption / lock-on)."""
+    total = 0
+    for b in unit_buff_list(unit):
+        total += int(getattr(b, "damage_taken_percent", 0) or 0)
+    return total
+
+
+def miss_chance_percent_total(unit):
+    """Sum of miss_chance_percent over active buffs (Faerie Fire)."""
+    total = 0
+    for b in unit_buff_list(unit):
+        total += int(getattr(b, "miss_chance_percent", 0) or 0)
+    return total
+
+
 class Buff:
     is_a = ()  # silence warning
     expanded_is_a = ()  # silence warning
@@ -81,6 +129,21 @@ class Buff:
     op_charge_rdg_trigger_rate = 0  # 远程反冲锋触发率，默认0%
     is_op_charge_active = False     # 是否在反冲锋攻击时主动触发
     reflect_percent = 0  # 反弹所受伤害的比例（0-100）
+    # --- Rule-driven status effects (SC/WC skills) ---
+    stop_actions = 0  # 1: 定身/静滞/变羊 — 冻结行动与指令
+    invulnerable = 0  # 1: 无敌 — 不受任何伤害（神圣护盾/静滞）
+    rooted = 0  # 1: 缠绕 — 不能移动，仍可攻击
+    block_ranged = 0  # 1: 黑暗蜂群 — 免疫远程攻击伤害
+    attack_slow_percent = 0  # 攻击间隔变化百分比（+100 = 攻速减半）
+    speed_slow_percent = 0  # 移速变化百分比（-50 = 减速一半），动态结算
+    explode_harm = 0  # 到期爆炸伤害（显示单位）
+    explode_radius = 0  # 到期爆炸半径（格）
+    block_regen = 0  # 1: 压制回复 — EMP 期间不回护盾/法力
+    spell_vuln_percent = 0  # 法术（直接）伤害承受变化百分比（扩增魔法）
+    lifesteal_percent = 0  # 近战吸血百分比（吸血光环 buff）
+    damage_taken_percent = 0  # 全部伤害承受变化百分比（腐蚀/锁定标记，正=易伤）
+    miss_chance_percent = 0  # 使攻击者未命中概率增加的百分比（妖火）
+    invisible = 0  # 1: 隐形（风行/隐身术），由感知层读取
 
     @classmethod
     def interpret(cls, d):
@@ -131,6 +194,20 @@ class Buff:
             ("op_charge_mdg_trigger_rate", int),
             ("op_charge_rdg_trigger_rate", int),
             ("reflect_percent", int),
+            ("stop_actions", int),
+            ("invulnerable", int),
+            ("rooted", int),
+            ("block_ranged", int),
+            ("attack_slow_percent", int),
+            ("speed_slow_percent", int),
+            ("explode_harm", int),
+            ("explode_radius", int),
+            ("block_regen", int),
+            ("spell_vuln_percent", int),
+            ("lifesteal_percent", int),
+            ("damage_taken_percent", int),
+            ("miss_chance_percent", int),
+            ("invisible", int),
         ]:
             if k in d:
                 # 检查是否已经是整数值
@@ -211,11 +288,14 @@ class Buff:
 
     def _normalize_multi_values(self):
         """标准化多值属性，确保它们与stat的数量匹配"""
-        # 获取stat列表
+        # 获取stat列表；纯状态标记 buff（静滞/缓速/无敌等）可不写 stat，
+        # 此时没有数值变化要应用，只靠 stop_actions 等标志结算。
         if isinstance(self.stat, list):
-            self.stats = self.stat
-        else:
+            self.stats = [s for s in self.stat if s]
+        elif self.stat:
             self.stats = [self.stat]
+        else:
+            self.stats = []
         
         stat_count = len(self.stats)
         
@@ -370,7 +450,44 @@ class Buff:
                         self._apply_variation(host, dv_val, i)
                 self._t -= self.dt
 
-    def stop(self, host):
+    def stop(self, host, expired=False):
+        # 到期爆炸（寄生炸弹等）：仅自然到期时触发，死亡清理时不触发。
+        if expired and int(getattr(self, "explode_harm", 0) or 0) > 0 \
+                and getattr(host, "hp", 0) > 0 and getattr(host, "place", None) is not None \
+                and getattr(host, "world", None) is not None:
+            try:
+                radius = int(getattr(self, "explode_radius", 0) or 0) or 3
+                harm = int(self.explode_harm) * PRECISION
+                author = getattr(self, "author", None)
+                units = host.world.get_objects2(
+                    host.x, host.y, radius * PRECISION,
+                    filter=lambda u: getattr(u, "is_vulnerable", False)
+                    and getattr(u, "hp", 0) > 0 and u is not host,
+                    skip_cache=True,
+                )
+                author_player = getattr(author, "player", None)
+                for u in units:
+                    if has_buff_flag(u, "invulnerable"):
+                        continue
+                    # Explosion harms only the caster's enemies (and the
+                    # host's side is spared), like the damage it replaces.
+                    if author_player is not None and getattr(u, "player", None) is not None:
+                        try:
+                            if not author_player.player_is_an_enemy(u.player):
+                                continue
+                        except Exception:
+                            pass
+                    if getattr(u, "player", None) is not None:
+                        u.player.observe(host)
+                        u.last_attacker = author
+                    u.hp -= harm
+                    if u.hp <= 0:
+                        try:
+                            u.die(author)
+                        except TypeError:
+                            u.die()
+            except Exception:
+                pass
         if self.temporary:
             # 移除每个属性的临时变化
             for i, stat in enumerate(self.stats):

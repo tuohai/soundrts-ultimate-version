@@ -1,0 +1,56 @@
+
+
+
+
+
+
+
+; js3 — starcraft1 multiplayer skirmish map
+; Ported from res/multi/js3.txt topology with starcraft1 economy.
+title 960032
+
+building_land build_site
+starting_units townhall 1 peasant 6
+starting_resources 200 100
+global_population_limit 200
+
+square_width 15
+
+nb_columns 5
+nb_lines 5
+
+
+
+
+west_east_paths a3 d3 a1
+west_east_paths a5 d1 d5
+
+west_east_bridges b2 c4 d3
+
+south_north_paths a1 a4 e1 e4
+south_north_paths b3 c2 d3
+
+south_north_bridges a2 a3 e2 e3
+south_north_bridges b2 c3 d2
+south_north_bridges c1 c4
+
+
+
+mineral_field 200 b1 b5 d1 d5
+mineral_field 150 b2 d4
+mineral_field 750 c3
+
+mineral_field 50 a1 a5 e1 e5
+mineral_field 50 b3 d3
+mineral_field 75 c1 c5
+
+nb_meadows_by_square 2
+additional_meadows a1 a5 e1 e5
+
+
+
+
+nb_players_min 2
+nb_players_max 4
+
+starting_squares b1 b5 d1 d5

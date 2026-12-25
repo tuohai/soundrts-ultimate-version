@@ -1,0 +1,277 @@
+; coding: utf-8
+; warcraft2 localized menu labels (pt-BR)
+
+
+8130 Igreja
+8131 Fortaleza
+8170 Construa uma prefeitura e recrute um exército.
+8171 Colete ouro, madeira e óleo.
+776004 Warcraft 2: Além do Portal Sombrio
+8003 Humano
+8004 Orc
+8006 Ouro
+8007 Madeira
+8008 Óleo
+8010 Mina de ouro
+8011 Floresta
+8012 Campo de petróleo
+
+8100 Prefeitura
+8101 Fazenda
+8103 Quartel
+8104 Estábulo
+8105 Ferreiro
+8106 Madeira de Serraria
+8107 Torre
+8108 Estaleiro
+8109 Óleo de Plataforma
+8110 Altar de Tempestades
+8111 Templo de Condenados
+8112 Camponês
+8113 Servo
+8114 Soldado
+8115 Bruto
+8116 Arqueiro
+8117 Lanceiro
+8118 Cavaleiro
+8119 Assaltante
+8120 Mago
+8121 Clérigo
+8122 Catapulta
+8123 Morte de Cavaleiro
+8124 Transporte de Navio
+8125 Encouraçado
+8126 Melhoria de armas
+8127 Relâmpago
+8128 Bola de fogo
+8177 Fortaleza
+8178 Castelo
+
+7201 Escaramuça do Portal Sombrio
+7202 Colete ouro, madeira e óleo, construa um Quartel e reúna um exército.
+7203 Estabeleça sua base e desdobre um exército.
+7399 Limite de população atingido.
+
+
+; Multiplayer map names
+960001 b1
+960101 b1 (ui-pt-BR)
+960002 b2
+960102 b2 (ui-pt-BR)
+960003 bs1
+960103 bs1 (ui-pt-BR)
+960004 bs2
+960104 bs2 (ui-pt-BR)
+960005 can1
+960105 can1 (ui-pt-BR)
+960006 can2
+960106 can2 (ui-pt-BR)
+960007 can3
+960107 can3 (ui-pt-BR)
+960008 can4
+960108 can4 (ui-pt-BR)
+960009 can5
+960109 can5 (ui-pt-BR)
+960010 ce1
+960110 ce1 (ui-pt-BR)
+960011 ce2
+960111 ce2 (ui-pt-BR)
+960012 ce3
+960112 ce3 (ui-pt-BR)
+960013 ce4
+960113 ce4 (ui-pt-BR)
+960014 ce5
+960114 ce5 (ui-pt-BR)
+960015 cw1-mm
+960115 cw1-mm (ui-pt-BR)
+960016 cw1
+960116 cw1 (ui-pt-BR)
+960017 jl1
+960117 jl1 (ui-pt-BR)
+960018 jl2
+960118 jl2 (ui-pt-BR)
+960019 jl3
+960119 jl3 (ui-pt-BR)
+960020 jl5
+960120 jl5 (ui-pt-BR)
+960021 jl6
+960121 jl6 (ui-pt-BR)
+960022 jl7
+960122 jl7 (ui-pt-BR)
+960023 jl8
+960123 jl8 (ui-pt-BR)
+960024 js1
+960124 js1 (ui-pt-BR)
+960025 js10
+960125 js10 (ui-pt-BR)
+960026 js11
+960126 js11 (ui-pt-BR)
+960027 js12
+960127 js12 (ui-pt-BR)
+960028 js13
+960128 js13 (ui-pt-BR)
+960029 js14
+960129 js14 (ui-pt-BR)
+960030 js15
+960130 js15 (ui-pt-BR)
+960031 js2
+960131 js2 (ui-pt-BR)
+960032 js3
+960132 js3 (ui-pt-BR)
+960033 js4
+960133 js4 (ui-pt-BR)
+960034 js5
+960134 js5 (ui-pt-BR)
+960035 js6
+960135 js6 (ui-pt-BR)
+960036 js7
+960136 js7 (ui-pt-BR)
+960037 js8
+960137 js8 (ui-pt-BR)
+960038 js9
+960138 js9 (ui-pt-BR)
+960039 kel1
+960139 kel1 (ui-pt-BR)
+960040 kel2
+960140 kel2 (ui-pt-BR)
+960041 kel3
+960141 kel3 (ui-pt-BR)
+960042 kel4
+960142 kel4 (ui-pt-BR)
+960043 kel5
+960143 kel5 (ui-pt-BR)
+960044 kel6
+960144 kel6 (ui-pt-BR)
+960045 m1
+960145 m1 (ui-pt-BR)
+960046 m2
+960146 m2 (ui-pt-BR)
+960047 m3
+960147 m3 (ui-pt-BR)
+960048 m4
+960148 m4 (ui-pt-BR)
+960049 m5
+960149 m5 (ui-pt-BR)
+960050 mb1
+960150 mb1 (ui-pt-BR)
+960051 mb2
+960151 mb2 (ui-pt-BR)
+960052 mb3
+960152 mb3 (ui-pt-BR)
+960053 mb4
+960153 mb4 (ui-pt-BR)
+960054 mb5
+960154 mb5 (ui-pt-BR)
+960055 mb6
+960155 mb6 (ui-pt-BR)
+960056 mb7
+960156 mb7 (ui-pt-BR)
+960057 mb8
+960157 mb8 (ui-pt-BR)
+960058 mb9
+960158 mb9 (ui-pt-BR)
+960059 ms1000
+960159 ms1000 (ui-pt-BR)
+960060 ms200
+960160 ms200 (ui-pt-BR)
+960061 ms500
+960161 ms500 (ui-pt-BR)
+960062 onj1
+960162 onj1 (ui-pt-BR)
+960063 pm1
+960163 pm1 (ui-pt-BR)
+960064 pm2
+960164 pm2 (ui-pt-BR)
+960065 pm3
+960165 pm3 (ui-pt-BR)
+960066 pm4
+960166 pm4 (ui-pt-BR)
+960067 pm5
+960167 pm5 (ui-pt-BR)
+960068 pm6
+960168 pm6 (ui-pt-BR)
+960069 pra1
+960169 pra1 (ui-pt-BR)
+960070 pra10
+960170 pra10 (ui-pt-BR)
+960071 pra11
+960171 pra11 (ui-pt-BR)
+960072 pra2
+960172 pra2 (ui-pt-BR)
+960073 pra3
+960173 pra3 (ui-pt-BR)
+960074 pra4
+960174 pra4 (ui-pt-BR)
+960075 pra5
+960175 pra5 (ui-pt-BR)
+960076 pra6
+960176 pra6 (ui-pt-BR)
+960077 pra7
+960177 pra7 (ui-pt-BR)
+960078 pra8
+960178 pra8 (ui-pt-BR)
+960079 pra9
+960179 pra9 (ui-pt-BR)
+960080 qc1
+960180 qc1 (ui-pt-BR)
+960081 qc2
+960181 qc2 (ui-pt-BR)
+960082 qc3
+960182 qc3 (ui-pt-BR)
+960083 sg1
+960183 sg1 (ui-pt-BR)
+960084 sg2
+960184 sg2 (ui-pt-BR)
+960085 sg3
+960185 sg3 (ui-pt-BR)
+960086 sg4
+960186 sg4 (ui-pt-BR)
+960087 swk1
+960187 swk1 (ui-pt-BR)
+960088 swk2a
+960188 swk2a (ui-pt-BR)
+960089 swk2b
+960189 swk2b (ui-pt-BR)
+960090 swk2c
+960190 swk2c (ui-pt-BR)
+960091 z1
+960191 z1 (ui-pt-BR)
+960092 z2
+960192 z2 (ui-pt-BR)
+960093 z3
+960193 z3 (ui-pt-BR)
+960094 z4
+960194 z4 (ui-pt-BR)
+960095 z5-mm
+960195 z5-mm (ui-pt-BR)
+960096 z5
+960196 z5 (ui-pt-BR)
+8300 Gryphon Aviary
+8301 Dragão Roost
+8302 Elven Ranger
+8303 Troll Berserker
+8304 Paladino
+8305 Ogre
+8306 Ogre Mago
+8307 Destroyer
+8308 Submarino
+8309 Gryphon Rider
+8310 Dragão
+8311 Goblin Zeppelin
+8312 Holy Light
+8313 Weapons 2
+8314 Armor 1
+
+; canonical mechanics completion
+8400 Polimorfismo
+8401 Nevasca
+8402 Sede de sangue
+8403 Pressa
+8404 Lentidão
+8405 Invisibilidade
+8406 Cura
+8407 Ressuscitar mortos
+8408 Espiral da morte
+8409 Olho de Kilrogg
+8410 Detecção de vidente
+8411 Zumbi
