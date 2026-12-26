@@ -61,13 +61,22 @@ def parse_tts(text: str) -> Dict[str, str]:
     Accepts both the "key<whitespace>value" and "key = value" forms, same as
     the runtime TextTable parser. Phrase keys (containing a space) are kept
     alongside numeric keys -- they are just as translatable.
+
+    An indented line continues the previous entry (multi-line civ intros),
+    joined with a newline exactly as the runtime does. Without this, each
+    continuation line would be mistaken for an entry keyed by its first word.
     """
     entries: Dict[str, str] = {}
+    current_key = None
     text = text.lstrip("﻿")  # strip a leading BOM, some tts.txt files have one
     for raw_line in text.split("\n"):
         line = raw_line.strip()
         if not line or line.startswith(";") or line.startswith("//"):
             continue
+        if current_key is not None and raw_line[:1] in (" ", "\t"):
+            entries[current_key] += "\n" + line
+            continue
+        current_key = None
         if "=" in line:
             key, value = line.split("=", 1)
             key, value = key.strip(), value.strip()
@@ -79,10 +88,18 @@ def parse_tts(text: str) -> Dict[str, str]:
             value = value.strip()
         if key and value:
             entries[key] = value
+            if " " not in key:
+                current_key = key
     return entries
 
 
-def format_tts(entries: Dict[str, str]) -> str:
+def key_separator(text: str) -> str:
+    """Return the key separator to use next to this tts.txt: a space if the
+    file only uses spaces, else the usual tab."""
+    return "\t" if re.search(r"^\S+\t", text, re.M) else " "
+
+
+def format_tts(entries: Dict[str, str], separator: str = "\t") -> str:
     """Serialize {key: value} back into runtime-parseable tts.txt content.
 
     Phrase keys (containing a space) must use the "key = value" form: the
@@ -91,10 +108,12 @@ def format_tts(entries: Dict[str, str]) -> str:
     """
     lines = ["; coding: utf-8", ""]
     for key, value in entries.items():
+        # continuation lines must be indented to stay part of this entry
+        value = value.replace("\n", "\n  ")
         if " " in key:
             lines.append(f"{key} = {value}")
         else:
-            lines.append(f"{key}\t{value}")
+            lines.append(f"{key}{separator}{value}")
     return "\n".join(lines) + "\n"
 
 

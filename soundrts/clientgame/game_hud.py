@@ -13,6 +13,7 @@ import os
 
 import pygame
 
+from ..lib.arabic_render import render_text
 from ..lib.nofloat import PRECISION
 from ..lib.screen import get_screen
 
@@ -311,7 +312,7 @@ def _make_generated_icon(key, keyword, title_text, size):
     font = pygame.font.SysFont("arial", font_size, bold=True)
     if font.get_height() == 0:
         font = pygame.font.SysFont("consolas", font_size, bold=True)
-    ts = font.render(letter, True, (245, 248, 255))
+    ts = render_text(font, letter, True, (245, 248, 255))
     surf.blit(ts, ((size - ts.get_width()) // 2, (size - ts.get_height()) // 2 - 1))
     pygame.draw.rect(surf, (20, 22, 28), (0, size - 5, size, 5))
     pygame.draw.rect(
@@ -629,7 +630,7 @@ def _draw_selection_stats(interface, screen, *, panel, card_x, font, font_s):
     else:
         text_x = px
 
-    title_s = font.render(_short_label(title, 22), True, (255, 235, 160))
+    title_s = render_text(font, _short_label(title, 22), True, (255, 235, 160))
     screen.blit(title_s, (text_x, py))
 
     # 攻城单位（巨型投石机）打包 / 拆包中：在属性板标题下显示状态。
@@ -643,7 +644,7 @@ def _draw_selection_stats(interface, screen, *, panel, card_x, font, font_s):
         siege_label = ""
     siege_h = 0
     if siege_label:
-        siege_s = font_s.render(siege_label, True, (255, 210, 120))
+        siege_s = render_text(font_s, siege_label, True, (255, 210, 120))
         screen.blit(siege_s, (text_x, py + title_s.get_height() + 1))
         siege_h = siege_s.get_height() + 1
 
@@ -758,10 +759,10 @@ def _draw_selection_stats(interface, screen, *, panel, card_x, font, font_s):
     for i in range(0, len(lines), 2):
         left = lines[i]
         right = lines[i + 1] if i + 1 < len(lines) else ""
-        ls = font_s.render(left, True, (220, 225, 235))
+        ls = render_text(font_s, left, True, (220, 225, 235))
         screen.blit(ls, (stats_x, stats_y))
         if right:
-            rs = font_s.render(right, True, (220, 225, 235))
+            rs = render_text(font_s, right, True, (220, 225, 235))
             screen.blit(rs, (stats_x + box_w // 2 - 4, stats_y))
         stats_y += font_s.get_height() + 1
         if stats_y > box.bottom - 4:
@@ -788,7 +789,7 @@ def _draw_objectives_button(interface, screen):
     border = (255, 220, 120) if hot else (140, 155, 180)
     pygame.draw.rect(screen, fill, rect, border_radius=6)
     pygame.draw.rect(screen, border, rect, 2, border_radius=6)
-    text = font.render(label, True, (240, 240, 245))
+    text = render_text(font, label, True, (240, 240, 245))
     screen.blit(
         text,
         (rect.x + (rect.w - text.get_width()) // 2, rect.y + (rect.h - text.get_height()) // 2),
@@ -889,7 +890,7 @@ def draw_hud(interface):
         if getattr(selected, "nb_args", 0):
             tip = "%s → 点地图选目标" % tip
     if tip:
-        ts = font_s.render(tip, True, (255, 235, 160))
+        ts = render_text(font_s, tip, True, (255, 235, 160))
         screen.blit(ts, (card_x + (cw - ts.get_width()) // 2, label_y))
 
     # --- 队列图标条（属性板右侧）---
@@ -944,7 +945,7 @@ def draw_hud(interface):
                 break
 
         if hover_label and mx < card_x:
-            ts = font_s.render(hover_label, True, (255, 235, 160))
+            ts = render_text(font_s, hover_label, True, (255, 235, 160))
             screen.blit(ts, (_PAD, panel.top + 4))
 
     # 背包 / 装备栏覆盖层（键盘打开或入口按钮打开后）

@@ -10,6 +10,7 @@ import sys
 
 import pygame
 
+from .arabic_render import render_text
 from .screen import get_screen
 
 # Preferred UI window when not fullscreen (classic 400x75 is too small).
@@ -355,7 +356,7 @@ def draw_confirm(*, flip: bool = True) -> None:
                 more = body_font.render("…", True, (200, 200, 200))
                 surf.blit(more, (box.x + 16, y))
                 break
-            img = body_font.render(line, True, (235, 235, 240))
+            img = render_text(body_font, line, True, (235, 235, 240))
             surf.blit(img, (box.x + 16, y))
             y += line_h
     finally:
@@ -391,7 +392,7 @@ def draw_confirm(*, flip: bool = True) -> None:
         ),
     )
     if saved_hint:
-        hint = hint_font.render(saved_hint[:80], True, (160, 170, 190))
+        hint = render_text(hint_font, saved_hint[:80], True, (160, 170, 190))
         surf.blit(hint, (28, h - 28))
     _confirm_yes_rect = yes_r
     _confirm_no_rect = no_r
@@ -498,7 +499,7 @@ def draw_narrative_onto(surf) -> None:
             more = body_font.render("…", True, (200, 200, 200))
             surf.blit(more, (box.x + 16, y))
             break
-        img = body_font.render(line, True, (235, 235, 240))
+        img = render_text(body_font, line, True, (235, 235, 240))
         surf.blit(img, (box.x + 16, y))
         y += line_h
 
@@ -527,7 +528,7 @@ def draw_menu(
     hint_font = _pick_font(15, bold=False)
 
     title = msgparts_to_display_text(title_parts) if title_parts else "Menu"
-    title_img = title_font.render(title[:120], True, (235, 238, 245))
+    title_img = render_text(title_font, title[:120], True, (235, 238, 245))
     surf.blit(title_img, (28, 20))
 
     labels = _menu_labels_for(choices)
@@ -568,7 +569,7 @@ def draw_menu(
         pygame.draw.rect(surf, (70, 78, 95), rect, 1)
         color = (255, 240, 180) if is_sel else (220, 224, 230)
         text = _fit_menu_text(item_font, labels[i], rect.width - 20)
-        img = item_font.render(text, True, color)
+        img = render_text(item_font, text, True, color)
         surf.blit(img, (rect.x + 10, rect.y + (row_h - 2 - img.get_height()) // 2))
         y += row_h
 
@@ -585,7 +586,7 @@ def draw_menu(
                 more = body_font.render("…", True, (200, 200, 200))
                 surf.blit(more, (box.x + 10, ty))
                 break
-            img = body_font.render(line, True, (220, 228, 238))
+            img = render_text(body_font, line, True, (220, 228, 238))
             surf.blit(img, (box.x + 10, ty))
             ty += line_h
 

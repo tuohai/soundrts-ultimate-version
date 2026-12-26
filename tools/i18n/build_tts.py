@@ -23,6 +23,7 @@ from potts import (  # noqa: E402
     DATA_DIR,
     REPO_ROOT,
     format_tts,
+    key_separator,
     lang_dir_for,
     parse_po,
     parse_reference,
@@ -43,7 +44,10 @@ def build_lang(po_path: Path, lang: str) -> None:
     for lang_dir, translated in sorted(by_lang_dir.items()):
         lang_dir.mkdir(parents=True, exist_ok=True)
         tts_path = lang_dir / "tts.txt"
-        tts_path.write_text(format_tts(translated), encoding="utf-8")
+        # same layout as the source file, so the two are easy to compare
+        base_path = lang_dir.parent / "ui" / "tts.txt"
+        separator = key_separator(read_text(base_path)) if base_path.exists() else "\t"
+        tts_path.write_text(format_tts(translated, separator), encoding="utf-8")
         print(f"wrote {tts_path.relative_to(REPO_ROOT)} ({len(translated)} strings)")
 
 
