@@ -61,6 +61,8 @@ _last_spoken_time = {PRIMARY: 0.0, SECONDARY: 0.0}
 _in_match = False
 # Cache needs_sapi32(voice) — probing sapi32 (PowerShell) is expensive.
 _needs_sapi32_cache: dict[str, bool] = {}
+# Whether an Arabic SAPI voice is installed (None = not looked up yet).
+_arabic_voice_installed: Optional[bool] = None
 
 
 def set_in_match(active: bool) -> None:
@@ -74,13 +76,19 @@ def in_match() -> bool:
 
 
 def secondary_voice_enabled() -> bool:
-    """True when the secondary library may carry in-match passive speech."""
+    """True when the secondary library may carry in-match passive speech.
+
+    With an Arabic UI and no Arabic voice installed, the automatic voice would
+    stay silent on every alert, so the primary library (usually the screen
+    reader) carries all speech, as if the secondary library was turned off.
+    """
     try:
         from .. import config
 
-        return bool(int(getattr(config, "secondary_voice_enabled", 1)))
+        enabled = bool(int(getattr(config, "secondary_voice_enabled", 1)))
     except Exception:
-        return True
+        enabled = True
+    return enabled and not _auto_secondary_cannot_read_arabic()
 
 
 def passive_channel() -> str:
@@ -88,6 +96,76 @@ def passive_channel() -> str:
     if _in_match and secondary_voice_enabled():
         return SECONDARY
     return PRIMARY
+
+
+def _arabic_ui() -> bool:
+    try:
+        from .resource import res
+
+        return str(res.language or "").lower().split("-")[0] == "ar"
+    except Exception:
+        return False
+
+
+def _is_arabic_voice(token) -> bool:
+    """True if a SAPI voice token speaks Arabic (any country)."""
+    try:
+        # hexadecimal LCIDs, e.g. "C01" (Egypt) or "401;1"
+        for lcid in str(token.GetAttribute("Language")).split(";"):
+            if lcid.strip() and int(lcid, 16) & 0x3FF == 0x01:
+                return True
+    except Exception:
+        pass
+    try:
+        desc = str(token.GetDescription()).lower()
+    except Exception:
+        return False
+    return "arabic" in desc or "عربي" in desc
+
+
+def _pick_arabic_voice(spvoice) -> bool:
+    """Select the first Arabic SAPI voice. Return True if one was found."""
+    global _arabic_voice_installed
+    found = False
+    try:
+        # A voice already in use (e.g. the Windows default) is kept if it fits.
+        if _is_arabic_voice(spvoice.Voice):
+            found = True
+        else:
+            voices = spvoice.GetVoices()
+            for i in range(int(voices.Count)):
+                tok = voices.Item(i)
+                if _is_arabic_voice(tok):
+                    spvoice.Voice = tok
+                    found = True
+                    break
+    except Exception:
+        pass
+    _arabic_voice_installed = found
+    return found
+
+
+def _auto_secondary_cannot_read_arabic() -> bool:
+    if not _arabic_ui() or not _init_event.is_set():
+        return False
+    try:
+        from . import voice_libs
+
+        voice_libs.load_from_config()
+        if voice_libs.get_voice(SECONDARY) != AUTO:
+            return False
+    except Exception:
+        return False
+    if _arabic_voice_installed is None:
+        _run_on_worker(_pick_arabic_voice)
+    return _arabic_voice_installed is False
+
+
+def _pick_auto_voice(spvoice) -> bool:
+    """Automatic voice: Arabic for an Arabic UI, else the historical choice."""
+    if _arabic_ui():
+        return _pick_arabic_voice(spvoice)
+    return _pick_chinese_voice(spvoice)
 
 
 def _pick_chinese_voice(spvoice) -> bool:
@@ -126,7 +204,7 @@ def _apply_voice_token(spvoice, name: str) -> bool:
         return False
     name = (name or AUTO).strip() or AUTO
     if name == AUTO:
-        _pick_chinese_voice(spvoice)
+        _pick_auto_voice(spvoice)
         return True
     if name == DEFAULT:
         try:
@@ -1110,7 +1188,7 @@ def _apply_voice_token(spvoice, name: str) -> bool:
         return False
     name = (name or AUTO).strip() or AUTO
     if name == AUTO:
-        _pick_chinese_voice(spvoice)
+        _pick_auto_voice(spvoice)
         return True
     if name == DEFAULT:
         try:

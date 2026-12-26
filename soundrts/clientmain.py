@@ -886,6 +886,7 @@ def soundpacks_menu():
 
 _LANGUAGE_NATIVE_NAMES = {
     "en": "English",
+    "ar": "العربية",
     "be": "Беларуская",
     "cs": "Čeština",
     "de": "Deutsch",
