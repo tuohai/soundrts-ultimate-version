@@ -2016,6 +2016,7 @@ mineral_field 500 374,446
 mineral_field 500 128,359
 mineral_field 500 298,29
 mineral_field 500 480,477
+geyser 1 ax49 ax449 qh49 qh449
 
 nb_meadows_by_square 1
 

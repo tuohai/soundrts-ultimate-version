@@ -14,6 +14,7 @@ nb_lines 3
 south_north_paths a1 a2
 gold_mine 500 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3
 gold_mine 750 a1 a3 a1 a3
+oil_patch 40000 a2 a3
 nb_meadows_by_square 6
 
 nb_players_min 2

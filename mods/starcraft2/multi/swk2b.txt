@@ -33,6 +33,7 @@ south_north_bridges b1 b2
 
 mineral_field 12000 b2
 mineral_field 4250 b2
+geyser 1 b1 c2 a2 b3
 
 nb_meadows_by_square 10
 

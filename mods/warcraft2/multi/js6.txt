@@ -184,6 +184,7 @@ west_east_bridges g8
 gold_mine 2000 g8
 forest 500 h8
 #end_random_choice
+oil_patch 40000 d2 c2 d7 b5 k7 i5 k2 j2 f4 i4 b2 m2 b7 g7 m7 h7
 additional_meadows g8 h8
 nb_meadows_by_square 0
 

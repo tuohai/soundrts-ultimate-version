@@ -85,6 +85,7 @@ forest 2000 c1 c11 i1 i11 a3 k3 a9 k9
 forest 1500 e5 e7 g5 g7
 forest 750 f3 f9 c6 h6
 forest 1000 a6 k6 f1 f11
+oil_patch 40000 b1 b9 j1 j9 e1 f6 a5 k5
 
 
 

@@ -189,6 +189,7 @@ forest 20000 o6
 #end_choice
 additional_meadows o6
 #end_random_choice
+oil_patch 40000 a1 d1 g1 j1 m1 b10 e10 h10 k10 n10 a5 f5 k5 o5 c5 h5 m5 b5 d5 e5
 
 
 

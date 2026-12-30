@@ -31,6 +31,7 @@ gold_mine 10000 a4 a20 a40
 forest 750 a2 a8 a16 a31 a22
 forest 2000 a5 a22 a37 a39
 forest 10000 a25 a40
+oil_patch 40000 a2 a7 a9 a14 a19 a24 a29 a34 a38
 
 nb_meadows_by_square 6
 nb_players_min 2

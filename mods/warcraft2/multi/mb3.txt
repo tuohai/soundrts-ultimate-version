@@ -39,6 +39,7 @@ forest 1500 a1 a4 a8 a11 a14 a18 a21
 forest 1500 u1 u4 u8 u11 u14 u18 u21
 forest 1500 d1 h1 k1 n1 r1
 forest 1500 d21 h21 k21 n21 r21
+oil_patch 40000 b1 a10 a20 j1 k20 t1 u10 u20 c1 g1 m1 q1 a3 u3 a7 u7
 
 
 

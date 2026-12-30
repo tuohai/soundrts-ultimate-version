@@ -42,6 +42,7 @@ mineral_field 10500 a2 b2 c2
 mineral_field 14000 a2 b2 c2
 mineral_field 35000 a2 b2 c2
 mineral_field 70000 c2
+geyser 1 b1 c3
 nb_meadows_by_square 9
 additional_meadows c2
 remove_meadows a2 b2

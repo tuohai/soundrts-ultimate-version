@@ -80,7 +80,7 @@ def test_level_skills_unlock_on_level_up():
     assert unit.level == 2
     assert not unit.can_use_skill
 
-    unit.increase_xp(200)
+    unit.increase_xp(100)
     assert unit.level == 3
     assert "skill_basic" in unit.can_use_skill
 

@@ -84,6 +84,7 @@ mineral_field 500 d4 d7 k4 k7 r4 r7
 mineral_field 500 b3 b8 c3 c8 e3 e8 f3 f8 i3 i8 j3 j8 l3 l8 m3 m8 p3 p8 q3 q8 s3 s8 t3 t8
 mineral_field 1000 a2 b2 c2 d2 e2 f2 g2 h2 i2 j2 k2 l2 m2 n2 o2 p2 q2 r2 s2 t2 u2 a9 b9 c9 d9 e9 f9 g9 h9 i9 j9 k9 l9 m9 n9 o9 p9 q9 r9 s9 t9 u9
 mineral_field 1500 a1 b1 c1 d1 e1 f1 g1 h1 i1 j1 k1 l1 m1 n1 o1 p1 q1 r1 s1 t1 u1 a10 b10 c10 d10 e10 f10 g10 h10 i10 j10 k10 l10 m10 n10 o10 p10 q10 r10 s10 t10 u10
+geyser 1 d3 d8 k3 k8 r3 r8 b4 e4 i4 m4 q4 t4
 
 
 

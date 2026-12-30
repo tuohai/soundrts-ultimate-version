@@ -58,6 +58,7 @@ cover .5 0 c7 c9 c4 d3 m7 m9 g3 i3 g13 i13 l13 m12 l3 m4 c12 d13 j6 j10 f6 f10
 additional_meadows c7 c9 c4 d3 m7 m9 g3 i3 g13 i13 l13 m12 l3 m4 c12 d13 j6 j10 f6 f10
 additional_meadows c7 c9 c4 d3 m7 m9 g3 i3 g13 i13 l13 m12 l3 m4 c12 d13 j6 j10 f6 f10
 mineral_field 6000 j6 j10 f6 f10
+geyser 1 f8 h6 h10 g3 g13 j8 m12 m7 h8
 
 
 nb_players_min 2

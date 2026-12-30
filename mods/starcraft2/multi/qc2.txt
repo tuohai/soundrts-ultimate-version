@@ -28,3 +28,4 @@ west_east_paths c2 f2 i2 c11 f11 i11
 south_north_paths b3 b6 b9 k3 k6 k9
 mineral_field 3000 a1 l1 a12 l12 a5 a8 l5 l8 e1 h1 e12 h12 f6 g6 f7 g7
 mineral_field 1250 a1 l1 a12 l12 a5 a8 l5 l8 e1 h1 e12 h12 f6 g6 f7 g7
+geyser 1 b1 k1 a11 l11 a4 a7 l4 l7 d1 g1 e11 h11 f5 g5 e7 h7

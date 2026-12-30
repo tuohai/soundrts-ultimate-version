@@ -205,6 +205,15 @@ def test_workers_can_gather_and_have_correct_intro(mod):
     sc_gas = rules.get("sc_gas_building")
     if sc_gas is not None:
         assert sc_gas.get("is_gather") == 1
+    if mod == "warcraft2":
+        # Regression: oil_rig declared auto_production 1 without is_gather 1,
+        # so _auto_start_gas_production never fired and the rig produced no
+        # oil unless a worker happened to trip-gather from it.
+        rig = rules.get("oil_rig")
+        assert rig.get("is_an_extractor") == 1
+        assert rig.get("is_gather") == 1
+        assert rig.get("auto_production") == 1
+        assert rig.get("production_type") == "resource3"
     style = definitions.style._dict
     assert style["resource1"]["title"] == ["8006"], mod
     assert style["resource2"]["title"] == ["8007"], mod

@@ -26,6 +26,7 @@ mineral_field 500 a6 g2 g9 j5 a6 g2 g9 j5
 mineral_field 3000 c6 e7 f3 g6
 mineral_field 3000 a9 b9 j1 j2
 mineral_field 500 a9 j1 a9 j1
+geyser 1 b3 d1 d8 j7 h1 g1 j4 a5
 nb_meadows_by_square 3
 terrain sea a1 b1 i1 a2 b2 c2 i2 h3 i3 j3 c7 d7 a8 b8 c8 h8 i8 c9 j9
 water a1 b1 i1 a2 b2 c2 i2 h3 i3 j3 c7 d7 a8 b8 c8 h8 i8 c9 j9

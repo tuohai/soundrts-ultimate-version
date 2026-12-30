@@ -4,6 +4,32 @@ Notas de la versión
 
 .. contents::
 
+1.5.3.3
+-------
+
+**Añadido: efectos de sonido sintetizados para los cinco mods RTS clásicos, conectados a cada espacio de estilo**
+
+- **Añadido**: efectos ``.ogg`` originales recién sintetizados en ``mods/starcraft1/ui/effects/``, ``mods/starcraft2/ui/effects/``, ``mods/warcraft1/ui/effects/``, ``mods/warcraft2/ui/effects/`` y ``mods/warcraft3/ui/effects/`` que cubren armas e impactos de unidades, hechizos, trabajo de edificios, recolección, entrega de recursos a la base, selección, movimiento y ambiente.
+- **Añadido**: los sonidos de movimiento distinguen ahora el modo de locomoción (botas, cascos, ruedas, orugas, alas y pasos pesados), así que infantería, caballería, vehículos y unidades aéreas ya no comparten un único paso genérico.
+- **Añadido**: los sonidos de recolección de minerales y gas vespeno, extracción de gas y entrega de recursos están vinculados en ambos mods de StarCraft, y los ruidos repetidos de recolección y ambiente suenan desde el primer golpe en lugar de permanecer mudos durante todo un viaje.
+- **Corregido**: cada archivo de efecto de los cinco mods clásicos se referencia ahora desde el ``ui/style.txt`` de su mod; los sonidos antes huérfanos (54 archivos) están vinculados a espacios de ataque, impacto, recolección, almacenamiento, construcción o movimiento.
+- **Ámbito**: ``mods/starcraft1/ui/``, ``mods/starcraft2/ui/``, ``mods/warcraft1/ui/``, ``mods/warcraft2/ui/``, ``mods/warcraft3/ui/``, ``tools/gen_classic_rts_sfx.py``, ``soundrts/tests/test_classic_rts_mods.py``.
+
+**Corregido: los mapas de StarCraft siempre incluyen gas vespeno y las plataformas petrolíferas de Warcraft 2 producen petróleo**
+
+- **Corregido**: los mapas multijugador de StarCraft 1 y StarCraft 2 incluyen ahora géiseres de gas vespeno junto a los campos de minerales, para que las líneas de unidades que dependen del gas estén realmente disponibles en juego normal.
+- **Corregido**: los mapas multijugador de Warcraft 2 incluyen depósitos ``oil_patch``; una ``oil_rig`` terminada produce ahora petróleo de verdad. La plataforma lleva ``is_an_extractor 1``, ``is_gather 1`` y ``auto_production 1`` con ``production_type resource3``, así que la extracción automática comienza al terminar y descuenta el yacimiento sobre el que se construyó.
+- **Ámbito**: ``mods/starcraft1/multi/``, ``mods/starcraft2/multi/``, ``mods/warcraft2/multi/``, ``mods/warcraft2/rules.txt``, ``soundrts/tests/test_classic_rts_mods.py``.
+
+**Corregido: los héroes de Warcraft 3 pueden subir de nivel en juego normal y revivir a un precio razonable**
+
+- **Problema**: los nueve héroes de Warcraft 3 (``paladin``, ``archmage``, ``mountain_king``, ``blade_master``, ``far_seer``, ``death_knight``, ``lich``, ``demon_hunter``, ``keeper_of_the_grove``) definían ``xp_thresholds`` y atributos de héroe, pero toda unidad ordinaria tenía ``xp_reward 0``, así que matar enemigos no otorgaba experiencia y los héroes en la práctica nunca subían de nivel.
+- **Problema**: cinco héroes cobraban ``revival_cost 100000 0``, un precio imposible de pagar, mientras los otros cuatro no cobraban nada.
+- **Corrección**: las 44 unidades de Warcraft 3 tienen ahora un ``xp_reward`` escalado por coste (unidades básicas 25, avanzadas 50–80, héroes 150), y los nueve héroes comparten ``revival_cost 150 50`` con ``revival_time 40``.
+- **Corrección**: ``increase_xp`` en ``soundrts/worldunit/world_status_update.py`` liquida ahora en bucle en lugar de conceder un solo nivel, de modo que una gran recompensa aplica en orden las estadísticas y los bonus de atributo de cada nivel cruzado (una unidad con ``level_up_reset_xp`` sigue deteniéndose tras su primer nivel, como antes).
+- **Verificado**: un ``paladin`` de nivel 1 que gana 600 XP llega al nivel 3 con sus atributos aumentados; tras morir revive en su altar a los 40 segundos, paga 150 de oro y 50 de madera, y conserva su nivel.
+- **Ámbito**: ``mods/warcraft3/rules.txt``, ``soundrts/worldunit/world_status_update.py``, ``soundrts/tests/test_level_skills.py``, ``soundrts/tests/test_changelog_1533.py``.
+
 1.5.3.2
 -------
 

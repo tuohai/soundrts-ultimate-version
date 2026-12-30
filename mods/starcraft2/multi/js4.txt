@@ -69,6 +69,7 @@ mineral_field 750 a1 a5 e1 e5
 mineral_field 750 a6 a10 e6 e10
 mineral_field 750 b3 d3 b8 d8
 mineral_field 1250 c1 c5 c6 c10
+geyser 1 a2 a4 c2 c4 a7 a9 c7 c9
 
 nb_meadows_by_square 2
 additional_meadows a1 a5 e1 e5

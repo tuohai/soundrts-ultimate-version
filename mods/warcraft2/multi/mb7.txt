@@ -42,6 +42,7 @@ south_north_paths h1 h3 h5 h7
 
 gold_mine 10000 a1 a3 a5 a7 c1 c3 c5 c7 e1 e3 e5 e7 g1 g3 g5 g7
 forest 10000 a1 a3 a5 a7 c1 c3 c5 c7 e1 e3 e5 e7 g1 g3 g5 g7
+oil_patch 40000 b1 a2 a4 a6 d1 c2 c4 c6 f1 e2 e4 e6 h1 g2 g4 g6
 
 
 nb_meadows_by_square 2

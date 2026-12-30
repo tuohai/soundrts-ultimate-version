@@ -28,6 +28,7 @@ forest 1000 a3 a4 b3 b4 c3 c4
 forest 1000 a3 a4 b3 b4 c3 c4
 forest 1000 a3 a4 b3 b4 c3 c4
 forest 750 a5 a5 a6 c1 c2 c2
+oil_patch 40000 a1 b5
 
 nb_meadows_by_square 0
 

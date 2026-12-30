@@ -69,6 +69,7 @@ forest 750 a1 a5 e1 e5
 forest 750 a6 a10 e6 e10
 forest 750 b3 d3 b8 d8
 forest 1500 c1 c5 c6 c10
+oil_patch 40000 a2 a4 c2 c4 a7 a9 c7 c9
 
 nb_meadows_by_square 2
 additional_meadows a1 a5 e1 e5

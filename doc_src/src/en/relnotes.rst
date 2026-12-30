@@ -4,6 +4,32 @@ Release notes
 
 .. contents::
 
+1.5.3.3
+-------
+
+**Added: synthesized sound effects for the five classic RTS mods, wired into every style slot**
+
+- **Added**: newly synthesized original ``.ogg`` effects in ``mods/starcraft1/ui/effects/``, ``mods/starcraft2/ui/effects/``, ``mods/warcraft1/ui/effects/``, ``mods/warcraft2/ui/effects/`` and ``mods/warcraft3/ui/effects/`` covering unit weapons and hits, spells, building work, gathering, returning resources to the base, selection, movement and ambience.
+- **Added**: movement sounds now cover different locomotion types (boots, hooves, wheels, treads, wings and heavy steps), so infantry, cavalry, vehicles and aircraft no longer share one generic step.
+- **Added**: StarCraft mineral and vespene-gas gathering, gas extraction and resource-return sounds are bound in both StarCraft mods, and gathering/ambient repeat noises play from the first strike instead of staying silent for a whole trip.
+- **Fixed**: every effect file in the five classic mods is now referenced from that mod's ``ui/style.txt``; the previously orphaned sounds (54 files) are bound to attack, hit, gather, store, build or movement slots.
+- **Scope**: ``mods/starcraft1/ui/``, ``mods/starcraft2/ui/``, ``mods/warcraft1/ui/``, ``mods/warcraft2/ui/``, ``mods/warcraft3/ui/``, ``tools/gen_classic_rts_sfx.py``, ``soundrts/tests/test_classic_rts_mods.py``.
+
+**Fixed: StarCraft maps always contain vespene gas, and Warcraft 2 oil rigs produce oil**
+
+- **Fixed**: StarCraft 1 and StarCraft 2 multiplayer maps now include vespene gas geysers alongside mineral fields, so gas-based unit lines are actually available in normal play.
+- **Fixed**: Warcraft 2 multiplayer maps include ``oil_patch`` deposits; a completed ``oil_rig`` now actually produces oil. The rig carries ``is_an_extractor 1``, ``is_gather 1`` and ``auto_production 1`` with ``production_type resource3``, so automatic extraction starts on completion and debits the oil patch it was built on.
+- **Scope**: ``mods/starcraft1/multi/``, ``mods/starcraft2/multi/``, ``mods/warcraft2/multi/``, ``mods/warcraft2/rules.txt``, ``soundrts/tests/test_classic_rts_mods.py``.
+
+**Fixed: Warcraft 3 heroes can level up in normal play and revive at a sane price**
+
+- **Problem**: the nine Warcraft 3 heroes (``paladin``, ``archmage``, ``mountain_king``, ``blade_master``, ``far_seer``, ``death_knight``, ``lich``, ``demon_hunter``, ``keeper_of_the_grove``) defined ``xp_thresholds`` and hero attributes, but every ordinary unit had ``xp_reward 0``, so killing enemies granted no experience and heroes effectively never leveled.
+- **Problem**: five heroes charged ``revival_cost 100000 0`` — an unpayable price — while the other four charged nothing at all.
+- **Fix**: all 44 Warcraft 3 units now carry a cost-scaled ``xp_reward`` (basic units 25, advanced units 50–80, heroes 150), and all nine heroes share ``revival_cost 150 50`` with ``revival_time 40``.
+- **Fix**: ``increase_xp`` in ``soundrts/worldunit/world_status_update.py`` now loops instead of granting a single level, so one large award applies every crossed level's stat and attribute bonuses in order (a ``level_up_reset_xp`` unit still stops after its first level, as before).
+- **Verified**: a level 1 ``paladin`` gaining 600 XP reaches level 3 with its attributes grown; after dying it revives at its altar after 40 seconds, pays 150 gold and 50 lumber, and keeps its level.
+- **Scope**: ``mods/warcraft3/rules.txt``, ``soundrts/worldunit/world_status_update.py``, ``soundrts/tests/test_level_skills.py``, ``soundrts/tests/test_changelog_1533.py``.
+
 1.5.3.2
 -------
 

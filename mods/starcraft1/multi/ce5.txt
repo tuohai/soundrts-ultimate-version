@@ -34,6 +34,7 @@ mineral_field 2750 a3 b1 c4 d2
 #end_choice
 mineral_field 2750 a2 b4 c1 d3
 #end_random_choice
+geyser 1 a1 a4 d1 d4
 nb_meadows_by_square 3
 additional_meadows a1 a4 d1 d4
 remove_meadows b2 b3 c2 c3

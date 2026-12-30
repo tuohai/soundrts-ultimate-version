@@ -184,6 +184,7 @@ west_east_bridges g8
 mineral_field 2500 g8
 mineral_field 500 h8
 #end_random_choice
+geyser 1 d2 c2 d7 b5 k7 i5 k2 j2 f4 i4 b2 m2 a6 n6 g7 a3 n3 b7 h7 m7
 additional_meadows g8 h8
 nb_meadows_by_square 0
 

@@ -150,6 +150,7 @@ requires_deposit oil_patch
 resource_type resource3
 extraction_time 2
 extraction_qty 10
+is_gather 1
 auto_production 1
 production_type resource3
 production_qty 10

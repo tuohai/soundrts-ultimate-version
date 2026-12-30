@@ -33,6 +33,7 @@ south_north_bridges b1 b2
 
 gold_mine 10000 b2
 forest 5000 b2
+oil_patch 40000 b1 c2 a2 b3
 
 nb_meadows_by_square 10
 

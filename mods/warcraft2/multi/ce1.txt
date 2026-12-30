@@ -25,6 +25,7 @@ gold_mine 1000 a1 a6 b1 b6 c1 c6
 gold_mine 20000 b3 b4
 forest 1000 a2 a5 b2 b5 c2 c5
 forest 10000 a3 a4 c3 c4
+oil_patch 40000 a1 b5
 nb_meadows_by_square 4
 additional_meadows a3 a4 b3 b4 c3 c4
 remove_meadows a1 a1 a2 a2 a5 a5 a6 a6 b2 b2 b5 b5 c1 c1 c2 c2 c5 c5 c6 c6

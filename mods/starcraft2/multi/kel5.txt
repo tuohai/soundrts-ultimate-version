@@ -14,6 +14,7 @@ nb_lines 3
 south_north_paths a1 a2
 mineral_field 500 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3 a1 a3
 mineral_field 1000 a1 a3 a1 a3
+geyser 1 a2
 nb_meadows_by_square 6
 
 nb_players_min 2

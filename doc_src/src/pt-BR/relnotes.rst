@@ -4,6 +4,32 @@ Notas de lançamento
 
 .. contents::
 
+1.5.3.3
+-------
+
+**Adicionado: efeitos sonoros sintetizados para os cinco mods RTS clássicos, ligados a cada slot de estilo**
+
+- **Adicionado**: efeitos ``.ogg`` originais recém-sintetizados em ``mods/starcraft1/ui/effects/``, ``mods/starcraft2/ui/effects/``, ``mods/warcraft1/ui/effects/``, ``mods/warcraft2/ui/effects/`` e ``mods/warcraft3/ui/effects/`` cobrindo armas e impactos de unidades, feitiços, trabalho de edifícios, coleta, entrega de recursos à base, seleção, movimento e ambiente.
+- **Adicionado**: os sons de movimento agora distinguem o modo de locomoção (botas, cascos, rodas, esteiras, asas e passos pesados), de modo que infantaria, cavalaria, veículos e unidades aéreas não compartilham mais um único passo genérico.
+- **Adicionado**: os sons de coleta de minerais e gás vespeno, extração de gás e entrega de recursos estão ligados nos dois mods de StarCraft, e os ruídos repetidos de coleta e ambiente tocam desde o primeiro golpe em vez de ficarem mudos por uma viagem inteira.
+- **Corrigido**: cada arquivo de efeito nos cinco mods clássicos agora é referenciado pelo respectivo ``ui/style.txt``; os sons antes órfãos (54 arquivos) estão ligados a slots de ataque, impacto, coleta, armazenamento, construção ou movimento.
+- **Escopo**: ``mods/starcraft1/ui/``, ``mods/starcraft2/ui/``, ``mods/warcraft1/ui/``, ``mods/warcraft2/ui/``, ``mods/warcraft3/ui/``, ``tools/gen_classic_rts_sfx.py``, ``soundrts/tests/test_classic_rts_mods.py``.
+
+**Corrigido: os mapas de StarCraft sempre incluem gás vespeno e as plataformas de petróleo de Warcraft 2 produzem petróleo**
+
+- **Corrigido**: os mapas multiplayer de StarCraft 1 e StarCraft 2 agora incluem gêiseres de gás vespeno ao lado dos campos de minerais, para que as linhas de unidades que dependem de gás estejam realmente disponíveis no jogo normal.
+- **Corrigido**: os mapas multiplayer de Warcraft 2 incluem depósitos ``oil_patch``; uma ``oil_rig`` concluída agora produz petróleo de verdade. A plataforma carrega ``is_an_extractor 1``, ``is_gather 1`` e ``auto_production 1`` com ``production_type resource3``, de modo que a extração automática começa na conclusão e debita o depósito onde foi construída.
+- **Escopo**: ``mods/starcraft1/multi/``, ``mods/starcraft2/multi/``, ``mods/warcraft2/multi/``, ``mods/warcraft2/rules.txt``, ``soundrts/tests/test_classic_rts_mods.py``.
+
+**Corrigido: os heróis de Warcraft 3 podem subir de nível no jogo normal e reviver a um preço razoável**
+
+- **Problema**: os nove heróis de Warcraft 3 (``paladin``, ``archmage``, ``mountain_king``, ``blade_master``, ``far_seer``, ``death_knight``, ``lich``, ``demon_hunter``, ``keeper_of_the_grove``) definiam ``xp_thresholds`` e atributos de herói, mas toda unidade comum tinha ``xp_reward 0``, então matar inimigos não concedia experiência e os heróis na prática nunca subiam de nível.
+- **Problema**: cinco heróis cobravam ``revival_cost 100000 0``, um preço impossível de pagar, enquanto os outros quatro não cobravam nada.
+- **Correção**: todas as 44 unidades de Warcraft 3 agora têm um ``xp_reward`` escalonado pelo custo (unidades básicas 25, avançadas 50–80, heróis 150), e os nove heróis compartilham ``revival_cost 150 50`` com ``revival_time 40``.
+- **Correção**: ``increase_xp`` em ``soundrts/worldunit/world_status_update.py`` agora liquida em loop em vez de conceder apenas um nível, de modo que uma grande recompensa aplica em ordem as estatísticas e os bônus de atributo de cada nível cruzado (uma unidade com ``level_up_reset_xp`` ainda para após o primeiro nível, como antes).
+- **Verificado**: um ``paladin`` nível 1 que ganha 600 XP chega ao nível 3 com os atributos crescidos; após morrer, revive em seu altar depois de 40 segundos, paga 150 de ouro e 50 de madeira e conserva o nível.
+- **Escopo**: ``mods/warcraft3/rules.txt``, ``soundrts/worldunit/world_status_update.py``, ``soundrts/tests/test_level_skills.py``, ``soundrts/tests/test_changelog_1533.py``.
+
 1.5.3.2
 -------
 

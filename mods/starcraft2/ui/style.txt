@@ -22,14 +22,16 @@ def resource2
 title 8007
 
 def mineral_field
+noise repeat 7 sc2_gather_mineral sc2_mineral
 title 8006
 intro 8171
-store_resource1 sc2_mineral
+store_resource1 sc2_store_mineral
 
 def geyser
+noise repeat 7 sc2_gather_gas sc2_gas
 title 8007
 intro 8171
-store_resource2 sc2_gas
+store_resource2 sc2_store_gas
 
 def build_field_psi
 title 7240
@@ -43,7 +45,9 @@ noise repeat 6 sc2_larva
 
 def command_center
 is_a townhall
+store_resource1 sc2_store_mineral
 title 8100
+store_resource2 sc2_store_gas
 intro 8170
 keyboard building1
 shortcut c
@@ -53,29 +57,37 @@ complete sc2_complete
 
 def orbital_command
 is_a townhall
+noise repeat 7 sc2_amb_terran
 title 8175
+store_resource1 sc2_store_mineral
 shortcut o
+store_resource2 sc2_store_gas
 complete sc2_complete
 
 def supply_depot
 is_a building
+noise repeat 7 sc2_amb_terran
 title 8101
 keyboard building2
 shortcut d
 
 def bunker
 is_a scouttower
+noise repeat 7 sc2_amb_terran
 title 8107
 shortcut b
-rdg_hit sc2_rifle
+launch_rdg sc2_bunker_fire
+rdg_hit sc2_bunker_hit
 
 def refinery
 is_a building
+noise repeat 7 sc2_amb_terran
 title 8102
 shortcut r
 
 def barracks
 is_a building
+noise repeat 7 sc2_amb_terran
 title 8103
 keyboard building3
 shortcut b
@@ -83,65 +95,80 @@ noise_when_building sc2_rifle
 
 def factory
 is_a building
+noise repeat 7 sc2_amb_terran
 title 8105
 shortcut f
 noise_when_building sc2_tank
 
 def starport
 is_a building
+noise repeat 7 sc2_amb_terran
 title 8106
 shortcut s
 noise_when_building sc2_medivac
 
 def engineering_bay
 is_a building
+noise repeat 7 sc2_amb_terran
 title 8104
 shortcut e
 
 def scv
-noise_when_exploiting_mineral_field repeat 1.6 sc2_mineral
-noise_when_exploiting_refinery repeat 1.6 sc2_gas
+noise_when_exploiting_mineral_field repeat 1.6 sc2_gather_mineral sc2_mineral
+noise_when_exploiting_refinery repeat 1.6 sc2_gather_gas sc2_gas
 is_a peasant
+store_resource1 sc2_store_mineral
 title 8108
+store_resource2 sc2_store_gas
 intro 8171
+noise_when_exploiting_assimilator repeat 1.6 sc2_gather_gas sc2_gas
 keyboard worker
+noise_when_exploiting_extractor repeat 1.6 sc2_gather_gas sc2_gas
 shortcut v
 noise_when_building sc2_rifle
-move sc2_rifle
+move sc2_move_boot_0 sc2_move_boot_1
 death sc2_die
 
 def marine
 is_a footman
+move sc2_move_boot_0 sc2_move_boot_1
 title 8109
 keyboard soldier1
 shortcut m
-launch_rdg sc2_rifle
-rdg_hit sc2_rifle
 death sc2_die
+launch_rdg sc2_marine_fire sc2_rifle
+rdg_hit sc2_marine_hit sc2_rifle_hit
 
 def marauder
 is_a footman
+move sc2_move_boot_0 sc2_move_boot_1
 title 8176
 shortcut a
-launch_rdg sc2_rifle
 death sc2_die
+launch_rdg sc2_marauder_fire
+rdg_hit sc2_marauder_hit
 
 def hellion
 is_a knight
+move sc2_move_tread_0 sc2_move_tread_1
 title 8177
 shortcut h
-launch_rdg sc2_cannon
 death sc2_die
+launch_rdg sc2_hellion_fire
+rdg_hit sc2_hellion_hit
 
 def siege_tank
 is_a knight
+move sc2_move_tread_0 sc2_move_tread_1
 title 8112
 shortcut t
-launch_rdg sc2_tank
 death sc2_die
+launch_rdg sc2_siege_tank_fire
+rdg_hit sc2_siege_tank_hit
 
 def medivac
 is_a footman
+move sc2_move_rotor_0 sc2_move_rotor_1
 title 8178
 shortcut d
 noise repeat 9 sc2_medivac
@@ -149,17 +176,21 @@ death sc2_die
 
 def viking
 is_a footman
+move sc2_move_rotor_0 sc2_move_rotor_1
 title 8179
 shortcut v
-launch_rdg sc2_rifle
 death sc2_die
+launch_rdg sc2_viking_fire
+rdg_hit sc2_viking_hit
 
 def battlecruiser
 is_a knight
+move sc2_move_engine_0 sc2_move_engine_1
 title 8116
 shortcut b
-launch_rdg sc2_cannon
 death sc2_die
+launch_rdg sc2_battlecruiser_fire
+rdg_hit sc2_battlecruiser_hit
 
 def sc2_stimpack
 title 8180
@@ -188,8 +219,11 @@ complete sc2_complete
 
 def nexus
 is_a townhall
+noise_when_building sc2_warp
 title 8120
+store_resource1 sc2_store_mineral
 intro 8170
+store_resource2 sc2_store_gas
 keyboard building1
 shortcut n
 noise repeat 8 sc2_warp
@@ -204,11 +238,13 @@ noise repeat 9 sc2_warp
 
 def assimilator
 is_a building
+noise repeat 7 sc2_amb_protoss
 title 8122
 shortcut a
 
 def gateway
 is_a building
+noise repeat 7 sc2_amb_protoss
 title 8123
 keyboard building3
 shortcut g
@@ -216,98 +252,124 @@ noise_when_building sc2_warp
 
 def cybernetics_core
 is_a building
+noise repeat 7 sc2_amb_protoss
 title 8125
 shortcut c
 
 def robotics_facility
 is_a building
+noise repeat 7 sc2_amb_protoss
 title 8127
 shortcut r
 
 def stargate
 is_a building
+noise repeat 7 sc2_amb_protoss
 title 8126
 shortcut s
 
 def forge
 is_a building
+noise repeat 7 sc2_amb_protoss
 title 8124
 shortcut f
 
 def photon_cannon
 is_a scouttower
+noise repeat 7 sc2_amb_protoss
 title 8130
 shortcut c
-rdg_hit sc2_cannon
+launch_rdg sc2_photon_cannon_fire
+rdg_hit sc2_photon_cannon_hit
 
 def probe
-noise_when_exploiting_mineral_field repeat 1.6 sc2_mineral
-noise_when_exploiting_assimilator repeat 1.6 sc2_gas
+noise_when_exploiting_mineral_field repeat 1.6 sc2_gather_mineral sc2_mineral
+noise_when_exploiting_assimilator repeat 1.6 sc2_gather_gas sc2_gas
 is_a peasant
+store_resource1 sc2_store_mineral
 title 8131
+store_resource2 sc2_store_gas
 intro 8171
+noise_when_exploiting_refinery repeat 1.6 sc2_gather_gas sc2_gas
 keyboard worker
+noise_when_exploiting_extractor repeat 1.6 sc2_gather_gas sc2_gas
 shortcut e
 noise_when_building sc2_warp
-move sc2_warp
+move sc2_move_warp_0 sc2_move_warp_1
 death sc2_die
 
 def zealot
 is_a footman
+move sc2_move_boot_0 sc2_move_boot_1
 title 8132
 keyboard soldier1
 shortcut z
-mdg_hit sc2_zealot
 death sc2_die
+launch_mdg sc2_zealot_mfire sc2_zealot
+mdg_hit sc2_zealot_mhit
 
 def stalker
 is_a footman
+move sc2_move_mech_0 sc2_move_mech_1
 title 8133
 shortcut s
-launch_rdg sc2_warp
 death sc2_die
+launch_rdg sc2_stalker_fire
+rdg_hit sc2_stalker_hit
 
 def sentry
 is_a footman
+move sc2_move_mech_0 sc2_move_mech_1
 title 8184
 shortcut t
-launch_rdg sc2_psi_storm
 death sc2_die
+launch_rdg sc2_sentry_fire
+rdg_hit sc2_sentry_hit
 
 def immortal
 is_a knight
+move sc2_move_heavy_0 sc2_move_heavy_1
 title 8185
 shortcut i
-launch_rdg sc2_cannon
 death sc2_die
+launch_rdg sc2_immortal_fire
+rdg_hit sc2_immortal_hit
 
 def colossus
 is_a knight
+move sc2_move_heavy_0 sc2_move_heavy_1
 title 8186
 shortcut c
-launch_rdg sc2_cannon
 death sc2_die
+launch_rdg sc2_colossus_fire
+rdg_hit sc2_colossus_hit
 
 def phoenix
 is_a footman
+move sc2_move_warp_0 sc2_move_warp_1
 title 8187
 shortcut p
-launch_rdg sc2_warp
 death sc2_die
+launch_rdg sc2_phoenix_fire
+rdg_hit sc2_phoenix_hit
 
 def void_ray
 is_a footman
+move sc2_move_warp_0 sc2_move_warp_1
 title 8188
 shortcut v
-launch_rdg sc2_warp
 death sc2_die
+launch_rdg sc2_void_ray_fire
+rdg_hit sc2_void_ray_hit
 
 def carrier
 is_a knight
+move sc2_move_engine_0 sc2_move_engine_1
 title 8138
 shortcut r
-launch_rdg sc2_warp
 death sc2_die
+launch_rdg sc2_carrier_fire
+rdg_hit sc2_carrier_hit
 
 def sc2_blink
 title 8189
@@ -336,7 +398,9 @@ complete sc2_complete
 
 def hatchery
 is_a townhall
+store_resource1 sc2_store_mineral
 title 8142
+store_resource2 sc2_store_gas
 intro 8170
 keyboard building1
 shortcut h
@@ -346,6 +410,7 @@ complete sc2_complete
 
 def extractor
 is_a building
+noise repeat 7 sc2_amb_zerg
 title 8143
 shortcut e
 
@@ -358,110 +423,138 @@ noise repeat 8 sc2_larva
 
 def baneling_nest
 is_a building
+noise repeat 7 sc2_amb_zerg
 title 8193
 shortcut b
 
 def roach_warren
 is_a building
+noise repeat 7 sc2_amb_zerg
 title 8194
 shortcut r
 
 def hydralisk_den
 is_a building
+noise repeat 7 sc2_amb_zerg
 title 8146
 shortcut d
 
 def lair
 is_a building
+noise repeat 7 sc2_amb_zerg
 title 8145
 shortcut l
 
 def spire
 is_a building
+noise repeat 7 sc2_amb_zerg
 title 8150
 shortcut s
 
 def infestor_pit
 is_a building
+noise repeat 7 sc2_amb_zerg
 title 8195
 shortcut i
 
 def spine_crawler
 is_a scouttower
+noise repeat 7 sc2_amb_zerg
 title 8196
 shortcut c
-rdg_hit sc2_roach
+launch_rdg sc2_spine_crawler_fire
+rdg_hit sc2_spine_crawler_hit
 
 def drone
-noise_when_exploiting_mineral_field repeat 1.6 sc2_mineral
-noise_when_exploiting_extractor repeat 1.6 sc2_gas
+noise_when_exploiting_mineral_field repeat 1.6 sc2_gather_mineral sc2_mineral
+noise_when_exploiting_extractor repeat 1.6 sc2_gather_gas sc2_gas
 is_a peasant
+store_resource1 sc2_store_mineral
 title 8153
+store_resource2 sc2_store_gas
 intro 8171
+noise_when_exploiting_refinery repeat 1.6 sc2_gather_gas sc2_gas
 keyboard worker
+noise_when_exploiting_assimilator repeat 1.6 sc2_gather_gas sc2_gas
 shortcut e
 noise_when_building sc2_larva
-move sc2_larva
+move sc2_move_claw_0 sc2_move_claw_1
 death sc2_die
 
 def zergling
 is_a footman
+move sc2_move_claw_0 sc2_move_claw_1
 title 8155
 keyboard soldier1
 shortcut z
-mdg_hit sc2_zergling
 death sc2_die
+launch_mdg sc2_zergling_mfire sc2_zergling
+mdg_hit sc2_zergling_mhit
 
 def baneling
 is_a footman
+move sc2_move_claw_0 sc2_move_claw_1
 title 8197
 shortcut b
-mdg_hit sc2_hydralisk
 death sc2_die
+launch_mdg sc2_baneling_mfire
+mdg_hit sc2_baneling_mhit
 
 def roach
 is_a footman
+move sc2_move_claw_0 sc2_move_claw_1
 title 8198
 shortcut r
-launch_rdg sc2_roach
 death sc2_die
+launch_rdg sc2_roach_fire sc2_roach
+rdg_hit sc2_roach_hit
 
 def hydralisk
 is_a footman
+move sc2_move_claw_0 sc2_move_claw_1
 title 8156
 shortcut h
-launch_rdg sc2_hydralisk
 death sc2_die
+launch_rdg sc2_hydralisk_fire sc2_hydralisk
+rdg_hit sc2_hydralisk_hit
 
 def mutalisk
 is_a footman
+move sc2_move_wing_0 sc2_move_wing_1
 title 8160
 shortcut m
-launch_rdg sc2_mutalisk
 death sc2_ultralisk
+launch_rdg sc2_mutalisk_fire sc2_mutalisk
+rdg_hit sc2_mutalisk_hit
 
 def corrupter
 is_a footman
+move sc2_move_wing_0 sc2_move_wing_1
 title 8199
 shortcut c
-launch_rdg sc2_mutalisk
 death sc2_die
+launch_rdg sc2_corrupter_fire
+rdg_hit sc2_corrupter_hit
 
 def infestor
 is_a footman
+move sc2_move_claw_0 sc2_move_claw_1
 title 8200
 shortcut f
 noise repeat 10 sc2_larva
 
 def queen
 is_a footman
+move sc2_move_wing_0 sc2_move_wing_1
 title 8163
 shortcut q
-launch_rdg sc2_hydralisk
 death sc2_die
+launch_rdg sc2_queen_fire
+rdg_hit sc2_queen_hit
 
 def overlord
 is_a footman
+move sc2_move_wing_0 sc2_move_wing_1
 title 8154
 shortcut o
 noise repeat 10 sc2_larva
@@ -469,23 +562,28 @@ death sc2_die
 
 def ultralisk
 is_a knight
+move sc2_move_heavy_0 sc2_move_heavy_1
 title 8158
 shortcut u
-mdg_hit sc2_ultralisk
 death sc2_die
+launch_mdg sc2_ultralisk_mfire
+mdg_hit sc2_ultralisk_mhit
 
 def hive
 is_a building
+noise repeat 7 sc2_amb_zerg
 title 8205
 shortcut v
 
 def greater_spire
 is_a building
+noise repeat 7 sc2_amb_zerg
 title 8206
 shortcut g
 
 def ultralisk_cavern
 is_a building
+noise repeat 7 sc2_amb_zerg
 title 8207
 shortcut u
 
@@ -507,199 +605,242 @@ def sc2_muscular_augments
 title 8204
 complete sc2_complete
 
-
 def armory
 is_a building
+noise repeat 7 sc2_amb_terran
 title 8300
 shortcut a
 complete sc2_complete
 
 def fusion_core
 is_a building
+noise repeat 7 sc2_amb_terran
 title 8301
 shortcut f
 complete sc2_complete
 
 def ghost_academy
 is_a building
+noise repeat 7 sc2_amb_terran
 title 8302
 shortcut g
 complete sc2_complete
 
 def planetary_fortress
 is_a building
+noise repeat 7 sc2_amb_terran
 title 8303
+store_resource1 sc2_store_mineral
 shortcut p
+store_resource2 sc2_store_gas
 complete sc2_complete
 
 def missile_turret
 is_a building
+noise repeat 7 sc2_amb_terran
 title 8304
 shortcut m
 complete sc2_complete
+launch_rdg sc2_missile_turret_fire
+rdg_hit sc2_missile_turret_hit
 
 def sensor_tower
 is_a building
+noise repeat 7 sc2_amb_terran
 title 8305
 shortcut s
 complete sc2_complete
 
 def twilight_council
 is_a building
+noise repeat 7 sc2_amb_protoss
 title 8306
 shortcut t
 complete sc2_complete
 
 def robotics_bay
 is_a building
+noise repeat 7 sc2_amb_protoss
 title 8307
 shortcut r
 complete sc2_complete
 
 def fleet_beacon
 is_a building
+noise repeat 7 sc2_amb_protoss
 title 8308
 shortcut f
 complete sc2_complete
 
 def templar_archives
 is_a building
+noise repeat 7 sc2_amb_protoss
 title 8309
 shortcut t
 complete sc2_complete
 
 def dark_shrine
 is_a building
+noise repeat 7 sc2_amb_protoss
 title 8310
 shortcut d
 complete sc2_complete
 
 def shield_battery
 is_a building
+noise repeat 7 sc2_amb_protoss
 title 8311
 shortcut s
 complete sc2_complete
 
 def warp_gate
 is_a building
+noise repeat 7 sc2_amb_protoss
 title 8312
 shortcut w
 complete sc2_complete
 
 def evolution_chamber
 is_a building
+noise repeat 7 sc2_amb_zerg
 title 8313
 shortcut e
 complete sc2_complete
 
 def lurker_den
 is_a building
+noise repeat 7 sc2_amb_zerg
 title 8314
 shortcut l
 complete sc2_complete
 
 def spore_crawler
 is_a building
+noise repeat 7 sc2_amb_zerg
 title 8315
 shortcut s
 complete sc2_complete
+launch_rdg sc2_spore_crawler_fire
+rdg_hit sc2_spore_crawler_hit
 
 def reaper
 is_a footman
+move sc2_move_boot_0 sc2_move_boot_1
 title 8316
 shortcut r
-launch_rdg sc2_rifle
 death sc2_die
+launch_rdg sc2_reaper_fire
+rdg_hit sc2_reaper_hit
 
 def ghost
 is_a footman
+move sc2_move_boot_0 sc2_move_boot_1
 title 8317
 shortcut g
-launch_rdg sc2_rifle
 death sc2_die
+launch_rdg sc2_ghost_fire
+rdg_hit sc2_ghost_hit
 
 def hellbat
 is_a footman
+move sc2_move_mech_0 sc2_move_mech_1
 title 8318
 shortcut h
-mdg_hit sc2_zealot
 death sc2_die
+launch_mdg sc2_hellbat_mfire
+mdg_hit sc2_hellbat_mhit
 
 def widow_mine
 is_a footman
+move sc2_move_wheel_0 sc2_move_wheel_1
 title 8319
 shortcut w
-launch_rdg sc2_rifle
 death sc2_die
+launch_rdg sc2_widow_mine_fire
+rdg_hit sc2_widow_mine_hit
 
 def thor
 is_a footman
+move sc2_move_tread_0 sc2_move_tread_1
 title 8320
 shortcut t
-launch_rdg sc2_rifle
 death sc2_die
+launch_rdg sc2_thor_fire
+rdg_hit sc2_thor_hit
 
 def cyclone
 is_a footman
+move sc2_move_tread_0 sc2_move_tread_1
 title 8321
 shortcut c
-launch_rdg sc2_rifle
 death sc2_die
+launch_rdg sc2_cyclone_fire
+rdg_hit sc2_cyclone_hit
 
 def banshee
 is_a footman
+move sc2_move_rotor_0 sc2_move_rotor_1
 title 8322
 shortcut b
-launch_rdg sc2_rifle
 death sc2_die
+launch_rdg sc2_banshee_fire
+rdg_hit sc2_banshee_hit
 
 def raven
 is_a footman
+move sc2_move_rotor_0 sc2_move_rotor_1
 title 8323
 shortcut r
-launch_rdg sc2_warp
 death sc2_die
 
 def liberator
 is_a footman
+move sc2_move_rotor_0 sc2_move_rotor_1
 title 8324
 shortcut l
-launch_rdg sc2_rifle
 death sc2_die
+launch_rdg sc2_liberator_fire
+rdg_hit sc2_liberator_hit
 
 def adept
 is_a footman
+move sc2_move_boot_0 sc2_move_boot_1
 title 8325
 shortcut a
-launch_rdg sc2_rifle
 death sc2_die
+launch_rdg sc2_adept_fire
+rdg_hit sc2_adept_hit
 
 def high_templar
 is_a footman
+move sc2_move_warp_0 sc2_move_warp_1
 title 8326
 shortcut h
-launch_rdg sc2_warp
 death sc2_die
 
 def dark_templar
 is_a footman
+move sc2_move_boot_0 sc2_move_boot_1
 title 8327
 shortcut d
-mdg_hit sc2_zealot
 death sc2_die
+launch_mdg sc2_dark_templar_mfire
+mdg_hit sc2_dark_templar_mhit
 
 def archon
 is_a footman
+move sc2_move_warp_0 sc2_move_warp_1
 title 8328
 shortcut a
-mdg_hit sc2_zealot
 death sc2_die
+launch_mdg sc2_archon_mfire
+mdg_hit sc2_archon_mhit
 
 def disruptor
 is_a footman
+move sc2_move_mech_0 sc2_move_mech_1
 title 8329
 shortcut d
-launch_rdg sc2_warp
 death sc2_die
 
 def observer
@@ -711,51 +852,59 @@ complete sc2_complete
 
 def warp_prism
 is_a footman
+move sc2_move_warp_0 sc2_move_warp_1
 title 8331
 shortcut w
-launch_rdg sc2_rifle
 death sc2_die
 
 def oracle
 is_a footman
+move sc2_move_warp_0 sc2_move_warp_1
 title 8332
 shortcut o
-launch_rdg sc2_warp
 death sc2_die
+launch_rdg sc2_oracle_fire
+rdg_hit sc2_oracle_hit
 
 def tempest
 is_a footman
+move sc2_move_warp_0 sc2_move_warp_1
 title 8333
 shortcut t
-launch_rdg sc2_rifle
 death sc2_die
+launch_rdg sc2_tempest_fire
+rdg_hit sc2_tempest_hit
 
 def mothership
 is_a footman
+move sc2_move_engine_0 sc2_move_engine_1
 title 8334
 shortcut m
-launch_rdg sc2_warp
 death sc2_die
 
 def ravager
 is_a footman
+move sc2_move_claw_0 sc2_move_claw_1
 title 8335
 shortcut r
-launch_rdg sc2_rifle
 death sc2_die
+launch_rdg sc2_ravager_fire
+rdg_hit sc2_ravager_hit
 
 def lurker
 is_a footman
+move sc2_move_claw_0 sc2_move_claw_1
 title 8336
 shortcut l
-launch_rdg sc2_rifle
 death sc2_die
+launch_rdg sc2_lurker_fire
+rdg_hit sc2_lurker_hit
 
 def swarm_host
 is_a footman
+move sc2_move_claw_0 sc2_move_claw_1
 title 8337
 shortcut s
-launch_rdg sc2_warp
 death sc2_die
 
 def overseer
@@ -766,16 +915,18 @@ complete sc2_complete
 
 def brood_lord
 is_a footman
+move sc2_move_wing_0 sc2_move_wing_1
 title 8339
 shortcut b
-launch_rdg sc2_rifle
 death sc2_die
+launch_rdg sc2_brood_lord_fire
+rdg_hit sc2_brood_lord_hit
 
 def viper
 is_a footman
+move sc2_move_wing_0 sc2_move_wing_1
 title 8340
 shortcut v
-launch_rdg sc2_warp
 death sc2_die
 
 def sc2_emp_round
@@ -887,27 +1038,32 @@ def sc2_metabolic_boost
 title 8365
 complete sc2_complete
 
-
 def cloaked_ghost
 is_a footman
+move sc2_move_boot_0 sc2_move_boot_1
 title 8366
 shortcut c
-launch_rdg sc2_complete
 death sc2_complete
+launch_rdg sc2_ghost_fire
+rdg_hit sc2_ghost_hit
 
 def cloaked_banshee
 is_a footman
+move sc2_move_rotor_0 sc2_move_rotor_1
 title 8367
 shortcut c
-launch_rdg sc2_complete
 death sc2_complete
+launch_rdg sc2_banshee_fire
+rdg_hit sc2_banshee_hit
 
 def burrowed_lurker
 is_a footman
+move sc2_move_claw_0 sc2_move_claw_1
 title 8368
 shortcut b
-launch_rdg sc2_complete
 death sc2_complete
+launch_rdg sc2_lurker_fire
+rdg_hit sc2_lurker_hit
 
 def sc2_cloaking_field
 title 8369
@@ -924,89 +1080,88 @@ title 8005
 
 def larva
 is_a footman
+move sc2_move_claw_0 sc2_move_claw_1
 title 8201
 keyboard soldier1
 shortcut x
+
 def locust
 is_a footman
+move sc2_move_claw_0 sc2_move_claw_1
 title 8347
 keyboard soldier1
 shortcut x
+launch_mdg sc2_locust_mfire
+mdg_hit sc2_locust_mhit
+
 def auto_turret
 is_a archer
+move sc2_move_mech_0 sc2_move_mech_1
 title 8343
 keyboard soldier2
 shortcut x
 
 ; ---------- canonical mechanics completion ----------
+launch_rdg sc2_auto_turret_fire
+rdg_hit sc2_auto_turret_hit
 
 def sc2_corruption
 title 8400
 alert sc2_alert
 use_complete sc2_rifle
 
-
 def sc2_seeker_missile
 title 8401
 alert sc2_alert
 use_complete sc2_rifle
-
 
 def sc2_lock_on
 title 8402
 alert sc2_alert
 use_complete sc2_rifle
 
-
 def sc2_feedback
 title 8403
 alert sc2_alert
 use_complete sc2_rifle
-
 
 def sc2_guardian_shield
 title 8404
 alert sc2_alert
 use_complete sc2_rifle
 
-
 def sc2_blinding_cloud
 title 8405
 alert sc2_alert
 use_complete sc2_rifle
-
 
 def sc2_neural_parasite
 title 8406
 alert sc2_alert
 use_complete sc2_rifle
 
-
 def sc2_transfuse
 title 8407
 alert sc2_alert
 use_complete sc2_rifle
-
 
 def sc2_corrosive_bile
 title 8408
 alert sc2_alert
 use_complete sc2_rifle
 
-
 def sc2_oracle_pulsar
 title 8409
 alert sc2_alert
 use_complete sc2_rifle
-
 
 def sc2_oracle_revelation
 title 8410
 alert sc2_alert
 use_complete sc2_rifle
 
-
 def sc2_tempest_disruption
 title 8411
 alert sc2_alert
 use_complete sc2_rifle
+

@@ -30,6 +30,7 @@ gold_mine 5000 f1 f2 h1 h2
 forest 5000 a1 a2 m1 m2
 forest 1000 c1 c2 d1 d2 k1 k2 j1 j2
 forest 2000 e1 e2 f1 f2 i1 i2 h1 h2
+oil_patch 40000 a1 a2 k1 k2 g1 g2 e1 h1
 
 nb_meadows_by_square 3
 

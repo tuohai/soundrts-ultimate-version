@@ -51,6 +51,7 @@ forest 750 h4
 forest 750 h6
 #end_random_choice
 forest 4000 e5
+oil_patch 40000 d1 a4 e8 i4 e4
 nb_meadows_by_square 4
 
 

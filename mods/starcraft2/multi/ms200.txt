@@ -1180,6 +1180,7 @@ mineral_field 500 133,172
 mineral_field 500 105,5
 mineral_field 500 95,133
 mineral_field 500 49,9
+geyser 1 t19 t179 fx19 fx179
 
 nb_meadows_by_square 1
 

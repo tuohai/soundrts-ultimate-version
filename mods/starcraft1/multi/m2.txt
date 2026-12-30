@@ -104,6 +104,7 @@ mineral_field 5000 13,3 13,8 13,13
 
 mineral_field 1000 2,2 2,7 2,12 7,2 7,7 7,12 12,2 12,7 12,12
 mineral_field 1000 4,4 4,9 4,14 9,4 9,9 9,14 14,4 14,9 14,14
+geyser 1 c2 c7 c12 h2 h7 h12 m2 m7 m12
 
 nb_meadows_by_square 4
 

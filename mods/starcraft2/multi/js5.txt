@@ -238,6 +238,7 @@ mineral_field 1250 d5 e4
 mineral_field 6000 d5 e4
 mineral_field 1250 d4 e5
 #end_random_choice
+geyser 1 c1 a3 a6 b6 f1 h3 h6 f8 c5 b3 g6 g3 c2 f2 c8 f7 d3 e3 f5
 
 nb_meadows_by_square 2
 remove_meadows c3 c3 d3 d3 e3 e3 f3 f3

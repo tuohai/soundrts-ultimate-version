@@ -24,13 +24,14 @@ title 8007
 def mineral_field
 title 8006
 intro 8171
-store_resource1 sc1_mineral
-noise repeat 7 sc1_mineral
+store_resource1 sc1_store_mineral
+noise repeat 7 sc1_gather_mineral sc1_mineral
 
 def geyser
+noise repeat 7 sc1_gather_gas sc1_gas
 title 8007
 intro 8171
-store_resource2 sc1_gas
+store_resource2 sc1_store_gas
 
 def build_field_psi
 title 7240
@@ -44,7 +45,9 @@ noise repeat 6 sc1_creep
 
 def command_center
 is_a townhall
+store_resource1 sc1_store_mineral
 title 8100
+store_resource2 sc1_store_gas
 intro 8170
 keyboard building1
 shortcut c
@@ -61,6 +64,7 @@ noise repeat 8 sc1_terran_idle
 
 def refinery
 is_a building
+noise repeat 7 sc1_amb_terran
 title 8102
 shortcut r
 noise_if_damaged sc1_alert
@@ -75,98 +79,124 @@ noise_when_building sc1_terran_build
 
 def engineering_bay
 is_a building
+noise repeat 7 sc1_amb_terran
 title 8104
 shortcut e
 
 def factory
 is_a building
+noise_when_building sc1_terran_build
 title 8105
 shortcut f
 noise repeat 7 sc1_terran_idle
 
 def starport
 is_a building
+noise repeat 7 sc1_amb_terran
 title 8106
 shortcut s
 
 def bunker
 is_a scouttower
+noise repeat 7 sc1_amb_terran
 title 8107
 shortcut u
-mdg_hit sc1_terran_attack
-rdg_hit sc1_terran_attack
+launch_rdg sc1_bunker_fire
+rdg_hit sc1_bunker_hit
+mdg_hit sc1_bunker_hit
 
 def scv
-noise_when_exploiting_mineral_field repeat 1.6 sc1_mineral
-noise_when_exploiting_refinery repeat 1.6 sc1_gas
+noise_when_exploiting_mineral_field repeat 1.6 sc1_gather_mineral sc1_mineral
+noise_when_exploiting_refinery repeat 1.6 sc1_gather_gas sc1_gas
 is_a peasant
+store_resource1 sc1_store_mineral
 title 8108
+store_resource2 sc1_store_gas
 intro 8171
+noise_when_exploiting_assimilator repeat 1.6 sc1_gather_gas sc1_gas
 keyboard worker
+noise_when_exploiting_extractor repeat 1.6 sc1_gather_gas sc1_gas
 shortcut v
 noise repeat 9 sc1_terran_select
 noise_when_building sc1_terran_build
-move sc1_terran_build
+move sc1_move_boot_0 sc1_move_boot_1
 death sc1_terran_die
 
 def marine
 is_a footman
+move sc1_move_boot_0 sc1_move_boot_1
 title 8109
 keyboard soldier1
 shortcut m
 noise repeat 12 sc1_terran_select
-rdg_hit sc1_terran_attack
-launch_rdg sc1_terran_attack
 death sc1_terran_die
+launch_rdg sc1_marine_fire sc1_terran_attack
+rdg_hit sc1_marine_hit sc1_terran_hit
 
 def firebat
 is_a footman
+move sc1_move_boot_0 sc1_move_boot_1
 title 8110
 shortcut f
-mdg_hit sc1_terran_attack
 death sc1_terran_die
+launch_mdg sc1_firebat_mfire
+mdg_hit sc1_firebat_mhit
 
 def vulture
 is_a knight
 title 8111
 shortcut v
-move sc1_terran_idle
-launch_rdg sc1_terran_attack
+move sc1_move_wheel_0 sc1_move_wheel_1
 death sc1_explosion
+launch_rdg sc1_vulture_fire
+rdg_hit sc1_vulture_hit
 
 def siege_tank
 is_a knight
+move sc1_move_tread_0 sc1_move_tread_1
 title 8112
 shortcut t
-launch_rdg sc1_terran_attack
 death sc1_explosion
+launch_rdg sc1_siege_tank_fire
+launch_mdg sc1_siege_tank_mfire
+rdg_hit sc1_siege_tank_hit
+mdg_hit sc1_siege_tank_mhit
 
 def goliath
 is_a knight
+move sc1_move_tread_0 sc1_move_tread_1
 title 8113
 shortcut g
-launch_rdg sc1_terran_attack
 death sc1_explosion
+launch_rdg sc1_goliath_fire
+rdg_hit sc1_goliath_hit
+launch_mdg sc1_goliath_mfire
+mdg_hit sc1_goliath_mhit
 
 def wraith
 is_a footman
+move sc1_move_rotor_0 sc1_move_rotor_1
 title 8114
 shortcut w
-launch_rdg sc1_laser
 death sc1_explosion
+launch_rdg sc1_wraith_fire
+rdg_hit sc1_wraith_hit
 
 def science_vessel
 is_a footman
+move sc1_move_rotor_0 sc1_move_rotor_1
 title 8115
 shortcut s
 noise repeat 8 sc1_psi
 
 def battlecruiser
 is_a knight
+move sc1_move_engine_0 sc1_move_engine_1
 title 8116
 shortcut b
-launch_rdg sc1_terran_attack
 death sc1_explosion
+launch_rdg sc1_battlecruiser_fire
+rdg_hit sc1_battlecruiser_hit
 
 def sc1_irradiate
 title 8117
@@ -194,7 +224,9 @@ complete sc1_complete
 
 def nexus
 is_a townhall
+store_resource1 sc1_store_mineral
 title 8120
+store_resource2 sc1_store_gas
 intro 8170
 keyboard building1
 shortcut n
@@ -211,6 +243,7 @@ noise repeat 9 sc1_psi
 
 def assimilator
 is_a building
+noise repeat 7 sc1_amb_protoss
 title 8122
 shortcut a
 
@@ -224,102 +257,129 @@ noise_when_building sc1_protoss_build
 
 def forge
 is_a building
+noise repeat 7 sc1_amb_protoss
 title 8124
 shortcut f
 
 def cybernetics_core
 is_a building
+noise repeat 7 sc1_amb_protoss
 title 8125
 shortcut c
 
 def stargate
 is_a building
+noise repeat 7 sc1_amb_protoss
 title 8126
 shortcut s
 
 def robotics_facility
 is_a building
+noise repeat 7 sc1_amb_protoss
 title 8127
 shortcut r
 
 def templar_archives
 is_a building
+noise repeat 7 sc1_amb_protoss
 title 8128
 shortcut t
 
 def fleet_beacon
 is_a building
+noise repeat 7 sc1_amb_protoss
 title 8129
 shortcut e
 
 def photon_cannon
 is_a scouttower
+noise repeat 7 sc1_amb_protoss
 title 8130
 shortcut c
-rdg_hit sc1_laser
+launch_rdg sc1_photon_cannon_fire
+rdg_hit sc1_photon_cannon_hit
 
 def probe
-noise_when_exploiting_mineral_field repeat 1.6 sc1_mineral
-noise_when_exploiting_assimilator repeat 1.6 sc1_gas
+noise_when_exploiting_mineral_field repeat 1.6 sc1_gather_mineral sc1_mineral
+noise_when_exploiting_assimilator repeat 1.6 sc1_gather_gas sc1_gas
 is_a peasant
+store_resource1 sc1_store_mineral
 title 8131
+store_resource2 sc1_store_gas
 intro 8171
+noise_when_exploiting_refinery repeat 1.6 sc1_gather_gas sc1_gas
 keyboard worker
+noise_when_exploiting_extractor repeat 1.6 sc1_gather_gas sc1_gas
 shortcut e
 noise repeat 9 sc1_protoss_select
 noise_when_building sc1_protoss_build
-move sc1_protoss_build
+move sc1_move_warp_0 sc1_move_warp_1
 death sc1_protoss_die
 
 def zealot
 is_a footman
+move sc1_move_boot_0 sc1_move_boot_1
 title 8132
 keyboard soldier1
 shortcut z
 noise repeat 12 sc1_protoss_select
-mdg_hit sc1_protoss_attack
 death sc1_protoss_die
+launch_mdg sc1_zealot_mfire sc1_protoss_attack
+mdg_hit sc1_zealot_mhit
 
 def dragoon
 is_a archer
+move sc1_move_mech_0 sc1_move_mech_1
 title 8133
 shortcut d
-launch_rdg sc1_laser
 death sc1_protoss_die
+launch_rdg sc1_dragoon_fire sc1_protoss_attack
+rdg_hit sc1_dragoon_hit
 
 def high_templar
 is_a footman
+move sc1_move_warp_0 sc1_move_warp_1
 title 8134
 shortcut h
 noise repeat 10 sc1_psi
+launch_mdg sc1_high_templar_mfire
+mdg_hit sc1_high_templar_mhit
 
 def dark_templar
 is_a footman
+move sc1_move_boot_0 sc1_move_boot_1
 title 8135
 shortcut k
-mdg_hit sc1_protoss_attack
 death sc1_protoss_die
+launch_mdg sc1_dark_templar_mfire
+mdg_hit sc1_dark_templar_mhit
 
 def reaver
 is_a knight
+move sc1_move_mech_0 sc1_move_mech_1
 title 8136
 shortcut r
-launch_rdg sc1_protoss_attack
 death sc1_explosion
+launch_rdg sc1_reaver_fire
+rdg_hit sc1_reaver_hit
 
 def corsair
 is_a footman
+move sc1_move_rotor_0 sc1_move_rotor_1
 title 8137
 shortcut c
-launch_rdg sc1_laser
 death sc1_explosion
+launch_rdg sc1_corsair_fire
+rdg_hit sc1_corsair_hit
 
 def carrier
 is_a knight
+move sc1_move_engine_0 sc1_move_engine_1
 title 8138
 shortcut r
-launch_rdg sc1_laser
 death sc1_explosion
+launch_rdg sc1_carrier_fire
+rdg_hit sc1_carrier_hit
 
 def sc1_psi_storm
 title 8139
@@ -342,7 +402,9 @@ complete sc1_complete
 
 def hatchery
 is_a townhall
+store_resource1 sc1_store_mineral
 title 8142
+store_resource2 sc1_store_gas
 intro 8170
 keyboard building1
 shortcut h
@@ -352,6 +414,7 @@ complete sc1_complete
 
 def extractor
 is_a building
+noise repeat 7 sc1_amb_zerg
 title 8143
 shortcut e
 
@@ -364,60 +427,74 @@ noise repeat 8 sc1_zerg_idle
 
 def lair
 is_a building
+noise repeat 7 sc1_amb_zerg
 title 8145
 shortcut l
 
 def hydralisk_den
 is_a building
+noise repeat 7 sc1_amb_zerg
 title 8146
 shortcut d
 
 def lurker_den
 is_a building
+noise repeat 7 sc1_amb_zerg
 title 8147
 shortcut k
 
 def ultralisk_cavern
 is_a building
+noise repeat 7 sc1_amb_zerg
 title 8148
 shortcut u
 
 def defiler_mound
 is_a building
+noise repeat 7 sc1_amb_zerg
 title 8149
 shortcut m
 
 def spire
 is_a building
+noise repeat 7 sc1_amb_zerg
 title 8150
 shortcut s
 
 def greater_spire
 is_a building
+noise repeat 7 sc1_amb_zerg
 title 8151
 shortcut g
 
 def sunken_colony
 is_a scouttower
+noise repeat 7 sc1_amb_zerg
 title 8152
 shortcut c
-rdg_hit sc1_zerg_attack
+launch_rdg sc1_sunken_colony_fire
+rdg_hit sc1_sunken_colony_hit
 
 def drone
-noise_when_exploiting_mineral_field repeat 1.6 sc1_mineral
-noise_when_exploiting_extractor repeat 1.6 sc1_gas
+noise_when_exploiting_mineral_field repeat 1.6 sc1_gather_mineral sc1_mineral
+noise_when_exploiting_extractor repeat 1.6 sc1_gather_gas sc1_gas
 is_a peasant
+store_resource1 sc1_store_mineral
 title 8153
+store_resource2 sc1_store_gas
 intro 8171
+noise_when_exploiting_refinery repeat 1.6 sc1_gather_gas sc1_gas
 keyboard worker
+noise_when_exploiting_assimilator repeat 1.6 sc1_gather_gas sc1_gas
 shortcut e
 noise repeat 9 sc1_zerg_select
 noise_when_building sc1_zerg_build
-move sc1_zerg_build
+move sc1_move_claw_0 sc1_move_claw_1
 death sc1_zerg_die
 
 def overlord
 is_a footman
+move sc1_move_wing_0 sc1_move_wing_1
 title 8154
 shortcut o
 noise repeat 10 sc1_zerg_idle
@@ -425,66 +502,84 @@ death sc1_zerg_die
 
 def zergling
 is_a footman
+move sc1_move_claw_0 sc1_move_claw_1
 title 8155
 keyboard soldier1
 shortcut z
 noise repeat 12 sc1_zerg_select
-mdg_hit sc1_zerg_attack
 death sc1_zerg_die
+launch_mdg sc1_zergling_mfire sc1_zerg_attack
+mdg_hit sc1_zergling_mhit
 
 def hydralisk
 is_a archer
+move sc1_move_claw_0 sc1_move_claw_1
 title 8156
 shortcut h
-launch_rdg sc1_zerg_attack
 death sc1_zerg_die
+launch_rdg sc1_hydralisk_fire sc1_zerg_attack
+rdg_hit sc1_hydralisk_hit
 
 def lurker
 is_a archer
+move sc1_move_claw_0 sc1_move_claw_1
 title 8157
 shortcut l
-launch_rdg sc1_zerg_attack
 death sc1_zerg_die
+launch_rdg sc1_lurker_fire
+rdg_hit sc1_lurker_hit
 
 def ultralisk
 is_a knight
+move sc1_move_heavy_0 sc1_move_heavy_1
 title 8158
 shortcut u
-mdg_hit sc1_zerg_attack
 death sc1_zerg_die
+launch_mdg sc1_ultralisk_mfire
+mdg_hit sc1_ultralisk_mhit
 
 def defiler
 is_a footman
+move sc1_move_claw_0 sc1_move_claw_1
 title 8159
 shortcut f
 noise repeat 10 sc1_creep
 
 def mutalisk
 is_a archer
+move sc1_move_wing_0 sc1_move_wing_1
 title 8160
 shortcut m
-launch_rdg sc1_zerg_attack
 death sc1_zerg_die
+launch_rdg sc1_mutalisk_fire
+rdg_hit sc1_mutalisk_hit
 
 def guardian
 is_a archer
+move sc1_move_wing_0 sc1_move_wing_1
 title 8161
 shortcut g
-launch_rdg sc1_zerg_attack
 death sc1_zerg_die
+launch_rdg sc1_guardian_fire
+rdg_hit sc1_guardian_hit
 
 def devourer
 is_a archer
+move sc1_move_wing_0 sc1_move_wing_1
 title 8162
 shortcut d
-launch_rdg sc1_zerg_attack
 death sc1_zerg_die
+launch_rdg sc1_devourer_fire
+rdg_hit sc1_devourer_hit
 
 def queen
 is_a footman
+move sc1_move_wing_0 sc1_move_wing_1
 title 8163
 shortcut q
 noise repeat 10 sc1_zerg_idle
+launch_mdg sc1_queen_mfire
+mdg_hit sc1_queen_mhit
 
 def sc1_dark_swarm
 title 8164
@@ -499,107 +594,126 @@ def zerg_melee_2
 title 8165
 complete sc1_complete
 
-
 def academy
 is_a building
+noise repeat 7 sc1_amb_terran
 title 8300
 shortcut a
 complete sc1_complete
 
 def armory
 is_a building
+noise repeat 7 sc1_amb_terran
 title 8301
 shortcut a
 complete sc1_complete
 
 def science_facility
 is_a building
+noise repeat 7 sc1_amb_terran
 title 8302
 shortcut s
 complete sc1_complete
 
 def missile_turret
 is_a building
+noise repeat 7 sc1_amb_terran
 title 8303
 shortcut m
 complete sc1_complete
+launch_rdg sc1_missile_turret_fire
+rdg_hit sc1_missile_turret_hit
 
 def citadel_of_adun
 is_a building
+noise repeat 7 sc1_amb_protoss
 title 8304
 shortcut c
 complete sc1_complete
 
 def observatory
 is_a building
+noise repeat 7 sc1_amb_protoss
 title 8305
 shortcut o
 complete sc1_complete
 
 def robotics_support_bay
 is_a building
+noise repeat 7 sc1_amb_protoss
 title 8306
 shortcut r
 complete sc1_complete
 
 def arbiter_tribunal
 is_a building
+noise repeat 7 sc1_amb_protoss
 title 8307
 shortcut a
 complete sc1_complete
 
 def evolution_chamber
 is_a building
+noise repeat 7 sc1_amb_zerg
 title 8308
 shortcut e
 complete sc1_complete
 
 def spore_colony
 is_a building
+noise repeat 7 sc1_amb_zerg
 title 8309
 shortcut s
 complete sc1_complete
+launch_rdg sc1_spore_colony_fire
+rdg_hit sc1_spore_colony_hit
 
 def medic
 is_a footman
+move sc1_move_boot_0 sc1_move_boot_1
 title 8310
 shortcut m
-launch_rdg sc1_laser
 death sc1_terran_die
 
 def ghost
 is_a footman
+move sc1_move_boot_0 sc1_move_boot_1
 title 8311
 shortcut g
-launch_rdg sc1_laser
 death sc1_terran_die
+launch_rdg sc1_ghost_fire
+rdg_hit sc1_ghost_hit
 
 def dropship
 is_a footman
+move sc1_move_rotor_0 sc1_move_rotor_1
 title 8312
 shortcut d
-launch_rdg sc1_laser
 death sc1_terran_die
 
 def valkyrie
 is_a footman
+move sc1_move_engine_0 sc1_move_engine_1
 title 8313
 shortcut v
-launch_rdg sc1_laser
 death sc1_terran_die
+launch_rdg sc1_valkyrie_fire
+rdg_hit sc1_valkyrie_hit
 
 def archon
 is_a footman
+move sc1_move_warp_0 sc1_move_warp_1
 title 8314
 shortcut a
-mdg_hit sc1_terran_attack
 death sc1_terran_die
+launch_mdg sc1_archon_mfire
+mdg_hit sc1_archon_mhit
 
 def dark_archon
 is_a footman
+move sc1_move_warp_0 sc1_move_warp_1
 title 8315
 shortcut d
-launch_rdg sc1_psi
 death sc1_terran_die
 
 def observer
@@ -611,31 +725,39 @@ complete sc1_complete
 
 def shuttle
 is_a footman
+move sc1_move_rotor_0 sc1_move_rotor_1
 title 8317
 shortcut s
-launch_rdg sc1_laser
 death sc1_terran_die
 
 def scout
 is_a footman
+move sc1_move_rotor_0 sc1_move_rotor_1
 title 8318
 shortcut s
-launch_rdg sc1_laser
 death sc1_terran_die
+launch_rdg sc1_scout_fire
+rdg_hit sc1_scout_hit
+launch_mdg sc1_scout_mfire
+mdg_hit sc1_scout_mhit
 
 def arbiter
 is_a footman
+move sc1_move_engine_0 sc1_move_engine_1
 title 8319
 shortcut a
-launch_rdg sc1_psi
 death sc1_terran_die
+launch_rdg sc1_arbiter_fire
+rdg_hit sc1_arbiter_hit
 
 def scourge
 is_a footman
+move sc1_move_wing_0 sc1_move_wing_1
 title 8320
 shortcut s
-mdg_hit sc1_terran_attack
 death sc1_terran_die
+launch_mdg sc1_scourge_mfire
+mdg_hit sc1_scourge_mhit
 
 def sc1_stim_pack
 title 8321
@@ -700,27 +822,32 @@ def sc1_leg_enhancements
 title 8332
 complete sc1_complete
 
-
 def cloaked_wraith
 is_a footman
+move sc1_move_rotor_0 sc1_move_rotor_1
 title 8333
 shortcut c
-launch_rdg sc1_complete
 death sc1_complete
+launch_rdg sc1_wraith_fire
+rdg_hit sc1_wraith_hit
 
 def cloaked_ghost
 is_a footman
+move sc1_move_boot_0 sc1_move_boot_1
 title 8334
 shortcut c
-launch_rdg sc1_complete
 death sc1_complete
+launch_rdg sc1_ghost_fire
+rdg_hit sc1_ghost_hit
 
 def burrowed_lurker
 is_a footman
+move sc1_move_claw_0 sc1_move_claw_1
 title 8335
 shortcut b
-launch_rdg sc1_complete
 death sc1_complete
+launch_rdg sc1_lurker_fire
+rdg_hit sc1_lurker_hit
 
 def sc1_cloaking_field
 title 8336
@@ -746,74 +873,63 @@ title 8400
 alert sc1_alert
 use_complete sc1_laser
 
-
 def sc1_optical_flare
 title 8401
 alert sc1_alert
 use_complete sc1_laser
-
 
 def sc1_plague
 title 8402
 alert sc1_alert
 use_complete sc1_laser
 
-
 def sc1_feedback
 title 8403
 alert sc1_alert
 use_complete sc1_laser
-
 
 def sc1_mind_control
 title 8404
 alert sc1_alert
 use_complete sc1_laser
 
-
 def sc1_maelstrom
 title 8405
 alert sc1_alert
 use_complete sc1_laser
-
 
 def sc1_recall
 title 8406
 alert sc1_alert
 use_complete sc1_laser
 
-
 def sc1_disruption_web
 title 8407
 alert sc1_alert
 use_complete sc1_laser
-
 
 def sc1_ensnare
 title 8408
 alert sc1_alert
 use_complete sc1_laser
 
-
 def sc1_spawn_broodlings
 title 8409
 alert sc1_alert
 use_complete sc1_laser
-
 
 def sc1_yamato
 title 8410
 alert sc1_alert
 use_complete sc1_laser
 
-
 def sc1_scanner_sweep
 title 8411
 alert sc1_alert
 use_complete sc1_laser
 
-
 def sc1_nuke
 title 8412
 alert sc1_alert
 use_complete sc1_explosion
+

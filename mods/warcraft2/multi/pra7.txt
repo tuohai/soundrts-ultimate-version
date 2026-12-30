@@ -65,6 +65,7 @@ south_north_paths k1 k2 k13 k14
 gold_mine 25000 f2 j2 f14 j14 b6 n6 b10 n10
 
 forest 25000 f2 j2 f14 j14 b6 n6 b10 n10
+oil_patch 40000 f1 j1 f13 j13 b5 b9 n5 n9
 
 
 

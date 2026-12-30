@@ -85,6 +85,7 @@ mineral_field 1500 c1 c11 i1 i11 a3 k3 a9 k9
 mineral_field 1000 e5 e7 g5 g7
 mineral_field 500 f3 f9 c6 h6
 mineral_field 750 a6 k6 f1 f11
+geyser 1 b1 b9 j1 j9 e1 f6 a5 k5
 
 
 

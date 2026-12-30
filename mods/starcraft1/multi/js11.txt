@@ -46,6 +46,7 @@ mineral_field 500 a1 a8 a15 h1 h15 o1 o8 o15
 mineral_field 750 c3 e5 g7 c13 e11 g9 m3 k5 i7 m13 k11 i9
 mineral_field 750 c8 e8 g8 h3 h5 h7 i8 k8 m8 h9 h11 h13
 mineral_field 1750 h8 h8
+geyser 1 b1 a7 a14 g1 h14 n1 o7 o14 h6 e4 h4 k4 e7 k7 e10 h10
 
 nb_meadows_by_square 3
 remove_meadows a2 a2 a2 a14 a14 a14 o14 o14 o14 o2 o2 o2 b2 b2 b2 b14 b14 b14 n14 n14 n14 n2 n2 n2

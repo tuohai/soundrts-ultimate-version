@@ -42,6 +42,7 @@ mineral_field 12000 e5
 mineral_field 500 b6 c2 e5 f1 g7
 mineral_field 750 a7 b3 c5 g4
 mineral_field 8500 e4
+geyser 1 a2 a6 d1 c6 d2 d6 g2 g6 a3 e3 g3 e1
 
 nb_meadows_by_square 4
 nb_players_min 2

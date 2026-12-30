@@ -40,6 +40,7 @@ south_north_paths a1 c1 a5 c5
 mineral_field 1000 a1 c6
 mineral_field 1750 c2 a5
 mineral_field 750 c1 a6 c2 c2 a5 a5
+geyser 1 b2 b5
 nb_meadows_by_square 2
 additional_meadows b1 b6
 

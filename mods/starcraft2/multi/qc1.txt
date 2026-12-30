@@ -39,5 +39,6 @@ mineral_field 1750 f6 g6 f7 g7
 mineral_field 750 f6 g6 f7 g7
 mineral_field 500 e5 e8 h5 h8 a1 b2 c3 a12 b11 c10 l1 k2 j3 l12 k11 j10
 mineral_field 500 e5 e8 h5 h8 a3 b2 c1 a10 b11 c12 l3 k2 j1 l10 k11 j12
+geyser 1 e1 h1 e10 h10 b4 b7 k4 k7 b1 k1 f5 a11 l11 h4 e7 h7
 additional_meadows e3 h3 e10 h10 c5 c8 j5 j8
 remove_meadows f6 f7 g6 g7 d6 e6 d7 e7 d6 e6 d7 e7 h6 i6 h7 i7 h6 h7 i6 i7 f4 f5 f8 f9 g4 g5 g8 g9 f4 f5 f8 f9 g4 g5 g8 g9 e4 h4 e9 h9 e4 h4 e9 h9 d5 d8 i5 i8 d5 d8 i5 i8

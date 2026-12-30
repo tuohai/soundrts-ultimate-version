@@ -68,6 +68,7 @@ forest 50000 e4 e27 k4 k27 o4 o27 w4 w27
 forest 10000 c2 c29 m2 m29 y2 y29
 forest 10000 d3 d28 e4 e27 f5 f26 g6 g25 h7 h24 i8 i23 k10 k21 l11 l20 n13 n18 o14 o16 p15 p14 r17 r12 s18 s11 t19 t10 u20 u9 v21 v8 w22 w7 x23 x6 y24 y5
 forest 5000 c16 d16 e16 f16 g16 h16 i16 k16 l16 n16 o16 p16 r16 s16 t16 u16 v16 w16 x16 y16
+oil_patch 40000 d1 d30 x1 x30 o1 n29 n15 c13 y13 i21 u22 f7
 
 nb_meadows_by_square 3
 additional_meadows b1 b1 b1 b1 b1 b1 b1 b1 b1 b1 b1 b1 b1 b1 b1 b1 b1 b1 b1 b1

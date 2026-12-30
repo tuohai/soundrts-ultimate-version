@@ -845,14 +845,20 @@ class CreatureStatusUpdate(Entity):
     def increase_xp(self, xp):
         self.xp += xp
         self.xp_reward += xp * self.xp_reward_per_xp // PRECISION
-        if self.level < self.max_level and self.xp_thresholds and (self.level <= len(self.xp_thresholds)) and (self.xp >= self.xp_thresholds[max(0, self.level - 1)]):
+        # Loop (not a single if) so a large XP award can grant several
+        # levels at once, applying each level's stat/attribute bonuses
+        # and level-skill unlocks in order.
+        while self.level < self.max_level and self.xp_thresholds and (self.level <= len(self.xp_thresholds)) and (self.xp >= self.xp_thresholds[max(0, self.level - 1)]):
             self.level += 1
             from ..level_up_stats import apply_level_stat_bonuses
             apply_level_stat_bonuses(self)
-            if getattr(self, 'level_up_reset_xp', 0):
+            reset_xp = bool(getattr(self, 'level_up_reset_xp', 0))
+            if reset_xp:
                 self.xp = 0
             self._unlock_level_skills(self.level, notify=True)
             self.notify(f'level_up,{self.type_name},{self.id},{self.level}')
+            if reset_xp:
+                break
 
     def claim_rewards(self, target):
         if target.xp_reward:

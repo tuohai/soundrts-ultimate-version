@@ -114,6 +114,7 @@ mineral_field 1250 c1 a16 e17 x13 x24 w12 q1 q3 t11 t13 t10 t6
 mineral_field 1000 d4 d4 h4 l4 t4 u4 w4 w21 i20 g24 o6 q10
 mineral_field 42000 k11
 mineral_field 5000 a6 a10 b11 c9 g6 g8 h11 l14 n16 p11 r6 t4 u2 v16
+geyser 1 b2 b24 a17 w16 f11 m20 f2 g19 h24 i2 k19 m18 o10 s1 w24 x9 w3 a8 f7 k4 o4 s4 t9 b10 k10 r19 d3 s13 v13 c13
 
 nb_meadows_by_square 12
 additional_meadows a2 b7 g6 f1 i9 h12 k13 l16 o6 t17 x12

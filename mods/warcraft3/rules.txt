@@ -151,6 +151,7 @@ can_build town_hall farm barracks altar_of_kings arcane_vault scout_tower arcane
 def footman
 is_a wc3_unit
 cost 135 0
+xp_reward 25
 hp_max 420
 speed 1.2
 time_cost 15
@@ -162,6 +163,7 @@ mdg_range 0.5
 def knight
 is_a wc3_unit
 cost 245 60
+xp_reward 65
 hp_max 835
 speed 1.6
 time_cost 45
@@ -179,6 +181,7 @@ rdg_range 7
 rdg_projectile 1
 rdg_projectile_speed 18
 cost 135 10
+xp_reward 25
 hp_max 290
 speed 1.2
 time_cost 20
@@ -203,8 +206,9 @@ attr_bonus intelligence mana_max 15
 xp_thresholds 200 500 900 1400 2000 2700
 is_revivable 1
 revival_time 40
-revival_cost 100000 0
+revival_cost 150 50
 cost 425 100
+xp_reward 150
 hp_max 650
 speed 1.2
 time_cost 35
@@ -314,6 +318,7 @@ rdg_projectile_speed 16
 def grunt
 is_a wc3_unit
 cost 200 0
+xp_reward 35
 hp_max 700
 speed 1.2
 time_cost 18
@@ -325,6 +330,7 @@ mdg_range 0.5
 def raider
 is_a wc3_unit
 cost 180 40
+xp_reward 35
 hp_max 610
 speed 1.6
 time_cost 25
@@ -336,6 +342,7 @@ mdg_range 0.5
 def shaman
 is_a wc3_unit
 cost 130 20
+xp_reward 25
 hp_max 335
 speed 1.2
 time_cost 20
@@ -361,8 +368,9 @@ attr_bonus intelligence mana_max 15
 xp_thresholds 200 500 900 1400 2000 2700
 is_revivable 1
 revival_time 40
-revival_cost 100000 0
+revival_cost 150 50
 cost 425 100
+xp_reward 150
 hp_max 675
 speed 1.4
 time_cost 35
@@ -486,6 +494,7 @@ def abomination
 is_undead 1
 is_a wc3_unit
 cost 240 70
+xp_reward 65
 hp_max 1175
 speed 1.2
 time_cost 28
@@ -505,6 +514,7 @@ rdg_range 7
 rdg_projectile 1
 rdg_projectile_speed 18
 cost 130 20
+xp_reward 25
 hp_max 305
 speed 1.2
 time_cost 20
@@ -526,8 +536,9 @@ attr_bonus intelligence mana_max 15
 xp_thresholds 200 500 900 1400 2000 2700
 is_revivable 1
 revival_time 40
-revival_cost 100000 0
+revival_cost 150 50
 cost 425 100
+xp_reward 150
 hp_max 675
 speed 1.2
 time_cost 35
@@ -647,6 +658,7 @@ can_build tree_of_life tree_of_ages tree_of_eternity moon_well hunters_hall alta
 def archer
 is_a wc3_unit
 cost 130 10
+xp_reward 25
 hp_max 245
 speed 1.2
 time_cost 15
@@ -663,6 +675,7 @@ mdg 34
 mdg_cd 1.05
 mdg_range 0.5
 cost 195 20
+xp_reward 35
 hp_max 600
 speed 1.6
 time_cost 22
@@ -697,8 +710,9 @@ attr_bonus intelligence mana_max 15
 xp_thresholds 200 500 900 1400 2000 2700
 is_revivable 1
 revival_time 40
-revival_cost 100000 0
+revival_cost 150 50
 cost 425 100
+xp_reward 150
 hp_max 625
 speed 1.4
 time_cost 35
@@ -803,6 +817,7 @@ def rifleman
 is_a wc3_unit
 requirements arcane_vault
 cost 205 30
+xp_reward 50
 hp_max 535
 speed 1.2
 time_cost 26
@@ -817,6 +832,7 @@ def sorceress
 is_a wc3_unit
 requirements arcane_sanctum
 cost 155 20
+xp_reward 35
 hp_max 325
 speed 1.2
 time_cost 30
@@ -835,6 +851,7 @@ def spell_breaker
 is_a wc3_unit
 requirements arcane_sanctum
 cost 215 30
+xp_reward 50
 hp_max 600
 speed 1.3
 time_cost 28
@@ -851,6 +868,7 @@ is_a wc3_unit
 airground_type air
 requirements gryphon_aviary
 cost 280 70
+xp_reward 65
 hp_max 825
 speed 1.4
 time_cost 45
@@ -866,6 +884,7 @@ is_a wc3_unit
 airground_type air
 requirements gryphon_aviary
 cost 200 30
+xp_reward 50
 hp_max 575
 speed 1.6
 time_cost 28
@@ -881,6 +900,7 @@ is_a wc3_unit
 airground_type air
 requirements workshop
 cost 90 30
+xp_reward 25
 hp_max 200
 speed 1.8
 time_cost 13
@@ -896,6 +916,7 @@ def siege_engine
 is_a wc3_unit
 requirements workshop
 cost 195 60
+xp_reward 50
 hp_max 700
 speed 1
 time_cost 55
@@ -910,6 +931,7 @@ rdg_radius 2
 def troll_headhunter
 is_a wc3_unit
 cost 135 20
+xp_reward 25
 hp_max 350
 speed 1.2
 time_cost 20
@@ -924,6 +946,7 @@ can_upgrade_to troll_berserker
 def troll_berserker
 is_a wc3_unit
 cost 135 20
+xp_reward 25
 hp_max 450
 speed 1.2
 time_cost 22
@@ -938,6 +961,7 @@ def witch_doctor
 is_a wc3_unit
 requirements spirit_lodge
 cost 145 25
+xp_reward 35
 hp_max 315
 speed 1.2
 time_cost 30
@@ -951,6 +975,7 @@ heal_mana_cost 2
 is_a wc3_unit
 requirements spirit_lodge
 cost 195 35
+xp_reward 50
 hp_max 500
 speed 1.2
 time_cost 38
@@ -966,6 +991,7 @@ def kodo_beast
 is_a wc3_unit
 requirements beastiary
 cost 255 60
+xp_reward 65
 hp_max 1000
 speed 1
 time_cost 30
@@ -981,6 +1007,7 @@ is_a wc3_unit
 airground_type air
 requirements beastiary
 cost 265 40
+xp_reward 65
 hp_max 570
 speed 1.4
 time_cost 35
@@ -996,6 +1023,7 @@ is_a wc3_unit
 airground_type air
 requirements beastiary
 cost 160 40
+xp_reward 35
 hp_max 325
 speed 1.4
 time_cost 28
@@ -1013,6 +1041,7 @@ def tauren
 is_a wc3_unit
 requirements fortress
 cost 300 100
+xp_reward 80
 hp_max 1300
 speed 1.1
 time_cost 39
@@ -1026,6 +1055,7 @@ def demolisher
 is_a wc3_unit
 requirements stronghold
 cost 220 50
+xp_reward 50
 hp_max 425
 speed 0.9
 time_cost 40
@@ -1042,6 +1072,7 @@ is_undead 1
 is_a wc3_unit
 requirements slaughterhouse
 cost 155 30
+xp_reward 35
 hp_max 285
 speed 1.2
 time_cost 28
@@ -1056,6 +1087,7 @@ is_a wc3_unit
 airground_type air
 requirements slaughterhouse
 cost 185 30
+xp_reward 35
 hp_max 410
 speed 1.6
 time_cost 35
@@ -1075,6 +1107,7 @@ is_a wc3_unit
 airground_type air
 requirements slaughterhouse
 cost 385 120
+xp_reward 80
 hp_max 1350
 speed 1.2
 time_cost 65
@@ -1091,6 +1124,7 @@ def druid_of_the_talon
 is_a wc3_unit
 requirements temple_of_moons
 cost 150 10
+xp_reward 25
 hp_max 280
 speed 1.2
 time_cost 25
@@ -1104,6 +1138,7 @@ is_a wc3_unit
 is_a archer
 requirements temple_of_moons
 cost 135 0
+xp_reward 25
 hp_max 290
 speed 1.2
 time_cost 28
@@ -1123,6 +1158,7 @@ is_a wc3_unit
 airground_type air
 requirements chimera_roost
 cost 155 25
+xp_reward 35
 hp_max 450
 speed 1.6
 time_cost 28
@@ -1140,6 +1176,7 @@ is_a wc3_unit
 airground_type air
 requirements chimera_roost
 cost 160 20
+xp_reward 35
 hp_max 525
 speed 1.8
 time_cost 28
@@ -1152,6 +1189,7 @@ is_a wc3_unit
 airground_type air
 requirements chimera_roost
 cost 330 70
+xp_reward 80
 hp_max 1000
 speed 1.1
 time_cost 55
@@ -1175,7 +1213,9 @@ attr_bonus intelligence mana_max 15
 xp_thresholds 200 500 900 1400 2000 2700
 is_revivable 1
 revival_time 40
+revival_cost 150 50
 cost 425 100
+xp_reward 150
 hp_max 500
 speed 1.2
 time_cost 35
@@ -1204,7 +1244,9 @@ attr_bonus intelligence mana_max 15
 xp_thresholds 200 500 900 1400 2000 2700
 is_revivable 1
 revival_time 40
+revival_cost 150 50
 cost 425 100
+xp_reward 150
 hp_max 525
 speed 1.2
 time_cost 35
@@ -1231,7 +1273,9 @@ attr_bonus intelligence mana_max 15
 xp_thresholds 200 500 900 1400 2000 2700
 is_revivable 1
 revival_time 40
+revival_cost 150 50
 cost 425 100
+xp_reward 150
 hp_max 525
 speed 1.2
 time_cost 35
@@ -1258,7 +1302,9 @@ attr_bonus intelligence mana_max 15
 xp_thresholds 200 500 900 1400 2000 2700
 is_revivable 1
 revival_time 40
+revival_cost 150 50
 cost 425 100
+xp_reward 150
 hp_max 650
 speed 1.2
 time_cost 35
@@ -1825,8 +1871,9 @@ attr_bonus intelligence mana_max 15
 xp_thresholds 200 500 900 1400 2000 2700
 is_revivable 1
 revival_time 40
-revival_cost 100000 0
+revival_cost 150 50
 cost 425 100
+xp_reward 150
 hp_max 700
 speed 1.2
 time_cost 35
@@ -1848,6 +1895,7 @@ change_time 1
 can_change_to druid_of_the_claw
 is_a wc3_unit
 cost 135 0
+xp_reward 25
 hp_max 550
 speed 1.1
 time_cost 20

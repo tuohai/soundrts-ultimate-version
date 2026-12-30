@@ -28,6 +28,7 @@ mineral_field 1250 a1 b1 c1 d1 a2 b2 c2 d2
 mineral_field 12000 b1 b2 a1 a2
 mineral_field 750 a1 b1 c1 d1 a2 b2 c2 d2
 mineral_field 8500 a2 b2
+geyser 1 a3 b3 d3 c3
 nb_meadows_by_square 9
 additional_meadows b1 b2
 remove_meadows a1 b1 a2 b2

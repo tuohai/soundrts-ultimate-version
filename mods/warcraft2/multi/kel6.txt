@@ -24,6 +24,7 @@ gold_mine 750 a1 b2 a5 b4 e1 d2 e5 d4
 forest 5000 c3
 forest 500 b1 a2 a4 b5 d1 e2 d5 e4
 forest 2500 a3 c1 c5 e3
+oil_patch 40000 c2 b3 c4 d3 a3 c3 c5 e3 c1 e1 d2 e2 d4 d5 e4 e5
 
 nb_meadows_by_square 6
 

@@ -82,6 +82,7 @@ mineral_field 1000 e3 i5 c7 g9
 mineral_field 1500 b1 k2 a10 j11
 mineral_field 1750 a5 g1 e11 k7
 mineral_field 5250 f6
+geyser 1 c2 i2 c8 i8 f5
 
 nb_meadows_by_square 4
 

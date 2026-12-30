@@ -121,6 +121,7 @@ forest 750 i4 o4 i12 o12
 #end_choice
 forest 1500 l4 l12
 #end_random_choice
+oil_patch 40000 b3 b11 f3 f11 j3 j11 n3 n11 b8 f8 o7 b1 c1 f1 k1 n1
 
 nb_meadows_by_square 3
 additional_meadows b4 b12 f4 f12 j4 j12  n4 n12 b4 b12 f4 f12 j4 j12  n4 n12 b4 b12 f4 f12 j4 j12  n4 n12 b4 b12 f4 f12 j4 j12  n4 n12

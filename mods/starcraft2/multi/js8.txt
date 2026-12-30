@@ -108,6 +108,7 @@ mineral_field 750 a10
 mineral_field 1250 i10
 starting_squares i2
 #end_random_choice
+geyser 1 b1 h1 a8 i9 b10 h2
 nb_meadows_by_square 3
 
 nb_players_min 2

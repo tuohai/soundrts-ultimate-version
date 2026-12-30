@@ -61,21 +61,21 @@ is_a building
 title 8101
 keyboard building2
 shortcut f
-noise_when_building repeat 4 1046 1048 1049
+noise_when_building repeat 4 1046 1048 1049 wc3_build
 
 def barracks
 is_a building
 title 8103
 keyboard building3
 shortcut b
-noise_when_building repeat 4 1046 1048 1049
+noise_when_building repeat 4 1046 1048 1049 wc3_build
 
 def orc_barracks
 is_a building
 title 8103
 keyboard building3
 shortcut b
-noise_when_building repeat 4 1046 1048 1049
+noise_when_building repeat 4 1046 1048 1049 wc3_build
 
 def altar_of_kings
 is_a building
@@ -95,8 +95,8 @@ shortcut t
 rdg_hit 1043
 
 def peasant
-noise_when_exploiting_gold_mine repeat 1.6 1038
-noise_when_exploiting_forest repeat 1.5 1034 1035 1036 1037
+noise_when_exploiting_gold_mine repeat 1.6 1038 wc3_gold
+noise_when_exploiting_forest repeat 1.5 1034 1035 1036 1037 wc3_lumber
 is_a walking_unit
 title 8108
 intro 8171
@@ -104,8 +104,8 @@ keyboard worker
 shortcut p
 store_resource1 1099
 store_resource2 1098
-noise_when_building repeat 4 1046 1048 1049
-move 1053 1054
+noise_when_building repeat 4 1046 1048 1049 wc3_build
+move wc3_move_boot_0 wc3_move_boot_1
 death if_me 1310 else 1309 1051
 
 def footman
@@ -113,14 +113,16 @@ is_a walking_unit
 title 8110
 keyboard soldier1
 shortcut f
-mdg_hit 1039 1040 1041
+mdg_hit 1039 1040 1041 wc3_blade
 mdg_hit_lv_1 1302
-move 1053 1054
+move wc3_move_boot_0 wc3_move_boot_1
+move_on_grass 1053 1054
 shouts 1854
 death if_me 1310 else 1309 1051
 
 def knight
 is_a unit
+move_on_grass 1303 1304
 title 8112
 keyboard soldier3
 shortcut k
@@ -128,12 +130,13 @@ mdg_hit 1039 1040 1041
 mdg_hit_lv_1 1302
 rdg_dodge 1040
 noise repeat 30 1305 1306
-move 1303 1304
+move wc3_move_hoof_0 wc3_move_hoof_1
 shouts 1854
 death if_me 1310 else 1309 1051
 
 def priest
 is_a walking_unit
+move wc3_move_boot_0 wc3_move_boot_1
 keyboard soldier2
 launch_rdg 1042
 rdg_hit 1043
@@ -145,6 +148,7 @@ death if_me 1310 else 1309 1051
 
 def paladin
 is_a knight
+move wc3_move_hoof_0 wc3_move_hoof_1
 title 8116
 keyboard soldier3
 shortcut l
@@ -177,16 +181,16 @@ complete wc3_complete
 
 def peon
 is_a walking_unit
-noise_when_exploiting_gold_mine repeat 1.6 1038
-noise_when_exploiting_forest repeat 1.5 1034 1035 1036 1037
+noise_when_exploiting_gold_mine repeat 1.6 1038 wc3_gold
+noise_when_exploiting_forest repeat 1.5 1034 1035 1036 1037 wc3_lumber
 store_resource1 1099
 store_resource2 1098
-move 1053 1054
+move wc3_move_boot_0 wc3_move_boot_1
 title 8109
 intro 8171
 keyboard worker
 shortcut p
-noise_when_building repeat 4 1046 1048 1049
+noise_when_building repeat 4 1046 1048 1049 wc3_build
 death if_me 1310 else 1309 1051
 
 def garrison
@@ -214,7 +218,7 @@ rdg_hit 1043
 def grunt
 is_a walking_unit
 mdg_hit_lv_1 1302
-move 1053 1054
+move wc3_move_boot_0 wc3_move_boot_1
 shouts 1854
 title 8111
 keyboard soldier1
@@ -227,7 +231,7 @@ is_a unit
 mdg_hit_lv_1 1302
 rdg_dodge 1040
 noise repeat 30 1305 1306
-move 1303 1304
+move wc3_move_hoof_0 wc3_move_hoof_1
 shouts 1854
 title 8113
 keyboard soldier3
@@ -237,6 +241,7 @@ death if_me 1310 else 1309 1051
 
 def shaman
 is_a walking_unit
+move wc3_move_boot_0 wc3_move_boot_1
 rdg_hit 1043
 rdg_hit_lv_1 1301
 keyboard soldier6
@@ -250,7 +255,7 @@ is_a unit
 mdg_hit_lv_1 1302
 rdg_dodge 1040
 noise repeat 30 1305 1306
-move 1303 1304
+move wc3_move_boot_0 wc3_move_boot_1
 shouts 1854
 title 8117
 keyboard soldier3
@@ -305,9 +310,10 @@ shortcut t
 rdg_hit wc3_frost_bolt
 
 def ghoul
-noise_when_exploiting_gold_mine repeat 1.6 1038
-noise_when_exploiting_forest repeat 1.5 1034 1035 1036 1037
+noise_when_exploiting_gold_mine repeat 1.6 1038 wc3_gold
+noise_when_exploiting_forest repeat 1.5 1034 1035 1036 1037 wc3_lumber
 is_a footman
+move wc3_move_boot_0 wc3_move_boot_1
 title 8126
 keyboard worker
 shortcut g
@@ -320,8 +326,8 @@ title 8152
 intro 8171
 keyboard worker
 shortcut a
-noise_when_building repeat 4 1046 1048 1049
-move 1053 1054
+noise_when_building repeat 4 1046 1048 1049 wc3_build
+move wc3_move_boot_0 wc3_move_boot_1
 death if_me 1310 else 1309 1051
 
 def abomination
@@ -329,7 +335,7 @@ is_a unit
 mdg_hit_lv_1 1302
 rdg_dodge 1040
 noise repeat 30 1305 1306
-move 1303 1304
+move wc3_move_heavy_0 wc3_move_heavy_1
 shouts 1854
 title 8127
 keyboard soldier3
@@ -338,6 +344,7 @@ mdg_hit 1039 1040 1041
 death if_me 1310 else 1309 1051
 
 def necromancer
+move wc3_move_boot_0 wc3_move_boot_1
 keyboard soldier2
 rdg_hit 1043
 rdg_hit_lv_1 1301
@@ -351,7 +358,7 @@ is_a unit
 mdg_hit_lv_1 1302
 rdg_dodge 1040
 noise repeat 30 1305 1306
-move 1303 1304
+move wc3_move_hoof_0 wc3_move_hoof_1
 shouts 1854
 title 8129
 keyboard soldier3
@@ -408,24 +415,25 @@ rdg_hit 1043
 
 def wisp
 is_a walking_unit
-noise_when_exploiting_gold_mine repeat 1.6 1038
-noise_when_exploiting_forest repeat 1.5 1034 1035 1036 1037
+noise_when_exploiting_gold_mine repeat 1.6 1038 wc3_gold
+noise_when_exploiting_forest repeat 1.5 1034 1035 1036 1037 wc3_lumber
 store_resource1 1099
 store_resource2 1098
-move 1053 1054
+move wc3_move_warp_0 wc3_move_warp_1
 title 8137
 intro 8171
 keyboard worker
 shortcut w
-noise_when_building repeat 4 1046 1048 1049
+noise_when_building repeat 4 1046 1048 1049 wc3_build
 death if_me 1310 else 1309 1051
 
 def archer
 is_a walking_unit
+move wc3_move_boot_0 wc3_move_boot_1
 title 8138
 keyboard soldier2
 shortcut a
-launch_rdg 1042
+launch_rdg 1042 wc3_bow
 rdg_hit 1043
 rdg_hit_lv_1 1301
 death if_me 1310 else 1309 1051
@@ -441,11 +449,12 @@ title 8139
 keyboard soldier3
 shortcut h
 launch_rdg 1042
-move 1053 1054
+move wc3_move_boot_0 wc3_move_boot_1
 death if_me 1310 else 1309 1051
 
 def druid_of_the_claw
 is_a archer
+move wc3_move_claw_0 wc3_move_claw_1
 keyboard soldier6
 title 8140
 shortcut d
@@ -457,7 +466,7 @@ is_a unit
 mdg_hit_lv_1 1302
 rdg_dodge 1040
 noise repeat 30 1305 1306
-move 1303 1304
+move wc3_move_boot_0 wc3_move_boot_1
 shouts 1854
 title 8141
 keyboard soldier3
@@ -586,6 +595,7 @@ complete wc3_complete
 
 def rifleman
 is_a footman
+move wc3_move_boot_0 wc3_move_boot_1
 keyboard soldier2
 title 8310
 shortcut r
@@ -594,6 +604,7 @@ death if_me 1310 else 1309 1051
 
 def sorceress
 is_a footman
+move wc3_move_boot_0 wc3_move_boot_1
 keyboard soldier6
 title 8311
 shortcut s
@@ -602,6 +613,7 @@ death if_me 1310 else 1309 1051
 
 def spell_breaker
 is_a footman
+move wc3_move_boot_0 wc3_move_boot_1
 title 8312
 shortcut s
 mdg_hit 1039 1040 1041
@@ -609,6 +621,7 @@ death if_me 1310 else 1309 1051
 
 def gryphon_rider
 is_a footman
+move wc3_move_engine_0 wc3_move_engine_1
 keyboard soldier5
 title 8313
 shortcut g
@@ -617,6 +630,7 @@ death if_me 1310 else 1309 1051
 
 def dragonhawk_rider
 is_a footman
+move wc3_move_engine_0 wc3_move_engine_1
 keyboard soldier5
 title 8314
 shortcut d
@@ -625,6 +639,7 @@ death if_me 1310 else 1309 1051
 
 def flying_machine
 is_a footman
+move wc3_move_engine_0 wc3_move_engine_1
 keyboard soldier7
 title 8315
 shortcut f
@@ -633,6 +648,7 @@ death if_me 1310 else 1309 1051
 
 def siege_engine
 is_a footman
+move wc3_move_tread_0 wc3_move_tread_1
 keyboard soldier4
 title 8316
 shortcut s
@@ -641,6 +657,7 @@ death if_me 1310 else 1309 1051
 
 def troll_headhunter
 is_a footman
+move wc3_move_boot_0 wc3_move_boot_1
 keyboard soldier2
 title 8317
 shortcut t
@@ -649,6 +666,7 @@ death if_me 1310 else 1309 1051
 
 def troll_berserker
 is_a footman
+move wc3_move_boot_0 wc3_move_boot_1
 keyboard soldier2
 title 8318
 shortcut t
@@ -657,6 +675,7 @@ death if_me 1310 else 1309 1051
 
 def witch_doctor
 is_a footman
+move wc3_move_boot_0 wc3_move_boot_1
 keyboard soldier6
 title 8319
 shortcut w
@@ -665,6 +684,7 @@ death if_me 1310 else 1309 1051
 
 def spirit_walker
 is_a footman
+move wc3_move_boot_0 wc3_move_boot_1
 keyboard soldier6
 title 8320
 shortcut s
@@ -673,6 +693,7 @@ death if_me 1310 else 1309 1051
 
 def kodo_beast
 is_a footman
+move wc3_move_heavy_0 wc3_move_heavy_1
 keyboard soldier3
 title 8321
 shortcut k
@@ -681,6 +702,7 @@ death if_me 1310 else 1309 1051
 
 def tauren
 is_a knight
+move wc3_move_hoof_0 wc3_move_hoof_1
 keyboard soldier3
 title 8184
 shortcut t
@@ -689,6 +711,7 @@ death if_me 1310 else 1309 1051
 
 def demolisher
 is_a footman
+move wc3_move_wheel_0 wc3_move_wheel_1
 keyboard soldier3
 title 8185
 shortcut d
@@ -697,6 +720,7 @@ death if_me 1310 else 1309 1051
 
 def zombie
 is_a footman
+move wc3_move_boot_0 wc3_move_boot_1
 title 8186
 shortcut z
 mdg_hit 1039 1040 1041
@@ -704,6 +728,7 @@ death if_me 1310 else 1309 1051
 
 def wind_rider
 is_a footman
+move wc3_move_engine_0 wc3_move_engine_1
 keyboard soldier5
 title 8322
 shortcut w
@@ -712,6 +737,7 @@ death if_me 1310 else 1309 1051
 
 def troll_batrider
 is_a footman
+move wc3_move_engine_0 wc3_move_engine_1
 keyboard soldier5
 title 8323
 shortcut t
@@ -720,6 +746,7 @@ death if_me 1310 else 1309 1051
 
 def banshee
 is_a footman
+move wc3_move_warp_0 wc3_move_warp_1
 keyboard soldier6
 title 8324
 shortcut b
@@ -728,6 +755,7 @@ death if_me 1310 else 1309 1051
 
 def gargoyle
 is_a footman
+move wc3_move_wing_0 wc3_move_wing_1
 keyboard soldier5
 title 8325
 shortcut g
@@ -736,6 +764,7 @@ death if_me 1310 else 1309 1051
 
 def frost_wyrm
 is_a footman
+move wc3_move_wing_0 wc3_move_wing_1
 keyboard soldier5
 title 8326
 shortcut f
@@ -744,6 +773,7 @@ death if_me 1310 else 1309 1051
 
 def druid_of_the_talon
 is_a footman
+move wc3_move_boot_0 wc3_move_boot_1
 keyboard soldier6
 title 8327
 shortcut d
@@ -756,7 +786,7 @@ mdg_hit 1039 1040 1041
 mdg_hit_lv_1 1302
 rdg_dodge 1040
 noise repeat 30 1305 1306
-move 1303 1304
+move wc3_move_boot_0 wc3_move_boot_1
 shouts 1854
 keyboard soldier2
 title 8328
@@ -766,6 +796,7 @@ death if_me 1310 else 1309 1051
 
 def faerie_dragon
 is_a footman
+move wc3_move_wing_0 wc3_move_wing_1
 keyboard soldier5
 title 8329
 shortcut f
@@ -774,6 +805,7 @@ death if_me 1310 else 1309 1051
 
 def hippogryph
 is_a footman
+move wc3_move_wing_0 wc3_move_wing_1
 keyboard soldier5
 title 8330
 shortcut h
@@ -782,6 +814,7 @@ death if_me 1310 else 1309 1051
 
 def chimera
 is_a footman
+move wc3_move_wing_0 wc3_move_wing_1
 keyboard soldier5
 title 8331
 shortcut c
@@ -794,7 +827,7 @@ mdg_hit 1039 1040 1041
 mdg_hit_lv_1 1302
 rdg_dodge 1040
 noise repeat 30 1305 1306
-move 1303 1304
+move wc3_move_boot_0 wc3_move_boot_1
 shouts 1854
 keyboard soldier6
 title 8333
@@ -808,7 +841,7 @@ mdg_hit 1039 1040 1041
 mdg_hit_lv_1 1302
 rdg_dodge 1040
 noise repeat 30 1305 1306
-move 1303 1304
+move wc3_move_boot_0 wc3_move_boot_1
 shouts 1854
 keyboard soldier6
 title 8334
@@ -822,7 +855,7 @@ mdg_hit 1039 1040 1041
 mdg_hit_lv_1 1302
 rdg_dodge 1040
 noise repeat 30 1305 1306
-move 1303 1304
+move wc3_move_boot_0 wc3_move_boot_1
 shouts 1854
 keyboard soldier6
 title 8335
@@ -836,7 +869,7 @@ mdg_hit 1039 1040 1041
 mdg_hit_lv_1 1302
 rdg_dodge 1040
 noise repeat 30 1305 1306
-move 1303 1304
+move wc3_move_boot_0 wc3_move_boot_1
 shouts 1854
 keyboard soldier6
 title 8336
@@ -966,11 +999,13 @@ title 8009
 
 def water_elemental
 is_a footman
+move wc3_move_warp_0 wc3_move_warp_1
 title 8351
 keyboard soldier6
 shortcut x
 def treant
 is_a footman
+move wc3_move_claw_0 wc3_move_claw_1
 title 8356
 keyboard soldier1
 shortcut x
@@ -979,6 +1014,7 @@ shortcut x
 
 def mountain_king
 is_a knight
+move wc3_move_hoof_0 wc3_move_hoof_1
 title 8400
 keyboard soldier3
 shortcut m
@@ -990,6 +1026,7 @@ death if_me 1310 else 1309 1051
 
 def druid_of_the_claw_bear
 is_a archer
+move wc3_move_claw_0 wc3_move_claw_1
 keyboard soldier6
 title 8401
 shortcut b

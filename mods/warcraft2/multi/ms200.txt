@@ -1180,6 +1180,7 @@ forest 500 133,172
 forest 500 105,5
 forest 500 95,133
 forest 500 49,9
+oil_patch 40000 20,19 20,179 180,19 180,179 101,86 99,174 23,97 185,102
 
 nb_meadows_by_square 1
 

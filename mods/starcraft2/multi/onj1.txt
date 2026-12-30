@@ -66,6 +66,7 @@ south_north_bridges e1 e6
 
 mineral_field 6000 d4
 mineral_field 4250 d4
+geyser 1 a1 b6 d6 c1 g5 a3 g3 e1 d3
 
 nb_meadows_by_square 8
 additional_meadows a2 b7 g6 f1

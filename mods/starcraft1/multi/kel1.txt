@@ -28,6 +28,7 @@ mineral_field 7000 b5 b6
 mineral_field 500 a1 a10 c1 c10
 mineral_field 500 b5 b6
 mineral_field 500 c2 c3 c4 c5 a6 a7 a8 a9
+geyser 1 b2 b9 b4 b3
 nb_meadows_by_square 1
 remove_meadows b1 b10 b5 b6 a2 a3 a4 a5 a6 a7 a8 a9 c2 c3 c4 c5 c6 c7 c8 c9
 nb_players_min 2

@@ -80,6 +80,7 @@ forest 5000 a3 a7 a11 a15 p3 p7 p11 p15
 forest 2500 c2 c4 c6 c8 c10 c12 c14 c16 n2 n4 n6 n8 n10 n12 n14 n16
 forest 1250 f3 f7 f11 f15 k3 k7 k11 k15
 forest 10000 g5 j5 g13 j13
+oil_patch 40000 a2 a6 a10 a14 p2 p6 p10 p14 g1 g7 f14 j1 d2 m2 f5 i5
 
 
 

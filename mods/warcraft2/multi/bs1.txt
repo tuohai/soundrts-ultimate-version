@@ -139,6 +139,7 @@ forest 750 c2 k2
 forest 750 c12 k12
 forest 750 b3 b11
 forest 750 l3 l11
+oil_patch 40000 f3 h9 d7 j5 b2 l2 b12 l12
 
 nb_meadows_by_square 2
 

@@ -51,6 +51,7 @@ mineral_field 750 h4
 mineral_field 750 h6
 #end_random_choice
 mineral_field 3500 e5
+geyser 1 d1 a4 e8 i4 e4
 nb_meadows_by_square 4
 
 

@@ -108,6 +108,7 @@ forest 1000 a10
 forest 1500 i10
 starting_squares i2
 #end_random_choice
+oil_patch 40000 b1 h1 a8 i9 b10 h2
 nb_meadows_by_square 3
 
 nb_players_min 2

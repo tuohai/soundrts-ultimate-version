@@ -68,6 +68,7 @@ mineral_field 9000 c16 h14 d7
 mineral_field 3000 c10 g9
 mineral_field 750 a13 j16 e8
 mineral_field 500 e6
+geyser 1 h1 b3 b2 e4 c15 h13 g8 c9 k1 h5 a12 i3
 #random_choice
 starting_squares c16
 #end_choice

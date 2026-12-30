@@ -112,6 +112,7 @@ gold_mine 22500 a2 a9 a12 a19 j2 j9 j12 j19 k2 k12 k9 k19 t2 t12 t9 t19
 forest 750 c3 c8 c13 c18 h3 h8 h13 h18 m3 m8 m13 m18 r3 r8 r13 r18
 forest 2500 b4 b7 b14 b17 i4 i7 i14 i17 l4 l7 l14 l17 s4 s7 s14 s17
 forest 7500 a2 a9 a12 a19 j2 j9 j12 j19 k2 k12 k9 k19 t2 t12 t9 t19
+oil_patch 40000 c2 c12 c7 c17 h2 h12 h7 h17 m2 m7 m12 m17 r2 r7 r12 r17
 
 nb_meadows_by_square 3
 additional_meadows b4 b7 b14 b17 i4 i7 i14 i17 a2 a9 a12 a19 j2 j9 j12 j19 l4 l7 l14 l17 s4 s7 s14 s17 k2 k9 k12 k19 t2 t12 t9 t19

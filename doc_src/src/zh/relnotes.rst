@@ -3,6 +3,32 @@
 
 .. contents::
 
+1.5.3.3
+-------
+
+**新增：五个经典 RTS 模组的合成音效已全部接入各风格槽位**
+
+- **新增**：在 ``mods/starcraft1/ui/effects/``、``mods/starcraft2/ui/effects/``、``mods/warcraft1/ui/effects/``、``mods/warcraft2/ui/effects/`` 与 ``mods/warcraft3/ui/effects/`` 中新增合成的原创 ``.ogg`` 音效，覆盖单位武器与命中、法术、建筑作业、采集、向基地交资源、选中、移动与环境音。
+- **新增**：移动音效现按移动方式区分（靴声、蹄声、轮声、履带声、羽翼声与重步声），步兵、骑兵、载具与飞行单位不再共用同一种脚步声。
+- **新增**：两个星际模组均已绑定水晶矿与高能瓦斯的采集、气矿开采与交资源回仓库音效；采集与环境重复音效自第一下起即播放，不再整趟静默。
+- **修复**：五个经典模组中的每个音效文件现在都在各自模组的 ``ui/style.txt`` 中被引用；此前孤悬未用的 54 个声音文件已全部绑定到攻击、命中、采集、入库、建造或移动槽位。
+- **改动范围**：``mods/starcraft1/ui/``、``mods/starcraft2/ui/``、``mods/warcraft1/ui/``、``mods/warcraft2/ui/``、``mods/warcraft3/ui/``、``tools/gen_classic_rts_sfx.py``、``soundrts/tests/test_classic_rts_mods.py``。
+
+**修复：星际地图必含高能瓦斯，魔兽 2 钻井平台真正产油**
+
+- **修复**：星际争霸 1 与星际争霸 2 的多人地图现与水晶矿并列包含高能瓦斯喷泉，依赖瓦斯的单位/tech 线在正常游玩中切实可用。
+- **修复**：魔兽争霸 2 多人地图包含 ``oil_patch`` 油田；建成后的 ``oil_rig`` 现在真正生产石油。该钻井平台带有 ``is_an_extractor 1``、``is_gather 1`` 与 ``auto_production 1``，并设 ``production_type resource3``，建成即自动开采并从其所建油田扣储量。
+- **改动范围**：``mods/starcraft1/multi/``、``mods/starcraft2/multi/``、``mods/warcraft2/multi/``、``mods/warcraft2/rules.txt``、``soundrts/tests/test_classic_rts_mods.py``。
+
+**修复：魔兽 3 英雄在正常对局中可以升级，并以合理价格复活**
+
+- **问题**：九名魔兽 3 英雄（``paladin``、``archmage``、``mountain_king``、``blade_master``、``far_seer``、``death_knight``、``lich``、``demon_hunter``、``keeper_of_the_grove``）定义了 ``xp_thresholds`` 与英雄三围，但所有普通单位的 ``xp_reward 0`` 都是零，击杀敌人不产生经验，英雄实际上永远升不了级。
+- **问题**：五名英雄的 ``revival_cost 100000 0`` 高得永远付不起，另四名则完全免费。
+- **修复**：魔兽 3 全部 44 个单位现按造价缩放持有 ``xp_reward``（基础单位 25、高阶单位 50–80、英雄 150），九名英雄统一 ``revival_cost 150 50``、``revival_time 40``。
+- **修复**：``soundrts/worldunit/world_status_update.py`` 中的 ``increase_xp`` 改为循环结算而非只升一级，一次大额经验可依次应用跨越的每一级属性与三围加成（``level_up_reset_xp`` 单位仍在首级后停止，与此前一致）。
+- **验证**：1 级 ``paladin`` 一次获得 600 经验可升至 3 级且三围成长；死亡 40 秒后在祭坛复活，支付 150 金、50 木并保留等级。
+- **改动范围**：``mods/warcraft3/rules.txt``、``soundrts/worldunit/world_status_update.py``、``soundrts/tests/test_level_skills.py``、``soundrts/tests/test_changelog_1533.py``。
+
 1.5.3.2
 -------
 
