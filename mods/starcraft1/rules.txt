@@ -137,12 +137,14 @@ can_have_addon 1
 
 def engineering_bay
 is_a terran_building
+requirements command_center
 cost 15 5
 hp_max 500
 time_cost 35
 can_research infantry_weapons infantry_weapons_2 sc1_terran_weapons_3 sc1_infantry_armor_1 sc1_infantry_armor_2 sc1_infantry_armor_3
 
 def factory
+requirements barracks
 can_research sc1_vehicle_weapons_1
 is_a terran_building
 cost 20 10
@@ -161,6 +163,7 @@ can_train wraith science_vessel battlecruiser dropship valkyrie
 can_have_addon 1
 
 def bunker
+requirements barracks
 provides_survival 0
 transport_volume 99
 transport_capacity 4
@@ -429,6 +432,7 @@ time_cost 18
 
 def assimilator
 is_a sc_gas_building
+requirements nexus
 cost 10 0
 hp_max 500
 shield_max 40
@@ -438,6 +442,7 @@ time_cost 21
 
 def gateway
 is_a protoss_building
+requirements pylon
 cost 15 0
 hp_max 400
 shield_max 50
@@ -449,6 +454,7 @@ can_train zealot dragoon
 
 def forge
 is_a protoss_building
+requirements pylon
 cost 15 1
 hp_max 400
 shield_max 40
@@ -519,6 +525,7 @@ time_cost 45
 can_train carrier
 
 def photon_cannon
+requirements forge
 rdg_targets ground air
 detection_range 6
 is_a_detector 1
@@ -1052,6 +1059,7 @@ hp_max 850
 time_cost 38
 can_research sc1_emp_research sc1_irradiate_research sc1_cloaking_field sc1_personal_cloaking
 def missile_turret
+requirements engineering_bay
 detection_range 7
 is_a terran_building
 cost 7 0

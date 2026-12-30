@@ -134,6 +134,7 @@ time_cost 18
 population_provided 8
 
 def bunker
+requirements barracks
 transport_volume 99
 transport_capacity 4
 is_a terran_building
@@ -154,6 +155,7 @@ gather_slots 3
 
 def barracks
 is_a terran_building
+requirements supply_depot
 cost 150 0
 hp_max 1000
 time_cost 30
@@ -162,6 +164,7 @@ addon_max 1
 
 def factory
 is_a terran_building
+requirements barracks
 cost 150 100
 hp_max 1000
 time_cost 35
@@ -170,6 +173,7 @@ addon_max 1
 
 def starport
 is_a terran_building
+requirements factory
 cost 150 100
 hp_max 1300
 time_cost 40
@@ -178,6 +182,7 @@ addon_max 1
 
 def engineering_bay
 is_a terran_building
+requirements command_center
 cost 125 0
 hp_max 500
 time_cost 20
@@ -383,12 +388,14 @@ population_provided 8
 def assimilator
 is_a protoss_building
 is_a sc_gas_building
+requirements nexus
 cost 75 0
 hp_max 300
 shield_max 300
 time_cost 20
 
 def gateway
+requirements pylon
 can_upgrade_to warp_gate
 is_a protoss_building
 cost 150 0
@@ -399,6 +406,7 @@ can_train zealot stalker sentry adept high_templar dark_templar
 
 def cybernetics_core
 is_a protoss_building
+requirements gateway
 cost 150 100
 hp_max 500
 shield_max 300
@@ -407,6 +415,7 @@ can_research sc2_warp_research sc2_air_weapons_1 sc2_air_armor_1
 
 def robotics_facility
 is_a protoss_building
+requirements cybernetics_core
 cost 200 100
 hp_max 500
 shield_max 300
@@ -415,6 +424,7 @@ can_train immortal colossus disruptor observer warp_prism
 
 def stargate
 is_a protoss_building
+requirements cybernetics_core
 cost 150 150
 hp_max 600
 shield_max 300
@@ -423,6 +433,7 @@ can_train phoenix void_ray carrier oracle tempest
 
 def forge
 is_a protoss_building
+requirements nexus
 cost 150 0
 hp_max 500
 shield_max 300
@@ -431,6 +442,7 @@ can_research sc2_ground_weapons_1 sc2_ground_armor_1 sc2_shields_1
 
 def photon_cannon
 is_a protoss_building
+requirements forge
 cost 150 0
 hp_max 300
 shield_max 300
@@ -641,6 +653,7 @@ storable_resource_types resource1 resource2
 population_provided 10
 can_train drone
 can_use_tech sc2_spawn_larva
+can_upgrade_to lair
 
 def extractor
 is_a zerg_building
@@ -650,6 +663,7 @@ hp_max 500
 time_cost 15
 
 def spawning_pool
+requirements hatchery
 can_research sc2_metabolic_boost
 is_a zerg_building
 cost 200 0
@@ -659,6 +673,7 @@ can_train zergling baneling queen
 
 def baneling_nest
 is_a zerg_building
+requirements spawning_pool
 cost 150 100
 hp_max 500
 time_cost 20
@@ -666,6 +681,7 @@ can_research sc2_baneling_speed
 
 def roach_warren
 is_a zerg_building
+requirements spawning_pool
 cost 150 100
 hp_max 750
 time_cost 25
@@ -673,6 +689,7 @@ can_train roach ravager
 
 def hydralisk_den
 is_a zerg_building
+requirements spawning_pool
 cost 100 100
 hp_max 750
 time_cost 25
@@ -680,6 +697,7 @@ can_train hydralisk
 
 def lair
 is_a zerg_building
+requirements spawning_pool
 requires_build_field 0
 provides_build_field creep
 build_field_radius_m 12
@@ -696,6 +714,7 @@ can_upgrade_to hive
 can_research sc2_muscular_augments
 
 def spire
+requirements lair
 can_research sc2_flyer_attacks_1
 is_a zerg_building
 cost 200 200
@@ -706,6 +725,7 @@ can_upgrade_to greater_spire
 
 def infestor_pit
 is_a zerg_building
+requirements lair
 cost 150 150
 hp_max 750
 time_cost 30
@@ -713,6 +733,7 @@ can_train infestor swarm_host
 
 def spine_crawler
 is_a zerg_building
+requirements spawning_pool
 cost 125 0
 hp_max 300
 time_cost 15
@@ -724,6 +745,7 @@ rdg_projectile_speed 16
 
 def ultralisk_cavern
 is_a zerg_building
+requirements hive
 cost 150 200
 hp_max 600
 time_cost 40
@@ -731,7 +753,7 @@ can_train ultralisk
 
 def hive
 is_a zerg_building
-requirements lair
+requirements infestor_pit
 requires_build_field 0
 provides_build_field creep
 build_field_radius_m 12
@@ -750,7 +772,7 @@ can_use_tech sc2_spawn_larva
 
 def greater_spire
 is_a zerg_building
-requirements spire
+requirements spire hive
 cost 150 150
 hp_max 750
 time_cost 40
@@ -788,7 +810,7 @@ time_cost 12
 mdg 5
 mdg_cd 1.1
 mdg_range 0.5
-can_build hatchery extractor spawning_pool roach_warren baneling_nest hydralisk_den lair hive spire greater_spire infestor_pit spine_crawler ultralisk_cavern evolution_chamber lurker_den spore_crawler
+can_build hatchery extractor spawning_pool roach_warren baneling_nest hydralisk_den spire infestor_pit spine_crawler ultralisk_cavern evolution_chamber lurker_den spore_crawler
 
 def zergling
 is_a footman
@@ -979,6 +1001,7 @@ hp_max 2000
 time_cost 35
 can_train scv
 def missile_turret
+requirements engineering_bay
 detection_range 7
 is_a terran_building
 cost 100 0
@@ -1048,6 +1071,7 @@ shield_max 300
 time_cost 20
 can_train zealot stalker sentry adept high_templar dark_templar
 def evolution_chamber
+requirements hatchery
 can_research sc2_melee_1 sc2_missile_1 sc2_carapace_1
 is_a zerg_building
 cost 75 0
@@ -1061,6 +1085,7 @@ hp_max 750
 time_cost 25
 can_train lurker
 def spore_crawler
+requirements evolution_chamber
 detection_range 7
 is_a zerg_building
 cost 75 0

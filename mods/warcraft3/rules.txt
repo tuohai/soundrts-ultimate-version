@@ -76,6 +76,7 @@ can_upgrade_to castle
 
 def castle
 is_a keep
+requirements altar_of_kings
 can_upgrade_to
 cost 350 200
 hp_max 2200
@@ -266,6 +267,7 @@ can_upgrade_to fortress
 
 def fortress
 is_a stronghold
+requirements altar_of_storms
 can_upgrade_to
 cost 435 320
 hp_max 2400
@@ -306,6 +308,7 @@ time_cost 20
 
 def watch_tower
 is_a wc3_building
+requirements lumber_mill
 cost 125 25
 hp_max 500
 time_cost 20
@@ -421,6 +424,7 @@ can_upgrade_to black_citadel
 
 def black_citadel
 is_a halls_of_the_dead
+requirements altar_of_darkness
 can_upgrade_to
 cost 350 200
 hp_max 2200
@@ -450,6 +454,7 @@ population_provided 6
 
 def undead_plague_tower
 is_a wc3_building
+requirements halls_of_the_dead
 cost 125 25
 hp_max 500
 time_cost 20
@@ -591,27 +596,23 @@ can_train wisp
 can_upgrade_to tree_of_ages
 
 def tree_of_ages
-is_a wc3_building
-storable_resource_types resource1 resource2
-population_provided 10
+is_a tree_of_life
 cost 300 150
 hp_max 1800
 time_cost 50
-can_train wisp
 can_upgrade_to tree_of_eternity
 
 def tree_of_eternity
-is_a wc3_building
-storable_resource_types resource1 resource2
-population_provided 10
+is_a tree_of_ages
+requirements altar_of_elders
 can_upgrade_to
 cost 350 200
 hp_max 2200
 time_cost 55
-can_train wisp
 
 def moon_well
 is_a wc3_building
+requirements tree_of_life
 cost 60 20
 hp_max 450
 time_cost 15
@@ -619,6 +620,7 @@ population_provided 6
 
 def hunters_hall
 is_a wc3_building
+requirements tree_of_life
 cost 180 40
 hp_max 700
 time_cost 25
@@ -626,6 +628,7 @@ can_train archer huntress druid_of_the_claw druid_of_the_talon priestess_of_the_
 
 def altar_of_elders
 is_a wc3_building
+requirements tree_of_ages
 cost 180 50
 hp_max 700
 time_cost 30
@@ -633,6 +636,7 @@ can_train demon_hunter keeper_of_the_grove
 
 def ancient_protector
 is_a wc3_building
+requirements hunters_hall
 cost 125 25
 hp_max 600
 time_cost 20
@@ -653,7 +657,7 @@ time_cost 12
 mdg 5
 mdg_cd 1.2
 mdg_range 0.5
-can_build tree_of_life tree_of_ages tree_of_eternity moon_well hunters_hall altar_of_elders ancient_protector temple_of_moons chimera_roost ancient_of_war ancient_of_lore
+can_build tree_of_life moon_well hunters_hall altar_of_elders ancient_protector temple_of_moons chimera_roost ancient_of_war ancient_of_lore
 
 def archer
 is_a wc3_unit
@@ -747,30 +751,35 @@ effect_range 6
 
 def arcane_sanctum
 is_a wc3_building
+requirements keep
 cost 140 80
 hp_max 600
 time_cost 25
 can_train sorceress spell_breaker
 def gryphon_aviary
 is_a wc3_building
+requirements keep
 cost 180 40
 hp_max 700
 time_cost 25
 can_train gryphon_rider dragonhawk_rider
 def workshop
 is_a wc3_building
+requirements keep arcane_vault
 cost 130 60
 hp_max 550
 time_cost 20
 can_train siege_engine flying_machine
 def beastiary
 is_a wc3_building
+requirements stronghold
 cost 140 40
 hp_max 600
 time_cost 25
 can_train kodo_beast wind_rider troll_batrider
 def spirit_lodge
 is_a wc3_building
+requirements stronghold
 cost 140 40
 hp_max 550
 time_cost 20
@@ -778,37 +787,42 @@ can_train witch_doctor spirit_walker
 
 def tauren_totem
 is_a wc3_building
-requirements stronghold
+requirements fortress lumber_mill
 cost 135 155
 hp_max 900
 time_cost 35
 can_train spirit_walker tauren
 def slaughterhouse
 is_a wc3_building
+requirements halls_of_the_dead
 cost 140 40
 hp_max 600
 time_cost 25
 can_train banshee gargoyle frost_wyrm
 def temple_of_moons
 is_a wc3_building
+requirements tree_of_ages
 cost 140 40
 hp_max 600
 time_cost 25
 can_train druid_of_the_talon priestess_of_the_moon
 def chimera_roost
 is_a wc3_building
+requirements tree_of_eternity
 cost 190 60
 hp_max 700
 time_cost 30
 can_train chimera faerie_dragon hippogryph
 def ancient_of_war
 is_a wc3_building
+requirements tree_of_life
 cost 130 40
 hp_max 700
 time_cost 20
 can_train archer huntress
 def ancient_of_lore
 is_a wc3_building
+requirements tree_of_ages hunters_hall
 cost 140 40
 hp_max 700
 time_cost 25

@@ -63,6 +63,7 @@ can_upgrade_to keep
 
 def keep
 is_a town_hall
+requirements barracks
 cost 300 150 0
 hp_max 1800
 time_cost 50
@@ -70,6 +71,7 @@ can_upgrade_to castle
 
 def castle
 is_a keep
+requirements keep barracks lumber_mill blacksmith stable
 cost 400 200 0
 hp_max 2200
 time_cost 60
@@ -95,6 +97,7 @@ can_train footman archer catapult
 
 def stable
 is_a wc2_building
+requirements keep
 cost 140 80 0
 hp_max 550
 time_cost 20
@@ -102,6 +105,7 @@ can_train knight
 
 def orc_stable
 is_a wc2_building
+requirements great_hall
 cost 140 80 0
 hp_max 550
 time_cost 20
@@ -134,6 +138,7 @@ is_a_detector 1
 detection_range 7
 def shipyard
 is_a wc2_building
+requirements lumber_mill
 cost 150 100 0
 hp_max 700
 time_cost 30
@@ -157,6 +162,7 @@ production_qty 10
 
 def church
 is_a wc2_building
+requirements castle
 cost 150 100 0
 hp_max 550
 time_cost 25
@@ -164,6 +170,7 @@ can_train cleric mage
 
 def altar_of_storms
 is_a wc2_building
+requirements fortress
 cost 150 100 0
 hp_max 500
 time_cost 25
@@ -171,6 +178,7 @@ can_research wc2_lightning
 
 def temple_of_the_damned
 is_a wc2_building
+requirements fortress
 cost 150 100 0
 hp_max 500
 time_cost 25
@@ -344,6 +352,7 @@ can_upgrade_to fortress
 
 def fortress
 is_a great_hall
+requirements great_hall barracks lumber_mill blacksmith orc_stable
 cost 400 200 0
 hp_max 2200
 time_cost 60
@@ -436,12 +445,14 @@ can_use_tech wc2_fireball wc2_death_coil wc2_raise_dead wc2_slow
 
 def gryphon_aviary
 is_a wc2_building
+requirements castle
 cost 200 100 0
 hp_max 700
 time_cost 30
 can_train gryphon_rider goblin_zeppelin
 def dragon_roost
 is_a wc2_building
+requirements fortress
 cost 200 100 0
 hp_max 700
 time_cost 30

@@ -83,6 +83,7 @@ can_train footman archer catapult
 
 def stable
 is_a wc1_building
+requirements lumber_mill
 cost 140 80
 hp_max 500
 time_cost 20
@@ -90,6 +91,7 @@ can_train knight
 
 def church
 is_a wc1_building
+requirements lumber_mill
 cost 150 60
 hp_max 500
 time_cost 25
@@ -104,6 +106,7 @@ can_research wc1_improved_lumber
 
 def blacksmith
 is_a wc1_building
+requirements lumber_mill
 cost 120 60
 hp_max 500
 time_cost 20
@@ -111,6 +114,7 @@ can_research wc1_weapons_1 wc1_weapons_2 wc1_armor_1
 
 def tower
 is_a wc1_building
+requirements blacksmith
 cost 120 40
 hp_max 500
 time_cost 22
@@ -218,6 +222,7 @@ can_upgrade_to stronghold
 
 def temple
 is_a wc1_building
+requirements lumber_mill
 cost 150 60
 hp_max 500
 time_cost 25

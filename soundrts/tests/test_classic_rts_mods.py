@@ -428,3 +428,153 @@ def test_warcraft3_gold_mine_canonical_mechanics():
     forest = definitions.rules.unit_class("forest")
     assert int(getattr(forest, "gather_slots", 0) or 0) == 0
     assert int(getattr(forest, "gather_trip_interval_ms", 0) or 0) == 0
+
+
+def test_warcraft3_night_elf_building_requirements():
+    """WC3 Night Elf buildings must keep the canonical tech-tree gates.
+
+    Regression: the wisp could build every NE building as soon as it
+    could pay, because none declared ``requirements`` and the tier-2/3
+    town halls were listed directly in ``can_build``. Canonical chain:
+    Tree of Life -> (upgrade) Tree of Ages -> (upgrade, needs Altar of
+    Elders) Tree of Eternity; Moon Well / Hunter's Hall / Ancient of War
+    need Tree of Life; Altar of Elders / Temple of Moons need Tree of
+    Ages; Ancient of Lore needs Tree of Ages + Hunter's Hall; Ancient
+    Protector needs Hunter's Hall; Chimaera Roost needs Tree of
+    Eternity. The town-hall chain is ``is_a`` inheritance so an upgraded
+    hall still satisfies lower-tier requirements.
+    """
+    res.set_mods("warcraft3")
+    rules = definitions.rules
+    expected = {
+        "tree_of_life": (),
+        "tree_of_ages": (),
+        "tree_of_eternity": ("altar_of_elders",),
+        "moon_well": ("tree_of_life",),
+        "hunters_hall": ("tree_of_life",),
+        "altar_of_elders": ("tree_of_ages",),
+        "ancient_protector": ("hunters_hall",),
+        "ancient_of_war": ("tree_of_life",),
+        "ancient_of_lore": ("tree_of_ages", "hunters_hall"),
+        "temple_of_moons": ("tree_of_ages",),
+        "chimera_roost": ("tree_of_eternity",),
+    }
+    for name, reqs in expected.items():
+        cls = rules.unit_class(name)
+        assert cls is not None, name
+        assert tuple(getattr(cls, "requirements", ()) or ()) == reqs, name
+    # Tier-2/3 halls are upgrades, never direct builds.
+    buildable = tuple(rules._dict["wisp"].get("_rules_can_build") or ())
+    assert "tree_of_ages" not in buildable
+    assert "tree_of_eternity" not in buildable
+    assert "tree_of_life" in buildable
+    assert rules.get_makers("tree_of_ages")
+    assert rules.get_makers("tree_of_eternity")
+    # ``is_a`` chain: an upgraded hall must still satisfy lower-tier gates.
+    ages = rules.unit_class("tree_of_ages")
+    eternity = rules.unit_class("tree_of_eternity")
+    assert "tree_of_life" in (getattr(ages, "expanded_is_a", ()) or ())
+    assert "tree_of_ages" in (getattr(eternity, "expanded_is_a", ()) or ())
+    assert "tree_of_life" in (getattr(eternity, "expanded_is_a", ()) or ())
+
+
+# Canonical building prerequisites (original tech trees) that every classic
+# mod must declare. Only buildings present in the mod roster are listed;
+# originals without a roster counterpart (e.g. WC2 foundry, SC2 nydus) are
+# intentionally omitted rather than invented.
+CANONICAL_REQUIREMENTS = {
+    "warcraft3": {
+        "castle": ("altar_of_kings",),
+        "fortress": ("altar_of_storms",),
+        "black_citadel": ("altar_of_darkness",),
+        "arcane_sanctum": ("keep",),
+        "workshop": ("keep", "arcane_vault"),
+        "gryphon_aviary": ("keep",),
+        "beastiary": ("stronghold",),
+        "spirit_lodge": ("stronghold",),
+        "watch_tower": ("lumber_mill",),
+        "tauren_totem": ("fortress", "lumber_mill"),
+        "slaughterhouse": ("halls_of_the_dead",),
+        "undead_plague_tower": ("halls_of_the_dead",),
+    },
+    "warcraft1": {
+        "blacksmith": ("lumber_mill",),
+        "stable": ("lumber_mill",),
+        "church": ("lumber_mill",),
+        "temple": ("lumber_mill",),
+        "tower": ("blacksmith",),
+    },
+    "warcraft2": {
+        "keep": ("barracks",),
+        "castle": ("keep", "barracks", "lumber_mill", "blacksmith", "stable"),
+        "fortress": ("great_hall", "barracks", "lumber_mill", "blacksmith", "orc_stable"),
+        "stable": ("keep",),
+        "orc_stable": ("great_hall",),
+        "shipyard": ("lumber_mill",),
+        "church": ("castle",),
+        "altar_of_storms": ("fortress",),
+        "temple_of_the_damned": ("fortress",),
+        "dragon_roost": ("fortress",),
+        "gryphon_aviary": ("castle",),
+    },
+    "starcraft1": {
+        "factory": ("barracks",),
+        "starport": ("factory",),
+        "engineering_bay": ("command_center",),
+        "bunker": ("barracks",),
+        "missile_turret": ("engineering_bay",),
+        "gateway": ("pylon",),
+        "forge": ("pylon",),
+        "photon_cannon": ("forge",),
+        "assimilator": ("nexus",),
+    },
+    "starcraft2": {
+        "barracks": ("supply_depot",),
+        "factory": ("barracks",),
+        "starport": ("factory",),
+        "bunker": ("barracks",),
+        "missile_turret": ("engineering_bay",),
+        "engineering_bay": ("command_center",),
+        "gateway": ("pylon",),
+        "cybernetics_core": ("gateway",),
+        "robotics_facility": ("cybernetics_core",),
+        "stargate": ("cybernetics_core",),
+        "forge": ("nexus",),
+        "photon_cannon": ("forge",),
+        "assimilator": ("nexus",),
+        "spawning_pool": ("hatchery",),
+        "evolution_chamber": ("hatchery",),
+        "baneling_nest": ("spawning_pool",),
+        "roach_warren": ("spawning_pool",),
+        "hydralisk_den": ("spawning_pool",),
+        "spire": ("lair",),
+        "infestor_pit": ("lair",),
+        "ultralisk_cavern": ("hive",),
+        "spine_crawler": ("spawning_pool",),
+        "spore_crawler": ("evolution_chamber",),
+        "lair": ("spawning_pool",),
+        "hive": ("infestor_pit",),
+        "greater_spire": ("spire", "hive"),
+    },
+}
+
+
+@pytest.mark.parametrize("mod", MODS)
+def test_classic_mods_canonical_building_requirements(mod):
+    """Workers must not build advanced structures the moment they can pay.
+
+    Regression: WC3 Night Elf / Human / Orc / Undead, WC1, WC2, most of
+    SC2, and parts of SC1 declared no ``requirements`` on advanced
+    buildings, so any worker with enough resources could raise them
+    immediately (and WC3 tier-2/3 town halls / SC2 lair+hive were even
+    listed as directly buildable). Every building below declares the
+    canonical original prerequisite(s).
+    """
+    res.set_mods(mod)
+    rules = definitions.rules
+    for name, reqs in CANONICAL_REQUIREMENTS[mod].items():
+        cls = rules.unit_class(name)
+        assert cls is not None, (mod, name)
+        assert tuple(getattr(cls, "requirements", ()) or ()) == reqs, (mod, name)
+        for req in reqs:
+            assert rules.unit_class(req) is not None, (mod, name, req)
