@@ -4,6 +4,16 @@ Notas de la versión
 
 .. contents::
 
+1.5.3.4
+-------
+
+**Corregido: los cinco mods RTS clasicos ahora aplican los requisitos originales de construccion**
+
+- **Corregido**: los trabajadores en Warcraft 3 (las cuatro razas), Warcraft 1, Warcraft 2, StarCraft 1 y StarCraft 2 antes podian construir cualquier estructura en cuanto podian pagarla, porque los edificios avanzados no declaraban ``requirements``. Cada edificio del plantel ahora declara su requisito canonico del arbol tecnologico original (por ejemplo, el Castillo de Warcraft 3 necesita el Altar de Reyes, el Castillo de Warcraft 2 necesita Fortaleza, Cuartel, Aserradero, Herreria y Caballerizas, el Puertoespacial de StarCraft 2 necesita una Fabrica, y la Aguja/Incubadora Zerg necesita Guarida).
+- **Corregido**: las casas municipales de nivel 2/3 de Warcraft 3 y Guarida/Colmena/Gran Aguja de StarCraft 2 solo se obtienen por evolucion y ya no son construibles directamente; la Incubadora de StarCraft 2 gano ``can_upgrade_to lair`` para mantener alcanzable la cadena Zerg.
+- **Verificado**: ``soundrts/tests/test_classic_rts_mods.py`` fija la tabla canonica de requisitos para los cinco mods y comprueba que cada requisito exista en su mod.
+- **Alcance**: ``mods/warcraft3/rules.txt``, ``mods/warcraft1/rules.txt``, ``mods/warcraft2/rules.txt``, ``mods/starcraft1/rules.txt``, ``mods/starcraft2/rules.txt``, ``soundrts/tests/test_classic_rts_mods.py``.
+
 1.5.3.3
 -------
 

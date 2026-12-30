@@ -4,6 +4,16 @@ Notas de lançamento
 
 .. contents::
 
+1.5.3.4
+-------
+
+**Corrigido: os cinco mods RTS classicos agora aplicam os requisitos originais de construcao**
+
+- **Corrigido**: os trabalhadores em Warcraft 3 (as quatro racas), Warcraft 1, Warcraft 2, StarCraft 1 e StarCraft 2 antes podiam construir qualquer estrutura assim que pudessem pagar, porque os edificios avancados nao declaravam ``requirements``. Cada edificio do elenco agora declara seu requisito canonico da arvore tecnologica original (por exemplo, o Castelo do Warcraft 3 precisa do Altar of Kings, o Castelo do Warcraft 2 precisa de Keep, Barracks, Lumber Mill, Blacksmith e Stable, o Starport do StarCraft 2 precisa de uma Factory, Spire/Infestor Pit Zerg precisam de Lair e Hive precisa de Infestation Pit).
+- **Corrigido**: as casas municipais de nivel 2/3 do Warcraft 3 e Lair/Hive/Greater Spire do StarCraft 2 agora sao obtidos apenas por evolucao e nao sao mais construtiveis diretamente; Hatchery do StarCraft 2 ganhou ``can_upgrade_to lair`` para manter alcancavel a cadeia evolutiva Zerg.
+- **Verificado**: ``soundrts/tests/test_classic_rts_mods.py`` fixa a tabela canonica de requisitos para os cinco mods e verifica se cada pre-requisito existe no mod correspondente.
+- **Escopo**: ``mods/warcraft3/rules.txt``, ``mods/warcraft1/rules.txt``, ``mods/warcraft2/rules.txt``, ``mods/starcraft1/rules.txt``, ``mods/starcraft2/rules.txt``, ``soundrts/tests/test_classic_rts_mods.py``.
+
 1.5.3.3
 -------
 

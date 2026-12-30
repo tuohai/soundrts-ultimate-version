@@ -4,6 +4,16 @@ Release notes
 
 .. contents::
 
+1.5.3.4
+-------
+
+**Fixed: all five classic RTS mods now enforce the original building prerequisites**
+
+- **Fixed**: workers in Warcraft 3 (all four races), Warcraft 1, Warcraft 2, StarCraft 1 and StarCraft 2 could previously build any structure as soon as they could pay, because advanced buildings declared no ``requirements``. Every roster building now declares its canonical original tech-tree gate (for example Warcraft 3 Castle needs Altar of Kings, Warcraft 2 Castle needs Keep, Barracks, Lumber Mill, Blacksmith and Stable, StarCraft 2 Starport needs Factory, Zerg Spire/Infestor Pit need Lair and Hive needs Infestation Pit).
+- **Fixed**: Warcraft 3 tier-2/3 town halls (Tree of Ages/Eternity and their Human/Orc/Undead equivalents via ``is_a`` upgrade chains) and StarCraft 2 Lair/Hive/Greater Spire are morph/upgrade-only and are no longer directly buildable; SC2 Hatchery gained ``can_upgrade_to lair`` so the Zerg evolution chain stays reachable.
+- **Verified**: ``soundrts/tests/test_classic_rts_mods.py`` pins the canonical requirement table for all five mods and checks every listed prerequisite exists in that mod.
+- **Scope**: ``mods/warcraft3/rules.txt``, ``mods/warcraft1/rules.txt``, ``mods/warcraft2/rules.txt``, ``mods/starcraft1/rules.txt``, ``mods/starcraft2/rules.txt``, ``soundrts/tests/test_classic_rts_mods.py``.
+
 1.5.3.3
 -------
 

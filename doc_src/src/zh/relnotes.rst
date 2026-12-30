@@ -3,6 +3,16 @@
 
 .. contents::
 
+1.5.3.4
+-------
+
+**修复：五个经典 RTS 模组现强制执行原版建筑前置要求**
+
+- **修复**：此前魔兽争霸 3（四大种族）、魔兽争霸 1、魔兽争霸 2、星际争霸 1 与星际争霸 2 的工人只要资源足够就能建造任何建筑，因为高级建筑未声明 ``requirements``。现所有在册建筑均声明原版科技树前置（例如魔兽 3 城堡需要长老祭坛、魔兽 2 城堡需要要塞、兵营、伐木场、铁匠铺与马厩、星际 2 星港需要兵工厂、虫族飞螳塔/感染坑需要巢穴、虫巢需要感染坑）。
+- **修复**：魔兽 3 二/三级主基地（经 ``is_a`` 升级链）与星际 2 巢穴/虫巢/大飞螳塔改为只能升级进化、不可直建；星际 2 孵化场新增 ``can_upgrade_to lair`` 以保证虫族进化链可达。
+- **验证**：``soundrts/tests/test_classic_rts_mods.py`` 为五个模组锁定原版前置表，并校验每个前置建筑在对应模组中存在。
+- **改动范围**：``mods/warcraft3/rules.txt``、``mods/warcraft1/rules.txt``、``mods/warcraft2/rules.txt``、``mods/starcraft1/rules.txt``、``mods/starcraft2/rules.txt``、``soundrts/tests/test_classic_rts_mods.py``。
+
 1.5.3.3
 -------
 
