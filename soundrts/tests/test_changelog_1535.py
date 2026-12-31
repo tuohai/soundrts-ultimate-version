@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""审计：1.5.3.5 — SC2 幼虫变异科技门控、viper 双入口去重、SC1 小狗补血池前置。"""
+"""审计：1.5.3.5 — SC2 幼虫变异科技门控、viper 双入口去重、SC1 小狗补血池前置、魔兽1/2/3 单位门控与单一产出。"""
 
 from __future__ import annotations
 
@@ -28,6 +28,25 @@ _TOPICS = (
     "greater_spire",
     "can_train",
     "can_upgrade_to",
+    "knight",
+    "priest",
+    "raider",
+    "shaman",
+    "troll_berserker",
+    "abomination",
+    "necromancer",
+    "druid_of_the_claw",
+    "blacksmith",
+    "lumber_mill",
+    "arcane_sanctum",
+    "arcane_vault",
+    "beastiary",
+    "spirit_lodge",
+    "slaughterhouse",
+    "ancient_of_lore",
+    "mods/warcraft1/rules.txt",
+    "mods/warcraft2/rules.txt",
+    "mods/warcraft3/rules.txt",
     "mods/starcraft2/rules.txt",
     "mods/starcraft1/rules.txt",
     "soundrts/tests/test_classic_rts_mods.py",
@@ -108,3 +127,37 @@ def test_sc1_zergling_needs_spawning_pool():
     text = _source("mods", "starcraft1", "rules.txt")
     assert "requirements spawning_pool" in _block(text, "zergling")
     assert "zergling" not in _block(text, "hatchery")
+
+
+def test_warcraft_units_requirements_and_producers():
+    wc1 = _source("mods", "warcraft1", "rules.txt")
+    for unit, req in (("archer", "lumber_mill"), ("spearman", "lumber_mill"),
+                      ("knight", "blacksmith"), ("raider", "blacksmith")):
+        assert "requirements %s" % req in _block(wc1, unit), (unit, req)
+    assert "requirements blacksmith lumber_mill" in _block(wc1, "catapult")
+
+    wc2 = _source("mods", "warcraft2", "rules.txt")
+    for unit, req in (("archer", "lumber_mill"), ("spearman", "lumber_mill"),
+                      ("knight", "blacksmith"), ("raider", "blacksmith"),
+                      ("ogre", "blacksmith")):
+        assert "requirements %s" % req in _block(wc2, unit), (unit, req)
+    assert "requirements lumber_mill blacksmith" in _block(wc2, "catapult")
+
+    wc3 = _source("mods", "warcraft3", "rules.txt")
+    for unit, req in (("knight", "castle lumber_mill arcane_vault"),
+                      ("priest", "arcane_sanctum"), ("raider", "beastiary"),
+                      ("shaman", "spirit_lodge"),
+                      ("troll_headhunter", "lumber_mill"),
+                      ("troll_berserker", "lumber_mill stronghold"),
+                      ("abomination", "slaughterhouse"),
+                      ("necromancer", "slaughterhouse"),
+                      ("druid_of_the_claw", "tree_of_ages")):
+        assert "requirements %s" % req in _block(wc3, unit), (unit, req)
+    # Single canonical producers, no low-tier duplicates.
+    assert "priest" in _block(wc3, "arcane_sanctum") and "priest" not in _block(wc3, "barracks")
+    assert "raider" in _block(wc3, "beastiary") and "raider" not in _block(wc3, "orc_barracks")
+    assert "shaman" in _block(wc3, "spirit_lodge") and "shaman" not in _block(wc3, "orc_barracks")
+    assert _block(wc3, "crypt").count("can_train ghoul") == 1 and "abomination" not in _block(wc3, "crypt")
+    assert "abomination" in _block(wc3, "slaughterhouse")
+    assert "druid_of_the_claw" in _block(wc3, "ancient_of_lore")
+    assert "druid_of_the_claw" not in _block(wc3, "hunters_hall")

@@ -149,6 +149,7 @@ mdg_cd 1.1
 mdg_range 0.5
 
 def archer
+requirements lumber_mill
 is_a wc1_unit
 cost 45 5
 hp_max 60
@@ -162,6 +163,7 @@ rdg_projectile 1
 rdg_projectile_speed 12
 
 def knight
+requirements blacksmith
 is_a wc1_unit
 cost 85 0
 hp_max 90
@@ -253,6 +255,7 @@ mdg_cd 1.1
 mdg_range 0.5
 
 def spearman
+requirements lumber_mill
 is_a wc1_unit
 cost 60 15
 hp_max 60
@@ -266,6 +269,7 @@ rdg_projectile 1
 rdg_projectile_speed 14
 
 def raider
+requirements blacksmith
 is_a wc1_unit
 cost 100 40
 hp_max 90
@@ -307,7 +311,7 @@ effect_range 6
 
 def catapult
 is_a wc1_unit
-requirements lumber_mill
+requirements blacksmith lumber_mill
 cost 90 20
 hp_max 120
 speed 0.7

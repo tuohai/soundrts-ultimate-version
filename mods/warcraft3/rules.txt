@@ -99,14 +99,14 @@ is_a wc3_building
 cost 160 50
 hp_max 700
 time_cost 25
-can_train footman knight priest
+can_train footman knight
 
 def orc_barracks
 is_a wc3_building
 cost 160 50
 hp_max 700
 time_cost 25
-can_train grunt raider shaman troll_headhunter demolisher
+can_train grunt troll_headhunter demolisher
 
 def altar_of_kings
 is_a wc3_building
@@ -162,6 +162,7 @@ mdg_cd 1.1
 mdg_range 0.5
 
 def knight
+requirements castle lumber_mill arcane_vault
 is_a wc3_unit
 cost 245 60
 xp_reward 65
@@ -174,6 +175,7 @@ mdg_cd 1.05
 mdg_range 0.5
 
 def priest
+requirements arcane_sanctum
 heal_mana_cost 2
 is_a wc3_unit
 rdg 17
@@ -195,6 +197,7 @@ heal_cd 1
 heal_range 5
 can_use_tech wc3_dispel
 def paladin
+requirements altar_of_kings
 is_a wc3_unit
 is_a knight
 ; Generic rules-driven hero attributes (name base per_level) and stat bonuses.
@@ -331,6 +334,7 @@ mdg_cd 1.15
 mdg_range 0.5
 
 def raider
+requirements beastiary
 is_a wc3_unit
 cost 180 40
 xp_reward 35
@@ -343,6 +347,7 @@ mdg_cd 1.1
 mdg_range 0.5
 
 def shaman
+requirements spirit_lodge
 is_a wc3_unit
 cost 130 20
 xp_reward 25
@@ -436,7 +441,7 @@ is_a wc3_building
 cost 200 70
 hp_max 650
 time_cost 25
-can_train ghoul abomination necromancer banshee gargoyle frost_wyrm
+can_train ghoul
 
 def altar_of_darkness
 is_a wc3_building
@@ -496,6 +501,7 @@ inventory_capacity 1
 can_build necropolis crypt altar_of_darkness ziggurat undead_plague_tower slaughterhouse
 
 def abomination
+requirements slaughterhouse
 is_undead 1
 is_a wc3_unit
 cost 240 70
@@ -511,6 +517,7 @@ aura_radius 2
 aura_enemy 1
 aura_buffs wc3_disease_debuff
 def necromancer
+requirements slaughterhouse
 is_undead 1
 is_a wc3_unit
 rdg 17
@@ -624,7 +631,7 @@ requirements tree_of_life
 cost 180 40
 hp_max 700
 time_cost 25
-can_train archer huntress druid_of_the_claw druid_of_the_talon priestess_of_the_moon
+can_train archer huntress
 
 def altar_of_elders
 is_a wc3_building
@@ -691,6 +698,7 @@ rdg_projectile 1
 rdg_projectile_speed 17
 
 def druid_of_the_claw
+requirements tree_of_ages
 is_a archer
 cost 135 0
 hp_max 340
@@ -755,7 +763,7 @@ requirements keep
 cost 140 80
 hp_max 600
 time_cost 25
-can_train sorceress spell_breaker
+can_train sorceress spell_breaker priest
 def gryphon_aviary
 is_a wc3_building
 requirements keep
@@ -776,14 +784,14 @@ requirements stronghold
 cost 140 40
 hp_max 600
 time_cost 25
-can_train kodo_beast wind_rider troll_batrider
+can_train kodo_beast wind_rider troll_batrider raider
 def spirit_lodge
 is_a wc3_building
 requirements stronghold
 cost 140 40
 hp_max 550
 time_cost 20
-can_train witch_doctor spirit_walker
+can_train witch_doctor spirit_walker shaman
 
 def tauren_totem
 is_a wc3_building
@@ -791,14 +799,14 @@ requirements fortress lumber_mill
 cost 135 155
 hp_max 900
 time_cost 35
-can_train spirit_walker tauren
+can_train tauren
 def slaughterhouse
 is_a wc3_building
 requirements halls_of_the_dead
 cost 140 40
 hp_max 600
 time_cost 25
-can_train banshee gargoyle frost_wyrm
+can_train banshee gargoyle frost_wyrm abomination necromancer
 def temple_of_moons
 is_a wc3_building
 requirements tree_of_ages
@@ -826,7 +834,7 @@ requirements tree_of_ages hunters_hall
 cost 140 40
 hp_max 700
 time_cost 25
-can_train druid_of_the_talon faerie_dragon
+can_train druid_of_the_claw
 def rifleman
 is_a wc3_unit
 requirements arcane_vault
@@ -943,6 +951,7 @@ rdg_projectile_speed 12
 rdg_splash 20
 rdg_radius 2
 def troll_headhunter
+requirements lumber_mill
 is_a wc3_unit
 cost 135 20
 xp_reward 25
@@ -958,6 +967,7 @@ rdg_projectile 1
 rdg_projectile_speed 16
 can_upgrade_to troll_berserker
 def troll_berserker
+requirements lumber_mill stronghold
 is_a wc3_unit
 cost 135 20
 xp_reward 25

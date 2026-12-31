@@ -213,6 +213,7 @@ mdg_cd 1.0
 mdg_range 0.5
 
 def archer
+requirements lumber_mill
 can_upgrade_to elven_ranger
 is_a wc2_unit
 cost 50 5 0
@@ -227,6 +228,7 @@ rdg_projectile 1
 rdg_projectile_speed 13
 
 def knight
+requirements blacksmith
 can_upgrade_to paladin
 is_a wc2_unit
 cost 80 10 0
@@ -383,6 +385,7 @@ mdg_cd 1.0
 mdg_range 0.5
 
 def spearman
+requirements lumber_mill
 can_upgrade_to troll_berserker
 is_a wc2_unit
 cost 60 15 0
@@ -397,6 +400,7 @@ rdg_projectile 1
 rdg_projectile_speed 14
 
 def raider
+requirements blacksmith
 can_upgrade_to
 is_a wc2_unit
 cost 110 40 0
@@ -409,6 +413,7 @@ mdg_cd 0.9
 mdg_range 0.5
 
 def catapult
+requirements lumber_mill blacksmith
 can_upgrade_to
 is_a wc2_unit
 mdg 13
@@ -506,6 +511,7 @@ heal_cd 1
 heal_range 5
 can_use_tech wc2_holy_light wc2_haste wc2_eye_of_kilrogg
 def ogre
+requirements blacksmith
 is_a wc2_unit
 cost 80 10 0
 hp_max 90

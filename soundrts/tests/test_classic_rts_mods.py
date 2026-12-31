@@ -675,3 +675,88 @@ def test_starcraft1_zerg_unit_requirements():
     assert "zergling" not in (rules.class_can_train(hatchery) or ())
     pool = rules.unit_class("spawning_pool")
     assert "zergling" in (rules.class_can_train(pool) or ())
+
+
+# Warcraft unit gates: the same defect class as the SC2 larva bug — advanced
+# units declared no ``requirements`` (or were duplicated onto a low-tier
+# producer), so they could be trained the moment resources allowed.
+# Canonical gates below; buildings absent from a mod's roster (WC1 Kennel,
+# WC2 Foundry/Goblin Alchemist, WC3 Temple of the Damned/Boneyard/Graveyard,
+# Blacksmith) are mapped to the roster building that fills the same role in
+# that mod (WC3 arcane_vault is its Blacksmith).
+WARCRAFT_UNIT_REQUIREMENTS = {
+    "warcraft1": {
+        "archer": ("lumber_mill",),
+        "spearman": ("lumber_mill",),
+        "knight": ("blacksmith",),
+        "raider": ("blacksmith",),
+        "catapult": ("blacksmith", "lumber_mill"),
+    },
+    "warcraft2": {
+        "archer": ("lumber_mill",),
+        "spearman": ("lumber_mill",),
+        "knight": ("blacksmith",),
+        "raider": ("blacksmith",),
+        "ogre": ("blacksmith",),
+        "catapult": ("lumber_mill", "blacksmith"),
+    },
+    "warcraft3": {
+        "knight": ("castle", "lumber_mill", "arcane_vault"),
+        "priest": ("arcane_sanctum",),
+        "raider": ("beastiary",),
+        "shaman": ("spirit_lodge",),
+        "troll_headhunter": ("lumber_mill",),
+        "troll_berserker": ("lumber_mill", "stronghold"),
+        "abomination": ("slaughterhouse",),
+        "necromancer": ("slaughterhouse",),
+        "druid_of_the_claw": ("tree_of_ages",),
+    },
+}
+
+
+@pytest.mark.parametrize("mod", tuple(WARCRAFT_UNIT_REQUIREMENTS))
+def test_warcraft_unit_requirements(mod):
+    """Advanced Warcraft units must declare their canonical tech gates."""
+    res.set_mods(mod)
+    rules = definitions.rules
+    for name, reqs in WARCRAFT_UNIT_REQUIREMENTS[mod].items():
+        cls = rules.unit_class(name)
+        assert cls is not None, (mod, name)
+        assert tuple(getattr(cls, "requirements", ()) or ()) == reqs, (mod, name)
+        for req in reqs:
+            assert rules.unit_class(req) is not None, (mod, name, req)
+
+
+def test_warcraft3_units_have_single_canonical_producer():
+    """WC3 advanced units must not also train at their low-tier producers.
+
+    Regression: Priest trained at Barracks, Raider/Shaman at Orc Barracks,
+    Abomination/Necromancer/Banshee/Gargoyle/Frost Wyrm at Crypt, Druid of
+    the Claw at Hunter's Hall and Spirit Walker twice — the WC3 analogue
+    of the duplicate Viper larva/Hive entries. Each unit below has exactly
+    one building producer (form-change entries excluded).
+    """
+    res.set_mods("warcraft3")
+    rules = definitions.rules
+    expected = {
+        "priest": ["arcane_sanctum"],
+        "raider": ["beastiary"],
+        "shaman": ["spirit_lodge"],
+        "abomination": ["slaughterhouse"],
+        "necromancer": ["slaughterhouse"],
+        "banshee": ["slaughterhouse"],
+        "gargoyle": ["slaughterhouse"],
+        "frost_wyrm": ["slaughterhouse"],
+        "druid_of_the_claw": ["ancient_of_lore"],
+        "druid_of_the_talon": ["temple_of_moons"],
+        "faerie_dragon": ["chimera_roost"],
+        "spirit_walker": ["spirit_lodge"],
+    }
+    for name, makers in expected.items():
+        direct = [
+            m for m in rules.get_direct_makers(name)
+            if not name.startswith(m.split("_bear")[0]) or m == "slaughterhouse"
+        ]
+        # Form-change reverse entries (bear<->claw) are not training producers.
+        direct = [m for m in direct if m != "druid_of_the_claw_bear"]
+        assert sorted(direct) == makers, (name, direct)

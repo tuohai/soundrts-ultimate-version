@@ -10,9 +10,10 @@
 
 - **修复**：星际争霸 2 的 ``larva`` 此前可直接变异成几乎所有虫族单位（``zergling``、蟑螂、刺蛇、飞龙等），只要资源足够、完全不需要科技建筑，因为这些单位未声明 ``requirements``；科技建筑上又以 ``can_train`` 重复挂载同一批单位，导致 ``viper``（飞蛇）在幼虫菜单出现两个入口——一个无门槛变异、一个在虫巢训练。现每个幼虫可变单位都声明原版门控建筑（``spawning_pool``、``baneling_nest``、``roach_warren``、``hydralisk_den``、``lurker_den``、``infestor_pit``、``spire``、``ultralisk_cavern``、``greater_spire`` 等），幼虫 ``can_upgrade_to`` 是唯一产出路径，建筑上的重复 ``can_train`` 已全部移除（虫巢保留工蜂训练）。``ravager`` 补入幼虫变异列表并声明 ``roach_warren`` 前置。
 - **修复**：星际争霸 1 同步审计——除小狗外其余虫族单位已有建筑门控；``zergling`` 现声明 ``requirements spawning_pool``，孵化场 ``hatchery`` 不再直接训练小狗，小狗只能由血池产出。
+- **修复**：魔兽争霸 1/2/3 同步审计出同类问题——高级单位未声明 ``requirements`` 可在资源足够时直接训练。魔兽 1/2 的弓兵（``archer``/``spearman``）现需伐木场，骑士/掠夺者/食人魔（``knight``/``raider``/``ogre``）现需铁匠铺，投石车（``catapult``）现需伐木场与铁匠铺；魔兽 3 的 ``knight`` 现需城堡、伐木场与奥术宝库，``priest`` 移至奥术圣殿训练，兽族 ``raider``/``shaman`` 分别移至兽栏/精神小屋，``troll_headhunter``/``troll_berserker`` 现需伐木场（后者另需二本），亡灵 ``abomination``/``necromancer`` 与女妖/石像鬼/冰霜巨龙统一由屠宰场生产（地穴仅训食尸鬼），``druid_of_the_claw`` 移至远古之智学者——高级单位不再同时挂在低级生产建筑上（``lumber_mill``、``blacksmith``、``arcane_vault``、``arcane_sanctum``、``beastiary``、``spirit_lodge``、``slaughterhouse``、``ancient_of_lore``）。
 - **说明**：开局孵化场持续产幼虫（上限 3、间隔 11 秒，巢穴/虫巢同理）本就与星际 2 原版一致，未作改动；本次只补科技门控与去重。
-- **验证**：``soundrts/tests/test_classic_rts_mods.py`` 锁定 SC2 幼虫门控表、单一产出入口（``viper`` 仅 ``larva``）与 SC1 虫族门控；``soundrts/tests/test_changelog_1535.py`` 校验五语说明与规则。
-- **改动范围**：``mods/starcraft2/rules.txt``、``mods/starcraft1/rules.txt``、``soundrts/tests/test_classic_rts_mods.py``、``soundrts/tests/test_changelog_1535.py``。
+- **验证**：``soundrts/tests/test_classic_rts_mods.py`` 锁定 SC2 幼虫门控表、单一产出入口（``viper`` 仅 ``larva``）、SC1 虫族门控与魔兽 1/2/3 单位门控/单一产出；``soundrts/tests/test_changelog_1535.py`` 校验五语说明与规则。
+- **改动范围**：``mods/starcraft2/rules.txt``、``mods/starcraft1/rules.txt``、``mods/warcraft1/rules.txt``、``mods/warcraft2/rules.txt``、``mods/warcraft3/rules.txt``、``soundrts/tests/test_classic_rts_mods.py``、``soundrts/tests/test_changelog_1535.py``。
 
 1.5.3.4
 -------
