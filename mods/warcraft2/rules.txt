@@ -61,20 +61,23 @@ population_provided 10
 can_train peasant
 can_upgrade_to keep
 
+; NOTE: town-hall upgrade chains store CUMULATIVE total cost/time below.
+; UpgradeToOrder charges (target total - current total), so the difference
+; must equal the original upgrade fee -- storing the bare fee made it 0.
 def keep
 is_a town_hall
 requirements barracks
-cost 300 150 0
+cost 700 350 0
 hp_max 1800
-time_cost 50
+time_cost 110
 can_upgrade_to castle
 
 def castle
 is_a keep
 requirements keep barracks lumber_mill blacksmith stable
-cost 400 200 0
+cost 1100 550 0
 hp_max 2200
-time_cost 60
+time_cost 170
 rdg 10
 rdg_cd 1.2
 rdg_range 7
@@ -125,6 +128,7 @@ hp_max 550
 time_cost 20
 
 def tower
+requirements blacksmith
 is_a wc2_building
 cost 140 40 0
 hp_max 600
@@ -355,9 +359,9 @@ can_upgrade_to fortress
 def fortress
 is_a great_hall
 requirements great_hall barracks lumber_mill blacksmith orc_stable
-cost 400 200 0
+cost 800 400 0
 hp_max 2200
-time_cost 60
+time_cost 120
 
 def peon
 class worker

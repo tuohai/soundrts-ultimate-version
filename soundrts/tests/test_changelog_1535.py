@@ -44,6 +44,16 @@ _TOPICS = (
     "spirit_lodge",
     "slaughterhouse",
     "ancient_of_lore",
+    "orbital_command",
+    "planetary_fortress",
+    "warp_gate",
+    "lair",
+    "hive",
+    "keep",
+    "castle",
+    "fortress",
+    "halls_of_the_dead",
+    "black_citadel",
     "mods/warcraft1/rules.txt",
     "mods/warcraft2/rules.txt",
     "mods/warcraft3/rules.txt",
@@ -161,3 +171,28 @@ def test_warcraft_units_requirements_and_producers():
     assert "abomination" in _block(wc3, "slaughterhouse")
     assert "druid_of_the_claw" in _block(wc3, "ancient_of_lore")
     assert "druid_of_the_claw" not in _block(wc3, "hunters_hall")
+
+
+def test_building_upgrades_store_cumulative_totals():
+    # UpgradeToOrder charges (target total - current total); storing the bare
+    # fee clamped town-hall tier upgrades to 0. Totals must be cumulative.
+    checks = {
+        "warcraft1": (("keep", "700 350"), ("stronghold", "800 400")),
+        "warcraft2": (("keep", "700 350 0"), ("castle", "1100 550 0"), ("fortress", "800 400 0")),
+        "warcraft3": (
+            ("keep", "700 355"), ("castle", "1050 555"),
+            ("stronghold", "715 395"), ("fortress", "1150 715"),
+            ("halls_of_the_dead", "700 355"), ("black_citadel", "1050 555"),
+            ("tree_of_ages", "700 355"), ("tree_of_eternity", "1050 555"),
+        ),
+        "starcraft2": (
+            ("orbital_command", "550 0"), ("planetary_fortress", "550 150"),
+            ("warp_gate", "200 0"), ("hive", "700 250"), ("greater_spire", "350 350"),
+        ),
+    }
+    for mod, entries in checks.items():
+        text = _source("mods", mod, "rules.txt")
+        for name, cost in entries:
+            assert ("cost %s" % cost) in _block(text, name), (mod, name, cost)
+    wc2 = _source("mods", "warcraft2", "rules.txt")
+    assert "requirements blacksmith" in _block(wc2, "tower")

@@ -55,17 +55,20 @@ population_provided 10
 can_train peasant
 can_upgrade_to keep
 
+; NOTE: town-hall upgrade chains store CUMULATIVE total cost/time below.
+; UpgradeToOrder charges (target total - current total), so the difference
+; must equal the original upgrade fee -- storing the bare fee made it 0.
 def keep
 is_a town_hall
-cost 300 150
+cost 700 350
 hp_max 1500
-time_cost 50
+time_cost 110
 
 def stronghold
 is_a great_hall
-cost 400 200
+cost 800 400
 hp_max 1800
-time_cost 60
+time_cost 120
 
 def farm
 is_a wc1_building

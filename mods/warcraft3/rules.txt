@@ -67,20 +67,23 @@ population_provided 10
 can_train peasant
 can_upgrade_to keep
 
+; NOTE: town-hall upgrade chains store CUMULATIVE total cost/time below.
+; UpgradeToOrder charges (target total - current total), so the difference
+; must equal the original upgrade fee -- storing the bare fee made it 0.
 def keep
 is_a town_hall
-cost 300 150
+cost 700 355
 hp_max 1800
-time_cost 50
+time_cost 110
 can_upgrade_to castle
 
 def castle
 is_a keep
 requirements altar_of_kings
 can_upgrade_to
-cost 350 200
+cost 1050 555
 hp_max 2200
-time_cost 55
+time_cost 165
 rdg 12
 rdg_cd 1.2
 rdg_range 7
@@ -262,9 +265,9 @@ can_upgrade_to stronghold
 
 def stronghold
 is_a great_hall
-cost 315 190
+cost 715 395
 hp_max 2000
-time_cost 55
+time_cost 115
 can_train peon
 can_upgrade_to fortress
 
@@ -272,9 +275,9 @@ def fortress
 is_a stronghold
 requirements altar_of_storms
 can_upgrade_to
-cost 435 320
+cost 1150 715
 hp_max 2400
-time_cost 60
+time_cost 175
 can_train peon
 
 def peon
@@ -421,9 +424,9 @@ can_upgrade_to halls_of_the_dead
 
 def halls_of_the_dead
 is_a necropolis
-cost 300 150
+cost 700 355
 hp_max 1800
-time_cost 50
+time_cost 110
 can_train acolyte ghoul
 can_upgrade_to black_citadel
 
@@ -431,9 +434,9 @@ def black_citadel
 is_a halls_of_the_dead
 requirements altar_of_darkness
 can_upgrade_to
-cost 350 200
+cost 1050 555
 hp_max 2200
-time_cost 55
+time_cost 165
 can_train acolyte ghoul
 
 def crypt
@@ -604,18 +607,18 @@ can_upgrade_to tree_of_ages
 
 def tree_of_ages
 is_a tree_of_life
-cost 300 150
+cost 700 355
 hp_max 1800
-time_cost 50
+time_cost 110
 can_upgrade_to tree_of_eternity
 
 def tree_of_eternity
 is_a tree_of_ages
 requirements altar_of_elders
 can_upgrade_to
-cost 350 200
+cost 1050 555
 hp_max 2200
-time_cost 55
+time_cost 165
 
 def moon_well
 is_a wc3_building

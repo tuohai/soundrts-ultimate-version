@@ -120,9 +120,9 @@ can_upgrade_to orbital_command planetary_fortress
 
 def orbital_command
 is_a command_center
-cost 150 0
+cost 550 0
 hp_max 1500
-time_cost 35
+time_cost 95
 can_train scv
 can_use_tech sc2_scan
 
@@ -703,9 +703,9 @@ build_field_spreads 1
 spawns_unit larva
 larva_cap 3
 larva_spawn_time 11
-cost 200 100
+cost 500 100
 hp_max 1200
-time_cost 35
+time_cost 85
 can_upgrade_to hive
 can_research sc2_muscular_augments
 
@@ -755,9 +755,9 @@ build_field_spreads 1
 spawns_unit larva
 larva_cap 3
 larva_spawn_time 11
-cost 200 150
+cost 700 250
 hp_max 1800
-time_cost 50
+time_cost 135
 storable_resource_types resource1 resource2
 population_provided 10
 can_train drone
@@ -766,9 +766,9 @@ can_use_tech sc2_spawn_larva
 def greater_spire
 is_a zerg_building
 requirements spire hive
-cost 150 150
+cost 350 350
 hp_max 750
-time_cost 40
+time_cost 70
 
 def overlord
 morph_as_train 1
@@ -997,9 +997,9 @@ time_cost 35
 can_research sc2_cloaking_field
 def planetary_fortress
 is_a command_center
-cost 150 150
+cost 550 150
 hp_max 2000
-time_cost 35
+time_cost 95
 can_train scv
 def missile_turret
 requirements engineering_bay
@@ -1066,10 +1066,10 @@ shield_max 200
 time_cost 25
 def warp_gate
 is_a gateway
-cost 50 0
+cost 200 0
 hp_max 600
 shield_max 300
-time_cost 20
+time_cost 50
 can_train zealot stalker sentry adept high_templar dark_templar
 def evolution_chamber
 requirements hatchery

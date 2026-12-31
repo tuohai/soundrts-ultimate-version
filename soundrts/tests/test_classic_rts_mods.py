@@ -760,3 +760,69 @@ def test_warcraft3_units_have_single_canonical_producer():
         # Form-change reverse entries (bear<->claw) are not training producers.
         direct = [m for m in direct if m != "druid_of_the_claw_bear"]
         assert sorted(direct) == makers, (name, direct)
+
+
+# Building upgrade chains store CUMULATIVE totals: UpgradeToOrder charges
+# (target total - current total). Storing the bare upgrade fee made the
+# difference negative, so town-hall tier upgrades were free.
+BUILDING_UPGRADE_FEES = {
+    "warcraft1": [
+        ("town_hall", "keep", (300, 150), 50),
+        ("great_hall", "stronghold", (400, 200), 60),
+    ],
+    "warcraft2": [
+        ("town_hall", "keep", (300, 150, 0), 50),
+        ("keep", "castle", (400, 200, 0), 60),
+        ("great_hall", "fortress", (400, 200, 0), 60),
+    ],
+    "warcraft3": [
+        ("town_hall", "keep", (300, 150), 50),
+        ("keep", "castle", (350, 200), 55),
+        ("great_hall", "stronghold", (315, 190), 55),
+        ("stronghold", "fortress", (435, 320), 60),
+        ("necropolis", "halls_of_the_dead", (300, 150), 50),
+        ("halls_of_the_dead", "black_citadel", (350, 200), 55),
+        ("tree_of_life", "tree_of_ages", (300, 150), 50),
+        ("tree_of_ages", "tree_of_eternity", (350, 200), 55),
+    ],
+    "starcraft2": [
+        ("command_center", "orbital_command", (150, 0), 35),
+        ("command_center", "planetary_fortress", (150, 150), 35),
+        ("gateway", "warp_gate", (50, 0), 20),
+        ("hatchery", "lair", (200, 100), 35),
+        ("lair", "hive", (200, 150), 50),
+        ("spire", "greater_spire", (150, 150), 40),
+    ],
+}
+
+
+def _cost_diff(rules, src_name, tgt_name):
+    src = rules.unit_class(src_name)
+    tgt = rules.unit_class(tgt_name)
+    # Engine stores cost/time_cost scaled by 1000 internally.
+    sc = tuple(int(v) // 1000 for v in (getattr(src, "cost", ()) or ()))
+    tc = tuple(int(v) // 1000 for v in (getattr(tgt, "cost", ()) or ()))
+    n = max(len(sc), len(tc))
+    sc = sc + (0,) * (n - len(sc))
+    tc = tc + (0,) * (n - len(tc))
+    diff = tuple(max(0, b - a) for a, b in zip(sc, tc))
+    tdiff = ((getattr(tgt, "time_cost", 0) or 0) - (getattr(src, "time_cost", 0) or 0)) // 1000
+    return diff, tdiff
+
+
+@pytest.mark.parametrize("mod", tuple(BUILDING_UPGRADE_FEES))
+def test_building_upgrade_charges_original_fee(mod):
+    """Town-hall/other building upgrades must charge their original fee."""
+    res.set_mods(mod)
+    rules = definitions.rules
+    for src_name, tgt_name, fee, fee_time in BUILDING_UPGRADE_FEES[mod]:
+        assert tgt_name in (getattr(rules.unit_class(src_name), "can_upgrade_to", ()) or ()), (mod, src_name, tgt_name)
+        diff, tdiff = _cost_diff(rules, src_name, tgt_name)
+        assert diff == fee, (mod, src_name, tgt_name, diff)
+        assert tdiff == fee_time, (mod, src_name, tgt_name, tdiff)
+
+
+def test_warcraft2_guard_tower_requires_blacksmith():
+    res.set_mods("warcraft2")
+    cls = definitions.rules.unit_class("tower")
+    assert ("blacksmith",) == tuple(getattr(cls, "requirements", ()) or ())
