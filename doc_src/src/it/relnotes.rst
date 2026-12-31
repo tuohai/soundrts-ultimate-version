@@ -3,6 +3,17 @@ Note di rilascio
 
 .. contents::
 
+1.5.3.5
+-------
+
+**Corretto: le metamorfosi della larva in StarCraft 2 ora richiedono gli edifici tecnologici originali, voce viper duplicata rimossa, zergling di StarCraft 1 richiede spawning_pool**
+
+- **Corretto**: in StarCraft 2 la ``larva`` poteva prima mutare in quasi ogni unita Zerg (``zergling``, scarabeo, idralisco, mutalisco...) appena c'erano risorse, senza alcun edificio tecnologico, perche quelle unita non dichiaravano ``requirements``; le stesse unita erano anche elencate in ``can_train`` dei loro edifici, cosi la ``viper`` compariva due volte nei menu: metamorfosi da larva senza requisito e addestramento alla Hive. Ogni unita ottenibile da larva dichiara ora il suo requisito canonico (``spawning_pool``, ``baneling_nest``, ``roach_warren``, ``hydralisk_den``, ``lurker_den``, ``infestor_pit``, ``spire``, ``ultralisk_cavern``, ``greater_spire``), ``can_upgrade_to`` della larva e l'unica via di produzione e le voci ``can_train`` duplicate sono rimosse (la Hive mantiene l'addestramento dei droni). Il ``ravager`` entra nella lista delle metamorfosi dietro ``roach_warren``.
+- **Corretto**: anche StarCraft 1 e stato verificato: a parte lo ``zergling``, ogni altra unita Zerg aveva gia un requisito di edificio; lo zergling dichiara ora ``requirements spawning_pool`` e l'``hatchery`` non addestra piu zergling direttamente.
+- **Nota**: la comparsa continua di larve alla hatchery (massimo 3, ogni 11 secondi; identica a Lair/Hive) corrispondeva gia a StarCraft 2 originale e non cambia; questa versione aggiunge solo i requisiti e rimuove i duplicati.
+- **Verificato**: ``soundrts/tests/test_classic_rts_mods.py`` fissa la tabella dei requisiti larva SC2, il produttore unico della ``viper`` (solo larva) e i requisiti Zerg di SC1; ``soundrts/tests/test_changelog_1535.py`` confronta queste note con le regole.
+- **Ambito**: ``mods/starcraft2/rules.txt``, ``mods/starcraft1/rules.txt``, ``soundrts/tests/test_classic_rts_mods.py``, ``soundrts/tests/test_changelog_1535.py``.
+
 1.5.3.4
 -------
 

@@ -3,6 +3,17 @@
 
 .. contents::
 
+1.5.3.5
+-------
+
+**修复：星际2 幼虫变异现受原版科技建筑门控、飞蛇双入口去重，星际1 小狗补血池前置**
+
+- **修复**：星际争霸 2 的 ``larva`` 此前可直接变异成几乎所有虫族单位（``zergling``、蟑螂、刺蛇、飞龙等），只要资源足够、完全不需要科技建筑，因为这些单位未声明 ``requirements``；科技建筑上又以 ``can_train`` 重复挂载同一批单位，导致 ``viper``（飞蛇）在幼虫菜单出现两个入口——一个无门槛变异、一个在虫巢训练。现每个幼虫可变单位都声明原版门控建筑（``spawning_pool``、``baneling_nest``、``roach_warren``、``hydralisk_den``、``lurker_den``、``infestor_pit``、``spire``、``ultralisk_cavern``、``greater_spire`` 等），幼虫 ``can_upgrade_to`` 是唯一产出路径，建筑上的重复 ``can_train`` 已全部移除（虫巢保留工蜂训练）。``ravager`` 补入幼虫变异列表并声明 ``roach_warren`` 前置。
+- **修复**：星际争霸 1 同步审计——除小狗外其余虫族单位已有建筑门控；``zergling`` 现声明 ``requirements spawning_pool``，孵化场 ``hatchery`` 不再直接训练小狗，小狗只能由血池产出。
+- **说明**：开局孵化场持续产幼虫（上限 3、间隔 11 秒，巢穴/虫巢同理）本就与星际 2 原版一致，未作改动；本次只补科技门控与去重。
+- **验证**：``soundrts/tests/test_classic_rts_mods.py`` 锁定 SC2 幼虫门控表、单一产出入口（``viper`` 仅 ``larva``）与 SC1 虫族门控；``soundrts/tests/test_changelog_1535.py`` 校验五语说明与规则。
+- **改动范围**：``mods/starcraft2/rules.txt``、``mods/starcraft1/rules.txt``、``soundrts/tests/test_classic_rts_mods.py``、``soundrts/tests/test_changelog_1535.py``。
+
 1.5.3.4
 -------
 

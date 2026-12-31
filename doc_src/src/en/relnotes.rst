@@ -4,6 +4,17 @@ Release notes
 
 .. contents::
 
+1.5.3.5
+-------
+
+**Fixed: StarCraft 2 larva morphs are now gated by the original tech buildings, duplicate Viper entry removed, StarCraft 1 zerglings need a Spawning Pool**
+
+- **Fixed**: in StarCraft 2 the ``larva`` could previously morph into almost any Zerg unit (``zergling``, roach, hydralisk, mutalisk, ...) as soon as resources allowed, with no tech building required, because those units declared no ``requirements``; the same units were also listed under ``can_train`` on their tech buildings, so the ``viper`` appeared twice in the menus — once as an ungated larva morph and once as a Hive-trained unit. Every larva-morphable unit now declares its canonical gate (``spawning_pool``, ``baneling_nest``, ``roach_warren``, ``hydralisk_den``, ``lurker_den``, ``infestor_pit``, ``spire``, ``ultralisk_cavern``, ``greater_spire``), larva ``can_upgrade_to`` is the sole production path and the duplicate building ``can_train`` entries are removed (the Hive keeps drone training). The ``ravager`` joins the larva morph list behind ``roach_warren``.
+- **Fixed**: StarCraft 1 was audited the same way — every other Zerg unit already had a building gate, but the ``zergling`` now declares ``requirements spawning_pool`` and the ``hatchery`` no longer trains zerglings directly.
+- **Note**: Hatchery larva spawning (cap 3, every 11 seconds, same at Lair/Hive) already matched the original StarCraft 2 and is unchanged; this release only adds the tech gates and removes the duplicates.
+- **Verified**: ``soundrts/tests/test_classic_rts_mods.py`` pins the SC2 larva gate table, the single producer for ``viper`` (larva only) and the SC1 Zerg gates; ``soundrts/tests/test_changelog_1535.py`` checks these notes against the rules.
+- **Scope**: ``mods/starcraft2/rules.txt``, ``mods/starcraft1/rules.txt``, ``soundrts/tests/test_classic_rts_mods.py``, ``soundrts/tests/test_changelog_1535.py``.
+
 1.5.3.4
 -------
 

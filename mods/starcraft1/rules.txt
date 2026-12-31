@@ -746,7 +746,7 @@ cost 30 0
 hp_max 1500
 time_cost 71
 population_provided 10
-can_train drone overlord zergling
+can_train drone overlord
 
 def extractor
 is_a sc_gas_building
@@ -860,6 +860,7 @@ sight_range 8
 corpse 0
 
 def zergling
+requirements spawning_pool
 class soldier
 is_a zerg_unit
 is_a sc_light

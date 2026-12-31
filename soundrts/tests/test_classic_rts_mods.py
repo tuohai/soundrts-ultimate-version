@@ -578,3 +578,100 @@ def test_classic_mods_canonical_building_requirements(mod):
         assert tuple(getattr(cls, "requirements", ()) or ()) == reqs, (mod, name)
         for req in reqs:
             assert rules.unit_class(req) is not None, (mod, name, req)
+
+
+# SC2 larva morphs are gated by the *target* unit's ``requirements``
+# (UpgradeToOrder.is_allowed checks has_all(type.requirements)), so every
+# morphable combat unit must declare its canonical tech building, and no
+# tech building may also list it under ``can_train`` (that gave e.g. the
+# Viper two menu entries: larva morph with no gate + hive train with gate).
+SC2_ZERG_LARVA_REQUIREMENTS = {
+    "zergling": ("spawning_pool",),
+    "baneling": ("baneling_nest",),
+    "roach": ("roach_warren",),
+    "ravager": ("roach_warren",),
+    "hydralisk": ("hydralisk_den",),
+    "lurker": ("lurker_den",),
+    "infestor": ("infestor_pit",),
+    "mutalisk": ("spire",),
+    "corrupter": ("spire",),
+    "ultralisk": ("ultralisk_cavern",),
+    "queen": ("spawning_pool",),
+    "swarm_host": ("infestor_pit",),
+    "viper": ("hive",),
+    "brood_lord": ("greater_spire",),
+}
+
+SC2_ZERG_TECH_BUILDINGS = (
+    "spawning_pool",
+    "roach_warren",
+    "hydralisk_den",
+    "lurker_den",
+    "spire",
+    "greater_spire",
+    "infestor_pit",
+    "ultralisk_cavern",
+    "lair",
+    "hive",
+)
+
+
+def test_starcraft2_zerg_larva_morph_requirements():
+    """SC2 larva may only morph into units whose tech building is owned."""
+    res.set_mods("starcraft2")
+    rules = definitions.rules
+    larva = rules.unit_class("larva")
+    assert larva is not None
+    for name, reqs in SC2_ZERG_LARVA_REQUIREMENTS.items():
+        cls = rules.unit_class(name)
+        assert cls is not None, name
+        assert tuple(getattr(cls, "requirements", ()) or ()) == reqs, name
+        assert name in (getattr(larva, "can_upgrade_to", ()) or ()), name
+        for req in reqs:
+            assert rules.unit_class(req) is not None, (name, req)
+
+
+def test_starcraft2_zerg_units_have_single_larva_entry():
+    """No SC2 tech building duplicates larva morphs via ``can_train``.
+
+    Regression: the Viper appeared twice in the larva/unit menus — once
+    morphable from any larva with no prerequisite, once trainable at the
+    Hive behind ``requirements hive``. Larva morph is the sole production
+    path for every morphable unit (drone training at the Hive is kept).
+    """
+    res.set_mods("starcraft2")
+    rules = definitions.rules
+    for building in SC2_ZERG_TECH_BUILDINGS:
+        cls = rules.unit_class(building)
+        assert cls is not None, building
+        trained = rules.class_can_train(cls) or ()
+        for name in SC2_ZERG_LARVA_REQUIREMENTS:
+            assert name not in trained, (building, name)
+    # The Viper specifically must have exactly one producer: the larva.
+    assert rules.get_direct_makers("viper") == ["larva"]
+
+
+def test_starcraft1_zerg_unit_requirements():
+    """SC1 zerglings need a Spawning Pool; other zerg units keep their gates."""
+    res.set_mods("starcraft1")
+    rules = definitions.rules
+    expected = {
+        "zergling": ("spawning_pool",),
+        "hydralisk": ("hydralisk_den",),
+        "lurker": ("lurker_den",),
+        "ultralisk": ("ultralisk_cavern",),
+        "defiler": ("defiler_mound",),
+        "mutalisk": ("spire",),
+        "guardian": ("greater_spire",),
+        "devourer": ("greater_spire",),
+        "queen": ("lair",),
+        "scourge": ("spire",),
+    }
+    for name, reqs in expected.items():
+        cls = rules.unit_class(name)
+        assert cls is not None, name
+        assert tuple(getattr(cls, "requirements", ()) or ()) == reqs, name
+    hatchery = rules.unit_class("hatchery")
+    assert "zergling" not in (rules.class_can_train(hatchery) or ())
+    pool = rules.unit_class("spawning_pool")
+    assert "zergling" in (rules.class_can_train(pool) or ())

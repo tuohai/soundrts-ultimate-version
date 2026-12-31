@@ -4,6 +4,17 @@ Notas de la versión
 
 .. contents::
 
+1.5.3.5
+-------
+
+**Corregido: las mutaciones de larva en StarCraft 2 ahora exigen los edificios tecnologicos originales, entrada duplicada de viper eliminada, zergling de StarCraft 1 necesita spawning_pool**
+
+- **Corregido**: en StarCraft 2 la ``larva`` podia mutar antes a casi cualquier unidad Zerg (``zergling``, cucaracha, hidralisco, mutalisco...) en cuanto habia recursos, sin edificio tecnologico, porque esas unidades no declaraban ``requirements``; las mismas unidades figuraban ademas en ``can_train`` de sus edificios, por lo que la ``viper`` aparecia dos veces en los menus: mutacion de larva sin requisito y entrenamiento en la Hive. Cada unidad mutable desde larva declara ahora su requisito canonico (``spawning_pool``, ``baneling_nest``, ``roach_warren``, ``hydralisk_den``, ``lurker_den``, ``infestor_pit``, ``spire``, ``ultralisk_cavern``, ``greater_spire``), ``can_upgrade_to`` de la larva es la unica via de produccion y se eliminan los ``can_train`` duplicados (la Hive conserva el entrenamiento de zangano). El ``ravager`` se suma a la lista de mutaciones tras ``roach_warren``.
+- **Corregido**: StarCraft 1 fue auditado igual: salvo el ``zergling``, el resto ya tenia requisito de edificio; el zergling declara ahora ``requirements spawning_pool`` y la ``hatchery`` ya no entrena zerglings directamente.
+- **Nota**: la aparicion de larvas en la hatchery (tope 3, cada 11 segundos; igual en Lair/Hive) ya coincidia con el StarCraft 2 original y no cambia; esta version solo añade los requisitos y elimina los duplicados.
+- **Verificado**: ``soundrts/tests/test_classic_rts_mods.py`` fija la tabla de requisitos de larva SC2, el productor unico de la ``viper`` (solo larva) y los requisitos Zerg de SC1; ``soundrts/tests/test_changelog_1535.py`` contrasta estas notas con las reglas.
+- **Alcance**: ``mods/starcraft2/rules.txt``, ``mods/starcraft1/rules.txt``, ``soundrts/tests/test_classic_rts_mods.py``, ``soundrts/tests/test_changelog_1535.py``.
+
 1.5.3.4
 -------
 

@@ -4,6 +4,17 @@ Notas de lançamento
 
 .. contents::
 
+1.5.3.5
+-------
+
+**Corrigido: as metamorfoses da larva em StarCraft 2 agora exigem os edificios tecnologicos originais, entrada duplicada da viper removida, zergling de StarCraft 1 precisa de spawning_pool**
+
+- **Corrigido**: em StarCraft 2 a ``larva`` podia antes mutar para quase qualquer unidade Zerg (``zergling``, barata, hidralisco, mutalisco...) assim que houvesse recursos, sem nenhum edificio tecnologico, porque essas unidades nao declaravam ``requirements``; as mesmas unidades tambem figuravam em ``can_train`` dos seus edificios, por isso a ``viper`` aparecia duas vezes nos menus: metamorfose de larva sem requisito e treinamento na Hive. Cada unidade obtivel da larva declara agora seu requisito canonico (``spawning_pool``, ``baneling_nest``, ``roach_warren``, ``hydralisk_den``, ``lurker_den``, ``infestor_pit``, ``spire``, ``ultralisk_cavern``, ``greater_spire``), o ``can_upgrade_to`` da larva e o unico caminho de producao e as entradas ``can_train`` duplicadas foram removidas (a Hive mantem o treinamento de zangoes). O ``ravager`` entra na lista de metamorfoses atras de ``roach_warren``.
+- **Corrigido**: StarCraft 1 foi auditado da mesma forma: exceto o ``zergling``, o restante ja tinha requisito de edificio; o zergling declara agora ``requirements spawning_pool`` e a ``hatchery`` nao treina mais zerglings diretamente.
+- **Nota**: o surgimento continuo de larvas na hatchery (limite 3, a cada 11 segundos; igual em Lair/Hive) ja correspondia ao StarCraft 2 original e nao muda; esta versao apenas acrescenta os requisitos e remove os duplicados.
+- **Verificado**: ``soundrts/tests/test_classic_rts_mods.py`` fixa a tabela de requisitos da larva SC2, o produtor unico da ``viper`` (somente larva) e os requisitos Zerg de SC1; ``soundrts/tests/test_changelog_1535.py`` confere estas notas contra as regras.
+- **Escopo**: ``mods/starcraft2/rules.txt``, ``mods/starcraft1/rules.txt``, ``soundrts/tests/test_classic_rts_mods.py``, ``soundrts/tests/test_changelog_1535.py``.
+
 1.5.3.4
 -------
 

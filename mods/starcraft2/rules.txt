@@ -669,7 +669,6 @@ is_a zerg_building
 cost 200 0
 hp_max 750
 time_cost 25
-can_train zergling baneling queen
 
 def baneling_nest
 is_a zerg_building
@@ -685,7 +684,6 @@ requirements spawning_pool
 cost 150 100
 hp_max 750
 time_cost 25
-can_train roach ravager
 
 def hydralisk_den
 is_a zerg_building
@@ -693,7 +691,6 @@ requirements spawning_pool
 cost 100 100
 hp_max 750
 time_cost 25
-can_train hydralisk
 
 def lair
 is_a zerg_building
@@ -709,7 +706,6 @@ larva_spawn_time 11
 cost 200 100
 hp_max 1200
 time_cost 35
-can_train overlord overseer lurker
 can_upgrade_to hive
 can_research sc2_muscular_augments
 
@@ -720,7 +716,6 @@ is_a zerg_building
 cost 200 200
 hp_max 750
 time_cost 30
-can_train mutalisk corrupter
 can_upgrade_to greater_spire
 
 def infestor_pit
@@ -729,7 +724,6 @@ requirements lair
 cost 150 150
 hp_max 750
 time_cost 30
-can_train infestor swarm_host
 
 def spine_crawler
 is_a zerg_building
@@ -749,7 +743,6 @@ requirements hive
 cost 150 200
 hp_max 600
 time_cost 40
-can_train ultralisk
 
 def hive
 is_a zerg_building
@@ -767,7 +760,7 @@ hp_max 1800
 time_cost 50
 storable_resource_types resource1 resource2
 population_provided 10
-can_train drone ultralisk viper
+can_train drone
 can_use_tech sc2_spawn_larva
 
 def greater_spire
@@ -776,7 +769,6 @@ requirements spire hive
 cost 150 150
 hp_max 750
 time_cost 40
-can_train mutalisk corrupter brood_lord
 
 def overlord
 morph_as_train 1
@@ -813,6 +805,7 @@ mdg_range 0.5
 can_build hatchery extractor spawning_pool roach_warren baneling_nest hydralisk_den spire infestor_pit spine_crawler ultralisk_cavern evolution_chamber lurker_den spore_crawler
 
 def zergling
+requirements spawning_pool
 is_a footman
 is_a zerg_unit
 is_a sc_light
@@ -826,6 +819,7 @@ mdg_cd 0.55
 mdg_range 0.5
 
 def baneling
+requirements baneling_nest
 is_a footman
 is_a zerg_unit
 is_a sc_light
@@ -839,6 +833,7 @@ mdg_cd 1.0
 mdg_range 0.5
 
 def roach
+requirements roach_warren
 is_a footman
 is_a zerg_unit
 is_a sc_armored
@@ -856,6 +851,7 @@ hp_regen 0.6
 hp_regen_cd 4
 
 def hydralisk
+requirements hydralisk_den
 is_a footman
 is_a zerg_unit
 is_a sc_light
@@ -871,6 +867,7 @@ rdg_projectile 1
 rdg_projectile_speed 18
 
 def mutalisk
+requirements spire
 is_a footman
 is_a zerg_unit
 is_a sc_light
@@ -887,6 +884,7 @@ rdg_projectile 1
 rdg_projectile_speed 16
 
 def corrupter
+requirements spire
 morph_as_train 1
 can_change_to brood_lord
 is_a footman
@@ -905,6 +903,7 @@ rdg_targets air
 rdg_vs sc_massive 6
 can_use_tech sc2_corruption
 def infestor
+requirements infestor_pit
 is_a footman
 is_a zerg_unit
 is_a sc_armored
@@ -919,6 +918,7 @@ mana_regen 1
 can_use_tech sc2_fungal_growth sc2_neural_parasite
 
 def queen
+requirements spawning_pool
 is_a footman
 is_a zerg_unit
 is_a sc_armored
@@ -935,6 +935,7 @@ rdg_projectile_speed 16
 can_use_tech sc2_spawn_larva sc2_transfuse
 
 def ultralisk
+requirements ultralisk_cavern
 transport_volume 99
 is_a knight
 is_a zerg_unit
@@ -1083,7 +1084,6 @@ requirements hydralisk_den lair
 cost 100 100
 hp_max 750
 time_cost 25
-can_train lurker
 def spore_crawler
 requirements evolution_chamber
 detection_range 7
@@ -1403,6 +1403,7 @@ aura_radius 6
 aura_buffs sc2_mothership_cloak_buff
 aura_include_self 1
 def ravager
+requirements roach_warren
 is_a footman
 is_a zerg_unit
 is_a sc_light
@@ -1419,6 +1420,7 @@ rdg_projectile 1
 rdg_projectile_speed 16
 can_use_tech sc2_corrosive_bile
 def lurker
+requirements lurker_den
 change_time 2
 can_change_to burrowed_lurker
 is_a footman
@@ -1879,7 +1881,7 @@ corpse 0
 no_number 1
 mdg 0
 mdg_range 0
-can_upgrade_to drone overlord zergling baneling roach hydralisk lurker infestor mutalisk corrupter ultralisk queen swarm_host viper brood_lord
+can_upgrade_to drone overlord zergling baneling roach ravager hydralisk lurker infestor mutalisk corrupter ultralisk queen swarm_host viper brood_lord
 
 def locust
 class soldier
