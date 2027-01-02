@@ -4,6 +4,7 @@ import time
 import pygame
 
 from .definitions import style
+from .lib.arabic_render import render_text
 from .lib.nofloat import PRECISION, square_of_distance
 from .lib.screen import draw_line, draw_rect, get_screen
 from .worldentity import COLLISION_RADIUS
@@ -474,8 +475,8 @@ class GridView:
         key = (id(font), text, color, shadow)
         pair = _LABEL_SURF.get(key)
         if pair is None:
-            surf = font.render(text, True, color)
-            sh = font.render(text, True, (0, 0, 0)) if shadow else None
+            surf = render_text(font, text, True, color)
+            sh = render_text(font, text, True, (0, 0, 0)) if shadow else None
             if len(_LABEL_SURF) >= _LABEL_SURF_MAX:
                 _LABEL_SURF.clear()
             pair = (surf, sh)

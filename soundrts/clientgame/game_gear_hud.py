@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import pygame
 
+from ..lib.arabic_render import render_text
 from ..lib.screen import get_screen
 from .game_hud import (
     _PAD,
@@ -184,7 +185,7 @@ def draw_gear_open_buttons(interface, screen, *, anchor_rect):
         hot = r.collidepoint(mx, my)
         pygame.draw.rect(screen, (55, 70, 100) if hot else (32, 38, 52), r, border_radius=5)
         pygame.draw.rect(screen, (255, 220, 120) if hot else (140, 155, 180), r, 1, border_radius=5)
-        ts = font.render(label, True, (240, 240, 245))
+        ts = render_text(font, label, True, (240, 240, 245))
         screen.blit(
             ts,
             (r.x + (r.w - ts.get_width()) // 2, r.y + (r.h - ts.get_height()) // 2),
@@ -247,7 +248,7 @@ def draw_gear_hud(interface):
     interface._gear_hits.append((panel, "panel", None))
 
     title = _panel_title(mode)
-    screen.blit(font.render(title, True, (255, 235, 160)), (panel.x + 14, panel.y + 10))
+    screen.blit(render_text(font, title, True, (255, 235, 160)), (panel.x + 14, panel.y + 10))
 
     # 切换 / 关闭
     mx, my = pygame.mouse.get_pos()
@@ -272,7 +273,7 @@ def draw_gear_hud(interface):
         hot = r.collidepoint(mx, my)
         pygame.draw.rect(screen, fill if not hot else tuple(min(255, c + 30) for c in fill), r, border_radius=5)
         pygame.draw.rect(screen, (220, 230, 245), r, 1, border_radius=5)
-        ts = font_s.render(label, True, (245, 245, 250))
+        ts = render_text(font_s, label, True, (245, 245, 250))
         screen.blit(
             ts,
             (r.x + (r.w - ts.get_width()) // 2, r.y + (r.h - ts.get_height()) // 2),
@@ -319,7 +320,7 @@ def draw_gear_hud(interface):
         elif kind == "builtin_armor":
             label += "  (builtin A)"
         screen.blit(
-            font_s.render(label, True, (230, 235, 245)),
+            render_text(font_s, label, True, (230, 235, 245)),
             (panel.x + 14, min(info_y, panel.bottom - _BTN_H - 40)),
         )
 
@@ -352,7 +353,7 @@ def draw_gear_hud(interface):
             border_radius=5,
         )
         pygame.draw.rect(screen, (210, 220, 235), r, 1, border_radius=5)
-        ts = font_s.render(label, True, (245, 248, 255))
+        ts = render_text(font_s, label, True, (245, 248, 255))
         screen.blit(
             ts,
             (r.x + (r.w - ts.get_width()) // 2, r.y + (r.h - ts.get_height()) // 2),

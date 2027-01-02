@@ -4,6 +4,7 @@ import pygame
 from pygame.locals import FULLSCREEN
 
 from .. import version
+from .arabic_render import render_text
 from .log import warning
 
 pygame.font.init()
@@ -39,9 +40,9 @@ def get_desktop_screen_mode():
 
 def screen_render(text, dest, right=False, center=False, color=(200, 200, 200)):
     try:
-        surface = _font.render(text, True, color, (0, 0, 0))
+        surface = render_text(_font, text, True, color, (0, 0, 0))
     except:
-        surface = _font.render(text[:160] + "...", True, color, (0, 0, 0))
+        surface = render_text(_font, text[:160] + "...", True, color, (0, 0, 0))
     r = surface.get_rect()
     if right:
         if dest[0] == -1:
@@ -56,7 +57,7 @@ def screen_render(text, dest, right=False, center=False, color=(200, 200, 200)):
 
 
 def screen_render_subtitle():
-    ren = _font.render(_subtitle, True, (200, 200, 200), (0, 0, 0))
+    ren = render_text(_font, _subtitle, True, (200, 200, 200), (0, 0, 0))
     x = (_screen.get_width() - ren.get_width()) // 2
     y = _screen.get_height() - ren.get_height()
     _screen.blit(ren, (x, y))

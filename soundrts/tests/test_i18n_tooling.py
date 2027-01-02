@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools" / "i18n"))
 from potts import (  # noqa: E402
     PoEntry,
     format_tts,
+    key_separator,
     load_msgparts_context,
     parse_po,
     parse_tts,
@@ -43,6 +44,23 @@ def test_parse_tts_strips_leading_bom():
 def test_parse_tts_ignores_comments_and_blank_lines():
     text = "; a comment\n\n0\tnothing!\n// also a comment\n"
     assert parse_tts(text) == {"0": "nothing!"}
+
+
+def test_indented_lines_continue_the_previous_entry():
+    text = "8520 Unique unit Longbowman.\n  Unique techs Yeomen.\n  Bonus one.\n8521 next\n"
+    entries = parse_tts(text)
+    assert entries == {
+        "8520": "Unique unit Longbowman.\nUnique techs Yeomen.\nBonus one.",
+        "8521": "next",
+    }
+    assert parse_tts(format_tts(entries)) == entries
+
+
+def test_generated_files_keep_the_separator_of_the_source_file():
+    assert key_separator("; coding: utf-8\n1 one\n2 two\n") == " "
+    assert key_separator("; coding: utf-8\n1\tone two\n2\ttwo\n") == "\t"
+    assert "1 un\n" in format_tts({"1": "un"}, " ")
+    assert "1\tun\n" in format_tts({"1": "un"})
 
 
 def test_po_write_parse_roundtrip_with_special_characters():
