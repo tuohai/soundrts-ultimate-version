@@ -1,0 +1,26 @@
+; coding: utf-8
+76000 Prologue.
+76001 You are a lord in the service of King Conrad.
+
+76010 Chapter 1: A New Base.
+76011 You have a few serfs at your disposal to explore the map and find an ideal place to gather resources. Build a small fort, upgrade it to a keep, and recruit 5 crossbowmen to secure the area.
+76012 Have a keep and 5 crossbowmen.
+76013 Look over there at A3! There are meadows and resources, exactly what you need!
+
+76020 Chapter 2: An Invisible Enemy.
+76021 King Conrad has sent you on an urgent mission to investigate a strange affair that is terrorising the inhabitants. Devils and ghosts are suspected of haunting the region in search of victims. Find a way to detect these entities and destroy them.
+76022 Find and neutralise all the ghosts.
+
+76030 Chapter 3: The Ghosts' Lair.
+76031 You have successfully dealt with the threat of the ghosts, but learned that they have a lair in a forest. You have arrived with a small army and must now search the forest for the enemy base.
+76032 Destroy the ghosts' lair.
+76033 Oh! Look over there! There is a haunted manor at I6! That must be the ghosts' lair!
+
+76040 Chapter 4: Revenge of the Darkness.
+76041 Furious and thirsting for vengeance, ghosts that survived your offensive have called upon the forces of evil. Ghouls, skeletons, liches and other necromancers have answered the call and are preparing to attack you. They are far too numerous to defeat, so you must organise your defences until the reinforcements sent by King Conrad arrive.
+76042 Hold off the enemy until reinforcements arrive.
+76043 Hold on! The reinforcements are halfway here! Take heart!
+76044 The reinforcements are very close now! One last effort before relief arrives!
+
+76400 haunted manor
+76401 ghost guard
